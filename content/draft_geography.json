@@ -1,0 +1,398 @@
+[
+  {
+    "id": "geo-001",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Equator",
+    "termHi": "भूमध्य रेखा (विषुवत वृत्त)",
+    "definitionEn": "The Equator is an imaginary line circling the middle of Earth, halfway between the North and South Poles at 0° latitude. It divides Earth into the Northern and Southern Hemispheres and receives nearly direct sunlight all year.",
+    "definitionHi": "भूमध्य रेखा पृथ्वी के ठीक बीचों-बीच, उत्तरी और दक्षिणी ध्रुवों के आधे रास्ते में 0° अक्षांश पर खींची गई एक काल्पनिक रेखा है। यह पृथ्वी को उत्तरी और दक्षिणी गोलार्ध में बांटती है और यहाँ साल भर लगभग सीधी धूप पड़ती है।",
+    "exampleEn": "Countries like Kenya, Indonesia, and Ecuador sit right on the Equator and stay warm every month without freezing winters. In India, Kanyakumari is fairly close to the Equator, so it stays warm even in December.",
+    "exampleHi": "केन्या, इंडोनेशिया और इक्वाडोर जैसे देश ठीक भूमध्य रेखा पर स्थित हैं, इसलिए वहाँ कड़ाके की सर्दी नहीं पड़ती और मौसम साल भर गर्म रहता है। भारत में कन्याकुमारी भूमध्य रेखा के काफी करीब है, इसलिए दिसंबर में भी वहाँ गर्मी बनी रहती है।",
+    "takeawayEn": "Earth's zero-degree belt: equal halves, direct sun, and year-round warmth.",
+    "takeawayHi": "पृथ्वी की शून्य-डिग्री पट्टी: दो बराबर हिस्से, सीधी धूप और साल भर गर्मी।",
+    "quiz": {
+      "questionEn": "A town sits right on the Equator while another sits far north near the Arctic. Why does the equatorial town stay warm all year?",
+      "questionHi": "एक शहर ठीक भूमध्य रेखा पर बसा है जबकि दूसरा बहुत उत्तर में आर्कटिक के पास है। भूमध्य रेखा वाला शहर साल भर गर्म क्यों रहता है?",
+      "optionsEn": [
+        "Ocean tides push warm water only toward the Equator",
+        "Sunlight strikes the Equator nearly straight-on throughout the year",
+        "The Equator has no clouds to block heat from the ground",
+        "Mountain ranges trap warm air around the middle of Earth"
+      ],
+      "optionsHi": [
+        "समुद्री ज्वार केवल भूमध्य रेखा की ओर गर्म पानी धकेलते हैं",
+        "सूरज की किरणें पूरे साल भूमध्य रेखा पर लगभग सीधी पड़ती हैं",
+        "भूमध्य रेखा पर ज़मीन की गर्मी रोकने के लिए बादल नहीं होते",
+        "पर्वत श्रृंखलाएं पृथ्वी के बीच में गर्म हवा को रोक लेती हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Because Earth curves away toward the poles, sunlight hits the Equator most directly all year, concentrating solar heat over a smaller area.",
+      "explanationHi": "पृथ्वी ध्रुवों की ओर मुड़ी हुई है, इसलिए सूरज की किरणें साल भर भूमध्य रेखा पर सबसे सीधी पड़ती हैं और कम क्षेत्र में अधिक गर्मी देती हैं।"
+    }
+  },
+  {
+    "id": "geo-002",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Latitude & Longitude",
+    "termHi": "अक्षांश और देशांतर",
+    "definitionEn": "Latitude lines run east-west to measure how far north or south a place is from the Equator, while longitude lines run north-south to measure how far east or west it is from the Prime Meridian. Together, they create a global grid that pinpoints any exact location on Earth.",
+    "definitionHi": "अक्षांश रेखाएं पूर्व-पश्चिम दिशा में चलती हैं और भूमध्य रेखा से उत्तर या दक्षिण की दूरी मापती हैं, जबकि देशांतर रेखाएं उत्तर-दक्षिण चलती हैं और प्रधान मध्याह्न रेखा से पूर्व या पश्चिम की दूरी बताती हैं। दोनों मिलकर एक जाल बनाते हैं जिससे पृथ्वी की किसी भी जगह का सटीक पता चलता है।",
+    "exampleEn": "When you drop a location pin on Google Maps in Mumbai, your phone reads about 19° N latitude and 72.8° E longitude to locate your exact street.",
+    "exampleHi": "जब आप मुंबई में गूगल मैप्स पर अपनी लोकेशन पिन शेयर करते हैं, तो आपका फोन आपकी सटीक गली दिखाने के लिए लगभग 19° उत्तर अक्षांश और 72.8° पूर्व देशांतर का उपयोग करता है।",
+    "takeawayEn": "Latitude measures north-south like ladder rungs; longitude measures east-west like orange slices.",
+    "takeawayHi": "अक्षांश सीढ़ी की तरह उत्तर-दक्षिण मापे; देशांतर संतरे की फांक सा पूर्व-पश्चिम बांटे।",
+    "quiz": {
+      "questionEn": "Delhi and Cairo lie at roughly the same latitude (around 28°–30° N), yet they are thousands of kilometers apart. Which coordinate tells them apart?",
+      "questionHi": "दिल्ली और काहिरा लगभग एक ही अक्षांश (करीब 28°–30° उत्तर) पर हैं, फिर भी वे हजारों किलोमीटर दूर हैं। कौन-सा निर्देशांक दोनों को अलग पहचानता है?",
+      "optionsEn": [
+        "Altitude, because it measures height above sea level",
+        "The Equator, because it shifts between continents",
+        "Longitude, because it measures distance east or west",
+        "Hemisphere, because one city is in the Southern Hemisphere"
+      ],
+      "optionsHi": [
+        "ऊंचाई (Altitude), क्योंकि यह समुद्र तल से ऊंचाई मापती है",
+        "भूमध्य रेखा, क्योंकि यह महाद्वीपों के बीच खिसकती रहती है",
+        "देशांतर, क्योंकि यह पूर्व या पश्चिम की दूरी मापता है",
+        "गोलार्ध, क्योंकि इनमें से एक शहर दक्षिणी गोलार्ध में है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Places on the same latitude are equally far north of the Equator, so longitude is needed to tell how far east or west each city sits.",
+      "explanationHi": "एक ही अक्षांश पर स्थित जगहें भूमध्य रेखा से बराबर उत्तर में होती हैं, इसलिए यह जानने के लिए देशांतर की ज़रूरत होती है कि शहर पूर्व या पश्चिम में कितनी दूर है।"
+    }
+  },
+  {
+    "id": "geo-003",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Monsoon",
+    "termHi": "मानसून",
+    "definitionEn": "A monsoon is a seasonal flip in wind direction that brings a wet rainy season followed by a dry season. In summer, warm land draws moist ocean air inward, producing heavy rainfall.",
+    "definitionHi": "मानसून हवाओं की दिशा में होने वाला एक मौसमी बदलाव है, जो बारिश के मौसम के बाद सूखा मौसम लाता है। गर्मियों में गर्म ज़मीन समुद्र से नमी भरी हवा को अपनी ओर खींचती है, जिससे भारी बारिश होती है।",
+    "exampleEn": "Every June, southwest monsoon winds pick up moisture over the Indian Ocean and bring life-giving rains from Kerala to northern India, filling rivers and watering crops.",
+    "exampleHi": "हर साल जून में दक्षिण-पश्चिम मानसूनी हवाएं हिंद महासागर से नमी उठाकर केरल से उत्तर भारत तक बारिश लाती हैं, जिससे नदियाँ भरती हैं और फसलों को पानी मिलता है।",
+    "takeawayEn": "Seasonal wind flip that pulls wet ocean air onto warm land.",
+    "takeawayHi": "हवाओं का मौसमी उलटफेर जो समुद्र की नमी गर्म ज़मीन पर लाए।",
+    "quiz": {
+      "questionEn": "Why do southwest monsoon winds blow from the Indian Ocean toward India during summer?",
+      "questionHi": "गर्मियों में दक्षिण-पश्चिम मानसूनी हवाएं हिंद महासागर से भारत की ओर क्यों चलती हैं?",
+      "optionsEn": [
+        "Land heats up faster than the ocean, creating low pressure that pulls moist sea air inland",
+        "Deep ocean waves physically push surface air toward nearby coastlines",
+        "Snow melting in the Himalayas pushes warm air northward from the sea",
+        "Earth spins faster in June, pulling ocean winds toward South Asia"
+      ],
+      "optionsHi": [
+        "ज़मीन समुद्र की तुलना में तेज़ी से गर्म होती है, जिससे कम दबाव बनता है और नम समुद्री हवा अंदर आती है",
+        "गहरे समुद्र की लहरें सतह की हवा को तटों की ओर धकेलती हैं",
+        "हिमालय में बर्फ पिघलने से समुद्र से गर्म हवा उत्तर की ओर खिंचती है",
+        "जून में पृथ्वी तेज़ घूमती है, जिससे समुद्री हवाएं दक्षिण एशिया की ओर मुड़ती हैं"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Air moves from high pressure to low pressure; hot summer land warms the air above it, lowering pressure and drawing cooler, moisture-rich ocean air inward.",
+      "explanationHi": "हवा उच्च दबाव से निम्न दबाव की ओर बहती है; गर्मियों में तपते भूभाग के ऊपर कम दबाव बनता है, जो समुद्र की ठंडी और नम हवा को अंदर खींचता है।"
+    }
+  },
+  {
+    "id": "geo-004",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Weather vs Climate",
+    "termHi": "मौसम बनाम जलवायु",
+    "definitionEn": "Weather is the short-term state of the atmosphere right now or over a few days, such as today's rain or heatwave. Climate is the long-term average pattern of weather in a place, usually measured over 30 years or more.",
+    "definitionHi": "मौसम वायुमंडल की अभी या कुछ दिनों की स्थिति है, जैसे आज की बारिश या लू। जलवायु किसी स्थान के मौसम का लंबे समय का औसत पैटर्न है, जिसे आमतौर पर 30 साल या उससे अधिक समय में मापा जाता है।",
+    "exampleEn": "A sudden afternoon thunderstorm in Jaipur is weather, whereas Rajasthan being mostly hot and dry across decades describes its desert climate.",
+    "exampleHi": "जयपुर में दोपहर को अचानक आने वाली आंधी-बारिश 'मौसम' है, जबकि दशकों तक राजस्थान का मुख्य रूप से गर्म और सूखा रहना उसकी रेगिस्तानी 'जलवायु' है।",
+    "takeawayEn": "Weather decides what you wear today; climate decides what fills your closet.",
+    "takeawayHi": "मौसम तय करे आज के कपड़े; जलवायु तय करे पूरी अलमारी।",
+    "quiz": {
+      "questionEn": "A snowy town in Himachal Pradesh gets one unusually warm, sunny afternoon in January. Does that mean its climate has become tropical?",
+      "questionHi": "हिमाचल प्रदेश के एक बर्फीले कस्बे में जनवरी की एक दोपहर असामान्य रूप से गर्म और धूप भरी रही। क्या इसका मतलब है कि वहाँ की जलवायु उष्णकटिबंधीय हो गई है?",
+      "optionsEn": [
+        "Yes, because any warm day in winter resets the local climate",
+        "Yes, because sunlight immediately changes a region's long-term climate",
+        "No, because mountain regions never experience climate patterns",
+        "No, because a single warm afternoon is short-term weather, not a 30-year average"
+      ],
+      "optionsHi": [
+        "हाँ, क्योंकि सर्दियों का कोई भी गर्म दिन स्थानीय जलवायु को बदल देता है",
+        "हाँ, क्योंकि धूप तुरंत किसी क्षेत्र की दीर्घकालिक जलवायु बदल देती है",
+        "नहीं, क्योंकि पहाड़ी इलाकों में कोई जलवायु पैटर्न नहीं होता",
+        "नहीं, क्योंकि एक गर्म दोपहर अल्पकालिक मौसम है, 30 साल का औसत नहीं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "A single unusual day is just weather; climate only describes average conditions over decades.",
+      "explanationHi": "एक असामान्य दिन केवल मौसम का हिस्सा है; जलवायु दशकों के औसत हालात को दर्शाती है।"
+    }
+  },
+  {
+    "id": "geo-005",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Plate Tectonics",
+    "termHi": "प्लेट विवर्तनिकी",
+    "definitionEn": "Earth's rigid outer shell is broken into giant, slow-moving rock slabs called tectonic plates that move over hot, soft mantle rock below. Where these plates collide, pull apart, or grind past each other, they build mountains, trigger earthquakes, and form volcanoes.",
+    "definitionHi": "पृथ्वी की कठोर बाहरी परत विशाल और धीरे-धीरे खिसकने वाली चट्टानी चट्टानों में बंटी है, जिन्हें टेक्टोनिक प्लेट कहते हैं, जो नीचे मौजूद गर्म व नरम मेंटल पर सरकती हैं। जब ये प्लेटें टकराती, दूर हटती या रगड़ खाती हैं, तो पहाड़ बनते हैं, भूकंप आते हैं और ज्वालामुखी फूटते हैं।",
+    "exampleEn": "About 50 million years ago, the Indian plate collided with the Eurasian plate and pushed up the Himalayas, and that slow push still causes earthquakes in northern India and Nepal today.",
+    "exampleHi": "लगभग 5 करोड़ साल पहले भारतीय प्लेट यूरेशियाई प्लेट से टकराई और हिमालय ऊपर उठा, और यह धीमा दबाव आज भी उत्तर भारत और नेपाल में भूकंप का कारण बनता है।",
+    "takeawayEn": "Giant puzzle pieces of Earth's crust drifting slowly, building mountains and sparking earthquakes.",
+    "takeawayHi": "पृथ्वी की परत के विशाल टुकड़े जो धीरे खिसककर पहाड़ और भूकंप बनाते हैं।",
+    "quiz": {
+      "questionEn": "Why do the Himalayas continue to rise slightly every year and experience frequent earthquakes?",
+      "questionHi": "हिमालय आज भी हर साल थोड़ा ऊपर क्यों उठता है और वहाँ बार-बार भूकंप क्यों आते हैं?",
+      "optionsEn": [
+        "Heavy monsoon rains push soil upward into the mountain peaks",
+        "Melting glaciers make the mountain rock expand like a sponge",
+        "The Indian tectonic plate is still slowly pressing into the Eurasian plate",
+        "Underground river currents lift the mountains from below"
+      ],
+      "optionsHi": [
+        "भारी मानसूनी बारिश मिट्टी को ऊपर पहाड़ों की चोटियों की ओर धकेलती है",
+        "ग्लेशियर पिघलने से पहाड़ी चट्टानें स्पंज की तरह फूल जाती हैं",
+        "भारतीय टेक्टोनिक प्लेट अब भी धीरे-धीरे यूरेशियाई प्लेट से टकरा रही है",
+        "भूमिगत नदियों की धाराएं पहाड़ों को नीचे से ऊपर उठाती हैं"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The ongoing collision between the Indian and Eurasian tectonic plates squeezes Earth's crust upward and builds stress that releases as earthquakes.",
+      "explanationHi": "भारतीय और यूरेशियाई प्लेटों की निरंतर टक्कर से पृथ्वी की पपड़ी ऊपर की ओर मुड़ती है और जमा तनाव भूकंप के रूप में बाहर आता है।"
+    }
+  },
+  {
+    "id": "geo-006",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Rain Shadow Effect",
+    "termHi": "वृष्टि छाया प्रभाव",
+    "definitionEn": "When moist wind hits a mountain range, it is forced upward, cools down, and drops heavy rain on the wind-facing side. After crossing the peak, the air sinks and warms on the sheltered side, leaving it dry in a 'rain shadow.'",
+    "definitionHi": "जब नमी भरी हवा किसी पर्वत श्रृंखला से टकराती है, तो वह ऊपर उठकर ठंडी होती है और हवा की दिशा वाली ढलान पर भारी बारिश करती है। चोटी पार करने के बाद दूसरी तरफ उतरती हवा सूखी और गर्म हो जाती है, जिससे वह इलाका कम बारिश वाला 'वृष्टि छाया' क्षेत्र बन जाता है।",
+    "exampleEn": "Monsoon winds dump heavy rain on Mumbai and Mahabaleshwar on the coastal side of the Western Ghats, while Pune and the interior Deccan Plateau just across the ridge get far less rain.",
+    "exampleHi": "मानसूनी हवाएं पश्चिमी घाट के तटीय हिस्से में मुंबई और महाबलेश्वर में भारी बारिश करती हैं, जबकि पहाड़ी के ठीक उस पार पुणे और दक्कन के पठार में बहुत कम बारिश होती है।",
+    "takeawayEn": "Mountains squeeze rain out on one side, leaving the sheltered back side dry.",
+    "takeawayHi": "पहाड़ एक तरफ पूरी बारिश निचोड़ लें और पिछली तरफ सूखा छोड़ दें।",
+    "quiz": {
+      "questionEn": "A coastal city gets soaked every monsoon, while a city just 100 km inland behind a tall mountain range stays semi-dry. What explains this?",
+      "questionHi": "एक तटीय शहर हर मानसून में भीग जाता है, जबकि ऊंचे पहाड़ के ठीक पीछे सिर्फ 100 किमी दूर स्थित शहर लगभग सूखा रहता है। इसकी वजह क्या है?",
+      "optionsEn": [
+        "Inland soil absorbs rain too fast for clouds to form",
+        "Rising air drops most of its moisture on the windward slope before crossing the peaks",
+        "Wind speeds up over mountains and blows rain back out to sea",
+        "Sunlight is stronger inland and evaporates rain before it hits the mountains"
+      ],
+      "optionsHi": [
+        "अंदरूनी इलाकों की मिट्टी बादल बनने से पहले ही नमी सोख लेती है",
+        "ऊपर उठती हवा चोटियाँ पार करने से पहले ही पवनमुखी ढलान पर अपनी नमी बरसा देती है",
+        "पहाड़ों के ऊपर हवा तेज़ होकर बारिश को वापस समुद्र में धकेल देती है",
+        "अंदरूनी हिस्सों में धूप तेज़ होती है जो पहाड़ों तक पहुंचने से पहले ही बारिश सुखा देती है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Cooling air on the windward side condenses into rain, so the air descending on the leeward side holds very little moisture.",
+      "explanationHi": "पवनमुखी ढलान पर ठंडी होकर हवा बारिश के रूप में बरस जाती है, इसलिए दूसरी तरफ उतरने वाली हवा में बहुत कम नमी बचती है।"
+    }
+  },
+  {
+    "id": "geo-007",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Watershed & River Basin",
+    "termHi": "जलसंभर और नदी बेसिन",
+    "definitionEn": "A watershed (or river basin) is the entire area of land where every drop of rain and melting snow drains downhill into the same river system. High ridges and hills act as natural boundaries separating one basin from another.",
+    "definitionHi": "जलसंभर (या नदी बेसिन) ज़मीन का वह पूरा क्षेत्र है जहाँ गिरने वाली बारिश और पिघलती बर्फ का हर कतरा ढलान से बहकर एक ही नदी तंत्र में आकर मिलता है। ऊंची पहाड़ियाँ और कटक एक बेसिन को दूसरे बेसिन से अलग करने वाली प्राकृतिक सीमा बनाते हैं।",
+    "exampleEn": "Rain falling across parts of Uttarakhand, Uttar Pradesh, Madhya Pradesh, and Bihar flows into tributaries like the Yamuna and Son that all join the Ganga, making that vast region the Ganga river basin.",
+    "exampleHi": "उत्तराखंड, उत्तर प्रदेश, मध्य प्रदेश और बिहार के बड़े हिस्सों में गिरने वाला बारिश का पानी यमुना और सोन जैसी सहायक नदियों से होते हुए अंततः गंगा में मिलता है, जो पूरा क्षेत्र गंगा नदी बेसिन कहलाता है।",
+    "takeawayEn": "A giant land funnel collecting every raindrop into one shared river.",
+    "takeawayHi": "ज़मीन की एक विशाल कीप जो बारिश की हर बूंद को एक नदी में समेटे।",
+    "quiz": {
+      "questionEn": "If chemical waste leaks into a small hilltop stream, why can a city 200 km downstream in the same river basin face water pollution?",
+      "questionHi": "यदि किसी पहाड़ी पर एक छोटी धारा में रासायनिक कचरा मिल जाए, तो उसी नदी बेसिन में 200 किमी नीचे बसे शहर का पानी प्रदूषित क्यों हो सकता है?",
+      "optionsEn": [
+        "Clouds carry chemical waste uphill from the city to the stream",
+        "All rivers in a country connect underground at sea level",
+        "Wind blows contaminated river mist evenly across all mountain ranges",
+        "All streams in a watershed flow downhill into the shared main river"
+      ],
+      "optionsHi": [
+        "बादल शहर से रासायनिक कचरा उठाकर पहाड़ी धारा तक ले जाते हैं",
+        "किसी देश की सभी नदियाँ समुद्र तल पर ज़मीन के नीचे आपस में जुड़ी होती हैं",
+        "हवा प्रदूषित नदी की धुंध को सभी पर्वत श्रृंखलाओं पर समान रूप से फैला देती है",
+        "एक जलसंभर की सभी धाराएं ढलान के साथ बहकर एक ही मुख्य नदी में मिलती हैं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Because a river basin drains all connected surface water toward one main river, pollution upstream travels downstream through the network.",
+      "explanationHi": "चूंकि एक नदी बेसिन का सारा पानी आपस में जुड़कर एक मुख्य नदी की ओर बहता है, इसलिए ऊपरी धारा का प्रदूषण बहकर निचले शहरों तक पहुंच जाता है।"
+    }
+  },
+  {
+    "id": "geo-008",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Greenhouse Effect",
+    "termHi": "ग्रीनहाउस प्रभाव",
+    "definitionEn": "Earth's atmosphere lets sunlight pass through to warm the surface, while gases like water vapor, carbon dioxide, and methane trap some of the outgoing heat. This natural effect keeps Earth cozy enough for life, though extra greenhouse gases from human activity trap too much heat.",
+    "definitionHi": "पृथ्वी का वायुमंडल सूरज की रोशनी को सतह तक आकर उसे गर्म करने देता है, जबकि जलवाष्प, कार्बन डाइऑक्साइड और मीथेन जैसी गैसें बाहर लौटती कुछ गर्मी को रोक लेती हैं। यह प्राकृतिक प्रभाव पृथ्वी को जीवन के लिए उपयुक्त गर्म रखता है, हालांकि मानवीय गतिविधियों से बढ़ी अतिरिक्त गैसें ज़रूरत से ज़्यादा गर्मी रोक रही हैं।",
+    "exampleEn": "Just like a car parked in the afternoon sun gets hot inside because its glass windows let sunlight in but slow heat from escaping, greenhouse gases hold warmth in Earth's lower atmosphere.",
+    "exampleHi": "जैसे दोपहर की धूप में खड़ी बंद कार के शीशे धूप को अंदर आने देते हैं लेकिन गर्मी को बाहर निकलने से रोकते हैं, वैसे ही ग्रीनहाउस गैसें पृथ्वी के निचले वायुमंडल में गर्मी रोके रखती हैं।",
+    "takeawayEn": "Atmosphere acts like a glass blanket: sunlight enters easily, outgoing heat stays trapped.",
+    "takeawayHi": "वायुमंडल एक कांच के कंबल जैसा है: धूप आसानी से आए, लौटती गर्मी अंदर अटके।",
+    "quiz": {
+      "questionEn": "What would happen to Earth if its natural greenhouse effect disappeared completely?",
+      "questionHi": "यदि पृथ्वी का प्राकृतिक ग्रीनहाउस प्रभाव पूरी तरह समाप्त हो जाए, तो क्या होगा?",
+      "optionsEn": [
+        "Heat would escape into space too quickly, leaving Earth frozen and much colder",
+        "Sunlight would stop reaching Earth's surface during the day",
+        "Oceans would boil away because carbon dioxide cools the air",
+        "Global temperatures would stay exactly the same as today"
+      ],
+      "optionsHi": [
+        "गर्मी बहुत तेज़ी से अंतरिक्ष में निकल जाएगी, जिससे पृथ्वी बेहद ठंडी और जमी हुई हो जाएगी",
+        "दिन के समय सूरज की रोशनी पृथ्वी की सतह तक पहुंचना बंद हो जाएगी",
+        "समुद्र उबलकर भाप बन जाएंगे क्योंकि कार्बन डाइऑक्साइड हवा को ठंडा रखती है",
+        "पृथ्वी का तापमान बिल्कुल आज जैसा ही बना रहेगा"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Without natural greenhouse gases holding in part of Earth's outgoing heat, Earth's average temperature would drop well below freezing.",
+      "explanationHi": "प्राकृतिक ग्रीनहाउस गैसों के बिना पृथ्वी से निकलने वाली गर्मी रुक नहीं पाएगी और औसत तापमान जमाव बिंदु से काफी नीचे गिर जाएगा।"
+    }
+  },
+  {
+    "id": "geo-009",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Coriolis Effect",
+    "termHi": "कोरिओलिस प्रभाव",
+    "definitionEn": "Because Earth spins on its axis, winds and ocean currents moving long distances appear to curve rather than travel straight—deflecting to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. This curving motion gives large storms and global wind belts their spin.",
+    "definitionHi": "पृथ्वी के अपनी धुरी पर घूमने के कारण लंबी दूरी तक चलने वाली हवाएं और समुद्री धाराएं सीधी चलने के बजाय मुड़ती हुई दिखती हैं—उत्तरी गोलार्ध में दाईं ओर और दक्षिणी गोलार्ध में बाईं ओर। यही घुमाव बड़े तूफानों और वैश्विक पवन पट्टियों को चक्रीय गति देता है।",
+    "exampleEn": "Cyclones forming in the Bay of Bengal always swirl counterclockwise because they are north of the Equator, while storms off Australia in the Southern Hemisphere swirl clockwise.",
+    "exampleHi": "भूमध्य रेखा के उत्तर में होने के कारण बंगाल की खाड़ी में बनने वाले चक्रवात हमेशा घड़ी की उल्टी दिशा में घूमते हैं, जबकि दक्षिणी गोलार्ध में ऑस्ट्रेलिया के पास के तूफान घड़ी की दिशा में घूमते हैं।",
+    "takeawayEn": "Earth's spin curves long-distance winds: right in the north, left in the south.",
+    "takeawayHi": "पृथ्वी के घूमने से लंबी हवाएं मुड़ती हैं: उत्तर में दाएं, दक्षिण में बाएं।",
+    "quiz": {
+      "questionEn": "Why do large cyclones in the Northern Hemisphere spin around their low-pressure center instead of having air rush straight inward?",
+      "questionHi": "उत्तरी गोलार्ध में बड़े चक्रवातों की हवा उनके कम दबाव वाले केंद्र में सीधे जाने के बजाय गोल क्यों घूमती है?",
+      "optionsEn": [
+        "Ocean waves twist the bottom of the storm like a spinning top",
+        "Moonlight pulls storm clouds sideways as the Moon orbits Earth",
+        "Mountain ranges at sea level bounce winds into circular paths",
+        "Earth's rotation deflects the inward-rushing air to the right, creating a swirl"
+      ],
+      "optionsHi": [
+        "समुद्री लहरें तूफान के निचले हिस्से को लट्टू की तरह घुमाती हैं",
+        "पृथ्वी की परिक्रमा करते समय चांद का गुरुत्वाकर्षण बादलों को तिरछा खींचता है",
+        "समुद्र तल पर मौजूद पर्वत श्रृंखलाएं हवाओं को गोलाकार मोड़ देती हैं",
+        "पृथ्वी का घूर्णन अंदर आती हवा को दाईं ओर मोड़ देता है, जिससे चक्रवात घूमने लगता है"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "As air rushes toward the storm's low-pressure center, the Coriolis effect deflects it to the right in the Northern Hemisphere, setting up a counterclockwise spin.",
+      "explanationHi": "जैसे ही हवा तूफान के कम दबाव वाले केंद्र की ओर बढ़ती है, कोरिओलिस प्रभाव उसे उत्तरी गोलार्ध में दाईं ओर मोड़ देता है, जिससे वह घड़ी की विपरीत दिशा में घूमने लगती है।"
+    }
+  },
+  {
+    "id": "geo-010",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Jet Stream",
+    "termHi": "जेट स्ट्रीम",
+    "definitionEn": "A jet stream is a fast, narrow river of wind blowing high in the upper atmosphere (about 8 to 12 km up) from west to east. It forms where cold polar air meets warmer tropical air and helps steer weather systems across continents.",
+    "definitionHi": "जेट स्ट्रीम ऊपरी वायुमंडल (लगभग 8 से 12 किमी की ऊंचाई) में पश्चिम से पूर्व की ओर तेज़ी से बहने वाली हवा की एक संकीर्ण धारा है। यह वहां बनती है जहां ठंडी ध्रुवीय हवा गर्म उष्णकटिबंधीय हवा से मिलती है, और यह महाद्वीपों में मौसम के बदलावों को दिशा देती है।",
+    "exampleEn": "Commercial flights from Delhi to Tokyo are often noticeably faster than return flights from Tokyo to Delhi because pilots fly eastbound inside the subtropical jet stream to catch a strong tailwind.",
+    "exampleHi": "दिल्ली से टोक्यो जाने वाली उड़ानें अक्सर टोक्यो से दिल्ली आने वाली उड़ानों की तुलना में जल्दी पहुंचती हैं, क्योंकि पूर्व की ओर जाते समय विमान उपोष्णकटिबंधीय जेट स्ट्रीम की तेज़ हवा का सहारा लेते हैं।",
+    "takeawayEn": "High-altitude river of fast west-to-east wind steering storms and speeding flights.",
+    "takeawayHi": "ऊंचाई पर पश्चिम से पूर्व बहती तेज़ हवा की नदी जो तूफान और उड़ानें चलाए।",
+    "quiz": {
+      "questionEn": "Why do eastbound flights across the Northern Hemisphere often use less fuel and arrive earlier than westbound return flights?",
+      "questionHi": "उत्तरी गोलार्ध में पूर्व की ओर जाने वाली उड़ानें वापसी की पश्चिमी उड़ानों की तुलना में कम ईंधन में और जल्दी क्यों पहुंचती हैं?",
+      "optionsEn": [
+        "They ride inside the fast west-to-east jet stream like a powerful tailwind",
+        "Earth's gravity is weaker when planes fly toward the rising sun",
+        "Airplanes fly closer to the ground when heading east",
+        "Oceans spin eastward and pull the air directly above them"
+      ],
+      "optionsHi": [
+        "वे पश्चिम से पूर्व बहने वाली तेज़ जेट स्ट्रीम में सफर करके पीछे से धक्का पाती हैं",
+        "उगते सूरज की ओर उड़ते समय पृथ्वी का गुरुत्वाकर्षण कम हो जाता है",
+        "पूर्व की ओर जाते समय हवाई जहाज़ ज़मीन के ज़्यादा करीब उड़ते हैं",
+        "महासागर पूर्व की ओर घूमते हैं और ठीक अपने ऊपर की हवा को खींचते हैं"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Jet streams flow rapidly from west to east at cruising altitudes, giving eastbound aircraft a helpful push while acting as a headwind going west.",
+      "explanationHi": "जेट स्ट्रीम विमान की उड़ान ऊंचाई पर पश्चिम से पूर्व की ओर तेज़ी से बहती है, जो पूर्व जाने वाले विमानों को आगे धकेलती है और पश्चिम जाने वालों का विरोध करती है।"
+    }
+  },
+  {
+    "id": "geo-011",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "El Nino",
+    "termHi": "अल नीनो",
+    "definitionEn": "El Nino is a periodic climate pattern in which Pacific trade winds weaken and unusually warm water spreads across the central and eastern tropical Pacific Ocean. This shift reorganizes global rainfall patterns, often bringing floods to coastal Peru and weaker monsoons or drought to India and Australia.",
+    "definitionHi": "अल नीनो एक आवधिक जलवायु पैटर्न है जिसमें प्रशांत महासागर की व्यापारिक हवाएं कमजोर पड़ जाती हैं और मध्य व पूर्वी उष्णकटिबंधीय प्रशांत महासागर में असामान्य रूप से गर्म पानी फैल जाता है। इससे दुनिया भर के बारिश के पैटर्न बदल जाते हैं—पेरू के तट पर बाढ़ आ सकती है, जबकि भारत और ऑस्ट्रेलिया में मानसून कमजोर या सूखा पड़ सकता है।",
+    "exampleEn": "During strong El Nino years like 2015, parts of India experienced deficient monsoon rains and intense heat while South America's Pacific coast saw heavy downpours.",
+    "exampleHi": "2015 जैसे मजबूत अल नीनो वर्षों में भारत के कई हिस्सों में मानसून की बारिश कम हुई और भीषण गर्मी पड़ी, जबकि दक्षिण अमेरिका के प्रशांत तट पर मूसलाधार बारिश हुई।",
+    "takeawayEn": "Warm Pacific waters shift global winds, often bringing weaker monsoons to India.",
+    "takeawayHi": "प्रशांत का गर्म पानी वैश्विक हवाएं मोड़े, जिससे भारत में मानसून अक्सर कमजोर पड़े।",
+    "quiz": {
+      "questionEn": "Why do Indian weather scientists closely monitor sea surface temperatures in the distant Pacific Ocean before monsoon season?",
+      "questionHi": "भारतीय मौसम वैज्ञानिक मानसून से पहले दूर स्थित प्रशांत महासागर की सतह के तापमान पर कड़ी नज़र क्यों रखते हैं?",
+      "optionsEn": [
+        "Pacific ocean water flows straight into the Arabian Sea every June",
+        "Warm Pacific fish migrations block monsoon clouds over Sri Lanka",
+        "Warming in the eastern Pacific (El Nino) alters global wind patterns and can weaken Indian monsoon rains",
+        "Cold Pacific air freezes the Bay of Bengal before summer begins"
+      ],
+      "optionsHi": [
+        "हर जून में प्रशांत महासागर का पानी सीधे अरब सागर में आ जाता है",
+        "प्रशांत की गर्म मछलियों का प्रवास श्रीलंका के ऊपर मानसूनी बादलों को रोक देता है",
+        "पूर्वी प्रशांत का गर्म होना (अल नीनो) वैश्विक हवाओं को बदलकर भारतीय मानसून को कमजोर कर सकता है",
+        "गर्मियों से पहले प्रशांत की ठंडी हवा बंगाल की खाड़ी को जमा देती है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Even though the Pacific is far away, El Nino shifts where warm air rises and sinks across the tropics, disrupting the winds that feed India's monsoon.",
+      "explanationHi": "भले ही प्रशांत महासागर दूर है, अल नीनो उष्णकटिबंधीय क्षेत्रों में हवा के उठने और बैठने के स्थान बदल देता है, जिससे भारत के मानसून को लाने वाली हवाएं प्रभावित होती हैं।"
+    }
+  },
+  {
+    "id": "geo-012",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Isostasy",
+    "termHi": "समस्थिति (आइसोस्टेसी)",
+    "definitionEn": "Isostasy is the gravitational balance between Earth's rigid outer crust and the denser, slowly flowing mantle underneath. Like wooden blocks floating in water, thicker or heavier crust (such as tall mountains) sinks deeper into the mantle, while crust that loses weight slowly rises.",
+    "definitionHi": "समस्थिति (आइसोस्टेसी) पृथ्वी की कठोर बाहरी पपड़ी और उसके नीचे मौजूद घने, धीरे बहने वाले मेंटल के बीच का गुरुत्वाकर्षण संतुलन है। पानी में तैरते लकड़ी के गुटकों की तरह, मोटी या भारी पपड़ी (जैसे ऊंचे पहाड़) मेंटल में अधिक धंसती है, जबकि भार कम होने पर पपड़ी धीरे-धीरे ऊपर उठती है।",
+    "exampleEn": "After massive Ice Age glaciers melted off Scandinavia thousands of years ago, the relieved land began springing back upward by a few millimeters every year—a slow rebound still happening today.",
+    "exampleHi": "हजारों साल पहले हिमयुग के विशाल ग्लेशियर स्कैंडिनेविया से पिघलने के बाद, भार हल्का होते ही वहां की ज़मीन हर साल कुछ मिलीमीटर ऊपर उठने लगी—यह धीमा उभार आज भी जारी है।",
+    "takeawayEn": "Earth's crust floats in balance: heavier parts sink deep, lighter parts rise up.",
+    "takeawayHi": "पृथ्वी की पपड़ी संतुलन में तैरती है: भारी हिस्सा धंसे, हल्का हिस्सा ऊपर उठे।",
+    "quiz": {
+      "questionEn": "When a massive mountain range slowly erodes over millions of years as rivers carry rock away, how does the crust beneath it respond?",
+      "questionHi": "जब लाखों वर्षों में नदियों के कटाव से कोई विशाल पर्वत श्रृंखला धीरे-धीरे घिसती है, तो उसके नीचे की पपड़ी पर क्या असर होता है?",
+      "optionsEn": [
+        "It sinks deeper because eroded soil creates extra suction",
+        "With less weight pressing down, the crust slowly rises upward to restore balance",
+        "It cracks completely and melts straight into the ocean floor",
+        "It stays locked at the exact same depth forever"
+      ],
+      "optionsHi": [
+        "वह और गहरी धंस जाती है क्योंकि कटाव से अतिरिक्त खिंचाव बनता है",
+        "ऊपर का भार कम होने से संतुलन बनाने के लिए पपड़ी धीरे-धीरे ऊपर उठती है",
+        "वह पूरी तरह टूटकर सीधे समुद्र तल में पिघल जाती है",
+        "वह हमेशा के लिए बिल्कुल उसी गहराई पर स्थिर रहती है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Just as a boat rises in water when cargo is unloaded, Earth's crust buoyantly lifts upward as erosion removes heavy mountain rock.",
+      "explanationHi": "जैसे सामान उतारने पर नाव पानी में ऊपर उठती है, वैसे ही कटाव से पहाड़ों का भार घटने पर पृथ्वी की पपड़ी ऊपर की ओर उठती है।"
+    }
+  }
+]

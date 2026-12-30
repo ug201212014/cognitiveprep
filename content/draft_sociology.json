@@ -1,0 +1,398 @@
+[
+  {
+    "id": "soc-001",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Society",
+    "termHi": "समाज (Society)",
+    "definitionEn": "A society is a large group of people who live in a shared territory, interact with one another, and follow common rules and institutions. It is the web of relationships that connects individuals into a community.",
+    "definitionHi": "समाज लोगों का एक बड़ा समूह है जो एक साझा क्षेत्र में रहता है, आपस में बातचीत करता है और समान नियमों व संस्थाओं का पालन करता है। यह संबंधों का वह जाल है जो व्यक्तियों को एक समुदाय में जोड़ता है।",
+    "exampleEn": "Residents of a city like Jaipur sharing local markets, schools, traffic rules, festivals, and civic services form part of a society.",
+    "exampleHi": "जयपुर जैसे शहर के निवासी जो स्थानीय बाज़ारों, स्कूलों, यातायात नियमों, त्योहारों और नागरिक सेवाओं को साझा करते हैं, एक समाज का हिस्सा हैं।",
+    "takeawayEn": "A society is people living together through shared rules and relationships.",
+    "takeawayHi": "समाज साझा नियमों और रिश्तों के साथ एक साथ रहने वाले लोगों से बनता है।",
+    "quiz": {
+      "questionEn": "A crowd of strangers waiting at an airport gate is usually NOT considered a full society. Why?",
+      "questionHi": "हवाई अड्डे के गेट पर इंतज़ार कर रही अजनबियों की भीड़ को आमतौर पर एक पूर्ण समाज क्यों नहीं माना जाता?",
+      "optionsEn": [
+        "They are in an indoor space rather than outdoors",
+        "They lack lasting social relationships, shared institutions, and an ongoing community life",
+        "They come from different age groups",
+        "They are all following airport security rules"
+      ],
+      "optionsHi": [
+        "वे खुले मैदान के बजाय एक बंद जगह में हैं",
+        "उनमें स्थायी सामाजिक संबंधों, साझा संस्थाओं और निरंतर सामुदायिक जीवन की कमी है",
+        "वे अलग-अलग आयु वर्ग से हैं",
+        "वे सभी हवाई अड्डे के सुरक्षा नियमों का पालन कर रहे हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A society requires enduring relationships, shared institutions, and ongoing interaction over time. A temporary airport crowd only shares a waiting area briefly.",
+      "explanationHi": "एक समाज के लिए लंबे समय तक चलने वाले संबंधों, साझा संस्थाओं और निरंतर संवाद की आवश्यकता होती है। हवाई अड्डे की अस्थायी भीड़ केवल थोड़े समय के लिए एक जगह साझा करती है।"
+    }
+  },
+  {
+    "id": "soc-002",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Socialization",
+    "termHi": "समाजीकरण (Socialization)",
+    "definitionEn": "Socialization is the lifelong process through which people learn the language, values, manners, and behaviors expected in their society. Families, schools, friends, and media all teach us how to participate in social life.",
+    "definitionHi": "समाजीकरण एक आजीवन चलने वाली प्रक्रिया है जिसके द्वारा लोग अपने समाज की भाषा, मूल्य, शिष्टाचार और अपेक्षित व्यवहार सीखते हैं। परिवार, स्कूल, दोस्त और मीडिया सभी हमें सामाजिक जीवन में भाग लेना सिखाते हैं।",
+    "exampleEn": "A child in India learning to greet elders with 'Namaste', wait in line at school, and share lunch with classmates is going through socialization.",
+    "exampleHi": "भारत में एक बच्चे का बड़ों को 'नमस्ते' करना, स्कूल में कतार में खड़ा होना और सहपाठियों के साथ लंच साझा करना सीखना समाजीकरण का उदाहरण है।",
+    "takeawayEn": "Socialization is how people learn their society's habits, values, and rules.",
+    "takeawayHi": "समाजीकरण वह प्रक्रिया है जिससे लोग समाज की आदतें, मूल्य और नियम सीखते हैं।",
+    "quiz": {
+      "questionEn": "When a college graduate starts their first office job and learns how to write formal emails and dress for meetings, what is happening?",
+      "questionHi": "जब कोई कॉलेज स्नातक अपनी पहली ऑफिस की नौकरी शुरू करता है और औपचारिक ईमेल लिखना व मीटिंग के अनुसार कपड़े पहनना सीखता है, तो क्या हो रहा है?",
+      "optionsEn": [
+        "Genetic adaptation to a new building",
+        "Complete isolation from family culture",
+        "Ongoing adult socialization into a workplace environment",
+        "Elimination of all personal habits"
+      ],
+      "optionsHi": [
+        "एक नई इमारत के प्रति आनुवंशिक अनुकूलन",
+        "परिवार की संस्कृति से पूरी तरह अलगाव",
+        "कार्यस्थल के माहौल में निरंतर वयस्क समाजीकरण",
+        "सभी व्यक्तिगत आदतों का समाप्त होना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Socialization does not stop in childhood; it continues throughout life whenever we enter new roles like a workplace, college, or parenthood.",
+      "explanationHi": "समाजीकरण बचपन में ही नहीं रुकता; यह जीवन भर चलता रहता है जब भी हम कार्यस्थल, कॉलेज या माता-पिता जैसी नई भूमिकाओं में प्रवेश करते हैं।"
+    }
+  },
+  {
+    "id": "soc-003",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Culture",
+    "termHi": "संस्कृति (Culture)",
+    "definitionEn": "Culture is the shared way of life of a group of people, including their beliefs, language, traditions, art, food, clothing, and everyday tools. It is passed down from one generation to the next through learning, not biology.",
+    "definitionHi": "संस्कृति लोगों के एक समूह की साझा जीवन शैली है, जिसमें उनके विश्वास, भाषा, परंपराएं, कला, भोजन, पहनावा और रोज़मर्रा की चीज़ें शामिल हैं। यह जीवविज्ञान से नहीं, बल्कि सीखने के माध्यम से एक पीढ़ी से दूसरी पीढ़ी तक पहुँचती है।",
+    "exampleEn": "Celebrating Onam with a sadya meal on banana leaves in Kerala, or bowing as a sign of respect in Japan, are expressions of culture.",
+    "exampleHi": "केरल में केले के पत्ते पर साद्या भोजन के साथ ओणम मनाना, या जापान में सम्मान दिखाने के लिए झुकना संस्कृति की अभिव्यक्तियां हैं।",
+    "takeawayEn": "Culture is the shared beliefs, language, food, and habits of a group.",
+    "takeawayHi": "संस्कृति किसी समूह के साझा विश्वासों, भाषा, खान-पान और आदतों का नाम है।",
+    "quiz": {
+      "questionEn": "Which statement best describes how culture is acquired?",
+      "questionHi": "कौन सा कथन सबसे अच्छी तरह बताता है कि संस्कृति कैसे प्राप्त होती है?",
+      "optionsEn": [
+        "It is learned and shared by living and interacting within a group",
+        "It is inherited directly through DNA at birth",
+        "It only exists in ancient monuments and museums",
+        "It stays identical across every country in the world"
+      ],
+      "optionsHi": [
+        "यह एक समूह में रहने और संवाद करने से सीखी और साझा की जाती है",
+        "यह जन्म के समय सीधे डीएनए के माध्यम से विरासत में मिलती है",
+        "यह केवल प्राचीन स्मारकों और संग्रहालयों में मौजूद होती है",
+        "यह दुनिया के हर देश में एक जैसी रहती है"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Culture is socially learned rather than biologically inherited—a baby raised in any community learns that community's language, food habits, and traditions.",
+      "explanationHi": "संस्कृति जैविक रूप से विरासत में नहीं मिलती बल्कि सामाजिक रूप से सीखी जाती है—किसी भी समुदाय में पला-बढ़ा बच्चा उसी समुदाय की भाषा, खान-पान और परंपराएं सीखता है।"
+    }
+  },
+  {
+    "id": "soc-004",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Social Norms",
+    "termHi": "सामाजिक मानदंड (Social Norms)",
+    "definitionEn": "Social norms are the shared rules and expectations that tell people what behavior is acceptable or unacceptable in a given situation. Some norms are informal customs, while others are written into formal laws.",
+    "definitionHi": "सामाजिक मानदंड वे साझा नियम और अपेक्षाएं हैं जो लोगों को बताते हैं कि किसी स्थिति में कौन सा व्यवहार स्वीकार्य है और कौन सा अस्वीकार्य। कुछ मानदंड अनौपचारिक रीति-रिवाज होते हैं, जबकि अन्य औपचारिक कानूनों में लिखे होते हैं।",
+    "exampleEn": "Removing your shoes before entering a temple or someone's home in India, and speaking softly inside a library, are everyday social norms.",
+    "exampleHi": "भारत में मंदिर या किसी के घर में प्रवेश करने से पहले जूते उतारना और पुस्तकालय के अंदर धीमी आवाज़ में बात करना रोज़मर्रा के सामाजिक मानदंड हैं।",
+    "takeawayEn": "Social norms are unwritten rules guiding how people behave in daily life.",
+    "takeawayHi": "सामाजिक मानदंड वे अनकहे नियम हैं जो रोज़मर्रा के व्यवहार का मार्गदर्शन करते हैं।",
+    "quiz": {
+      "questionEn": "Nobody gets arrested for wearing bright party clothes to a quiet funeral, yet people still avoid doing it. Why?",
+      "questionHi": "शांत शोक सभा में चमकीले पार्टी कपड़े पहनने पर किसी को गिरफ्तार नहीं किया जाता, फिर भी लोग ऐसा करने से बचते हैं। क्यों?",
+      "optionsEn": [
+        "Because clothing stores forbid selling bright clothes",
+        "Because laws automatically change based on the weather",
+        "Because human eyes cannot see bright colors in sad places",
+        "Because informal social norms and social disapproval strongly guide behavior"
+      ],
+      "optionsHi": [
+        "क्योंकि कपड़ों की दुकानें चमकीले कपड़े बेचने से मना करती हैं",
+        "क्योंकि मौसम के अनुसार कानून अपने आप बदल जाते हैं",
+        "क्योंकि दुख वाली जगहों पर आंखें चमकीले रंग नहीं देख पातीं",
+        "क्योंकि अनौपचारिक सामाजिक मानदंड और समाज की असहमति व्यवहार को गहराई से प्रभावित करती है"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Even without legal punishment, informal norms carry social consequences such as awkward stares or disapproval, which encourages people to follow them.",
+      "explanationHi": "कानूनी सज़ा न होने पर भी अनौपचारिक मानदंडों के साथ सामाजिक परिणाम जुड़े होते हैं, जैसे लोगों की नाराज़गी या असहमति, जो लोगों को इनका पालन करने के लिए प्रेरित करती है।"
+    }
+  },
+  {
+    "id": "soc-005",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Social Stratification",
+    "termHi": "सामाजिक स्तरीकरण (Social Stratification)",
+    "definitionEn": "Social stratification is the system by which a society ranks categories of people into a hierarchy of layers based on wealth, income, caste, class, power, or status. People in higher layers generally have greater access to resources and opportunities.",
+    "definitionHi": "सामाजिक स्तरीकरण वह व्यवस्था है जिसके द्वारा समाज लोगों को धन, आय, जाति, वर्ग, शक्ति या प्रतिष्ठा के आधार पर ऊँच-नीच की श्रेणियों में बाँटता है। ऊपरी स्तर के लोगों के पास आमतौर पर संसाधनों और अवसरों की अधिक पहुँच होती है।",
+    "exampleEn": "In many cities, gated luxury apartment residents have easy access to top private healthcare and schools, while daily-wage workers in informal settlements struggle for basic water and clinics.",
+    "exampleHi": "कई शहरों में आलीशान गेटेड अपार्टमेंट के निवासियों को बेहतरीन निजी स्वास्थ्य सेवाओं और स्कूलों की आसान पहुँच मिलती है, जबकि अनौपचारिक बस्तियों के दिहाड़ी मज़दूर बुनियादी पानी और क्लिनिक के लिए संघर्ष करते हैं।",
+    "takeawayEn": "Social stratification ranks people into unequal layers of wealth, status, and power.",
+    "takeawayHi": "सामाजिक स्तरीकरण लोगों को धन, प्रतिष्ठा और शक्ति के असमान स्तरों में बाँटता है।",
+    "quiz": {
+      "questionEn": "Why do sociologists call social stratification a characteristic of society rather than just individual luck?",
+      "questionHi": "समाजशास्त्री सामाजिक स्तरीकरण को केवल व्यक्तिगत किस्मत के बजाय समाज की एक विशेषता क्यों कहते हैं?",
+      "optionsEn": [
+        "Because individuals all earn the exact same salary everywhere",
+        "Because everyone gets to choose their parents' wealth before birth",
+        "Because inequality is built into social institutions and persists across generations",
+        "Because stratification only happens when people play sports"
+      ],
+      "optionsHi": [
+        "क्योंकि हर जगह सभी व्यक्ति बिल्कुल समान वेतन कमाते हैं",
+        "क्योंकि हर व्यक्ति को जन्म से पहले अपने माता-पिता की संपत्ति चुनने का मौका मिलता है",
+        "क्योंकि असमानता सामाजिक संस्थाओं में बसी होती है और पीढ़ियों तक बनी रहती है",
+        "क्योंकि स्तरीकरण केवल खेल खेलते समय ही होता है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Stratification is structured into schools, job markets, and family wealth, shaping life chances across whole groups and generations rather than being random.",
+      "explanationHi": "स्तरीकरण स्कूलों, रोज़गार बाज़ार और पारिवारिक संपत्ति में रचा-बसा होता है, जो संयोग के बजाय पूरे समूहों और पीढ़ियों के अवसरों को प्रभावित करता है।"
+    }
+  },
+  {
+    "id": "soc-006",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Social Mobility",
+    "termHi": "सामाजिक गतिशीलता (Social Mobility)",
+    "definitionEn": "Social mobility is the movement of individuals or families up or down the social and economic ladder. It can happen within one person's lifetime or across generations when children reach a different status than their parents.",
+    "definitionHi": "सामाजिक गतिशीलता व्यक्तियों या परिवारों का सामाजिक और आर्थिक सीढ़ी पर ऊपर या नीचे की ओर बढ़ना है। यह किसी व्यक्ति के अपने जीवनकाल में हो सकता है या पीढ़ियों के बीच, जब बच्चे अपने माता-पिता से अलग स्थिति तक पहुँचते हैं।",
+    "exampleEn": "A farmer's daughter who studies engineering on a scholarship and becomes a software lead experiences upward social mobility.",
+    "exampleHi": "एक किसान की बेटी जो छात्रवृत्ति पर इंजीनियरिंग की पढ़ाई करके सॉफ्टवेयर लीड बन जाती है, वह ऊर्ध्वमुखी सामाजिक गतिशीलता का अनुभव करती है।",
+    "takeawayEn": "Social mobility is moving up or down the social and economic ladder.",
+    "takeawayHi": "सामाजिक गतिशीलता सामाजिक और आर्थिक सीढ़ी पर ऊपर या नीचे जाना है।",
+    "quiz": {
+      "questionEn": "A small shopkeeper loses their business due to a recession and has to take a lower-paying delivery job. Which type of social mobility is this?",
+      "questionHi": "मंदी के कारण एक छोटे दुकानदार का व्यवसाय बंद हो जाता है और उसे कम वेतन वाली डिलीवरी की नौकरी करनी पड़ती है। यह किस प्रकार की सामाजिक गतिशीलता है?",
+      "optionsEn": [
+        "Downward social mobility",
+        "Zero mobility",
+        "Cultural diffusion",
+        "Primary socialization"
+      ],
+      "optionsHi": [
+        "अधोमुखी (नीचे की ओर) सामाजिक गतिशीलता",
+        "शून्य गतिशीलता",
+        "सांस्कृतिक प्रसार",
+        "प्राथमिक समाजीकरण"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Social mobility can move in either direction; a drop in economic position or occupational status is called downward social mobility.",
+      "explanationHi": "सामाजिक गतिशीलता किसी भी दिशा में हो सकती है; आर्थिक स्थिति या व्यावसायिक स्तर में गिरावट को अधोमुखी सामाजिक गतिशीलता कहा जाता है।"
+    }
+  },
+  {
+    "id": "soc-007",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Role Conflict",
+    "termHi": "भूमिका द्वंद्व (Role Conflict)",
+    "definitionEn": "Role conflict occurs when a person holds two or more social roles at the same time and the demands of one role clash with the demands of another. Fulfilling one responsibility makes it difficult to meet the other.",
+    "definitionHi": "भूमिका द्वंद्व तब होता है जब कोई व्यक्ति एक ही समय में दो या अधिक सामाजिक भूमिकाएँ निभाता है और एक भूमिका की मांगें दूसरी भूमिका की मांगों से टकराती हैं। एक ज़िम्मेदारी निभाने से दूसरी को पूरा करना कठिन हो जाता है।",
+    "exampleEn": "A working parent whose child falls sick on the same morning as an unmissable client presentation faces role conflict between being a parent and an employee.",
+    "exampleHi": "एक कामकाजी अभिभावक जिसका बच्चा ठीक उसी सुबह बीमार पड़ जाए जब एक ज़रूरी क्लाइंट प्रेजेंटेशन हो, वह अभिभावक और कर्मचारी की भूमिकाओं के बीच द्वंद्व का सामना करता है।",
+    "takeawayEn": "Role conflict happens when two of your social roles pull in opposite directions.",
+    "takeawayHi": "भूमिका द्वंद्व तब होता है जब आपकी दो सामाजिक भूमिकाएँ विपरीत दिशाओं में खींचती हैं।",
+    "quiz": {
+      "questionEn": "A police officer catches their own younger sibling speeding through a red light. Which sociological concept best explains the officer's dilemma?",
+      "questionHi": "एक पुलिस अधिकारी अपने ही छोटे भाई को लाल बत्ती तोड़कर तेज़ गाड़ी चलाते हुए पकड़ता है। कौन सी समाजशास्त्रीय अवधारणा अधिकारी की दुविधा को सबसे अच्छी तरह समझाती है?",
+      "optionsEn": [
+        "Cultural lag",
+        "Ethnocentrism",
+        "Secondary group bonding",
+        "Role conflict"
+      ],
+      "optionsHi": [
+        "सांस्कृतिक विलंबना",
+        "नृजाति केंद्रवाद",
+        "द्वितीयक समूह जुड़ाव",
+        "भूमिका द्वंद्व"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Here, two distinct roles—'police officer' (enforce the law fairly) and 'older sibling' (protect family)—create competing expectations.",
+      "explanationHi": "यहाँ दो अलग-अलग भूमिकाएँ—'पुलिस अधिकारी' (कानून का निष्पक्ष पालन करना) और 'बड़ा भाई/बहन' (परिवार की रक्षा करना)—एक-दूसरे से टकराने वाली अपेक्षाएँ पैदा करती हैं।"
+    }
+  },
+  {
+    "id": "soc-008",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Primary vs Secondary Groups",
+    "termHi": "प्राथमिक बनाम द्वितीयक समूह (Primary vs Secondary Groups)",
+    "definitionEn": "Primary groups are small, close-knit groups with deep emotional bonds and frequent face-to-face contact, like family and close friends. Secondary groups are larger, more formal, and organized around a specific goal or task, like coworkers or a college class.",
+    "definitionHi": "प्राथमिक समूह छोटे और घनिष्ठ समूह होते हैं जिनमें गहरा भावनात्मक जुड़ाव और नियमित आमने-सामने का संपर्क होता है, जैसे परिवार और करीबी दोस्त। द्वितीयक समूह बड़े, अधिक औपचारिक और किसी विशिष्ट लक्ष्य या कार्य के लिए बने होते हैं, जैसे सहकर्मी या कॉलेज की कक्षा।",
+    "exampleEn": "Your parents and childhood best friends form your primary group, whereas passengers in your metro car or members of an online coding bootcamp are a secondary group.",
+    "exampleHi": "आपके माता-पिता और बचपन के पक्के दोस्त आपका प्राथमिक समूह बनाते हैं, जबकि आपके ऑफिस प्रोजेक्ट की टीम या ऑनलाइन कोडिंग बूटकैंप के सदस्य एक द्वितीयक समूह हैं।",
+    "takeawayEn": "Primary groups are close and personal; secondary groups are larger and task-focused.",
+    "takeawayHi": "प्राथमिक समूह करीबी और व्यक्तिगत होते हैं; द्वितीयक समूह बड़े और लक्ष्य-केंद्रित होते हैं।",
+    "quiz": {
+      "questionEn": "Which of the following is the clearest example of a secondary group?",
+      "questionHi": "निम्नलिखित में से कौन सा द्वितीयक समूह का सबसे स्पष्ट उदाहरण है?",
+      "optionsEn": [
+        "Three siblings who grew up together and share daily life",
+        "Employees across a company department working together on a quarterly sales target",
+        "Two lifelong best friends who support each other in crises",
+        "A parent and child having dinner together"
+      ],
+      "optionsHi": [
+        "तीन भाई-बहन जो साथ पले-बढ़े और रोज़मर्रा का जीवन साझा करते हैं",
+        "एक कंपनी के विभाग के कर्मचारी जो तिमाही बिक्री लक्ष्य पर साथ काम कर रहे हैं",
+        "दो आजीवन पक्के दोस्त जो संकट में एक-दूसरे का साथ देते हैं",
+        "माता-पिता और बच्चा जो साथ में रात का खाना खा रहे हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Department coworkers come together primarily to accomplish an organizational task rather than out of deep personal affection, making them a secondary group.",
+      "explanationHi": "विभाग के सहकर्मी मुख्य रूप से गहरे व्यक्तिगत स्नेह के बजाय किसी संगठनात्मक कार्य को पूरा करने के लिए एक साथ आते हैं, इसलिए वे एक द्वितीयक समूह हैं।"
+    }
+  },
+  {
+    "id": "soc-009",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Anomie",
+    "termHi": "एनोमी / नियमहीनता (Anomie)",
+    "definitionEn": "Coined by sociologist Émile Durkheim, anomie is a state of normlessness or disconnection when a society's shared rules and moral expectations break down or become unclear. It often happens during rapid economic, technological, or social upheaval, leaving people feeling directionless.",
+    "definitionHi": "समाजशास्त्री एमिल दुर्खीम द्वारा दी गई अवधारणा, एनोमी (नियमहीनता) वह स्थिति है जब समाज के साझा नियम और नैतिक अपेक्षाएं टूट जाती हैं या अस्पष्ट हो जाती हैं। यह अक्सर तेज़ आर्थिक, तकनीकी या सामाजिक उथल-पुथल के दौरान होता है, जिससे लोग दिशाहीन महसूस करते हैं।",
+    "exampleEn": "When a small farming town suddenly turns into an industrial boomtown overnight and traditional community ties vanish before new rules take hold, residents may experience anomie.",
+    "exampleHi": "जब कोई छोटा कृषि कस्बा अचानक तेज़ी से औद्योगिक शहर में बदल जाता है और नए नियम बनने से पहले ही पारंपरिक सामुदायिक रिश्ते टूट जाते हैं, तो निवासी एनोमी का अनुभव कर सकते हैं।",
+    "takeawayEn": "Anomie is feeling lost when society's old rules break down during rapid change.",
+    "takeawayHi": "एनोमी तेज़ बदलाव के बीच समाज के पुराने नियम टूटने पर दिशाहीन महसूस करना है।",
+    "quiz": {
+      "questionEn": "During a sudden economic collapse, many people feel that old standards of hard work and fairness no longer apply, leading to widespread confusion and detachment. What is Durkheim's term for this?",
+      "questionHi": "अचानक आए आर्थिक संकट के दौरान, कई लोगों को लगता है कि मेहनत और निष्पक्षता के पुराने मानक अब लागू नहीं होते, जिससे व्यापक भ्रम और अलगाव पैदा होता है। दुर्खीम के अनुसार इसे क्या कहते हैं?",
+      "optionsEn": [
+        "Anomie",
+        "Primary socialization",
+        "Social mobility",
+        "Cultural preservation"
+      ],
+      "optionsHi": [
+        "एनोमी (नियमहीनता)",
+        "प्राथमिक समाजीकरण",
+        "सामाजिक गतिशीलता",
+        "सांस्कृतिक संरक्षण"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Durkheim used 'anomie' to describe moments when rapid social or economic change weakens shared norms, leaving individuals unsure of what rules guide life.",
+      "explanationHi": "दुर्खीम ने 'एनोमी' शब्द का उपयोग उन स्थितियों के लिए किया जब तेज़ सामाजिक या आर्थिक बदलाव साझा मानदंडों को कमज़ोर कर देते हैं, और लोग जीवन के नियमों को लेकर असमंजस में पड़ जाते हैं।"
+    }
+  },
+  {
+    "id": "soc-010",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Cultural Lag",
+    "termHi": "सांस्कृतिक विलंबना (Cultural Lag)",
+    "definitionEn": "Introduced by William Ogburn, cultural lag occurs when material culture—such as new technology or inventions—changes faster than non-material culture, like laws, ethics, and social attitudes. This gap creates confusion or social problems until rules catch up.",
+    "definitionHi": "विलियम ऑगबर्न द्वारा प्रतिपादित, सांस्कृतिक विलंबना तब होती है जब भौतिक संस्कृति—जैसे नई तकनीक या आविष्कार—अभौतिक संस्कृति, जैसे कानून, नैतिकता और सामाजिक सोच की तुलना में अधिक तेज़ी से बदलती है। नियमों के बराबर आने तक यह अंतर भ्रम या सामाजिक समस्याएं पैदा करता है।",
+    "exampleEn": "AI deepfake tools can now create convincing fake videos in seconds, while privacy laws, school policies, and public awareness are still struggling to catch up.",
+    "exampleHi": "एआई डीपफेक टूल अब सेकंडों में असली दिखने वाले नकली वीडियो बना सकते हैं, जबकि गोपनीयता कानून, स्कूल नीतियाँ और जन-जागरूकता अभी भी इसके बराबर आने के लिए संघर्ष कर रहे हैं।",
+    "takeawayEn": "Cultural lag happens when technology races ahead of society's rules and mindset.",
+    "takeawayHi": "सांस्कृतिक विलंबना तब होती है जब तकनीक समाज के नियमों और सोच से आगे निकल जाती है।",
+    "quiz": {
+      "questionEn": "Electric scooters and food-delivery apps appear across a city long before traffic laws or worker safety protections are updated for them. What does this illustrate?",
+      "questionHi": "यातायात कानूनों या श्रमिक सुरक्षा नियमों के अपडेट होने से बहुत पहले ही शहर में इलेक्ट्रिक स्कूटर और फूड-डिलीवरी ऐप आ जाते हैं। यह क्या दर्शाता है?",
+      "optionsEn": [
+        "Ethnocentrism",
+        "Primary group solidarity",
+        "Upward social mobility",
+        "Cultural lag"
+      ],
+      "optionsHi": [
+        "नृजाति केंद्रवाद",
+        "प्राथमिक समूह एकजुटता",
+        "ऊर्ध्वमुखी सामाजिक गतिशीलता",
+        "सांस्कृतिक विलंबना"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Technology and business models (material culture) advanced faster than the legal and social rules (non-material culture) meant to govern them, which is cultural lag.",
+      "explanationHi": "यहाँ तकनीक और व्यवसाय मॉडल (भौतिक संस्कृति) उन्हें नियंत्रित करने वाले कानूनी और सामाजिक नियमों (अभौतिक संस्कृति) से तेज़ी से आगे बढ़ गए, जो सांस्कृतिक विलंबना है।"
+    }
+  },
+  {
+    "id": "soc-011",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "Social Capital",
+    "termHi": "सामाजिक पूंजी (Social Capital)",
+    "definitionEn": "Social capital refers to the resources, trust, information, and support a person can access through their network of social relationships. Just like financial capital helps you buy things, strong connections help you solve problems and find opportunities.",
+    "definitionHi": "सामाजिक पूंजी का अर्थ उन संसाधनों, भरोसे, जानकारी और सहयोग से है जो किसी व्यक्ति को अपने सामाजिक संबंधों के नेटवर्क से प्राप्त होते हैं। जैसे वित्तीय पूंजी चीज़ें खरीदने में मदद करती है, वैसे ही मज़बूत संपर्क समस्याएं सुलझाने और अवसर पाने में मदद करते हैं।",
+    "exampleEn": "A neighborhood resident who knows local doctors, alumni mentors, and community volunteers can quickly find trusted job leads or emergency help.",
+    "exampleHi": "मोहल्ले का एक निवासी जो स्थानीय डॉक्टरों, पूर्व-छात्र मार्गदर्शकों और सामुदायिक स्वयंसेवकों को जानता है, वह ज़रूरत पड़ने पर जल्दी ही भरोसेमंद नौकरी की जानकारी या आपातकालीन मदद पा सकता है।",
+    "takeawayEn": "Social capital is the value and support you gain from trusted networks.",
+    "takeawayHi": "सामाजिक पूंजी वह मूल्य और सहारा है जो आपको भरोसेमंद नेटवर्क से मिलता है।",
+    "quiz": {
+      "questionEn": "Two graduates have identical grades and skills, but one lands an internship faster because a college senior recommends them to a hiring manager. What advantage did they use?",
+      "questionHi": "दो स्नातकों के अंक और कौशल बिल्कुल समान हैं, लेकिन एक को इंटर्नशिप जल्दी मिल जाती है क्योंकि कॉलेज के एक सीनियर ने हायरिंग मैनेजर से उसकी सिफारिश की। उसने किस लाभ का उपयोग किया?",
+      "optionsEn": [
+        "Cultural lag",
+        "Social capital",
+        "Anomie",
+        "Role conflict"
+      ],
+      "optionsHi": [
+        "सांस्कृतिक विलंबना",
+        "सामाजिक पूंजी",
+        "एनोमी (नियमहीनता)",
+        "भूमिका द्वंद्व"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The graduate benefited from trust and connections built within their alumni network—a classic example of social capital turning relationships into real opportunity.",
+      "explanationHi": "स्नातक को अपने पूर्व-छात्र नेटवर्क में बने भरोसे और संपर्कों का लाभ मिला—जो रिश्तों के वास्तविक अवसर में बदलने यानी सामाजिक पूंजी का एक सटीक उदाहरण है।"
+    }
+  },
+  {
+    "id": "soc-012",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Ethnocentrism",
+    "termHi": "नृजाति केंद्रवाद (Ethnocentrism)",
+    "definitionEn": "Ethnocentrism is the tendency to judge another culture solely by the values and standards of one's own culture, often viewing one's own way of life as natural or superior. It can create misunderstanding and prejudice between groups.",
+    "definitionHi": "नृजाति केंद्रवाद किसी दूसरी संस्कृति को केवल अपनी संस्कृति के मूल्यों और मानकों के आधार पर आंकने की प्रवृत्ति है, जिसमें अक्सर अपनी जीवन शैली को ही स्वाभाविक या श्रेष्ठ माना जाता है। यह समूहों के बीच गलतफहमी और पूर्वाग्रह पैदा कर सकता है।",
+    "exampleEn": "Assuming that eating with hands or chopsticks is 'uncivilized' simply because you grew up using a fork and knife is an example of ethnocentrism.",
+    "exampleHi": "केवल इसलिए कि आप कांटे और छुरी से खाना खाते हुए बड़े हुए हैं, हाथ या चॉपस्टिक से खाना खाने को 'असभ्य' मान लेना नृजाति केंद्रवाद का उदाहरण है।",
+    "takeawayEn": "Ethnocentrism means judging other cultures using only your own culture's standards.",
+    "takeawayHi": "नृजाति केंद्रवाद का अर्थ अपनी संस्कृति के पैमाने से दूसरी संस्कृतियों को आंकना है।",
+    "quiz": {
+      "questionEn": "A traveler visits a foreign village and calls their traditional marriage customs 'backward' just because they look different from weddings back home. What attitude is the traveler showing?",
+      "questionHi": "एक यात्री किसी विदेशी गाँव में जाता है और वहाँ के पारंपरिक विवाह रीति-रिवाजों को केवल इसलिए 'पिछड़ा' कहता है क्योंकि वे उसके अपने देश की शादियों से अलग दिखते हैं। यात्री कौन सा दृष्टिकोण दिखा रहा है?",
+      "optionsEn": [
+        "Social mobility",
+        "Role conflict",
+        "Ethnocentrism",
+        "Cultural lag"
+      ],
+      "optionsHi": [
+        "सामाजिक गतिशीलता",
+        "भूमिका द्वंद्व",
+        "नृजाति केंद्रवाद",
+        "सांस्कृतिक विलंबना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The traveler treats their home culture as the yardstick for what is 'normal' or 'advanced,' which is the core of ethnocentrism.",
+      "explanationHi": "यात्री अपनी घरेलू संस्कृति को 'सामान्य' या 'उन्नत' होने का पैमाना मान रहा है, जो नृजाति केंद्रवाद का मुख्य आधार है।"
+    }
+  }
+]

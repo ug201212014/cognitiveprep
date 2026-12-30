@@ -1,0 +1,398 @@
+[
+  {
+    "id": "pol-001",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Democracy",
+    "termHi": "लोकतंत्र",
+    "definitionEn": "Democracy is a system of government where citizens hold the ultimate power and choose their leaders through free and fair elections. Leaders remain accountable to the people and can be voted out if they fail to serve the public.",
+    "definitionHi": "लोकतंत्र शासन की वह प्रणाली है जहाँ अंतिम शक्ति नागरिकों के पास होती है और वे स्वतंत्र व निष्पक्ष चुनावों के ज़रिए अपने नेता चुनते हैं। नेता जनता के प्रति जवाबदेह रहते हैं और काम न करने पर वोट से बदले जा सकते हैं।",
+    "exampleEn": "In India's general elections, millions of adult citizens vote at polling booths to elect Members of Parliament who form the national government.",
+    "exampleHi": "भारत के आम चुनावों में करोड़ों वयस्क नागरिक मतदान केंद्रों पर वोट डालकर सांसद चुनते हैं, जो देश की सरकार बनाते हैं।",
+    "takeawayEn": "Power belongs to the people, who choose leaders through free and fair elections.",
+    "takeawayHi": "असली शक्ति जनता के पास होती है, जो चुनाव से अपने नेता चुनती है।",
+    "quiz": {
+      "questionEn": "A country holds elections every five years, but only members of one ruling family are allowed to run for office and critics are jailed. Why is this NOT a true democracy?",
+      "questionHi": "एक देश में हर पाँच साल में चुनाव होते हैं, लेकिन केवल एक ही शासक परिवार के लोग चुनाव लड़ सकते हैं और आलोचकों को जेल में डाल दिया जाता है। यह सच्चा लोकतंत्र क्यों नहीं है?",
+      "optionsEn": [
+        "Because elections are held every five years instead of every year",
+        "Because voters do not have real, free choices or the freedom to oppose leaders",
+        "Because the country has a written list of rules for elections",
+        "Because citizens are expected to visit polling booths in person"
+      ],
+      "optionsHi": [
+        "क्योंकि चुनाव हर साल के बजाय हर पाँच साल में होते हैं",
+        "क्योंकि मतदाताओं के पास असली व स्वतंत्र विकल्प और नेताओं का विरोध करने की आज़ादी नहीं है",
+        "क्योंकि देश में चुनावों के लिए नियमों की लिखित सूची है",
+        "क्योंकि नागरिकों को मतदान केंद्र पर खुद जाकर वोट देना पड़ता है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Democracy requires genuine competition, free choice, and protection for critics—not just the ritual of voting. Without real alternatives and freedom of expression, elections cannot reflect the people's will.",
+      "explanationHi": "लोकतंत्र के लिए केवल वोट डालने की रस्म काफी नहीं है, बल्कि सच्ची प्रतिस्पर्धा, स्वतंत्र विकल्प और आलोचकों की सुरक्षा ज़रूरी है। असली विकल्प और अभिव्यक्ति की आज़ादी के बिना चुनाव जनता की इच्छा नहीं दिखा सकते।"
+    }
+  },
+  {
+    "id": "pol-002",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Constitution",
+    "termHi": "संविधान",
+    "definitionEn": "A constitution is the supreme set of fundamental rules that explains how a country is governed, defines the powers of government institutions, and protects citizens' rights. Every ordinary law passed in the country must follow it.",
+    "definitionHi": "संविधान बुनियादी नियमों का वह सर्वोच्च दस्तावेज़ है जो बताता है कि देश कैसे चलेगा, सरकार की संस्थाओं की शक्तियाँ तय करता है और नागरिकों के अधिकारों की रक्षा करता है। देश का हर आम कानून इसके अनुरूप होना ज़रूरी है।",
+    "exampleEn": "If a state government passes a rule banning peaceful public meetings without a valid constitutional reason, courts can cancel it because it violates the Constitution of India.",
+    "exampleHi": "यदि कोई राज्य सरकार बिना किसी वैध संवैधानिक कारण के शांतिपूर्ण जनसभाओं पर रोक लगाती है, तो अदालतें उस नियम को रद्द कर सकती हैं क्योंकि वह भारत के संविधान के खिलाफ है।",
+    "takeawayEn": "A constitution is the supreme rulebook that guides government power and protects citizens.",
+    "takeawayHi": "संविधान देश की सर्वोच्च नियम-पुस्तिका है जो सरकार को सीमित और नागरिकों की रक्षा करती है।",
+    "quiz": {
+      "questionEn": "Why is a constitution considered higher than ordinary laws passed by a legislature?",
+      "questionHi": "संविधान को विधायिका द्वारा बनाए गए आम कानूनों से ऊपर क्यों माना जाता है?",
+      "optionsEn": [
+        "Because it is updated daily by government ministries",
+        "Because it only applies during national emergencies",
+        "Because it sets the basic framework and limits that all laws and leaders must obey",
+        "Because ordinary citizens are not allowed to read or discuss it"
+      ],
+      "optionsHi": [
+        "क्योंकि सरकारी मंत्रालय इसे रोज़ाना बदलते रहते हैं",
+        "क्योंकि यह केवल राष्ट्रीय आपातकाल के समय लागू होता है",
+        "क्योंकि यह वह बुनियादी ढाँचा और सीमाएँ तय करता है जिनका पालन हर कानून और नेता को करना होता है",
+        "क्योंकि आम नागरिकों को इसे पढ़ने या इस पर चर्चा करने की अनुमति नहीं होती"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The constitution is the foundational rulebook that grants and limits government authority. Any ordinary law that goes against the constitution is invalid.",
+      "explanationHi": "संविधान वह आधारभूत नियम-पुस्तिका है जो सरकार को अधिकार देने के साथ-साथ उसकी सीमाएँ भी तय करती है। संविधान के विरुद्ध जाने वाला कोई भी आम कानून अमान्य हो जाता है।"
+    }
+  },
+  {
+    "id": "pol-003",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Parliament",
+    "termHi": "संसद",
+    "definitionEn": "Parliament is the national lawmaking body made up of elected and sometimes appointed representatives. It debates public issues, passes laws, approves government budgets, and holds ministers accountable for their decisions.",
+    "definitionHi": "संसद देश की सर्वोच्च कानून बनाने वाली संस्था है, जिसमें चुने हुए और कभी-कभी मनोनीत प्रतिनिधि शामिल होते हैं। यह जनहित के मुद्दों पर बहस करती है, कानून बनाती है, बजट पास करती है और मंत्रियों से जवाब माँगती है।",
+    "exampleEn": "In India, the Lok Sabha and Rajya Sabha debate proposed bills—such as education or tax reforms—before they can become national laws, and MPs question ministers during Question Hour.",
+    "exampleHi": "भारत में शिक्षा या कर सुधार जैसे विधेयकों को राष्ट्रीय कानून बनने से पहले लोकसभा और राज्यसभा में बहस से गुज़रना पड़ता है, और प्रश्नकाल में सांसद मंत्रियों से सवाल पूछते हैं।",
+    "takeawayEn": "Parliament is where elected lawmakers debate issues, make laws, and question the government.",
+    "takeawayHi": "संसद वह मंच है जहाँ प्रतिनिधि बहस करते हैं, कानून बनाते हैं और सरकार से जवाब लेते हैं।",
+    "quiz": {
+      "questionEn": "During Question Hour, opposition lawmakers ask the Health Minister to explain a shortage of medicines in public hospitals. Which key role of Parliament does this show?",
+      "questionHi": "प्रश्नकाल के दौरान विपक्षी सांसद स्वास्थ्य मंत्री से सरकारी अस्पतालों में दवाओं की कमी का कारण पूछते हैं। यह संसद की किस प्रमुख भूमिका को दर्शाता है?",
+      "optionsEn": [
+        "Holding the executive branch accountable to the people's representatives",
+        "Appointing judges to local district courts",
+        "Managing daily operations inside private clinics",
+        "Conducting national census surveys directly"
+      ],
+      "optionsHi": [
+        "कार्यपालिका को जनता के प्रतिनिधियों के प्रति जवाबदेह ठहराना",
+        "स्थानीय जिला अदालतों में न्यायाधीशों की नियुक्ति करना",
+        "निजी क्लीनिकों के रोज़मर्रा के कामकाज का संचालन करना",
+        "सीधे राष्ट्रीय जनगणना सर्वेक्षण कराना"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Beyond making laws, Parliament acts as a watchdog over the government. Questioning ministers forces the executive to justify its policies and performance publicly.",
+      "explanationHi": "कानून बनाने के अलावा संसद सरकार पर निगरानी भी रखती है। मंत्रियों से सवाल पूछने से कार्यपालिका को अपनी नीतियों और कामकाज का सार्वजनिक जवाब देना पड़ता है।"
+    }
+  },
+  {
+    "id": "pol-004",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Fundamental Rights",
+    "termHi": "मौलिक अधिकार",
+    "definitionEn": "Fundamental Rights are core human freedoms guaranteed to citizens by a constitution, such as equality before the law, free speech, and freedom from discrimination. Citizens can approach courts to enforce them if the state violates them.",
+    "definitionHi": "मौलिक अधिकार संविधान द्वारा नागरिकों को दिए गए वे बुनियादी अधिकार हैं, जैसे कानून के सामने समानता, अभिव्यक्ति की आज़ादी और भेदभाव से सुरक्षा। यदि राज्य इनका उल्लंघन करे, तो नागरिक सीधे अदालत की शरण ले सकते हैं।",
+    "exampleEn": "If a public university refuses admission to a qualified student solely because of their caste or religion, the student can challenge it in court as a violation of the Right to Equality.",
+    "exampleHi": "यदि कोई सरकारी विश्वविद्यालय किसी योग्य छात्र को केवल उसकी जाति या धर्म के आधार पर प्रवेश देने से मना करे, तो छात्र इसे समानता के अधिकार के उल्लंघन के रूप में अदालत में चुनौती दे सकता है।",
+    "takeawayEn": "Fundamental Rights are guaranteed freedoms that protect every citizen from unfair government action.",
+    "takeawayHi": "मौलिक अधिकार वे सुरक्षित आज़ादियाँ हैं जो हर नागरिक को सरकार की मनमानी से बचाती हैं।",
+    "quiz": {
+      "questionEn": "How are Fundamental Rights different from ordinary legal privileges given by a government department?",
+      "questionHi": "मौलिक अधिकार किसी सरकारी विभाग द्वारा दी जाने वाली सामान्य कानूनी सुविधाओं से कैसे अलग होते हैं?",
+      "optionsEn": [
+        "They are temporary perks that expire after every election",
+        "They apply only to elected officials and civil servants",
+        "They cannot be defended in any court of law",
+        "They are protected by the constitution and courts can strike down laws that violate them"
+      ],
+      "optionsHi": [
+        "ये अस्थायी सुविधाएँ होती हैं जो हर चुनाव के बाद समाप्त हो जाती हैं",
+        "ये केवल चुने हुए नेताओं और सरकारी अधिकारियों पर लागू होते हैं",
+        "इन्हें किसी भी अदालत में लागू नहीं कराया जा सकता",
+        "इन्हें संविधान की सुरक्षा प्राप्त होती है और इनका उल्लंघन करने वाले कानूनों को अदालतें रद्द कर सकती हैं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Ordinary privileges can be changed or withdrawn easily by regular laws or policies, whereas Fundamental Rights are constitutionally protected and enforceable by courts.",
+      "explanationHi": "सामान्य सुविधाएँ आम कानून या नीति से आसानी से बदली जा सकती हैं, जबकि मौलिक अधिकारों को संविधान का संरक्षण प्राप्त होता है और अदालतें इन्हें लागू कराती हैं।"
+    }
+  },
+  {
+    "id": "pol-005",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Federalism",
+    "termHi": "संघवाद",
+    "definitionEn": "Federalism is a system of government in which power is constitutionally shared between a central national government and regional state or provincial governments. Each level has its own areas of authority so local needs and national unity are both respected.",
+    "definitionHi": "संघवाद शासन की वह व्यवस्था है जिसमें संविधान के तहत शक्तियों का बँटवारा केंद्र सरकार और राज्य या प्रांतीय सरकारों के बीच होता है। हर स्तर के अपने अधिकार-क्षेत्र होते हैं ताकि स्थानीय ज़रूरतों और राष्ट्रीय एकता दोनों का संतुलन बना रहे।",
+    "exampleEn": "In India and the United States, the national government handles defense and foreign affairs, while state governments manage local policing, public health, and state roads.",
+    "exampleHi": "भारत और अमेरिका में रक्षा और विदेश मामले केंद्र सरकार संभालती है, जबकि स्थानीय पुलिस, जनस्वास्थ्य और राज्य की सड़कों का प्रबंधन राज्य सरकारें करती हैं।",
+    "takeawayEn": "Federalism divides power between a national government and state governments to balance unity.",
+    "takeawayHi": "संघवाद एकता और विविधता के संतुलन के लिए केंद्र व राज्यों में शक्ति बाँटता है।",
+    "quiz": {
+      "questionEn": "A large, culturally diverse country wants unified defense and currency, yet wants each region to set its own school language and local policing rules. Which system fits best?",
+      "questionHi": "एक बड़ा और सांस्कृतिक रूप से विविध देश चाहता है कि रक्षा और मुद्रा पूरे देश में एक हो, लेकिन हर क्षेत्र अपनी स्कूल भाषा और स्थानीय पुलिस के नियम खुद तय करे। कौन-सी व्यवस्था सबसे उपयुक्त है?",
+      "optionsEn": [
+        "An absolute monarchy where one ruler decides every local rule",
+        "A unitary system with no elected regional governments",
+        "Federalism, where power is constitutionally divided between central and regional governments",
+        "A military dictatorship run from a single capital city"
+      ],
+      "optionsHi": [
+        "पूर्ण राजतंत्र, जहाँ एक ही शासक हर स्थानीय नियम तय करे",
+        "एकात्मक व्यवस्था, जिसमें कोई निर्वाचित क्षेत्रीय सरकार न हो",
+        "संघवाद, जहाँ शक्तियाँ संवैधानिक रूप से केंद्र और क्षेत्रीय सरकारों के बीच बँटी हों",
+        "सैन्य तानाशाही, जो केवल एक राजधानी से चलाई जाए"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Federalism gives the central government authority over nationwide matters like defense while preserving regional autonomy for local culture and administration.",
+      "explanationHi": "संघवाद केंद्र सरकार को रक्षा जैसे राष्ट्रीय विषयों का अधिकार देता है और साथ ही स्थानीय संस्कृति व प्रशासन के लिए राज्यों की स्वायत्तता बनाए रखता है।"
+    }
+  },
+  {
+    "id": "pol-006",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Separation of Powers",
+    "termHi": "शक्तियों का पृथक्करण",
+    "definitionEn": "Separation of Powers divides government authority into three distinct branches: the legislature (makes laws), the executive (enforces laws), and the judiciary (interprets laws and settles disputes). Splitting these roles prevents any single group from gaining absolute control.",
+    "definitionHi": "शक्तियों का पृथक्करण सरकार के अधिकारों को तीन अलग अंगों में बाँटता है: विधायिका (कानून बनाना), कार्यपालिका (कानून लागू करना), और न्यायपालिका (कानून की व्याख्या व विवाद निपटाना)। इससे किसी एक वर्ग के हाथ में पूरी सत्ता केंद्रित नहीं होती।",
+    "exampleEn": "Parliament passes a new environmental law, the Environment Ministry enforces it on factories, and independent judges decide penalties if a company challenges or breaks the law.",
+    "exampleHi": "संसद नया पर्यावरण कानून बनाती है, पर्यावरण मंत्रालय उसे कारखानों पर लागू करता है, और कोई कंपनी नियम तोड़े या चुनौती दे तो स्वतंत्र न्यायाधीश उस पर फैसला सुनाते हैं।",
+    "takeawayEn": "Separation of Powers splits government into three branches so none holds total control.",
+    "takeawayHi": "शक्तियों का पृथक्करण सरकार को तीन अंगों में बाँटकर निरंकुशता रोकता है।",
+    "quiz": {
+      "questionEn": "If the same group of officials wrote the laws, arrested people under those laws, and also acted as the judges in the trials, which principle would be violated?",
+      "questionHi": "यदि अधिकारियों का एक ही समूह कानून बनाए, उन्हीं कानूनों के तहत लोगों को गिरफ्तार करे और मुकदमों में खुद ही न्यायाधीश भी बन जाए, तो किस सिद्धांत का उल्लंघन होगा?",
+      "optionsEn": [
+        "Separation of Powers",
+        "Proportional Representation",
+        "Universal Adult Suffrage",
+        "Federal Grants-in-Aid"
+      ],
+      "optionsHi": [
+        "शक्तियों का पृथक्करण",
+        "आनुपातिक प्रतिनिधित्व",
+        "सार्वभौमिक वयस्क मताधिकार",
+        "संघीय अनुदान सहायता"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Combining lawmaking, law enforcement, and judging in the same hands destroys Separation of Powers and invites abuse of authority.",
+      "explanationHi": "कानून बनाने, लागू करने और न्याय करने की शक्तियों को एक ही हाथ में रखने से शक्तियों का पृथक्करण समाप्त हो जाता है और सत्ता के दुरुपयोग का खतरा बढ़ जाता है।"
+    }
+  },
+  {
+    "id": "pol-007",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Secularism",
+    "termHi": "धर्मनिरपेक्षता",
+    "definitionEn": "Secularism is the principle that the state has no official religion and treats all religions—and people with no religion—equally. Government policies and citizenship rights are based on law and equality, not religious preference.",
+    "definitionHi": "धर्मनिरपेक्षता वह सिद्धांत है जिसके तहत राज्य का कोई आधिकारिक धर्म नहीं होता और वह सभी धर्मों तथा गैर-धार्मिक लोगों के साथ समान व्यवहार करता है। सरकारी नीतियाँ और नागरिक अधिकार धार्मिक पक्षपात के बजाय कानून व समानता पर आधारित होते हैं।",
+    "exampleEn": "In a secular country, citizens of every faith—or no faith—have the exact same right to vote, run for Prime Minister, and receive public services without religious tests.",
+    "exampleHi": "एक धर्मनिरपेक्ष देश में हर धर्म—या बिना धर्म—के नागरिक को वोट देने, प्रधानमंत्री का चुनाव लड़ने और सरकारी सेवाएँ पाने का बिल्कुल समान अधिकार होता है।",
+    "takeawayEn": "Secularism means the state treats all religions equally and stays neutral in faith.",
+    "takeawayHi": "धर्मनिरपेक्षता का अर्थ है कि राज्य सभी धर्मों को समान मानकर तटस्थ रहता है।",
+    "quiz": {
+      "questionEn": "Which government policy best reflects the principle of secularism?",
+      "questionHi": "निम्नलिखित में से कौन-सी सरकारी नीति धर्मनिरपेक्षता के सिद्धांत को सबसे बेहतर ढंग से दर्शाती है?",
+      "optionsEn": [
+        "Requiring all civil servants to follow the majority religion",
+        "Banning religious festivals in public life completely",
+        "Giving extra voting weight to leaders of major religious groups",
+        "Protecting every citizen's freedom of belief while keeping public schools and laws neutral toward all faiths"
+      ],
+      "optionsHi": [
+        "सभी सरकारी कर्मचारियों के लिए बहुसंख्यक धर्म का पालन अनिवार्य करना",
+        "सार्वजनिक जीवन में धार्मिक त्योहारों पर पूरी तरह प्रतिबंध लगाना",
+        "प्रमुख धार्मिक समूहों के नेताओं के वोट को अतिरिक्त महत्व देना",
+        "हर नागरिक की आस्था की स्वतंत्रता की रक्षा करते हुए सरकारी स्कूलों और कानूनों को सभी धर्मों के प्रति निष्पक्ष रखना"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Secularism neither promotes one religion nor bans personal faith; instead, it guarantees equal treatment and religious freedom for everyone under neutral laws.",
+      "explanationHi": "धर्मनिरपेक्षता न तो किसी एक धर्म को बढ़ावा देती है और न ही निजी आस्था पर रोक लगाती है; बल्कि यह निष्पक्ष कानूनों के तहत सभी को समान व्यवहार और धार्मिक स्वतंत्रता देती है।"
+    }
+  },
+  {
+    "id": "pol-008",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Judicial Review",
+    "termHi": "न्यायिक समीक्षा",
+    "definitionEn": "Judicial Review is the power of courts to examine laws passed by the legislature and actions taken by the executive to see if they match the constitution. If a law or action violates the constitution, the court can declare it invalid.",
+    "definitionHi": "न्यायिक समीक्षा अदालतों की वह शक्ति है जिससे वे जाँचती हैं कि विधायिका द्वारा बनाए गए कानून और कार्यपालिका के फैसले संविधान के अनुसार हैं या नहीं। यदि कोई कानून या कदम संविधान के विरुद्ध हो, तो अदालत उसे अमान्य घोषित कर सकती है।",
+    "exampleEn": "In 1954, the U.S. Supreme Court used judicial review in Brown v. Board of Education to strike down state laws requiring racial segregation in public schools as unconstitutional.",
+    "exampleHi": "1954 में अमेरिकी सुप्रीम कोर्ट ने न्यायिक समीक्षा का उपयोग करते हुए सरकारी स्कूलों में नस्लीय भेदभाव वाले राज्य कानूनों को असंवैधानिक घोषित कर रद्द कर दिया था।",
+    "takeawayEn": "Judicial Review lets courts strike down laws or actions that violate the constitution.",
+    "takeawayHi": "न्यायिक समीक्षा अदालतों को संविधान विरोधी कानून या फैसले रद्द करने की शक्ति देती है।",
+    "quiz": {
+      "questionEn": "Parliament passes a new law with a strong majority, but the Supreme Court cancels it because it takes away citizens' constitutional right to a fair trial. What power did the court use?",
+      "questionHi": "संसद भारी बहुमत से एक नया कानून पास करती है, लेकिन सुप्रीम कोर्ट उसे इसलिए रद्द कर देता है क्योंकि वह नागरिकों के निष्पक्ष सुनवाई के संवैधानिक अधिकार को छीनता है। अदालत ने किस शक्ति का उपयोग किया?",
+      "optionsEn": [
+        "Executive Privilege",
+        "Judicial Review",
+        "Proportional Representation",
+        "Cabinet Collective Responsibility"
+      ],
+      "optionsHi": [
+        "कार्यकारी विशेषाधिकार",
+        "न्यायिक समीक्षा",
+        "आनुपातिक प्रतिनिधित्व",
+        "मंत्रिमंडल की सामूहिक जिम्मेदारी"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Even when a law has majority support in Parliament, Judicial Review enables courts to invalidate it if it violates the higher rules of the constitution.",
+      "explanationHi": "भले ही किसी कानून को संसद में बहुमत प्राप्त हो, लेकिन यदि वह संविधान के सर्वोच्च नियमों का उल्लंघन करता है, तो न्यायिक समीक्षा के तहत अदालत उसे अमान्य कर सकती है।"
+    }
+  },
+  {
+    "id": "pol-009",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Social Contract",
+    "termHi": "सामाजिक अनुबंध",
+    "definitionEn": "Social Contract is the political theory that governments are legitimate only because people implicitly agree to follow shared rules and give up total anarchy in exchange for protection of their lives, liberty, and rights. If the ruler breaks that trust, citizens have the moral right to replace the government.",
+    "definitionHi": "सामाजिक अनुबंध वह राजनीतिक सिद्धांत है जिसके अनुसार सरकारें केवल इसलिए वैध हैं क्योंकि लोग अपने जीवन, स्वतंत्रता और अधिकारों की सुरक्षा के बदले साझा नियम मानने पर सहमत होते हैं। यदि शासक इस भरोसे को तोड़े, तो नागरिकों को सरकार बदलने का नैतिक अधिकार होता है।",
+    "exampleEn": "Thinkers like John Locke influenced democratic constitutions by arguing that citizens pay taxes and obey traffic or criminal laws because the state protects their property and safety in return.",
+    "exampleHi": "जॉन लॉक जैसे विचारकों ने लोकतांत्रिक संविधानों को प्रभावित करते हुए कहा कि नागरिक कर देते हैं और कानून मानते हैं क्योंकि बदले में राज्य उनकी सुरक्षा और संपत्ति की रक्षा करता है।",
+    "takeawayEn": "Social Contract means citizens accept laws in exchange for state protection of rights.",
+    "takeawayHi": "सामाजिक अनुबंध के तहत लोग अधिकारों की सुरक्षा के बदले राज्य के कानून मानते हैं।",
+    "quiz": {
+      "questionEn": "According to John Locke's view of the Social Contract, what happens if a government systematically violates citizens' basic rights instead of protecting them?",
+      "questionHi": "जॉन लॉक के सामाजिक अनुबंध के विचार के अनुसार, यदि कोई सरकार नागरिकों के बुनियादी अधिकारों की रक्षा करने के बजाय लगातार उनका हनन करे, तो क्या होता है?",
+      "optionsEn": [
+        "The government loses its legitimacy and the people have the right to alter or replace it",
+        "Citizens must obey even more strictly because the ruler holds divine authority",
+        "Courts automatically transfer sovereignty to a neighboring country",
+        "Taxes are doubled until the contract renews itself"
+      ],
+      "optionsHi": [
+        "सरकार अपनी वैधता खो देती है और जनता को उसे बदलने का अधिकार मिल जाता है",
+        "नागरिकों को और अधिक सख्ती से आज्ञा माननी चाहिए क्योंकि शासक के पास दैवीय शक्ति होती है",
+        "अदालतें अपने आप संप्रभुता किसी पड़ोसी देश को सौंप देती हैं",
+        "अनुबंध के नवीनीकरण तक करों को दोगुना कर दिया जाता है"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "In Social Contract theory, political authority is conditional—not absolute. Because government exists by consent to protect rights, breaking that duty destroys its legitimacy.",
+      "explanationHi": "सामाजिक अनुबंध सिद्धांत में राजनीतिक सत्ता सशर्त होती है, निरंकुश नहीं। चूँकि सरकार अधिकारों की रक्षा के लिए जन-सहमति से बनती है, इसलिए इस कर्तव्य को तोड़ने पर उसकी वैधता खत्म हो जाती है।"
+    }
+  },
+  {
+    "id": "pol-010",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Proportional Representation",
+    "termHi": "आनुपातिक प्रतिनिधित्व",
+    "definitionEn": "Proportional Representation (PR) is an electoral system in which seats in a legislature are awarded to political parties in close proportion to the share of total votes they receive. Unlike winner-take-all districts, smaller parties can still win seats if they earn a meaningful percentage of the vote.",
+    "definitionHi": "आनुपातिक प्रतिनिधित्व (PR) एक ऐसी चुनाव प्रणाली है जिसमें विधायिका की सीटें राजनीतिक दलों को उनके द्वारा प्राप्त कुल मतों के प्रतिशत के अनुपात में मिलती हैं। एकल विजेता वाली प्रणाली के विपरीत, इसमें छोटे दल भी पर्याप्त वोट प्रतिशत पाकर सीटें जीत सकते हैं।",
+    "exampleEn": "In a 100-seat parliament using proportional representation, if the Green Party wins 18% of the national vote, it receives roughly 18 seats rather than walking away with zero.",
+    "exampleHi": "यदि आनुपातिक प्रतिनिधित्व वाली 100 सीटों की संसद में किसी दल को देश भर में 18% वोट मिलते हैं, तो उसे खाली हाथ लौटने के बजाय लगभग 18 सीटें मिलेंगी।",
+    "takeawayEn": "Proportional Representation gives parties seats matching their exact share of the total vote.",
+    "takeawayHi": "आनुपातिक प्रतिनिधित्व में दलों को उनके कुल वोट प्रतिशत के बराबर सीटें मिलती हैं।",
+    "quiz": {
+      "questionEn": "In a single-member district system, Party C wins 20% of the vote across every district yet gets 0 seats because another party always finishes first. How would Proportional Representation change this outcome?",
+      "questionHi": "एकल-सदस्यीय निर्वाचन क्षेत्र प्रणाली में, पार्टी C को हर क्षेत्र में 20% वोट मिलते हैं फिर भी उसे 0 सीटें मिलती हैं क्योंकि हर बार कोई दूसरी पार्टी पहले स्थान पर आ जाती है। आनुपातिक प्रतिनिधित्व इस परिणाम को कैसे बदलेगा?",
+      "optionsEn": [
+        "It would ban Party C from running in future elections",
+        "It would award all seats to the party finishing second",
+        "It would require voters to pick leaders without political parties",
+        "It would grant Party C roughly 20% of the legislative seats to match its share of votes"
+      ],
+      "optionsHi": [
+        "यह पार्टी C को भविष्य के चुनाव लड़ने से रोक देगा",
+        "यह दूसरे स्थान पर रहने वाली पार्टी को सारी सीटें दे देगा",
+        "इसमें मतदाताओं को बिना राजनीतिक दलों के नेता चुनने होंगे",
+        "यह पार्टी C को उसके वोट प्रतिशत के अनुरूप विधायिका की लगभग 20% सीटें दिलाएगा"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Proportional Representation reduces 'wasted votes' by translating a party's overall vote share directly into a matching share of seats.",
+      "explanationHi": "आनुपातिक प्रतिनिधित्व 'बर्बाद होने वाले वोटों' को कम करता है और किसी दल के कुल वोट प्रतिशत को सीधे उसके अनुपात में सीटों में बदलता है।"
+    }
+  },
+  {
+    "id": "pol-011",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "Checks and Balances",
+    "termHi": "नियंत्रण और संतुलन",
+    "definitionEn": "Checks and Balances is the constitutional mechanism that gives each branch of government specific tools to limit, question, or block the other branches. It builds on Separation of Powers so that branches actively restrain one another instead of operating unchecked.",
+    "definitionHi": "नियंत्रण और संतुलन वह संवैधानिक व्यवस्था है जो सरकार के प्रत्येक अंग को अन्य अंगों की शक्तियों को सीमित करने, सवाल पूछने या रोकने के ठोस अधिकार देती है। यह शक्तियों के पृथक्करण को सक्रिय बनाती है ताकि कोई अंग बेलगाम न हो सके।",
+    "exampleEn": "In the United States, the President can veto a bill passed by Congress, Congress can override that veto with a two-thirds supermajority, and the Supreme Court can strike down the law if it breaks the Constitution.",
+    "exampleHi": "अमेरिका में राष्ट्रपति कांग्रेस द्वारा पास विधेयक पर वीटो लगा सकते हैं, कांग्रेस दो-तिहाई बहुमत से उस वीटो को पलट सकती है, और संविधान के विरुद्ध होने पर सुप्रीम कोर्ट कानून को रद्द कर सकता है।",
+    "takeawayEn": "Checks and Balances let each branch stop another from abusing its constitutional power.",
+    "takeawayHi": "नियंत्रण और संतुलन हर अंग को दूसरे की संवैधानिक शक्ति के दुरुपयोग को रोकने की ताकत देता है।",
+    "quiz": {
+      "questionEn": "A Prime Minister's cabinet signs a major trade treaty, but the constitution requires Parliament to ratify it and allows courts to review its legality. What does this design demonstrate?",
+      "questionHi": "प्रधानमंत्री का मंत्रिमंडल एक बड़े व्यापार समझौते पर हस्ताक्षर करता है, लेकिन संविधान के अनुसार संसद की मंजूरी ज़रूरी है और अदालतें इसकी वैधता की समीक्षा कर सकती हैं। यह व्यवस्था क्या दर्शाती है?",
+      "optionsEn": [
+        "Direct Democracy, where citizens vote on treaties every week",
+        "Checks and Balances, where branches actively restrain and approve each other's actions",
+        "Absolute Sovereignty of the cabinet over all other institutions",
+        "Party-list Proportional Representation"
+      ],
+      "optionsHi": [
+        "प्रत्यक्ष लोकतंत्र, जहाँ नागरिक हर हफ्ते समझौतों पर वोट डालते हैं",
+        "नियंत्रण और संतुलन, जहाँ सरकार के अंग एक-दूसरे के फैसलों की जाँच और नियंत्रण करते हैं",
+        "अन्य सभी संस्थाओं पर मंत्रिमंडल की पूर्ण संप्रभुता",
+        "पार्टी-सूची आनुपातिक प्रतिनिधित्व"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Requiring legislative approval and permitting judicial oversight ensures the executive cannot act unilaterally without accountability to the other branches.",
+      "explanationHi": "विधायिका की मंजूरी और न्यायपालिका की निगरानी की शर्त यह सुनिश्चित करती है कि कार्यपालिका अन्य अंगों की जवाबदेही के बिना एकतरफा फैसले न ले सके।"
+    }
+  },
+  {
+    "id": "pol-012",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Sovereignty",
+    "termHi": "संप्रभुता",
+    "definitionEn": "Sovereignty is a state's supreme, independent authority to govern itself, make laws within its borders, and conduct foreign relations without being controlled by any outside power. Internally, it means the state holds final legal authority; externally, it means independence from foreign rule.",
+    "definitionHi": "संप्रभुता किसी राज्य की वह सर्वोच्च और स्वतंत्र शक्ति है जिससे वह बिना किसी बाहरी नियंत्रण के अपने भीतर कानून बना सकता है, शासन चला सकता है और विदेश नीति तय कर सकता है। आंतरिक रूप से इसका अर्थ अंतिम कानूनी अधिकार और बाहरी रूप से विदेशी शासन से पूर्ण स्वतंत्रता है।",
+    "exampleEn": "When India became independent in 1947 and adopted its Constitution in 1950, it gained full sovereignty—meaning no foreign parliament or monarch could pass laws for India.",
+    "exampleHi": "1947 में आज़ादी और 1950 में संविधान लागू होने के साथ भारत को पूर्ण संप्रभुता मिली—अर्थात कोई विदेशी संसद या सम्राट भारत के लिए कानून नहीं बना सकता।",
+    "takeawayEn": "Sovereignty means a country has supreme, independent authority over its people and territory.",
+    "takeawayHi": "संप्रभुता का अर्थ है देश को अपने क्षेत्र व जनता पर सर्वोच्च, स्वतंत्र अधिकार होना।",
+    "quiz": {
+      "questionEn": "Country X has its own flag and local mayor, but a foreign empire still writes its tax laws, stations troops there without permission, and vetoes its trade deals. What does Country X lack?",
+      "questionHi": "देश X का अपना झंडा और स्थानीय मेयर है, लेकिन एक विदेशी साम्राज्य अभी भी उसके कर कानून लिखता है, बिना अनुमति वहाँ सेना रखता है और उसके व्यापार समझौतों को रोक सकता है। देश X में किस चीज़ की कमी है?",
+      "optionsEn": [
+        "Judicial Review",
+        "Federalism",
+        "Sovereignty",
+        "Bicameral Legislature"
+      ],
+      "optionsHi": [
+        "न्यायिक समीक्षा",
+        "संघवाद",
+        "संप्रभुता",
+        "द्विसदनीय विधायिका"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Symbols like a flag do not make a state sovereign. True sovereignty requires supreme self-rule free from external legal or military control.",
+      "explanationHi": "केवल झंडा होने से कोई राज्य संप्रभु नहीं बन जाता। सच्ची संप्रभुता के लिए बाहरी कानूनी या सैन्य नियंत्रण से मुक्त सर्वोच्च स्वशासन होना ज़रूरी है।"
+    }
+  }
+]

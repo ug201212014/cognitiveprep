@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "pol-001",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Democracy",
+    "termHi": "लोकतंत्र",
+    "definitionEn": "Democracy is a system of government where citizens hold the ultimate power and choose their leaders through free and fair elections. Leaders remain accountable to the people and can be voted out if they fail to serve the public.",
+    "definitionHi": "लोकतंत्र शासन की वह प्रणाली है जहाँ अंतिम शक्ति नागरिकों के पास होती है और वे स्वतंत्र व निष्पक्ष चुनावों के ज़रिए अपने नेता चुनते हैं। नेता जनता के प्रति जवाबदेह रहते हैं और काम न करने पर वोट से बदले जा सकते हैं।",
+    "exampleEn": "In India's general elections, millions of adult citizens vote at polling booths to elect Members of Parliament who form the national government.",
+    "exampleHi": "भारत के आम चुनावों में करोड़ों वयस्क नागरिक मतदान केंद्रों पर वोट डालकर सांसद चुनते हैं, जो देश की सरकार बनाते हैं।",
+    "takeawayEn": "Power belongs to the people, who choose leaders through free and fair elections.",
+    "takeawayHi": "असली शक्ति जनता के पास होती है, जो स्वतंत्र व निष्पक्ष चुनाव से अपने नेता चुनती है।",
+    "quiz": {
+      "questionEn": "A country holds elections every five years, but only members of one ruling family are allowed to run for office and critics are jailed. Why is this NOT a true democracy?",
+      "questionHi": "एक देश में हर पाँच साल में चुनाव होते हैं, लेकिन केवल एक ही शासक परिवार के लोग चुनाव लड़ सकते हैं और आलोचकों को जेल में डाल दिया जाता है। यह सच्चा लोकतंत्र क्यों नहीं है?",
+      "optionsEn": [
+        "Because elections are held every five years instead of every year",
+        "Because voters do not have real, free choices or the freedom to oppose leaders",
+        "Because the country has a written list of rules for elections",
+        "Because citizens are expected to visit polling booths in person"
+      ],
+      "optionsHi": [
+        "क्योंकि चुनाव हर साल के बजाय हर पाँच साल में होते हैं",
+        "क्योंकि मतदाताओं के पास असली व स्वतंत्र विकल्प और नेताओं का विरोध करने की आज़ादी नहीं है",
+        "क्योंकि देश में चुनावों के लिए नियमों की लिखित सूची है",
+        "क्योंकि नागरिकों को मतदान केंद्र पर खुद जाकर वोट देना पड़ता है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Democracy requires genuine competition, free choice, and protection for critics—not just the ritual of voting. Without real alternatives and freedom of expression, elections cannot reflect the people's will.",
+      "explanationHi": "लोकतंत्र के लिए केवल वोट डालने की रस्म काफी नहीं है, बल्कि सच्ची प्रतिस्पर्धा, स्वतंत्र विकल्प और आलोचकों की सुरक्षा ज़रूरी है। असली विकल्प और अभिव्यक्ति की आज़ादी के बिना चुनाव जनता की इच्छा नहीं दिखा सकते।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-002",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Constitution",
+    "termHi": "संविधान",
+    "definitionEn": "A constitution is the supreme set of fundamental rules that explains how a country is governed, defines the powers of government institutions, and protects citizens' rights. Every ordinary law passed in the country must follow it.",
+    "definitionHi": "संविधान बुनियादी नियमों का वह सर्वोच्च दस्तावेज़ है जो बताता है कि देश कैसे चलेगा, सरकार की संस्थाओं की शक्तियाँ तय करता है और नागरिकों के अधिकारों की रक्षा करता है। देश का हर आम कानून इसके अनुरूप होना ज़रूरी है।",
+    "exampleEn": "If a city official tries to stop citizens from peacefully speaking or gathering in a public park, courts can block that action because the Constitution protects free speech.",
+    "exampleHi": "अगर कोई सरकारी अधिकारी नागरिकों को किसी सार्वजनिक पार्क में शांतिपूर्वक बोलने या इकट्ठा होने से रोकने की कोशिश करे, तो अदालत उसे रोक सकती है क्योंकि संविधान अभिव्यक्ति की आज़ादी की रक्षा करता है।",
+    "takeawayEn": "A constitution is the supreme rulebook that guides government power and protects citizens.",
+    "takeawayHi": "संविधान देश की सर्वोच्च नियम-पुस्तिका है जो सरकार की शक्ति को सीमित करती है और नागरिकों की रक्षा करती है।",
+    "quiz": {
+      "questionEn": "Why is a constitution considered higher than ordinary laws passed by a legislature?",
+      "questionHi": "संविधान को विधायिका द्वारा बनाए गए आम कानूनों से ऊपर क्यों माना जाता है?",
+      "optionsEn": [
+        "Because it is updated daily by government ministries",
+        "Because it only applies during national emergencies",
+        "Because it sets the basic framework and limits that all laws and leaders must obey",
+        "Because ordinary citizens are not allowed to read or discuss it"
+      ],
+      "optionsHi": [
+        "क्योंकि सरकारी मंत्रालय इसे रोज़ाना बदलते रहते हैं",
+        "क्योंकि यह केवल राष्ट्रीय आपातकाल के समय लागू होता है",
+        "क्योंकि यह वह बुनियादी ढाँचा और सीमाएँ तय करता है जिनका पालन हर कानून और नेता को करना होता है",
+        "क्योंकि आम नागरिकों को इसे पढ़ने या इस पर चर्चा करने की अनुमति नहीं होती"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The constitution is the foundational rulebook that grants and limits government authority. Any ordinary law that goes against the constitution is invalid.",
+      "explanationHi": "संविधान वह आधारभूत नियम-पुस्तिका है जो सरकार को अधिकार देने के साथ-साथ उसकी सीमाएँ भी तय करती है। संविधान के विरुद्ध जाने वाला कोई भी आम कानून अमान्य हो जाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-003",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Parliament",
+    "termHi": "संसद",
+    "definitionEn": "Parliament is the national lawmaking body made up of elected and sometimes appointed representatives. It debates public issues, passes laws, approves government budgets, and holds ministers accountable for their decisions.",
+    "definitionHi": "संसद देश की सर्वोच्च कानून बनाने वाली संस्था है, जिसमें चुने हुए और कभी-कभी मनोनीत प्रतिनिधि शामिल होते हैं। यह जनहित के मुद्दों पर बहस करती है, कानून बनाती है, बजट पास करती है और मंत्रियों से जवाब माँगती है।",
+    "exampleEn": "In India, the Lok Sabha and Rajya Sabha debate proposed bills—such as education or tax reforms—before they can become national laws, and MPs question ministers during Question Hour.",
+    "exampleHi": "भारत में शिक्षा या कर सुधार जैसे विधेयकों को राष्ट्रीय कानून बनने से पहले लोकसभा और राज्यसभा में बहस से गुज़रना पड़ता है, और प्रश्नकाल में सांसद मंत्रियों से सवाल पूछते हैं।",
+    "takeawayEn": "Parliament is where elected lawmakers debate issues, make laws, and question the government.",
+    "takeawayHi": "संसद वह मंच है जहाँ प्रतिनिधि बहस करते हैं, कानून बनाते हैं और सरकार से जवाब लेते हैं।",
+    "quiz": {
+      "questionEn": "During Question Hour, opposition lawmakers ask the Health Minister to explain a shortage of medicines in public hospitals. Which key role of Parliament does this show?",
+      "questionHi": "प्रश्नकाल के दौरान विपक्षी सांसद स्वास्थ्य मंत्री से सरकारी अस्पतालों में दवाओं की कमी का कारण पूछते हैं। यह संसद की किस प्रमुख भूमिका को दर्शाता है?",
+      "optionsEn": [
+        "Holding the executive branch accountable to the people's representatives",
+        "Appointing judges to local district courts",
+        "Managing daily operations inside private clinics",
+        "Conducting national census surveys directly"
+      ],
+      "optionsHi": [
+        "कार्यपालिका को जनता के प्रतिनिधियों के प्रति जवाबदेह ठहराना",
+        "स्थानीय जिला अदालतों में न्यायाधीशों की नियुक्ति करना",
+        "निजी क्लीनिकों के रोज़मर्रा के कामकाज का संचालन करना",
+        "सीधे राष्ट्रीय जनगणना सर्वेक्षण कराना"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Beyond making laws, Parliament acts as a watchdog over the government. Questioning ministers forces the executive to justify its policies and performance publicly.",
+      "explanationHi": "कानून बनाने के अलावा संसद सरकार पर निगरानी भी रखती है। मंत्रियों से सवाल पूछने से कार्यपालिका को अपनी नीतियों और कामकाज का सार्वजनिक जवाब देना पड़ता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-004",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Fundamental Rights",
+    "termHi": "मौलिक अधिकार",
+    "definitionEn": "Fundamental Rights are core human freedoms guaranteed to citizens by a constitution, such as equality before the law, free speech, and freedom from discrimination. Citizens can approach courts to enforce them if government authorities violate them.",
+    "definitionHi": "मौलिक अधिकार संविधान द्वारा नागरिकों को दिए गए वे बुनियादी अधिकार हैं, जैसे कानून के सामने समानता, अभिव्यक्ति की आज़ादी और भेदभाव से सुरक्षा। यदि सरकार या कोई भी सरकारी संस्था इनका उल्लंघन करे, तो नागरिक सीधे अदालत की शरण ले सकते हैं।",
+    "exampleEn": "If a public university refuses admission to a qualified student solely because of their caste or religion, the student can challenge it in court as a violation of the Right to Equality.",
+    "exampleHi": "यदि कोई सरकारी विश्वविद्यालय किसी योग्य छात्र को केवल उसकी जाति या धर्म के आधार पर प्रवेश देने से मना करे, तो छात्र इसे समानता के अधिकार के उल्लंघन के रूप में अदालत में चुनौती दे सकता है।",
+    "takeawayEn": "Fundamental Rights are guaranteed freedoms that protect every citizen from unfair government action.",
+    "takeawayHi": "मौलिक अधिकार वे सुरक्षित आज़ादियाँ हैं जो हर नागरिक को सरकार की मनमानी से बचाती हैं।",
+    "quiz": {
+      "questionEn": "How are Fundamental Rights different from ordinary legal privileges given by a government department?",
+      "questionHi": "मौलिक अधिकार किसी सरकारी विभाग द्वारा दी जाने वाली सामान्य कानूनी सुविधाओं से कैसे अलग होते हैं?",
+      "optionsEn": [
+        "They are temporary perks that expire after every election",
+        "They apply only to elected officials and civil servants",
+        "They cannot be defended in any court of law",
+        "They are protected by the constitution and courts can strike down laws that violate them"
+      ],
+      "optionsHi": [
+        "ये अस्थायी सुविधाएँ होती हैं जो हर चुनाव के बाद समाप्त हो जाती हैं",
+        "ये केवल चुने हुए नेताओं और सरकारी अधिकारियों पर लागू होते हैं",
+        "इन्हें किसी भी अदालत में लागू नहीं कराया जा सकता",
+        "इन्हें संविधान की सुरक्षा प्राप्त होती है और इनका उल्लंघन करने वाले कानूनों को अदालतें रद्द कर सकती हैं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Ordinary privileges can be changed or withdrawn easily by regular laws or policies, whereas Fundamental Rights are constitutionally protected and enforceable by courts.",
+      "explanationHi": "सामान्य सुविधाएँ आम कानून या नीति से आसानी से बदली जा सकती हैं, जबकि मौलिक अधिकारों को संविधान का संरक्षण प्राप्त होता है और अदालतें इन्हें लागू कराती हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-005",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Federalism",
+    "termHi": "संघवाद",
+    "definitionEn": "Federalism is a system of government in which power is constitutionally shared between a central national government and regional state or provincial governments. Each level has its own areas of authority so local needs and national unity are both respected.",
+    "definitionHi": "संघवाद शासन की वह व्यवस्था है जिसमें संविधान के तहत शक्तियों का बँटवारा केंद्र सरकार और राज्य या प्रांतीय सरकारों के बीच होता है। हर स्तर के अपने अधिकार-क्षेत्र होते हैं ताकि स्थानीय ज़रूरतों और राष्ट्रीय एकता दोनों का संतुलन बना रहे।",
+    "exampleEn": "In India and the United States, the national government handles defense and foreign affairs, while state governments manage local policing, public health, and state roads.",
+    "exampleHi": "भारत और अमेरिका में रक्षा और विदेश मामले केंद्र सरकार संभालती है, जबकि स्थानीय पुलिस, जनस्वास्थ्य और राज्य की सड़कों का प्रबंधन राज्य सरकारें करती हैं।",
+    "takeawayEn": "Federalism divides power between a national government and state governments to balance unity.",
+    "takeawayHi": "संघवाद एकता और विविधता के संतुलन के लिए केंद्र व राज्यों में शक्ति बाँटता है।",
+    "quiz": {
+      "questionEn": "A large, culturally diverse country wants unified defense and currency, yet wants each region to set its own school language and local policing rules. Which system fits best?",
+      "questionHi": "एक बड़ा और सांस्कृतिक रूप से विविध देश चाहता है कि रक्षा और मुद्रा पूरे देश में एक हो, लेकिन हर क्षेत्र अपनी स्कूल भाषा और स्थानीय पुलिस के नियम खुद तय करे। कौन-सी व्यवस्था सबसे उपयुक्त है?",
+      "optionsEn": [
+        "An absolute monarchy where one ruler decides every local rule",
+        "A unitary system with no elected regional governments",
+        "Federalism, where power is constitutionally divided between central and regional governments",
+        "A military dictatorship run from a single capital city"
+      ],
+      "optionsHi": [
+        "पूर्ण राजतंत्र, जहाँ एक ही शासक हर स्थानीय नियम तय करे",
+        "एकात्मक व्यवस्था, जिसमें कोई निर्वाचित क्षेत्रीय सरकार न हो",
+        "संघवाद, जहाँ शक्तियाँ संवैधानिक रूप से केंद्र और क्षेत्रीय सरकारों के बीच बँटी हों",
+        "सैन्य तानाशाही, जो केवल एक राजधानी से चलाई जाए"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Federalism gives the central government authority over nationwide matters like defense while preserving regional autonomy for local culture and administration.",
+      "explanationHi": "संघवाद केंद्र सरकार को रक्षा जैसे राष्ट्रीय विषयों का अधिकार देता है और साथ ही स्थानीय संस्कृति व प्रशासन के लिए राज्यों की स्वायत्तता बनाए रखता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-006",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Separation of Powers",
+    "termHi": "शक्तियों का पृथक्करण",
+    "definitionEn": "Separation of Powers divides government authority into three distinct branches: the legislature (makes laws), the executive (enforces laws), and the judiciary (interprets laws and settles disputes). Splitting these roles prevents any single group from gaining absolute control.",
+    "definitionHi": "शक्तियों का पृथक्करण सरकार के अधिकारों को तीन अलग अंगों में बाँटता है: विधायिका (कानून बनाना), कार्यपालिका (कानून लागू करना), और न्यायपालिका (कानून की व्याख्या व विवाद निपटाना)। इससे किसी एक वर्ग के हाथ में पूरी सत्ता केंद्रित नहीं होती।",
+    "exampleEn": "Parliament passes a new environmental law, the Environment Ministry enforces it on factories, and independent judges decide penalties if a company challenges or breaks the law.",
+    "exampleHi": "संसद नया पर्यावरण कानून बनाती है, पर्यावरण मंत्रालय उसे कारखानों पर लागू करता है, और कोई कंपनी नियम तोड़े या चुनौती दे तो स्वतंत्र न्यायाधीश उस पर फैसला सुनाते हैं।",
+    "takeawayEn": "Separation of Powers splits government into three branches so none holds total control.",
+    "takeawayHi": "शक्तियों का पृथक्करण सरकार को तीन अंगों में बाँटकर निरंकुशता रोकता है।",
+    "quiz": {
+      "questionEn": "If the same group of officials wrote the laws, arrested people under those laws, and also acted as the judges in the trials, which principle would be violated?",
+      "questionHi": "यदि अधिकारियों का एक ही समूह कानून बनाए, उन्हीं कानूनों के तहत लोगों को गिरफ्तार करे और मुकदमों में खुद ही न्यायाधीश भी बन जाए, तो किस सिद्धांत का उल्लंघन होगा?",
+      "optionsEn": [
+        "Separation of Powers",
+        "Proportional Representation",
+        "Universal Adult Suffrage",
+        "Federal Grants-in-Aid"
+      ],
+      "optionsHi": [
+        "शक्तियों का पृथक्करण",
+        "आनुपातिक प्रतिनिधित्व",
+        "सार्वभौमिक वयस्क मताधिकार",
+        "संघीय अनुदान सहायता"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Combining lawmaking, law enforcement, and judging in the same hands destroys Separation of Powers and invites abuse of authority.",
+      "explanationHi": "कानून बनाने, लागू करने और न्याय करने की शक्तियों को एक ही हाथ में रखने से शक्तियों का पृथक्करण समाप्त हो जाता है और सत्ता के दुरुपयोग का खतरा बढ़ जाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-007",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Secularism",
+    "termHi": "धर्मनिरपेक्षता",
+    "definitionEn": "Secularism is the principle that the state has no official religion and treats all religions—and people with no religion—equally. Government policies and citizenship rights are based on law and equality, not religious preference.",
+    "definitionHi": "धर्मनिरपेक्षता वह सिद्धांत है जिसके तहत राज्य का कोई आधिकारिक धर्म नहीं होता और वह सभी धर्मों तथा गैर-धार्मिक लोगों के साथ समान व्यवहार करता है। सरकारी नीतियाँ और नागरिक अधिकार धार्मिक पक्षपात के बजाय कानून व समानता पर आधारित होते हैं।",
+    "exampleEn": "In a secular country, citizens of every faith—or no faith—have the exact same right to vote, run for Prime Minister, and receive public services without religious tests.",
+    "exampleHi": "एक धर्मनिरपेक्ष देश में हर धर्म—या बिना धर्म—के नागरिक को वोट देने, प्रधानमंत्री का चुनाव लड़ने और सरकारी सेवाएँ पाने का बिल्कुल समान अधिकार होता है।",
+    "takeawayEn": "Secularism means the state treats all religions equally and stays neutral in faith.",
+    "takeawayHi": "धर्मनिरपेक्षता का अर्थ है कि राज्य सभी धर्मों को समान मानकर तटस्थ रहता है।",
+    "quiz": {
+      "questionEn": "Which government policy best reflects the principle of secularism?",
+      "questionHi": "निम्नलिखित में से कौन-सी सरकारी नीति धर्मनिरपेक्षता के सिद्धांत को सबसे बेहतर ढंग से दर्शाती है?",
+      "optionsEn": [
+        "Requiring all civil servants to follow the majority religion",
+        "Banning religious festivals in public life completely",
+        "Giving extra voting weight to leaders of major religious groups",
+        "Protecting every citizen's freedom of belief while keeping public schools and laws neutral toward all faiths"
+      ],
+      "optionsHi": [
+        "सभी सरकारी कर्मचारियों के लिए बहुसंख्यक धर्म का पालन अनिवार्य करना",
+        "सार्वजनिक जीवन में धार्मिक त्योहारों पर पूरी तरह प्रतिबंध लगाना",
+        "प्रमुख धार्मिक समूहों के नेताओं के वोट को अतिरिक्त महत्व देना",
+        "हर नागरिक की आस्था की स्वतंत्रता की रक्षा करते हुए सरकारी स्कूलों और कानूनों को सभी धर्मों के प्रति निष्पक्ष रखना"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Secularism neither promotes one religion nor bans personal faith; instead, it guarantees equal treatment and religious freedom for everyone under neutral laws.",
+      "explanationHi": "धर्मनिरपेक्षता न तो किसी एक धर्म को बढ़ावा देती है और न ही निजी आस्था पर रोक लगाती है; बल्कि यह निष्पक्ष कानूनों के तहत सभी को समान व्यवहार और धार्मिक स्वतंत्रता देती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-008",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Judicial Review",
+    "termHi": "न्यायिक समीक्षा",
+    "definitionEn": "Judicial Review is the power of courts to examine laws passed by the legislature and actions taken by the executive to see if they match the constitution. If a law or action violates the constitution, the court can declare it invalid.",
+    "definitionHi": "न्यायिक समीक्षा अदालतों की वह शक्ति है जिससे वे जाँचती हैं कि विधायिका द्वारा बनाए गए कानून और कार्यपालिका के फैसले संविधान के अनुसार हैं या नहीं। यदि कोई कानून या कदम संविधान के विरुद्ध हो, तो अदालत उसे अमान्य घोषित कर सकती है।",
+    "exampleEn": "If Parliament passes a law banning peaceful criticism of politicians online, the Supreme Court can strike it down under judicial review because it violates free speech.",
+    "exampleHi": "अगर संसद ऐसा कानून बना दे जो इंटरनेट पर नेताओं की शांतिपूर्ण आलोचना पर रोक लगाए, तो सर्वोच्च न्यायालय न्यायिक समीक्षा के ज़रिए उसे रद्द कर सकता है क्योंकि वह अभिव्यक्ति की आज़ादी का उल्लंघन करता है।",
+    "takeawayEn": "Judicial Review lets courts strike down laws or actions that violate the constitution.",
+    "takeawayHi": "न्यायिक समीक्षा अदालतों को संविधान विरोधी कानून या फैसले रद्द करने की शक्ति देती है।",
+    "quiz": {
+      "questionEn": "Parliament passes a new law with a strong majority, but the Supreme Court cancels it because it takes away citizens' constitutional right to a fair trial. What power did the court use?",
+      "questionHi": "संसद भारी बहुमत से एक नया कानून पास करती है, लेकिन सुप्रीम कोर्ट उसे इसलिए रद्द कर देता है क्योंकि वह नागरिकों के निष्पक्ष सुनवाई के संवैधानिक अधिकार को छीनता है। अदालत ने किस शक्ति का उपयोग किया?",
+      "optionsEn": [
+        "Executive Privilege",
+        "Judicial Review",
+        "Proportional Representation",
+        "Cabinet Collective Responsibility"
+      ],
+      "optionsHi": [
+        "कार्यकारी विशेषाधिकार",
+        "न्यायिक समीक्षा",
+        "आनुपातिक प्रतिनिधित्व",
+        "मंत्रिमंडल की सामूहिक जिम्मेदारी"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Even when a law has majority support in Parliament, Judicial Review enables courts to invalidate it if it violates the higher rules of the constitution.",
+      "explanationHi": "भले ही किसी कानून को संसद में बहुमत प्राप्त हो, लेकिन यदि वह संविधान के सर्वोच्च नियमों का उल्लंघन करता है, तो न्यायिक समीक्षा के तहत अदालत उसे अमान्य कर सकती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-009",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Social Contract",
+    "termHi": "सामाजिक अनुबंध",
+    "definitionEn": "Social Contract is the political theory that governments are legitimate only because people informally agree to follow shared rules and avoid lawless chaos in exchange for protection of their lives, liberty, and rights. If the ruler breaks that trust, citizens have the moral right to replace the government.",
+    "definitionHi": "सामाजिक अनुबंध वह राजनीतिक सिद्धांत है जिसके अनुसार सरकारें केवल इसलिए वैध हैं क्योंकि लोग अपने जीवन, स्वतंत्रता और अधिकारों की सुरक्षा के बदले साझा नियम मानने पर सहमत होते हैं। यदि शासक इस भरोसे को तोड़े, तो नागरिकों को सरकार बदलने का नैतिक अधिकार होता है।",
+    "exampleEn": "Thinkers like John Locke influenced democratic constitutions by arguing that citizens pay taxes and obey traffic or criminal laws because the state protects their property and safety in return.",
+    "exampleHi": "जॉन लॉक जैसे विचारकों ने लोकतांत्रिक संविधानों को प्रभावित करते हुए कहा कि नागरिक कर देते हैं और कानून मानते हैं क्योंकि बदले में राज्य उनकी सुरक्षा और संपत्ति की रक्षा करता है।",
+    "takeawayEn": "Social Contract means citizens accept laws in exchange for state protection of rights.",
+    "takeawayHi": "सामाजिक अनुबंध के तहत लोग अधिकारों की सुरक्षा के बदले राज्य के कानून मानते हैं।",
+    "quiz": {
+      "questionEn": "According to John Locke's view of the Social Contract, what happens if a government systematically violates citizens' basic rights instead of protecting them?",
+      "questionHi": "जॉन लॉक के सामाजिक अनुबंध के विचार के अनुसार, यदि कोई सरकार नागरिकों के बुनियादी अधिकारों की रक्षा करने के बजाय लगातार उनका हनन करे, तो क्या होता है?",
+      "optionsEn": [
+        "The government loses its legitimacy and the people have the right to alter or replace it",
+        "Citizens must obey even more strictly because the ruler holds divine authority",
+        "Courts automatically transfer sovereignty to a neighboring country",
+        "Taxes are doubled until the contract renews itself"
+      ],
+      "optionsHi": [
+        "सरकार अपनी वैधता खो देती है और जनता को उसे बदलने का अधिकार मिल जाता है",
+        "नागरिकों को और अधिक सख्ती से आज्ञा माननी चाहिए क्योंकि शासक के पास दैवीय शक्ति होती है",
+        "अदालतें अपने आप संप्रभुता किसी पड़ोसी देश को सौंप देती हैं",
+        "अनुबंध के नवीनीकरण तक करों को दोगुना कर दिया जाता है"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "In Social Contract theory, political authority is conditional—not absolute. Because government exists by consent to protect rights, breaking that duty destroys its legitimacy.",
+      "explanationHi": "सामाजिक अनुबंध सिद्धांत में राजनीतिक सत्ता सशर्त होती है, निरंकुश नहीं। चूँकि सरकार अधिकारों की रक्षा के लिए जन-सहमति से बनती है, इसलिए इस कर्तव्य को तोड़ने पर उसकी वैधता खत्म हो जाती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-010",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Proportional Representation",
+    "termHi": "आनुपातिक प्रतिनिधित्व",
+    "definitionEn": "Proportional Representation (PR) is an electoral system in which seats in a legislature are awarded to political parties in close proportion to the share of total votes they receive. Unlike winner-take-all districts, smaller parties can still win seats if they earn a meaningful percentage of the vote.",
+    "definitionHi": "आनुपातिक प्रतिनिधित्व (PR) एक ऐसी चुनाव प्रणाली है जिसमें विधायिका की सीटें राजनीतिक दलों को उनके द्वारा प्राप्त कुल मतों के प्रतिशत के अनुपात में मिलती हैं। एकल विजेता वाली प्रणाली के विपरीत, इसमें छोटे दल भी पर्याप्त वोट प्रतिशत पाकर सीटें जीत सकते हैं।",
+    "exampleEn": "In a 100-seat parliament using proportional representation, if the Green Party wins 18% of the national vote, it receives roughly 18 seats rather than walking away with zero.",
+    "exampleHi": "यदि आनुपातिक प्रतिनिधित्व वाली 100 सीटों की संसद में किसी दल को देश भर में 18% वोट मिलते हैं, तो उसे खाली हाथ लौटने के बजाय लगभग 18 सीटें मिलेंगी।",
+    "takeawayEn": "Proportional Representation gives parties seats roughly matching their share of the total vote.",
+    "takeawayHi": "आनुपातिक प्रतिनिधित्व में दलों को उनके कुल वोट प्रतिशत के अनुपात में सीटें मिलती हैं।",
+    "quiz": {
+      "questionEn": "In a single-member district system, Party C wins 20% of the vote across every district yet gets 0 seats because another party always finishes first. How would Proportional Representation change this outcome?",
+      "questionHi": "एकल-सदस्यीय निर्वाचन क्षेत्र प्रणाली में, पार्टी C को हर क्षेत्र में 20% वोट मिलते हैं फिर भी उसे 0 सीटें मिलती हैं क्योंकि हर बार कोई दूसरी पार्टी पहले स्थान पर आ जाती है। आनुपातिक प्रतिनिधित्व इस परिणाम को कैसे बदलेगा?",
+      "optionsEn": [
+        "It would ban Party C from running in future elections",
+        "It would award all seats to the party finishing second",
+        "It would require voters to pick leaders without political parties",
+        "It would grant Party C roughly 20% of the legislative seats to match its share of votes"
+      ],
+      "optionsHi": [
+        "यह पार्टी C को भविष्य के चुनाव लड़ने से रोक देगा",
+        "यह दूसरे स्थान पर रहने वाली पार्टी को सारी सीटें दे देगा",
+        "इसमें मतदाताओं को बिना राजनीतिक दलों के नेता चुनने होंगे",
+        "यह पार्टी C को उसके वोट प्रतिशत के अनुरूप विधायिका की लगभग 20% सीटें दिलाएगा"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Proportional Representation reduces 'wasted votes' by translating a party's overall vote share directly into a matching share of seats.",
+      "explanationHi": "आनुपातिक प्रतिनिधित्व 'बर्बाद होने वाले वोटों' को कम करता है और किसी दल के कुल वोट प्रतिशत को सीधे उसके अनुपात में सीटों में बदलता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-011",
+    "subject": "political_science",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "Checks and Balances",
+    "termHi": "नियंत्रण और संतुलन",
+    "definitionEn": "Checks and Balances is the constitutional mechanism that gives each branch of government specific tools to limit, question, or block the other branches. It builds on Separation of Powers so that branches actively restrain one another instead of operating unchecked.",
+    "definitionHi": "नियंत्रण और संतुलन वह संवैधानिक व्यवस्था है जो सरकार के प्रत्येक अंग को अन्य अंगों की शक्तियों को सीमित करने, सवाल पूछने या रोकने के ठोस अधिकार देती है। यह शक्तियों के पृथक्करण को सक्रिय बनाती है ताकि कोई अंग बेलगाम न हो सके।",
+    "exampleEn": "In the United States, the President can veto a bill passed by Congress, Congress can override that veto with a two-thirds vote, and the Supreme Court can strike down the law if it breaks the Constitution.",
+    "exampleHi": "अमेरिका में राष्ट्रपति कांग्रेस द्वारा पास विधेयक पर वीटो लगा सकते हैं, कांग्रेस दो-तिहाई बहुमत से उस वीटो को पलट सकती है, और संविधान के विरुद्ध होने पर सुप्रीम कोर्ट कानून को रद्द कर सकता है।",
+    "takeawayEn": "Checks and Balances let each branch stop another from abusing its constitutional power.",
+    "takeawayHi": "नियंत्रण और संतुलन हर अंग को दूसरे की संवैधानिक शक्ति के दुरुपयोग को रोकने की ताकत देता है।",
+    "quiz": {
+      "questionEn": "A Prime Minister's cabinet signs a major trade treaty, but the constitution requires Parliament to ratify it and allows courts to review its legality. What does this design demonstrate?",
+      "questionHi": "प्रधानमंत्री का मंत्रिमंडल एक बड़े व्यापार समझौते पर हस्ताक्षर करता है, लेकिन संविधान के अनुसार संसद की मंजूरी ज़रूरी है और अदालतें इसकी वैधता की समीक्षा कर सकती हैं। यह व्यवस्था क्या दर्शाती है?",
+      "optionsEn": [
+        "Direct Democracy, where citizens vote on treaties every week",
+        "Checks and Balances, where branches actively restrain and approve each other's actions",
+        "Absolute Sovereignty of the cabinet over all other institutions",
+        "Party-list Proportional Representation"
+      ],
+      "optionsHi": [
+        "प्रत्यक्ष लोकतंत्र, जहाँ नागरिक हर हफ्ते समझौतों पर वोट डालते हैं",
+        "नियंत्रण और संतुलन, जहाँ सरकार के अंग एक-दूसरे के फैसलों की जाँच और नियंत्रण करते हैं",
+        "अन्य सभी संस्थाओं पर मंत्रिमंडल की पूर्ण संप्रभुता",
+        "पार्टी-सूची आनुपातिक प्रतिनिधित्व"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Requiring legislative approval and permitting judicial oversight ensures the executive cannot act unilaterally without accountability to the other branches.",
+      "explanationHi": "विधायिका की मंजूरी और न्यायपालिका की निगरानी की शर्त यह सुनिश्चित करती है कि कार्यपालिका अन्य अंगों की जवाबदेही के बिना एकतरफा फैसले न ले सके।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-012",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Sovereignty",
+    "termHi": "संप्रभुता",
+    "definitionEn": "Sovereignty is a state's supreme, independent authority to govern itself, make laws within its borders, and conduct foreign relations without being controlled by any outside power. Internally, it means the state holds final legal authority; externally, it means independence from foreign rule.",
+    "definitionHi": "संप्रभुता किसी राज्य की वह सर्वोच्च और स्वतंत्र शक्ति है जिससे वह बिना किसी बाहरी नियंत्रण के अपने भीतर कानून बना सकता है, शासन चला सकता है और विदेश नीति तय कर सकता है। आंतरिक रूप से इसका अर्थ अंतिम कानूनी अधिकार और बाहरी रूप से विदेशी शासन से पूर्ण स्वतंत्रता है।",
+    "exampleEn": "When India became independent in 1947 and adopted its Constitution in 1950, it gained full sovereignty—meaning no foreign parliament or monarch could pass laws for India.",
+    "exampleHi": "1947 में आज़ादी और 1950 में संविधान लागू होने के साथ भारत को पूर्ण संप्रभुता मिली—अर्थात कोई विदेशी संसद या सम्राट भारत के लिए कानून नहीं बना सकता।",
+    "takeawayEn": "Sovereignty means a country has supreme, independent authority over its people and territory.",
+    "takeawayHi": "संप्रभुता का अर्थ है देश को अपने क्षेत्र व जनता पर सर्वोच्च, स्वतंत्र अधिकार होना।",
+    "quiz": {
+      "questionEn": "Country X has its own flag and local mayor, but a foreign empire still writes its tax laws, stations troops there without permission, and vetoes its trade deals. What does Country X lack?",
+      "questionHi": "देश X का अपना झंडा और स्थानीय मेयर है, लेकिन एक विदेशी साम्राज्य अभी भी उसके कर कानून लिखता है, बिना अनुमति वहाँ सेना रखता है और उसके व्यापार समझौतों को रोक सकता है। देश X में किस चीज़ की कमी है?",
+      "optionsEn": [
+        "Judicial Review",
+        "Federalism",
+        "Sovereignty",
+        "Bicameral Legislature"
+      ],
+      "optionsHi": [
+        "न्यायिक समीक्षा",
+        "संघवाद",
+        "संप्रभुता",
+        "द्विसदनीय विधायिका"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Symbols like a flag do not make a state sovereign. True sovereignty requires supreme self-rule free from external legal or military control.",
+      "explanationHi": "केवल झंडा होने से कोई राज्य संप्रभु नहीं बन जाता। सच्ची संप्रभुता के लिए बाहरी कानूनी या सैन्य नियंत्रण से मुक्त सर्वोच्च स्वशासन होना ज़रूरी है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-001",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Equator",
+    "termHi": "भूमध्य रेखा (विषुवत वृत्त)",
+    "definitionEn": "The Equator is an imaginary line circling the middle of Earth, halfway between the North and South Poles at 0° latitude. It divides Earth into the Northern and Southern Hemispheres and receives nearly direct sunlight all year.",
+    "definitionHi": "भूमध्य रेखा पृथ्वी के ठीक बीचों-बीच, उत्तरी और दक्षिणी ध्रुवों के आधे रास्ते में 0° अक्षांश पर खींची गई एक काल्पनिक रेखा है। यह पृथ्वी को उत्तरी और दक्षिणी गोलार्ध में बांटती है और यहाँ साल भर लगभग सीधी धूप पड़ती है।",
+    "exampleEn": "Countries like Kenya, Indonesia, and Ecuador sit right on the Equator and stay warm every month without freezing winters. In India, Kanyakumari is fairly close to the Equator, so it stays warm even in December.",
+    "exampleHi": "केन्या, इंडोनेशिया और इक्वाडोर जैसे देश ठीक भूमध्य रेखा पर स्थित हैं, इसलिए वहाँ कड़ाके की सर्दी नहीं पड़ती और मौसम साल भर गर्म रहता है। भारत में कन्याकुमारी भूमध्य रेखा के काफी करीब है, इसलिए दिसंबर में भी वहाँ गर्मी बनी रहती है।",
+    "takeawayEn": "Earth's zero-degree belt: equal halves, direct sun, and year-round warmth.",
+    "takeawayHi": "पृथ्वी की शून्य-डिग्री पट्टी: दो बराबर हिस्से, सीधी धूप और साल भर गर्मी।",
+    "quiz": {
+      "questionEn": "A town sits right on the Equator while another sits far north near the Arctic. Why does the equatorial town stay warm all year?",
+      "questionHi": "एक शहर ठीक भूमध्य रेखा पर बसा है जबकि दूसरा बहुत उत्तर में आर्कटिक के पास है। भूमध्य रेखा वाला शहर साल भर गर्म क्यों रहता है?",
+      "optionsEn": [
+        "Ocean tides push warm water only toward the Equator",
+        "Sunlight strikes the Equator nearly straight-on throughout the year",
+        "The Equator has no clouds to block heat from the ground",
+        "Mountain ranges trap warm air around the middle of Earth"
+      ],
+      "optionsHi": [
+        "समुद्री ज्वार केवल भूमध्य रेखा की ओर गर्म पानी धकेलते हैं",
+        "सूरज की किरणें पूरे साल भूमध्य रेखा पर लगभग सीधी पड़ती हैं",
+        "भूमध्य रेखा पर ज़मीन की गर्मी रोकने के लिए बादल नहीं होते",
+        "पर्वत श्रृंखलाएं पृथ्वी के बीच में गर्म हवा को रोक लेती हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Because Earth curves away toward the poles, sunlight hits the Equator most directly all year, concentrating solar heat over a smaller area.",
+      "explanationHi": "पृथ्वी ध्रुवों की ओर मुड़ी हुई है, इसलिए सूरज की किरणें साल भर भूमध्य रेखा पर सबसे सीधी पड़ती हैं और कम क्षेत्र में अधिक गर्मी देती हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-002",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Latitude & Longitude",
+    "termHi": "अक्षांश और देशांतर",
+    "definitionEn": "Latitude lines run east-west to measure how far north or south a place is from the Equator, while longitude lines run north-south to measure how far east or west it is from the Prime Meridian (the 0° starting line). Together, they create a global grid that pinpoints any exact location on Earth.",
+    "definitionHi": "अक्षांश रेखाएं पूर्व-पश्चिम दिशा में चलती हैं और भूमध्य रेखा से उत्तर या दक्षिण की दूरी मापती हैं, जबकि देशांतर रेखाएं उत्तर-दक्षिण चलती हैं और प्रधान मध्याह्न रेखा (0° की शुरुआती रेखा) से पूर्व या पश्चिम की दूरी बताती हैं। दोनों मिलकर एक जाल बनाते हैं जिससे पृथ्वी की किसी भी जगह का सटीक पता चलता है।",
+    "exampleEn": "When you drop a location pin on Google Maps in Mumbai, your phone reads about 19° N latitude and 72.8° E longitude to locate your exact street.",
+    "exampleHi": "जब आप मुंबई में गूगल मैप्स पर अपनी लोकेशन पिन शेयर करते हैं, तो आपका फोन आपकी सटीक गली दिखाने के लिए लगभग 19° उत्तर अक्षांश और 72.8° पूर्व देशांतर का उपयोग करता है।",
+    "takeawayEn": "Latitude measures north-south like ladder rungs; longitude measures east-west like orange slices.",
+    "takeawayHi": "अक्षांश सीढ़ी की तरह उत्तर-दक्षिण मापे; देशांतर संतरे की फांक सा पूर्व-पश्चिम बांटे।",
+    "quiz": {
+      "questionEn": "Delhi and Cairo lie at roughly the same latitude (around 28°–30° N), yet they are thousands of kilometers apart. Which coordinate tells them apart?",
+      "questionHi": "दिल्ली और काहिरा लगभग एक ही अक्षांश (करीब 28°–30° उत्तर) पर हैं, फिर भी वे हजारों किलोमीटर दूर हैं। कौन-सा निर्देशांक दोनों को अलग पहचानता है?",
+      "optionsEn": [
+        "Altitude, because it measures height above sea level",
+        "The Equator, because it shifts between continents",
+        "Longitude, because it measures distance east or west",
+        "Hemisphere, because one city is in the Southern Hemisphere"
+      ],
+      "optionsHi": [
+        "ऊंचाई, क्योंकि यह समुद्र तल से ऊंचाई मापती है",
+        "भूमध्य रेखा, क्योंकि यह महाद्वीपों के बीच खिसकती रहती है",
+        "देशांतर, क्योंकि यह पूर्व या पश्चिम की दूरी मापता है",
+        "गोलार्ध, क्योंकि इनमें से एक शहर दक्षिणी गोलार्ध में है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Places on the same latitude are equally far north of the Equator, so longitude is needed to tell how far east or west each city sits.",
+      "explanationHi": "एक ही अक्षांश पर स्थित जगहें भूमध्य रेखा से बराबर उत्तर में होती हैं, इसलिए यह जानने के लिए देशांतर की ज़रूरत होती है कि शहर पूर्व या पश्चिम में कितनी दूर है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-003",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Monsoon",
+    "termHi": "मानसून",
+    "definitionEn": "A monsoon is a seasonal flip in wind direction that brings a wet rainy season followed by a dry season. In summer, warm land draws moist ocean air inward, producing heavy rainfall.",
+    "definitionHi": "मानसून हवाओं की दिशा में होने वाला एक मौसमी बदलाव है, जो बारिश के मौसम के बाद सूखा मौसम लाता है। गर्मियों में गर्म ज़मीन समुद्र से नमी भरी हवा को अपनी ओर खींचती है, जिससे भारी बारिश होती है।",
+    "exampleEn": "Every June, southwest monsoon winds pick up moisture over the Indian Ocean and bring life-giving rains from Kerala to northern India, filling rivers and watering crops.",
+    "exampleHi": "हर साल जून में दक्षिण-पश्चिम मानसूनी हवाएं हिंद महासागर से नमी उठाकर केरल से उत्तर भारत तक बारिश लाती हैं, जिससे नदियाँ भरती हैं और फसलों को पानी मिलता है।",
+    "takeawayEn": "Seasonal wind flip that pulls wet ocean air onto warm land.",
+    "takeawayHi": "हवाओं का मौसमी उलटफेर जो समुद्र की नमी गर्म ज़मीन पर लाए।",
+    "quiz": {
+      "questionEn": "Why do southwest monsoon winds blow from the Indian Ocean toward India during summer?",
+      "questionHi": "गर्मियों में दक्षिण-पश्चिम मानसूनी हवाएं हिंद महासागर से भारत की ओर क्यों चलती हैं?",
+      "optionsEn": [
+        "Land heats up faster than the ocean, creating low pressure that pulls moist sea air inland",
+        "Deep ocean waves physically push surface air toward nearby coastlines",
+        "Snow melting in the Himalayas pushes warm air northward from the sea",
+        "Earth spins faster in June, pulling ocean winds toward South Asia"
+      ],
+      "optionsHi": [
+        "ज़मीन समुद्र की तुलना में तेज़ी से गर्म होती है, जिससे कम दबाव बनता है और नम समुद्री हवा अंदर आती है",
+        "गहरे समुद्र की लहरें सतह की हवा को तटों की ओर धकेलती हैं",
+        "हिमालय में बर्फ पिघलने से समुद्र से गर्म हवा उत्तर की ओर खिंचती है",
+        "जून में पृथ्वी तेज़ घूमती है, जिससे समुद्री हवाएं दक्षिण एशिया की ओर मुड़ती हैं"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Air moves from high pressure to low pressure; hot summer land warms the air above it, lowering pressure and drawing cooler, moisture-rich ocean air inward.",
+      "explanationHi": "हवा उच्च दबाव से निम्न दबाव की ओर बहती है; गर्मियों में तपते भूभाग के ऊपर कम दबाव बनता है, जो समुद्र की ठंडी और नम हवा को अंदर खींचता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-004",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Weather vs Climate",
+    "termHi": "मौसम बनाम जलवायु",
+    "definitionEn": "Weather is the short-term state of the atmosphere right now or over a few days, such as today's rain or heatwave. Climate is the long-term average pattern of weather in a place, usually measured over 30 years or more.",
+    "definitionHi": "मौसम वायुमंडल की अभी या कुछ दिनों की स्थिति है, जैसे आज की बारिश या लू। जलवायु किसी स्थान के मौसम का लंबे समय का औसत पैटर्न है, जिसे आमतौर पर 30 साल या उससे अधिक समय में मापा जाता है।",
+    "exampleEn": "A sudden afternoon thunderstorm in Jaipur is weather, whereas Rajasthan being mostly hot and dry across decades describes its desert climate.",
+    "exampleHi": "जयपुर में दोपहर को अचानक आने वाली आंधी-बारिश 'मौसम' है, जबकि दशकों तक राजस्थान का मुख्य रूप से गर्म और सूखा रहना उसकी रेगिस्तानी 'जलवायु' है।",
+    "takeawayEn": "Weather decides what you wear today; climate decides what fills your closet.",
+    "takeawayHi": "मौसम तय करे आज के कपड़े; जलवायु तय करे पूरी अलमारी।",
+    "quiz": {
+      "questionEn": "A snowy town in Himachal Pradesh gets one unusually warm, sunny afternoon in January. Does that mean its climate has become tropical?",
+      "questionHi": "हिमाचल प्रदेश के एक बर्फीले कस्बे में जनवरी की एक दोपहर असामान्य रूप से गर्म और धूप भरी रही। क्या इसका मतलब है कि वहाँ की जलवायु उष्णकटिबंधीय हो गई है?",
+      "optionsEn": [
+        "Yes, because any warm day in winter resets the local climate",
+        "Yes, because sunlight immediately changes a region's long-term climate",
+        "No, because mountain regions never experience climate patterns",
+        "No, because a single warm afternoon is short-term weather, not a 30-year average"
+      ],
+      "optionsHi": [
+        "हाँ, क्योंकि सर्दियों का कोई भी गर्म दिन स्थानीय जलवायु को बदल देता है",
+        "हाँ, क्योंकि धूप तुरंत किसी क्षेत्र की दीर्घकालिक जलवायु बदल देती है",
+        "नहीं, क्योंकि पहाड़ी इलाकों में कोई जलवायु पैटर्न नहीं होता",
+        "नहीं, क्योंकि एक गर्म दोपहर अल्पकालिक मौसम है, 30 साल का औसत नहीं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "A single unusual day is just weather; climate only describes average conditions over decades.",
+      "explanationHi": "एक असामान्य दिन केवल मौसम का हिस्सा है; जलवायु दशकों के औसत हालात को दर्शाती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-005",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Plate Tectonics",
+    "termHi": "प्लेट विवर्तनिकी",
+    "definitionEn": "Earth's rigid outer shell is broken into giant, slow-moving rock slabs called tectonic plates that move over hot, soft mantle rock below. Where these plates collide, pull apart, or grind past each other, they build mountains, trigger earthquakes, and form volcanoes.",
+    "definitionHi": "पृथ्वी की कठोर बाहरी परत विशाल और धीरे-धीरे खिसकने वाली चट्टानी प्लेटों (विशाल खंडों) में बंटी है, जिन्हें टेक्टोनिक प्लेट कहते हैं, जो नीचे मौजूद गर्म व नरम गर्म, नरम अंदरूनी परत (मेंटल) पर सरकती हैं। जब ये प्लेटें टकराती, दूर हटती या रगड़ खाती हैं, तो पहाड़ बनते हैं, भूकंप आते हैं और ज्वालामुखी फूटते हैं।",
+    "exampleEn": "About 50 million years ago, the Indian plate collided with the Eurasian plate and pushed up the Himalayas, and that slow push still causes earthquakes in northern India and Nepal today.",
+    "exampleHi": "लगभग 5 करोड़ साल पहले भारतीय प्लेट यूरेशियाई प्लेट से टकराई और हिमालय ऊपर उठा, और यह धीमा दबाव आज भी उत्तर भारत और नेपाल में भूकंप का कारण बनता है।",
+    "takeawayEn": "Giant puzzle pieces of Earth's crust drifting slowly, building mountains and sparking earthquakes.",
+    "takeawayHi": "पृथ्वी की परत के विशाल टुकड़े जो धीरे खिसककर पहाड़ और भूकंप बनाते हैं।",
+    "quiz": {
+      "questionEn": "Why do the Himalayas continue to rise slightly every year and experience frequent earthquakes?",
+      "questionHi": "हिमालय आज भी हर साल थोड़ा ऊपर क्यों उठता है और वहाँ बार-बार भूकंप क्यों आते हैं?",
+      "optionsEn": [
+        "Heavy monsoon rains push soil upward into the mountain peaks",
+        "Melting glaciers make the mountain rock expand like a sponge",
+        "The Indian tectonic plate is still slowly pressing into the Eurasian plate",
+        "Underground river currents lift the mountains from below"
+      ],
+      "optionsHi": [
+        "भारी मानसूनी बारिश मिट्टी को ऊपर पहाड़ों की चोटियों की ओर धकेलती है",
+        "ग्लेशियर पिघलने से पहाड़ी चट्टानें स्पंज की तरह फूल जाती हैं",
+        "भारतीय टेक्टोनिक प्लेट अब भी धीरे-धीरे यूरेशियाई प्लेट से टकरा रही है",
+        "भूमिगत नदियों की धाराएं पहाड़ों को नीचे से ऊपर उठाती हैं"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The ongoing collision between the Indian and Eurasian tectonic plates squeezes Earth's crust upward and builds stress that releases as earthquakes.",
+      "explanationHi": "भारतीय और यूरेशियाई प्लेटों की निरंतर टक्कर से पृथ्वी की पपड़ी ऊपर की ओर मुड़ती है और जमा तनाव भूकंप के रूप में बाहर आता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-006",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Rain Shadow Effect",
+    "termHi": "वृष्टि छाया प्रभाव",
+    "definitionEn": "When moist wind hits a mountain range, it is forced upward, cools down, and drops heavy rain on the wind-facing side. After crossing the peak, the air sinks and warms on the sheltered side, leaving it dry in a 'rain shadow.'",
+    "definitionHi": "जब नमी भरी हवा किसी पर्वत श्रृंखला से टकराती है, तो वह ऊपर उठकर ठंडी होती है और हवा की दिशा वाली ढलान पर भारी बारिश करती है। चोटी पार करने के बाद दूसरी तरफ उतरती हवा सूखी और गर्म हो जाती है, जिससे वह इलाका कम बारिश वाला 'वृष्टि छाया' क्षेत्र बन जाता है।",
+    "exampleEn": "Monsoon winds dump heavy rain on Mumbai and Mahabaleshwar on the coastal side of the Western Ghats, while Pune and the interior Deccan Plateau just across the ridge get far less rain.",
+    "exampleHi": "मानसूनी हवाएं पश्चिमी घाट के तटीय हिस्से में मुंबई और महाबलेश्वर में भारी बारिश करती हैं, जबकि पहाड़ी के ठीक उस पार पुणे और दक्कन के पठार में बहुत कम बारिश होती है।",
+    "takeawayEn": "Mountains squeeze rain out on one side, leaving the sheltered back side dry.",
+    "takeawayHi": "पहाड़ एक तरफ पूरी बारिश निचोड़ लें और पिछली तरफ सूखा छोड़ दें।",
+    "quiz": {
+      "questionEn": "A coastal city gets soaked every monsoon, while a city just 100 km inland behind a tall mountain range stays semi-dry. What explains this?",
+      "questionHi": "एक तटीय शहर हर मानसून में भीग जाता है, जबकि ऊंचे पहाड़ के ठीक पीछे सिर्फ 100 किमी दूर स्थित शहर लगभग सूखा रहता है। इसकी वजह क्या है?",
+      "optionsEn": [
+        "Inland soil absorbs rain too fast for clouds to form",
+        "Rising air drops most of its moisture on the windward slope before crossing the peaks",
+        "Wind speeds up over mountains and blows rain back out to sea",
+        "Sunlight is stronger inland and evaporates rain before it hits the mountains"
+      ],
+      "optionsHi": [
+        "अंदरूनी इलाकों की मिट्टी बादल बनने से पहले ही नमी सोख लेती है",
+        "ऊपर उठती हवा चोटियाँ पार करने से पहले ही पवनमुखी ढलान पर अपनी नमी बरसा देती है",
+        "पहाड़ों के ऊपर हवा तेज़ होकर बारिश को वापस समुद्र में धकेल देती है",
+        "अंदरूनी हिस्सों में धूप तेज़ होती है जो पहाड़ों तक पहुंचने से पहले ही बारिश सुखा देती है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Cooling air on the windward side condenses into rain, so the air descending on the leeward side holds very little moisture.",
+      "explanationHi": "पवनमुखी ढलान पर ठंडी होकर हवा बारिश के रूप में बरस जाती है, इसलिए दूसरी तरफ उतरने वाली हवा में बहुत कम नमी बचती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-007",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Watershed & River Basin",
+    "termHi": "जलसंभर और नदी बेसिन",
+    "definitionEn": "A watershed (or river basin) is the entire area of land where every drop of rain and melting snow drains downhill into the same river system. High ridges and hills act as natural boundaries separating one basin from another.",
+    "definitionHi": "जलसंभर (या नदी बेसिन) ज़मीन का वह पूरा क्षेत्र है जहाँ गिरने वाली बारिश और पिघलती बर्फ का हर कतरा ढलान से बहकर एक ही नदी तंत्र में आकर मिलता है। ऊंची पहाड़ियाँ और कटक एक बेसिन को दूसरे बेसिन से अलग करने वाली प्राकृतिक सीमा बनाते हैं।",
+    "exampleEn": "Rain falling across parts of Uttarakhand, Uttar Pradesh, Madhya Pradesh, and Bihar flows into tributaries like the Yamuna and Son that all join the Ganga, making that vast region the Ganga river basin.",
+    "exampleHi": "उत्तराखंड, उत्तर प्रदेश, मध्य प्रदेश और बिहार के बड़े हिस्सों में गिरने वाला बारिश का पानी यमुना और सोन जैसी सहायक नदियों से होते हुए अंततः गंगा में मिलता है, जो पूरा क्षेत्र गंगा नदी बेसिन कहलाता है।",
+    "takeawayEn": "A giant land funnel collecting every raindrop into one shared river.",
+    "takeawayHi": "ज़मीन की एक विशाल कीप जो बारिश की हर बूंद को एक नदी में समेटे।",
+    "quiz": {
+      "questionEn": "If chemical waste leaks into a small hilltop stream, why can a city 200 km downstream in the same river basin face water pollution?",
+      "questionHi": "यदि किसी पहाड़ी पर एक छोटी धारा में रासायनिक कचरा मिल जाए, तो उसी नदी बेसिन में 200 किमी नीचे बसे शहर का पानी प्रदूषित क्यों हो सकता है?",
+      "optionsEn": [
+        "Clouds carry chemical waste uphill from the city to the stream",
+        "All rivers in a country connect underground at sea level",
+        "Wind blows contaminated river mist evenly across all mountain ranges",
+        "All streams in a watershed flow downhill into the shared main river"
+      ],
+      "optionsHi": [
+        "बादल शहर से रासायनिक कचरा उठाकर पहाड़ी धारा तक ले जाते हैं",
+        "किसी देश की सभी नदियाँ समुद्र तल पर ज़मीन के नीचे आपस में जुड़ी होती हैं",
+        "हवा प्रदूषित नदी की धुंध को सभी पर्वत श्रृंखलाओं पर समान रूप से फैला देती है",
+        "एक जलसंभर की सभी धाराएं ढलान के साथ बहकर एक ही मुख्य नदी में मिलती हैं"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Because a river basin drains all connected surface water toward one main river, pollution upstream travels downstream through the network.",
+      "explanationHi": "चूंकि एक नदी बेसिन का सारा पानी आपस में जुड़कर एक मुख्य नदी की ओर बहता है, इसलिए ऊपरी धारा का प्रदूषण बहकर निचले शहरों तक पहुंच जाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-008",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Greenhouse Effect",
+    "termHi": "ग्रीनहाउस प्रभाव",
+    "definitionEn": "Earth's atmosphere lets sunlight pass through to warm the surface, while gases like water vapor, carbon dioxide, and methane trap some of the outgoing heat. This natural effect keeps Earth cozy enough for life, though extra greenhouse gases from human activity trap too much heat.",
+    "definitionHi": "पृथ्वी का वायुमंडल सूरज की रोशनी को सतह तक आकर उसे गर्म करने देता है, जबकि जलवाष्प, कार्बन डाइऑक्साइड और मीथेन जैसी गैसें बाहर लौटती कुछ गर्मी को रोक लेती हैं। यह प्राकृतिक प्रभाव पृथ्वी को जीवन के अनुकूल और पर्याप्त गर्म रखता है, हालांकि मानवीय गतिविधियों से बढ़ी अतिरिक्त गैसें ज़रूरत से ज़्यादा गर्मी रोक रही हैं।",
+    "exampleEn": "Just like a car parked in the afternoon sun gets hot inside because its glass windows let sunlight in but slow heat from escaping, greenhouse gases hold warmth in Earth's lower atmosphere.",
+    "exampleHi": "जैसे दोपहर की धूप में खड़ी बंद कार के शीशे धूप को अंदर आने देते हैं लेकिन गर्मी को बाहर निकलने से रोकते हैं, वैसे ही ग्रीनहाउस गैसें पृथ्वी के निचले वायुमंडल में गर्मी रोके रखती हैं।",
+    "takeawayEn": "Atmosphere acts like a glass blanket: sunlight enters easily, outgoing heat stays trapped.",
+    "takeawayHi": "वायुमंडल एक कांच के कंबल जैसा है: धूप आसानी से आए, लौटती गर्मी अंदर अटके।",
+    "quiz": {
+      "questionEn": "What would happen to Earth if its natural greenhouse effect disappeared completely?",
+      "questionHi": "यदि पृथ्वी का प्राकृतिक ग्रीनहाउस प्रभाव पूरी तरह समाप्त हो जाए, तो क्या होगा?",
+      "optionsEn": [
+        "Heat would escape into space too quickly, leaving Earth frozen and much colder",
+        "Sunlight would stop reaching Earth's surface during the day",
+        "Oceans would boil away because carbon dioxide cools the air",
+        "Global temperatures would stay exactly the same as today"
+      ],
+      "optionsHi": [
+        "गर्मी बहुत तेज़ी से अंतरिक्ष में निकल जाएगी, जिससे पृथ्वी बेहद ठंडी और जमी हुई हो जाएगी",
+        "दिन के समय सूरज की रोशनी पृथ्वी की सतह तक पहुंचना बंद हो जाएगी",
+        "समुद्र उबलकर भाप बन जाएंगे क्योंकि कार्बन डाइऑक्साइड हवा को ठंडा रखती है",
+        "पृथ्वी का तापमान बिल्कुल आज जैसा ही बना रहेगा"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Without natural greenhouse gases holding in part of Earth's outgoing heat, Earth's average temperature would drop well below freezing.",
+      "explanationHi": "प्राकृतिक ग्रीनहाउस गैसों के बिना पृथ्वी से निकलने वाली गर्मी रुक नहीं पाएगी और औसत तापमान जमाव बिंदु से काफी नीचे गिर जाएगा।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-009",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Coriolis Effect",
+    "termHi": "कोरिओलिस प्रभाव",
+    "definitionEn": "Because Earth spins on its axis, winds and ocean currents moving long distances appear to curve rather than travel straight—deflecting to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. This curving motion gives large storms and global wind belts their spin.",
+    "definitionHi": "पृथ्वी के अपनी धुरी पर घूमने के कारण लंबी दूरी तक चलने वाली हवाएं और समुद्री धाराएं सीधी चलने के बजाय मुड़ती हुई दिखती हैं—उत्तरी गोलार्ध में दाईं ओर और दक्षिणी गोलार्ध में बाईं ओर। यही घुमाव बड़े तूफानों और वैश्विक पवन पट्टियों को चक्रीय गति देता है।",
+    "exampleEn": "Cyclones forming in the Bay of Bengal always swirl counterclockwise because they are north of the Equator, while storms off Australia in the Southern Hemisphere swirl clockwise.",
+    "exampleHi": "भूमध्य रेखा के उत्तर में होने के कारण बंगाल की खाड़ी में बनने वाले चक्रवात हमेशा घड़ी की उल्टी दिशा में घूमते हैं, जबकि दक्षिणी गोलार्ध में ऑस्ट्रेलिया के पास के तूफान घड़ी की दिशा में घूमते हैं।",
+    "takeawayEn": "Earth's spin curves long-distance winds: right in the north, left in the south.",
+    "takeawayHi": "पृथ्वी के घूमने से लंबी हवाएं मुड़ती हैं: उत्तर में दाएं, दक्षिण में बाएं।",
+    "quiz": {
+      "questionEn": "Why do large cyclones in the Northern Hemisphere spin around their low-pressure center instead of having air rush straight inward?",
+      "questionHi": "उत्तरी गोलार्ध में बड़े चक्रवातों की हवा उनके कम दबाव वाले केंद्र में सीधे जाने के बजाय गोल क्यों घूमती है?",
+      "optionsEn": [
+        "Ocean waves twist the bottom of the storm like a spinning top",
+        "The Moon's gravity pulls storm clouds sideways as the Moon orbits Earth",
+        "Mountain ranges at sea level bounce winds into circular paths",
+        "Earth's rotation deflects the inward-rushing air to the right, creating a swirl"
+      ],
+      "optionsHi": [
+        "समुद्री लहरें तूफान के निचले हिस्से को लट्टू की तरह घुमाती हैं",
+        "चांद के पृथ्वी की परिक्रमा करते समय उसका गुरुत्वाकर्षण तूफानी बादलों को तिरछा खींचता है",
+        "समुद्र तल पर मौजूद पर्वत श्रृंखलाएं हवाओं को गोलाकार मोड़ देती हैं",
+        "पृथ्वी का घूर्णन अंदर आती हवा को दाईं ओर मोड़ देता है, जिससे चक्रवात घूमने लगता है"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "As air rushes toward the storm's low-pressure center, the Coriolis effect deflects it to the right in the Northern Hemisphere, setting up a counterclockwise spin.",
+      "explanationHi": "जैसे ही हवा तूफान के कम दबाव वाले केंद्र की ओर बढ़ती है, कोरिओलिस प्रभाव उसे उत्तरी गोलार्ध में दाईं ओर मोड़ देता है, जिससे वह घड़ी की विपरीत दिशा में घूमने लगती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-010",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Jet Stream",
+    "termHi": "जेट स्ट्रीम",
+    "definitionEn": "A jet stream is a fast, narrow river of wind blowing high in the upper atmosphere (about 8 to 12 km up) from west to east. It forms where cold polar air meets warmer tropical air and helps steer weather systems across continents.",
+    "definitionHi": "जेट स्ट्रीम ऊपरी वायुमंडल (लगभग 8 से 12 किमी की ऊंचाई) में पश्चिम से पूर्व की ओर तेज़ी से बहने वाली हवा की एक संकीर्ण धारा है। यह वहां बनती है जहां ठंडी ध्रुवीय हवा गर्म उष्णकटिबंधीय हवा से मिलती है, और यह महाद्वीपों में मौसम के बदलावों को दिशा देती है।",
+    "exampleEn": "Commercial flights from Delhi to Tokyo are often noticeably faster than return flights from Tokyo to Delhi because pilots fly eastbound inside the subtropical jet stream to catch a strong tailwind.",
+    "exampleHi": "दिल्ली से टोक्यो जाने वाली उड़ानें अक्सर टोक्यो से दिल्ली आने वाली उड़ानों की तुलना में जल्दी पहुंचती हैं, क्योंकि पूर्व की ओर जाते समय विमान उपोष्णकटिबंधीय जेट स्ट्रीम की तेज़ हवा का सहारा लेते हैं।",
+    "takeawayEn": "High-altitude river of fast west-to-east wind steering storms and speeding flights.",
+    "takeawayHi": "ऊंचाई पर पश्चिम से पूर्व बहती तेज़ हवा की नदी जो तूफान और उड़ानें चलाए।",
+    "quiz": {
+      "questionEn": "Why do eastbound flights across the Northern Hemisphere often use less fuel and arrive earlier than westbound return flights?",
+      "questionHi": "उत्तरी गोलार्ध में पूर्व की ओर जाने वाली उड़ानें वापसी की पश्चिमी उड़ानों की तुलना में कम ईंधन में और जल्दी क्यों पहुंचती हैं?",
+      "optionsEn": [
+        "They ride inside the fast west-to-east jet stream like a powerful tailwind",
+        "Earth's gravity is weaker when planes fly toward the rising sun",
+        "Airplanes fly closer to the ground when heading east",
+        "Oceans spin eastward and pull the air directly above them"
+      ],
+      "optionsHi": [
+        "वे पश्चिम से पूर्व बहने वाली तेज़ जेट स्ट्रीम में सफर करके पीछे से धक्का पाती हैं",
+        "उगते सूरज की ओर उड़ते समय पृथ्वी का गुरुत्वाकर्षण कम हो जाता है",
+        "पूर्व की ओर जाते समय हवाई जहाज़ ज़मीन के ज़्यादा करीब उड़ते हैं",
+        "महासागर पूर्व की ओर घूमते हैं और ठीक अपने ऊपर की हवा को खींचते हैं"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Jet streams flow rapidly from west to east at cruising altitudes, giving eastbound aircraft a helpful push while acting as a headwind going west.",
+      "explanationHi": "जेट स्ट्रीम विमान की उड़ान ऊंचाई पर पश्चिम से पूर्व की ओर तेज़ी से बहती है, जो पूर्व जाने वाले विमानों को आगे धकेलती है और पश्चिम जाने वालों का विरोध करती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Passed Fact-Checker, Beginner-Clarity, and Bilingual EN/HI audits on first review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-011",
+    "subject": "geography",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "El Nino",
+    "termHi": "अल नीनो",
+    "definitionEn": "El Nino is a periodic climate pattern in which steady westward winds across the tropical Pacific weaken and unusually warm water spreads across the central and eastern tropical Pacific Ocean. This shift reorganizes global rainfall patterns, often bringing floods to coastal Peru and weaker monsoons or drought to India and Australia.",
+    "definitionHi": "अल नीनो एक आवधिक जलवायु पैटर्न है जिसमें प्रशांत महासागर की उष्णकटिबंधीय प्रशांत महासागर में पश्चिम की ओर बहने वाली नियमित हवाएं कमजोर पड़ जाती हैं और मध्य व पूर्वी उष्णकटिबंधीय प्रशांत महासागर में असामान्य रूप से गर्म पानी फैल जाता है। इससे दुनिया भर के बारिश के पैटर्न बदल जाते हैं—पेरू के तट पर बाढ़ आ सकती है, जबकि भारत और ऑस्ट्रेलिया में मानसून कमजोर पड़ सकता है या सूखा आ सकता है।",
+    "exampleEn": "During strong El Nino years like 2015, parts of India experienced deficient monsoon rains and intense heat while South America's Pacific coast saw heavy downpours.",
+    "exampleHi": "2015 जैसे मजबूत अल नीनो वर्षों में भारत के कई हिस्सों में मानसून की बारिश कम हुई और भीषण गर्मी पड़ी, जबकि दक्षिण अमेरिका के प्रशांत तट पर मूसलाधार बारिश हुई।",
+    "takeawayEn": "Warm Pacific waters shift global winds, often bringing weaker monsoons to India.",
+    "takeawayHi": "प्रशांत का गर्म पानी वैश्विक हवाएं मोड़े, जिससे भारत में मानसून अक्सर कमजोर पड़े।",
+    "quiz": {
+      "questionEn": "Why do Indian weather scientists closely monitor sea surface temperatures in the distant Pacific Ocean before monsoon season?",
+      "questionHi": "भारतीय मौसम वैज्ञानिक मानसून से पहले दूर स्थित प्रशांत महासागर की सतह के तापमान पर कड़ी नज़र क्यों रखते हैं?",
+      "optionsEn": [
+        "Pacific ocean water flows straight into the Arabian Sea every June",
+        "Warm Pacific fish migrations block monsoon clouds over Sri Lanka",
+        "Warming in the eastern Pacific (El Nino) alters global wind patterns and can weaken Indian monsoon rains",
+        "Cold Pacific air freezes the Bay of Bengal before summer begins"
+      ],
+      "optionsHi": [
+        "हर जून में प्रशांत महासागर का पानी सीधे अरब सागर में आ जाता है",
+        "प्रशांत की गर्म मछलियों का प्रवास श्रीलंका के ऊपर मानसूनी बादलों को रोक देता है",
+        "पूर्वी प्रशांत का गर्म होना (अल नीनो) वैश्विक हवाओं को बदलकर भारतीय मानसून को कमजोर कर सकता है",
+        "गर्मियों से पहले प्रशांत की ठंडी हवा बंगाल की खाड़ी को जमा देती है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Even though the Pacific is far away, El Nino shifts where warm air rises and sinks across the tropics, disrupting the winds that feed India's monsoon.",
+      "explanationHi": "भले ही प्रशांत महासागर दूर है, अल नीनो उष्णकटिबंधीय क्षेत्रों में हवा के उठने और बैठने के स्थान बदल देता है, जिससे भारत के मानसून को लाने वाली हवाएं प्रभावित होती हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-012",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Isostasy",
+    "termHi": "समस्थिति (आइसोस्टेसी)",
+    "definitionEn": "Isostasy is the gravitational balance between Earth's rigid outer crust and the denser, slowly flowing mantle underneath. Like wooden blocks floating in water, thicker or heavier crust (such as tall mountains) sinks deeper into the mantle, while crust that loses weight slowly rises.",
+    "definitionHi": "समस्थिति (आइसोस्टेसी) पृथ्वी की कठोर बाहरी पपड़ी और उसके नीचे मौजूद घने, धीरे बहने वाले मेंटल के बीच का गुरुत्वाकर्षण संतुलन है। पानी में तैरते लकड़ी के गुटकों की तरह, मोटी या भारी पपड़ी (जैसे ऊंचे पहाड़) मेंटल में अधिक धंसती है, जबकि भार कम होने पर पपड़ी धीरे-धीरे ऊपर उठती है।",
+    "exampleEn": "Like a thick foam mattress slowly rising back up after a heavy suitcase is lifted off it, land in Scandinavia is still rising today after giant Ice Age glaciers melted thousands of years ago.",
+    "exampleHi": "जैसे भारी सूटकेस हटाने के बाद मोटा फोम का गद्दा धीरे-धीरे ऊपर उठता है, वैसे ही हज़ारों साल पहले हिमयुग की विशाल बर्फ पिघलने के बाद स्कैंडिनेविया की ज़मीन आज भी धीरे-धीरे ऊपर उठ रही है।",
+    "takeawayEn": "Earth's crust floats in balance: heavier parts sink deep, lighter parts rise up.",
+    "takeawayHi": "पृथ्वी की पपड़ी संतुलन में तैरती है: भारी हिस्सा धंसे, हल्का हिस्सा ऊपर उठे।",
+    "quiz": {
+      "questionEn": "When a massive mountain range slowly erodes over millions of years as rivers carry rock away, how does the crust beneath it respond?",
+      "questionHi": "जब लाखों वर्षों में नदियों के कटाव से कोई विशाल पर्वत श्रृंखला धीरे-धीरे घिसती है, तो उसके नीचे की पपड़ी पर क्या असर होता है?",
+      "optionsEn": [
+        "It sinks deeper because eroded soil creates extra suction",
+        "With less weight pressing down, the crust slowly rises upward to restore balance",
+        "It cracks completely and melts straight into the ocean floor",
+        "It stays locked at the exact same depth forever"
+      ],
+      "optionsHi": [
+        "वह और गहरी धंस जाती है क्योंकि कटाव से अतिरिक्त खिंचाव बनता है",
+        "ऊपर का भार कम होने से संतुलन बनाने के लिए पपड़ी धीरे-धीरे ऊपर उठती है",
+        "वह पूरी तरह टूटकर सीधे समुद्र तल में पिघल जाती है",
+        "वह हमेशा के लिए बिल्कुल उसी गहराई पर स्थिर रहती है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Just as a boat rises in water when cargo is unloaded, Earth's crust buoyantly lifts upward as erosion removes heavy mountain rock.",
+      "explanationHi": "जैसे सामान उतारने पर नाव पानी में ऊपर उठती है, वैसे ही कटाव से पहाड़ों का भार घटने पर पृथ्वी की पपड़ी ऊपर की ओर उठती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-001",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Society",
+    "termHi": "समाज",
+    "definitionEn": "A society is a large group of people who live in a shared territory, interact with one another, and follow common rules and institutions. It is the web of relationships that connects individuals into a community.",
+    "definitionHi": "समाज लोगों का एक बड़ा समूह है जो एक साझा क्षेत्र में रहता है, आपस में बातचीत करता है और समान नियमों व संस्थाओं का पालन करता है। यह संबंधों का वह जाल है जो व्यक्तियों को एक समुदाय में जोड़ता है।",
+    "exampleEn": "Residents of a city like Jaipur sharing local markets, schools, traffic rules, festivals, and civic services form part of a society.",
+    "exampleHi": "जयपुर जैसे शहर के निवासी जो स्थानीय बाज़ारों, स्कूलों, यातायात नियमों, त्योहारों और नागरिक सेवाओं को साझा करते हैं, एक समाज का हिस्सा हैं।",
+    "takeawayEn": "A society is people living together through shared rules and relationships.",
+    "takeawayHi": "समाज साझा नियमों और रिश्तों के साथ एक साथ रहने वाले लोगों से बनता है।",
+    "quiz": {
+      "questionEn": "A crowd of strangers waiting at an airport gate is usually NOT considered a full society. Why?",
+      "questionHi": "हवाई अड्डे के गेट पर इंतज़ार कर रही अजनबियों की भीड़ को आमतौर पर एक पूर्ण समाज क्यों नहीं माना जाता?",
+      "optionsEn": [
+        "They are in an indoor space rather than outdoors",
+        "They lack lasting social relationships, shared institutions, and an ongoing community life",
+        "They come from different age groups",
+        "They are all following airport security rules"
+      ],
+      "optionsHi": [
+        "वे खुले मैदान के बजाय एक बंद जगह में हैं",
+        "उनमें स्थायी सामाजिक संबंधों, साझा संस्थाओं और निरंतर सामुदायिक जीवन की कमी है",
+        "वे अलग-अलग आयु वर्ग से हैं",
+        "वे सभी हवाई अड्डे के सुरक्षा नियमों का पालन कर रहे हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A society requires enduring relationships, shared institutions, and ongoing interaction over time. A temporary airport crowd only shares a waiting area briefly.",
+      "explanationHi": "एक समाज के लिए लंबे समय तक चलने वाले संबंधों, साझा संस्थाओं और निरंतर संवाद की आवश्यकता होती है। हवाई अड्डे की अस्थायी भीड़ केवल थोड़े समय के लिए एक जगह साझा करती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-002",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "termEn": "Socialization",
+    "termHi": "समाजीकरण",
+    "definitionEn": "Socialization is the lifelong process through which people learn the language, values, manners, and behaviors expected in their society. Families, schools, friends, and media all teach us how to participate in social life.",
+    "definitionHi": "समाजीकरण एक आजीवन चलने वाली प्रक्रिया है जिसके द्वारा लोग अपने समाज की भाषा, मूल्य, शिष्टाचार और अपेक्षित व्यवहार सीखते हैं। परिवार, स्कूल, दोस्त और मीडिया सभी हमें सामाजिक जीवन में भाग लेना सिखाते हैं।",
+    "exampleEn": "A child in India learning to greet elders with 'Namaste', wait in line at school, and share lunch with classmates is going through socialization.",
+    "exampleHi": "भारत में एक बच्चे का बड़ों को 'नमस्ते' करना, स्कूल में कतार में खड़ा होना और सहपाठियों के साथ लंच साझा करना सीखना समाजीकरण का उदाहरण है।",
+    "takeawayEn": "Socialization is how people learn their society's habits, values, and rules.",
+    "takeawayHi": "समाजीकरण वह प्रक्रिया है जिससे लोग समाज की आदतें, मूल्य और नियम सीखते हैं।",
+    "quiz": {
+      "questionEn": "When a college graduate starts their first office job and learns how to write formal emails and dress for meetings, what is happening?",
+      "questionHi": "जब कोई कॉलेज स्नातक अपनी पहली ऑफिस की नौकरी शुरू करता है और औपचारिक ईमेल लिखना व मीटिंग के अनुसार कपड़े पहनना सीखता है, तो क्या हो रहा है?",
+      "optionsEn": [
+        "Genetic adaptation to a new building",
+        "Complete isolation from family culture",
+        "Ongoing adult socialization into a workplace environment",
+        "Elimination of all personal habits"
+      ],
+      "optionsHi": [
+        "एक नई इमारत के प्रति आनुवंशिक अनुकूलन",
+        "परिवार की संस्कृति से पूरी तरह अलगाव",
+        "कार्यस्थल के माहौल में निरंतर वयस्क समाजीकरण",
+        "सभी व्यक्तिगत आदतों का समाप्त होना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Socialization does not stop in childhood; it continues throughout life whenever we enter new roles like a workplace, college, or parenthood.",
+      "explanationHi": "समाजीकरण बचपन में ही नहीं रुकता; यह जीवन भर चलता रहता है जब भी हम कार्यस्थल, कॉलेज या माता-पिता जैसी नई भूमिकाओं में प्रवेश करते हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-003",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "termEn": "Culture",
+    "termHi": "संस्कृति",
+    "definitionEn": "Culture is the shared way of life of a group of people, including their beliefs, language, traditions, art, food, clothing, and everyday tools. It is passed down from one generation to the next through learning, not biology.",
+    "definitionHi": "संस्कृति लोगों के एक समूह की साझा जीवन शैली है, जिसमें उनके विश्वास, भाषा, परंपराएं, कला, भोजन, पहनावा और रोज़मर्रा की चीज़ें शामिल हैं। यह जीवविज्ञान से नहीं, बल्कि सीखने के माध्यम से एक पीढ़ी से दूसरी पीढ़ी तक पहुँचती है।",
+    "exampleEn": "Celebrating Onam with a sadya meal on banana leaves in Kerala, or bowing as a sign of respect in Japan, are expressions of culture.",
+    "exampleHi": "केरल में केले के पत्ते पर साद्या भोजन के साथ ओणम मनाना, या जापान में सम्मान दिखाने के लिए झुकना संस्कृति की अभिव्यक्तियां हैं।",
+    "takeawayEn": "Culture is the shared beliefs, language, food, and habits of a group.",
+    "takeawayHi": "संस्कृति किसी समूह के साझा विश्वासों, भाषा, खान-पान और आदतों का नाम है।",
+    "quiz": {
+      "questionEn": "Which statement best describes how culture is acquired?",
+      "questionHi": "कौन सा कथन सबसे अच्छी तरह बताता है कि संस्कृति कैसे प्राप्त होती है?",
+      "optionsEn": [
+        "It is learned and shared by living and interacting within a group",
+        "It is inherited directly through DNA at birth",
+        "It only exists in ancient monuments and museums",
+        "It stays identical across every country in the world"
+      ],
+      "optionsHi": [
+        "यह एक समूह में रहने और संवाद करने से सीखी और साझा की जाती है",
+        "यह जन्म के समय सीधे डीएनए के माध्यम से विरासत में मिलती है",
+        "यह केवल प्राचीन स्मारकों और संग्रहालयों में मौजूद होती है",
+        "यह दुनिया के हर देश में एक जैसी रहती है"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Culture is socially learned rather than biologically inherited—a baby raised in any community learns that community's language, food habits, and traditions.",
+      "explanationHi": "संस्कृति जैविक रूप से विरासत में नहीं मिलती बल्कि सामाजिक रूप से सीखी जाती है—किसी भी समुदाय में पला-बढ़ा बच्चा उसी समुदाय की भाषा, खान-पान और परंपराएं सीखता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-004",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Social Norms",
+    "termHi": "सामाजिक मानदंड",
+    "definitionEn": "Social norms are the shared rules and expectations that tell people what behavior is acceptable or unacceptable in a given situation. Some norms are informal customs, while others are written into formal laws.",
+    "definitionHi": "सामाजिक मानदंड वे साझा नियम और अपेक्षाएं हैं जो लोगों को बताते हैं कि किसी स्थिति में कौन सा व्यवहार स्वीकार्य है और कौन सा अस्वीकार्य। कुछ मानदंड अनौपचारिक रीति-रिवाज होते हैं, जबकि अन्य औपचारिक कानूनों में लिखे होते हैं।",
+    "exampleEn": "Removing your shoes before entering a temple or someone's home in India, and speaking softly inside a library, are everyday social norms.",
+    "exampleHi": "भारत में मंदिर या किसी के घर में प्रवेश करने से पहले जूते उतारना और पुस्तकालय के अंदर धीमी आवाज़ में बात करना रोज़मर्रा के सामाजिक मानदंड हैं।",
+    "takeawayEn": "Social norms are unwritten rules guiding how people behave in daily life.",
+    "takeawayHi": "सामाजिक मानदंड वे अनकहे नियम हैं जो रोज़मर्रा के व्यवहार का मार्गदर्शन करते हैं।",
+    "quiz": {
+      "questionEn": "Nobody gets arrested for wearing bright party clothes to a quiet funeral, yet people still avoid doing it. Why?",
+      "questionHi": "शांत शोक सभा में चमकीले पार्टी कपड़े पहनने पर किसी को गिरफ्तार नहीं किया जाता, फिर भी लोग ऐसा करने से बचते हैं। क्यों?",
+      "optionsEn": [
+        "Because clothing stores forbid selling bright clothes",
+        "Because laws automatically change based on the weather",
+        "Because human eyes cannot see bright colors in sad places",
+        "Because informal social norms and social disapproval strongly guide behavior"
+      ],
+      "optionsHi": [
+        "क्योंकि कपड़ों की दुकानें चमकीले कपड़े बेचने से मना करती हैं",
+        "क्योंकि मौसम के अनुसार कानून अपने आप बदल जाते हैं",
+        "क्योंकि दुख वाली जगहों पर आंखें चमकीले रंग नहीं देख पातीं",
+        "क्योंकि अनौपचारिक सामाजिक मानदंड और समाज की असहमति व्यवहार को गहराई से प्रभावित करती है"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Even without legal punishment, informal norms carry social consequences such as awkward stares or disapproval, which encourages people to follow them.",
+      "explanationHi": "कानूनी सज़ा न होने पर भी अनौपचारिक मानदंडों के साथ सामाजिक परिणाम जुड़े होते हैं, जैसे लोगों की नाराज़गी या असहमति, जो लोगों को इनका पालन करने के लिए प्रेरित करती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-005",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Social Stratification",
+    "termHi": "सामाजिक स्तरीकरण",
+    "definitionEn": "Social stratification is the system by which a society ranks categories of people into a hierarchy of layers based on wealth, income, caste, class, power, or status. People in higher layers generally have greater access to resources and opportunities.",
+    "definitionHi": "सामाजिक स्तरीकरण वह व्यवस्था है जिसके द्वारा समाज लोगों को धन, आय, जाति, वर्ग, शक्ति या प्रतिष्ठा के आधार पर ऊँच-नीच की श्रेणियों में बाँटता है। ऊपरी स्तर के लोगों के पास आमतौर पर संसाधनों और अवसरों की अधिक पहुँच होती है।",
+    "exampleEn": "In many cities, gated luxury apartment residents have easy access to top private healthcare and schools, while daily-wage workers in informal settlements struggle for basic water and clinics.",
+    "exampleHi": "कई शहरों में आलीशान गेटेड अपार्टमेंट के निवासियों को बेहतरीन निजी स्वास्थ्य सेवाओं और स्कूलों की आसान पहुँच मिलती है, जबकि अनौपचारिक बस्तियों के दिहाड़ी मज़दूर बुनियादी पानी और क्लिनिक के लिए संघर्ष करते हैं।",
+    "takeawayEn": "Social stratification ranks people into unequal layers of wealth, status, and power.",
+    "takeawayHi": "सामाजिक स्तरीकरण लोगों को धन, प्रतिष्ठा और शक्ति के असमान स्तरों में बाँटता है।",
+    "quiz": {
+      "questionEn": "Why do sociologists call social stratification a characteristic of society rather than just individual luck?",
+      "questionHi": "समाजशास्त्री सामाजिक स्तरीकरण को केवल व्यक्तिगत किस्मत के बजाय समाज की एक विशेषता क्यों कहते हैं?",
+      "optionsEn": [
+        "Because individuals all earn the exact same salary everywhere",
+        "Because everyone gets to choose their parents' wealth before birth",
+        "Because inequality is built into social institutions and persists across generations",
+        "Because stratification only happens when people play sports"
+      ],
+      "optionsHi": [
+        "क्योंकि हर जगह सभी व्यक्ति बिल्कुल समान वेतन कमाते हैं",
+        "क्योंकि हर व्यक्ति को जन्म से पहले अपने माता-पिता की संपत्ति चुनने का मौका मिलता है",
+        "क्योंकि असमानता सामाजिक संस्थाओं में बसी होती है और पीढ़ियों तक बनी रहती है",
+        "क्योंकि स्तरीकरण केवल खेल खेलते समय ही होता है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Stratification is structured into schools, job markets, and family wealth, shaping life chances across whole groups and generations rather than being random.",
+      "explanationHi": "स्तरीकरण स्कूलों, रोज़गार बाज़ार और पारिवारिक संपत्ति में रचा-बसा होता है, जो संयोग के बजाय पूरे समूहों और पीढ़ियों के अवसरों को प्रभावित करता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-006",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Social Mobility",
+    "termHi": "सामाजिक गतिशीलता",
+    "definitionEn": "Social mobility is the movement of individuals or families up or down the social and economic ladder. It can happen within one person's lifetime or across generations when children reach a different status than their parents.",
+    "definitionHi": "सामाजिक गतिशीलता व्यक्तियों या परिवारों का सामाजिक और आर्थिक सीढ़ी पर ऊपर या नीचे की ओर बढ़ना है। यह किसी व्यक्ति के अपने जीवनकाल में हो सकता है या पीढ़ियों के बीच, जब बच्चे अपने माता-पिता से अलग स्थिति तक पहुँचते हैं।",
+    "exampleEn": "A farmer's daughter who studies engineering on a scholarship and becomes a software lead experiences upward social mobility.",
+    "exampleHi": "एक किसान की बेटी जो छात्रवृत्ति पर इंजीनियरिंग की पढ़ाई करके सॉफ्टवेयर लीड बन जाती है, वह ऊर्ध्वमुखी सामाजिक गतिशीलता का अनुभव करती है।",
+    "takeawayEn": "Social mobility is moving up or down the social and economic ladder.",
+    "takeawayHi": "सामाजिक गतिशीलता सामाजिक और आर्थिक सीढ़ी पर ऊपर या नीचे जाना है।",
+    "quiz": {
+      "questionEn": "A small shopkeeper loses their business due to a recession and has to take a lower-paying delivery job. Which type of social mobility is this?",
+      "questionHi": "मंदी के कारण एक छोटे दुकानदार का व्यवसाय बंद हो जाता है और उसे कम वेतन वाली डिलीवरी की नौकरी करनी पड़ती है। यह किस प्रकार की सामाजिक गतिशीलता है?",
+      "optionsEn": [
+        "Downward social mobility",
+        "Zero mobility",
+        "Cultural diffusion",
+        "Primary socialization"
+      ],
+      "optionsHi": [
+        "अधोमुखी (नीचे की ओर) सामाजिक गतिशीलता",
+        "शून्य गतिशीलता",
+        "सांस्कृतिक प्रसार",
+        "प्राथमिक समाजीकरण"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Social mobility can move in either direction; a drop in economic position or occupational status is called downward social mobility.",
+      "explanationHi": "सामाजिक गतिशीलता किसी भी दिशा में हो सकती है; आर्थिक स्थिति या व्यावसायिक स्तर में गिरावट को अधोमुखी सामाजिक गतिशीलता कहा जाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-007",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "Role Conflict",
+    "termHi": "भूमिका द्वंद्व",
+    "definitionEn": "Role conflict occurs when a person holds two or more social roles at the same time and the demands of one role clash with the demands of another. Fulfilling one responsibility makes it difficult to meet the other.",
+    "definitionHi": "भूमिका द्वंद्व तब होता है जब कोई व्यक्ति एक ही समय में दो या अधिक सामाजिक भूमिकाएँ निभाता है और एक भूमिका की मांगें दूसरी भूमिका की मांगों से टकराती हैं। एक ज़िम्मेदारी निभाने से दूसरी को पूरा करना कठिन हो जाता है।",
+    "exampleEn": "A working parent whose child falls sick on the same morning as an unmissable client presentation faces role conflict between being a parent and an employee.",
+    "exampleHi": "एक कामकाजी अभिभावक जिसका बच्चा ठीक उसी सुबह बीमार पड़ जाए जब एक ज़रूरी क्लाइंट प्रेजेंटेशन हो, वह अभिभावक और कर्मचारी की भूमिकाओं के बीच द्वंद्व का सामना करता है।",
+    "takeawayEn": "Role conflict happens when two of your social roles pull in opposite directions.",
+    "takeawayHi": "भूमिका द्वंद्व तब होता है जब आपकी दो सामाजिक भूमिकाएँ विपरीत दिशाओं में खींचती हैं।",
+    "quiz": {
+      "questionEn": "A police officer catches their own younger sibling speeding through a red light. Which sociological concept best explains the officer's dilemma?",
+      "questionHi": "एक पुलिस अधिकारी अपने ही छोटे भाई को लाल बत्ती तोड़कर तेज़ गाड़ी चलाते हुए पकड़ता है। कौन सी समाजशास्त्रीय अवधारणा अधिकारी की दुविधा को सबसे अच्छी तरह समझाती है?",
+      "optionsEn": [
+        "Cultural lag",
+        "Ethnocentrism",
+        "Secondary group bonding",
+        "Role conflict"
+      ],
+      "optionsHi": [
+        "सांस्कृतिक विलंबना",
+        "नृजाति केंद्रवाद",
+        "द्वितीयक समूह जुड़ाव",
+        "भूमिका द्वंद्व"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Here, two distinct roles—'police officer' (enforce the law fairly) and 'older sibling' (protect family)—create competing expectations.",
+      "explanationHi": "यहाँ दो अलग-अलग भूमिकाएँ—'पुलिस अधिकारी' (कानून का निष्पक्ष पालन करना) और 'बड़ा भाई/बहन' (परिवार की रक्षा करना)—एक-दूसरे से टकराने वाली अपेक्षाएँ पैदा करती हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-008",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Primary vs Secondary Groups",
+    "termHi": "प्राथमिक बनाम द्वितीयक समूह",
+    "definitionEn": "Primary groups are small, close-knit groups with deep emotional bonds and frequent face-to-face contact, like family and close friends. Secondary groups are larger, more formal, and organized around a specific goal or task, like coworkers or a college class.",
+    "definitionHi": "प्राथमिक समूह छोटे और घनिष्ठ समूह होते हैं जिनमें गहरा भावनात्मक जुड़ाव और नियमित आमने-सामने का संपर्क होता है, जैसे परिवार और करीबी दोस्त। द्वितीयक समूह बड़े, अधिक औपचारिक और किसी विशिष्ट लक्ष्य या कार्य के लिए बने होते हैं, जैसे सहकर्मी या कॉलेज की कक्षा।",
+    "exampleEn": "Your parents and childhood best friends form your primary group, whereas teammates on your office project or members of an online coding bootcamp are a secondary group.",
+    "exampleHi": "आपके माता-पिता और बचपन के पक्के दोस्त आपका प्राथमिक समूह बनाते हैं, जबकि आपके ऑफिस प्रोजेक्ट की टीम या ऑनलाइन कोडिंग बूटकैंप के सदस्य एक द्वितीयक समूह हैं।",
+    "takeawayEn": "Primary groups are close and personal; secondary groups are larger and task-focused.",
+    "takeawayHi": "प्राथमिक समूह करीबी और व्यक्तिगत होते हैं; द्वितीयक समूह बड़े और लक्ष्य-केंद्रित होते हैं।",
+    "quiz": {
+      "questionEn": "Which of the following is the clearest example of a secondary group?",
+      "questionHi": "निम्नलिखित में से कौन सा द्वितीयक समूह का सबसे स्पष्ट उदाहरण है?",
+      "optionsEn": [
+        "Three siblings who grew up together and share daily life",
+        "Employees across a company department working together on a quarterly sales target",
+        "Two lifelong best friends who support each other in crises",
+        "A parent and child having dinner together"
+      ],
+      "optionsHi": [
+        "तीन भाई-बहन जो साथ पले-बढ़े और रोज़मर्रा का जीवन साझा करते हैं",
+        "एक कंपनी के विभाग के कर्मचारी जो तिमाही बिक्री लक्ष्य पर साथ काम कर रहे हैं",
+        "दो आजीवन पक्के दोस्त जो संकट में एक-दूसरे का साथ देते हैं",
+        "माता-पिता और बच्चा जो साथ में रात का खाना खा रहे हैं"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Department coworkers come together primarily to accomplish an organizational task rather than out of deep personal affection, making them a secondary group.",
+      "explanationHi": "विभाग के सहकर्मी मुख्य रूप से गहरे व्यक्तिगत स्नेह के बजाय किसी संगठनात्मक कार्य को पूरा करने के लिए एक साथ आते हैं, इसलिए वे एक द्वितीयक समूह हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-009",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "hard",
+    "termEn": "Anomie",
+    "termHi": "एनोमी / नियमहीनता",
+    "definitionEn": "Coined by sociologist Émile Durkheim, anomie is a state of normlessness or disconnection when a society's shared rules and moral expectations break down or become unclear. It often happens during rapid economic, technological, or social upheaval, leaving people feeling directionless.",
+    "definitionHi": "समाजशास्त्री एमिल दुर्खीम द्वारा दी गई अवधारणा, एनोमी (नियमहीनता) वह स्थिति है जब समाज के साझा नियम और नैतिक अपेक्षाएं टूट जाती हैं या अस्पष्ट हो जाती हैं। यह अक्सर तेज़ आर्थिक, तकनीकी या सामाजिक उथल-पुथल के दौरान होता है, जिससे लोग दिशाहीन महसूस करते हैं।",
+    "exampleEn": "When a small farming town suddenly turns into an industrial boomtown overnight and traditional community ties vanish before new rules take hold, residents may experience anomie.",
+    "exampleHi": "जब कोई छोटा कृषि कस्बा अचानक तेज़ी से औद्योगिक शहर में बदल जाता है और नए नियम बनने से पहले ही पारंपरिक सामुदायिक रिश्ते टूट जाते हैं, तो निवासी एनोमी का अनुभव कर सकते हैं।",
+    "takeawayEn": "Anomie is feeling lost when society's old rules break down during rapid change.",
+    "takeawayHi": "एनोमी तेज़ बदलाव के बीच समाज के पुराने नियम टूटने पर दिशाहीन महसूस करना है।",
+    "quiz": {
+      "questionEn": "During a sudden economic collapse, many people feel that old standards of hard work and fairness no longer apply, leading to widespread confusion and detachment. What is Durkheim's term for this?",
+      "questionHi": "अचानक आए आर्थिक संकट के दौरान, कई लोगों को लगता है कि मेहनत और निष्पक्षता के पुराने मानक अब लागू नहीं होते, जिससे व्यापक भ्रम और अलगाव पैदा होता है। दुर्खीम के अनुसार इसे क्या कहते हैं?",
+      "optionsEn": [
+        "Anomie",
+        "Primary socialization",
+        "Social mobility",
+        "Cultural preservation"
+      ],
+      "optionsHi": [
+        "एनोमी (नियमहीनता)",
+        "प्राथमिक समाजीकरण",
+        "सामाजिक गतिशीलता",
+        "सांस्कृतिक संरक्षण"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Durkheim used 'anomie' to describe moments when rapid social or economic change weakens shared norms, leaving individuals unsure of what rules guide life.",
+      "explanationHi": "दुर्खीम ने 'एनोमी' शब्द का उपयोग उन स्थितियों के लिए किया जब तेज़ सामाजिक या आर्थिक बदलाव साझा मानदंडों को कमज़ोर कर देते हैं, और लोग जीवन के नियमों को लेकर असमंजस में पड़ जाते हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-010",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Cultural Lag",
+    "termHi": "सांस्कृतिक विलंबना",
+    "definitionEn": "Introduced by William Ogburn, cultural lag occurs when material culture—such as new technology or inventions—changes faster than non-material culture, like laws, ethics, and social attitudes. This gap creates confusion or social problems until rules catch up.",
+    "definitionHi": "विलियम ऑगबर्न द्वारा प्रतिपादित, सांस्कृतिक विलंबना तब होती है जब भौतिक संस्कृति—जैसे नई तकनीक या आविष्कार—अभौतिक संस्कृति, जैसे कानून, नैतिकता और सामाजिक सोच की तुलना में अधिक तेज़ी से बदलती है। नियमों के बराबर आने तक यह अंतर भ्रम या सामाजिक समस्याएं पैदा करता है।",
+    "exampleEn": "AI deepfake tools can now create convincing fake videos in seconds, while privacy laws, school policies, and public awareness are still struggling to catch up.",
+    "exampleHi": "एआई डीपफेक टूल अब सेकंडों में असली दिखने वाले नकली वीडियो बना सकते हैं, जबकि गोपनीयता कानून, स्कूल नीतियाँ और जन-जागरूकता अभी भी इसके बराबर आने के लिए संघर्ष कर रहे हैं।",
+    "takeawayEn": "Cultural lag happens when technology races ahead of society's rules and mindset.",
+    "takeawayHi": "सांस्कृतिक विलंबना तब होती है जब तकनीक समाज के नियमों और सोच से आगे निकल जाती है।",
+    "quiz": {
+      "questionEn": "Electric scooters and food-delivery apps appear across a city long before traffic laws or worker safety protections are updated for them. What does this illustrate?",
+      "questionHi": "यातायात कानूनों या श्रमिक सुरक्षा नियमों के अपडेट होने से बहुत पहले ही शहर में इलेक्ट्रिक स्कूटर और फूड-डिलीवरी ऐप आ जाते हैं। यह क्या दर्शाता है?",
+      "optionsEn": [
+        "Ethnocentrism",
+        "Primary group solidarity",
+        "Upward social mobility",
+        "Cultural lag"
+      ],
+      "optionsHi": [
+        "नृजाति केंद्रवाद",
+        "प्राथमिक समूह एकजुटता",
+        "ऊर्ध्वमुखी सामाजिक गतिशीलता",
+        "सांस्कृतिक विलंबना"
+      ],
+      "correctIndex": 3,
+      "explanationEn": "Technology and business models (material culture) advanced faster than the legal and social rules (non-material culture) meant to govern them, which is cultural lag.",
+      "explanationHi": "यहाँ तकनीक और व्यवसाय मॉडल (भौतिक संस्कृति) उन्हें नियंत्रित करने वाले कानूनी और सामाजिक नियमों (अभौतिक संस्कृति) से तेज़ी से आगे बढ़ गए, जो सांस्कृतिक विलंबना है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-011",
+    "subject": "sociology",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "termEn": "Social Capital",
+    "termHi": "सामाजिक पूंजी",
+    "definitionEn": "Social capital refers to the resources, trust, information, and support a person can access through their network of social relationships. Just like financial capital helps you buy things, strong connections help you solve problems and find opportunities.",
+    "definitionHi": "सामाजिक पूंजी का अर्थ उन संसाधनों, भरोसे, जानकारी और सहयोग से है जो किसी व्यक्ति को अपने सामाजिक संबंधों के नेटवर्क से प्राप्त होते हैं। जैसे वित्तीय पूंजी चीज़ें खरीदने में मदद करती है, वैसे ही मज़बूत संपर्क समस्याएं सुलझाने और अवसर पाने में मदद करते हैं।",
+    "exampleEn": "A neighborhood resident who knows local doctors, alumni mentors, and community volunteers can quickly find trusted job leads or emergency help.",
+    "exampleHi": "मोहल्ले का एक निवासी जो स्थानीय डॉक्टरों, पूर्व-छात्र मार्गदर्शकों और सामुदायिक स्वयंसेवकों को जानता है, वह ज़रूरत पड़ने पर जल्दी ही भरोसेमंद नौकरी की जानकारी या आपातकालीन मदद पा सकता है।",
+    "takeawayEn": "Social capital is the value and support you gain from trusted networks.",
+    "takeawayHi": "सामाजिक पूंजी वह मूल्य और सहारा है जो आपको भरोसेमंद नेटवर्क से मिलता है।",
+    "quiz": {
+      "questionEn": "Two graduates have identical grades and skills, but one lands an internship faster because a college senior recommends them to a hiring manager. What advantage did they use?",
+      "questionHi": "दो स्नातकों के अंक और कौशल बिल्कुल समान हैं, लेकिन एक को इंटर्नशिप जल्दी मिल जाती है क्योंकि कॉलेज के एक सीनियर ने हायरिंग मैनेजर से उसकी सिफारिश की। उसने किस लाभ का उपयोग किया?",
+      "optionsEn": [
+        "Cultural lag",
+        "Social capital",
+        "Anomie",
+        "Role conflict"
+      ],
+      "optionsHi": [
+        "सांस्कृतिक विलंबना",
+        "सामाजिक पूंजी",
+        "एनोमी (नियमहीनता)",
+        "भूमिका द्वंद्व"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The graduate benefited from trust and connections built within their alumni network—a classic example of social capital turning relationships into real opportunity.",
+      "explanationHi": "स्नातक को अपने पूर्व-छात्र नेटवर्क में बने भरोसे और संपर्कों का लाभ मिला—जो रिश्तों के वास्तविक अवसर में बदलने यानी सामाजिक पूंजी का एक सटीक उदाहरण है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-012",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "hard",
+    "termEn": "Ethnocentrism",
+    "termHi": "नृजाति केंद्रवाद",
+    "definitionEn": "Ethnocentrism is the tendency to judge another culture solely by the values and standards of one's own culture, often viewing one's own way of life as natural or superior. It can create misunderstanding and prejudice between groups.",
+    "definitionHi": "नृजाति केंद्रवाद किसी दूसरी संस्कृति को केवल अपनी संस्कृति के मूल्यों और मानकों के आधार पर आंकने की प्रवृत्ति है, जिसमें अक्सर अपनी जीवन शैली को ही स्वाभाविक या श्रेष्ठ माना जाता है। यह समूहों के बीच गलतफहमी और पूर्वाग्रह पैदा कर सकता है।",
+    "exampleEn": "Assuming that eating with hands or chopsticks is 'uncivilized' simply because you grew up using a fork and knife is an example of ethnocentrism.",
+    "exampleHi": "केवल इसलिए कि आप कांटे और छुरी से खाना खाते हुए बड़े हुए हैं, हाथ या चॉपस्टिक से खाना खाने को 'असभ्य' मान लेना नृजाति केंद्रवाद का उदाहरण है।",
+    "takeawayEn": "Ethnocentrism means judging other cultures using only your own culture's standards.",
+    "takeawayHi": "नृजाति केंद्रवाद का अर्थ अपनी संस्कृति के पैमाने से दूसरी संस्कृतियों को आंकना है।",
+    "quiz": {
+      "questionEn": "A traveler visits a foreign village and calls their traditional marriage customs 'backward' just because they look different from weddings back home. What attitude is the traveler showing?",
+      "questionHi": "एक यात्री किसी विदेशी गाँव में जाता है और वहाँ के पारंपरिक विवाह रीति-रिवाजों को केवल इसलिए 'पिछड़ा' कहता है क्योंकि वे उसके अपने देश की शादियों से अलग दिखते हैं। यात्री कौन सा दृष्टिकोण दिखा रहा है?",
+      "optionsEn": [
+        "Social mobility",
+        "Role conflict",
+        "Ethnocentrism",
+        "Cultural lag"
+      ],
+      "optionsHi": [
+        "सामाजिक गतिशीलता",
+        "भूमिका द्वंद्व",
+        "नृजाति केंद्रवाद",
+        "सांस्कृतिक विलंबना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The traveler treats their home culture as the yardstick for what is 'normal' or 'advanced,' which is the core of ethnocentrism.",
+      "explanationHi": "यात्री अपनी घरेलू संस्कृति को 'सामान्य' या 'उन्नत' होने का पैमाना मान रहा है, जो नृजाति केंद्रवाद का मुख्य आधार है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
+      "verifiedAt": "2026-12-30"
+    }
+  }
+]
