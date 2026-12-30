@@ -2113,5 +2113,95 @@
       "notes": "Approved by all 3 agents (avg 10.0/10).",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "pol-017",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Civil Society",
+    "termHi": "नागरिक समाज",
+    "definitionEn": "Civil society refers to the organizations, groups, and associations outside of government and business that give citizens a collective voice.",
+    "definitionHi": "नागरिक समाज सरकार और व्यापार के दायरे से बाहर के उन संगठनों, समूहों और संघों को संदर्भित करता है जो नागरिकों को एक सामूहिक आवाज़ देते हैं।",
+    "exampleEn": "Non-governmental organizations (NGOs) like Bachpan Bachao Andolan working to protect child rights in India form a part of civil society.",
+    "exampleHi": "भारत में बाल अधिकारों की रक्षा के लिए काम करने वाले 'बचपन बचाओ आंदोलन' जैसे गैर-सरकारी संगठन (NGO) नागरिक समाज का हिस्सा हैं।",
+    "takeawayEn": "Civil society acts as a bridge between citizens and the state.",
+    "takeawayHi": "नागरिक समाज नागरिकों और राज्य के बीच एक सेतु का काम करता है।",
+    "quiz": {
+      "questionEn": "Which of the following best describes the primary role of civil society?",
+      "questionHi": "निम्नलिखित में से कौन सा नागरिक समाज की प्राथमिक भूमिका का सबसे अच्छा वर्णन करता है?",
+      "optionsEn": [
+        "To contest elections and form the government",
+        "To make laws and enforce judicial verdicts",
+        "To voice citizen concerns and hold authorities accountable",
+        "To generate profit through commercial market activities"
+      ],
+      "optionsHi": [
+        "चुनाव लड़ना और सरकार बनाना",
+        "कानून बनाना और न्यायिक फैसलों को लागू करना",
+        "नागरिकों की चिंताओं को उठाना और अधिकारियों को जवाबदेह बनाना",
+        "वाणिज्यिक बाजार गतिविधियों के माध्यम से लाभ कमाना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Civil society organizations represent public interests independently of the government and business sectors, acting as watchdogs.",
+      "explanationHi": "नागरिक समाज संगठन सरकार और व्यावसायिक क्षेत्रों से स्वतंत्र रूप से जनहित का प्रतिनिधित्व करते हैं, और पहरेदार के रूप में कार्य करते हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-016",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Status",
+    "termHi": "स्थिति",
+    "definitionEn": "Status refers to a person's social position or rank within a group or society.",
+    "definitionHi": "स्थिति किसी समूह या समाज के भीतर किसी व्यक्ति की सामाजिक स्थिति या रैंक को संदर्भित करती है।",
+    "exampleEn": "Being a doctor or a student gives you a specific social status in the community.",
+    "exampleHi": "डॉक्टर या छात्र होना आपको समुदाय में एक विशिष्ट सामाजिक स्थिति देता है।",
+    "takeawayEn": "Status is the social position you hold in society.",
+    "takeawayHi": "स्थिति समाज में आपका सामाजिक पद है।",
+    "quiz": {
+      "questionEn": "Which of the following best describes 'status' in sociology?",
+      "questionHi": "समाजशास्त्र में 'स्थिति' का सबसे अच्छा वर्णन निम्नलिखित में से कौन करता है?",
+      "optionsEn": [
+        "A person's bank balance",
+        "A person's social position in a group",
+        "A person's physical health",
+        "A person's daily routine"
+      ],
+      "optionsHi": [
+        "किसी व्यक्ति का बैंक बैलेंस",
+        "एक समूह में किसी व्यक्ति की सामाजिक स्थिति",
+        "किसी व्यक्ति का शारीरिक स्वास्थ्य",
+        "किसी व्यक्ति की दैनिक दिनचर्या"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Status simply means the rank or position a person occupies in society.",
+      "explanationHi": "स्थिति का सीधा सा अर्थ है समाज में किसी व्यक्ति द्वारा प्राप्त रैंक या पद।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]

@@ -498,5 +498,88 @@
     "finalStatus": "ERROR",
     "error": "LLM API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "timestamp": "2026-12-30T12:40:24.560144+00:00"
+  },
+  {
+    "id": "pol-017",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definitions, examples, and MCQ are factually accurate, well-phrased, and free of hallucinations. The correctIndex (2) accurately points to the correct option in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definitions are clear, the example is relatable to absolute beginners, the takeaway is 12 words (under the 15-word limit), and the medium difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show complete parity, accurate translation, natural phrasing, and correct option alignment with matching indices."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:03:44.104980+00:00"
+  },
+  {
+    "id": "geo-017",
+    "subject": "geography",
+    "finalStatus": "ERROR",
+    "error": "LLM API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "timestamp": "2026-12-30T15:04:09.651138+00:00"
+  },
+  {
+    "id": "soc-016",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, clearly phrased, and correctIndex 1 properly maps to the definition of 'status' in sociology in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "Jargon is well explained, example is relatable, takeaway is under 15 words, and difficulty tag 'easy' is appropriate for beginners."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content exhibit perfect parity, natural phrasing, and correct alignment of options and indices."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:04:30.589290+00:00"
   }
 ]
