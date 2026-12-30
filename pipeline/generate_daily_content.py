@@ -75,7 +75,7 @@ def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.3) -> 
 
 def _call_gemini(system_prompt: str, user_prompt: str, temperature: float) -> str:
     api_key = os.environ["GEMINI_API_KEY"]
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
@@ -310,7 +310,12 @@ def produce_verified_concept(
 def load_json_list(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        return [data]
+    return []
 
 
 def save_json(path: Path, data: Any) -> None:
