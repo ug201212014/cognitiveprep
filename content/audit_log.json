@@ -1,40 +1,585 @@
-{
-  "batchDate": "2026-12-30",
-  "totalDrafted": 36,
-  "totalApproved": 36,
-  "totalRevisedAndApproved": 25,
-  "totalRejected": 0,
-  "agentScoresRound1": {
-    "fact_checker": 9.0,
-    "beginner_clarity": 8.0,
-    "bilingual_reviewer": 8.5
+[
+  {
+    "batchDate": "2026-12-30",
+    "totalDrafted": 36,
+    "totalApproved": 36,
+    "totalRevisedAndApproved": 25,
+    "totalRejected": 0,
+    "agentScoresRound1": {
+      "fact_checker": 9.0,
+      "beginner_clarity": 8.0,
+      "bilingual_reviewer": 8.5
+    },
+    "revisedIds": [
+      "geo-002",
+      "geo-005",
+      "geo-008",
+      "geo-009",
+      "geo-011",
+      "geo-012",
+      "pol-001",
+      "pol-002",
+      "pol-004",
+      "pol-008",
+      "pol-009",
+      "pol-010",
+      "pol-011",
+      "soc-001",
+      "soc-002",
+      "soc-003",
+      "soc-004",
+      "soc-005",
+      "soc-006",
+      "soc-007",
+      "soc-008",
+      "soc-009",
+      "soc-010",
+      "soc-011",
+      "soc-012"
+    ],
+    "gatekeeperVerdict": "APPROVED_FOR_PUBLISH"
   },
-  "revisedIds": [
-    "geo-002",
-    "geo-005",
-    "geo-008",
-    "geo-009",
-    "geo-011",
-    "geo-012",
-    "pol-001",
-    "pol-002",
-    "pol-004",
-    "pol-008",
-    "pol-009",
-    "pol-010",
-    "pol-011",
-    "soc-001",
-    "soc-002",
-    "soc-003",
-    "soc-004",
-    "soc-005",
-    "soc-006",
-    "soc-007",
-    "soc-008",
-    "soc-009",
-    "soc-010",
-    "soc-011",
-    "soc-012"
-  ],
-  "gatekeeperVerdict": "APPROVED_FOR_PUBLISH"
-}
+  {
+    "id": "pol-013",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, unambiguous, and well-aligned in both English and Hindi. The correctIndex correctly points to the intended option."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept is extremely beginner-friendly, jargon is well-explained, the example is relatable, the takeaway is concise, and the difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All fields show high parity, correct grammar, and natural phrasing in both English and Hindi. Options match accurately in order and meaning."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:57:57.312978+00:00"
+  },
+  {
+    "id": "geo-013",
+    "subject": "geography",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, takeaway, and quiz questions are factually accurate, unambiguous, and well-translated. The correctIndex (1) accurately points to 'Deposition of carried sediments' in English and 'लाई गई तलछट का जमा होना' in Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is clear, the example is globally and regionally relatable, the takeaway is concise and under 15 words (11 words), and the easy difficulty tag is appropriate for absolute beginners."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi contents show excellent parity, accurate translation, natural phrasing, and correctly aligned options with no broken transliteration."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:58:37.099217+00:00"
+  },
+  {
+    "id": "soc-013",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, and MCQ are factually accurate, unambiguous, and linguistically sound in both English and Hindi. The correctIndex (1) accurately points to the correct option in both languages."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is simple and clear for a complete beginner, the real-life example involving elderly people and technology is highly relatable, the takeaway is concise and well under the 15-word limit (12 words), and the 'easy' difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi contents are in excellent semantic, grammatical, and structural parity. The terminology is accurately translated and natural, and the options match correctly in order and meaning."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:58:45.544410+00:00"
+  },
+  {
+    "id": "pol-014",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, unambiguous, and well-aligned in both English and Hindi. The correctIndex (2) correctly points to the third option ('No one is above the law...' / 'कोई भी व्यक्ति कानून से ऊपर नहीं है...')."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is clear, jargon-free, the example is highly relatable, and the takeaway is crisp and well under 15 words."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content exhibit high parity, accurate translation, natural phrasing, and correctly aligned options with proper index mapping."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:37:11.257262+00:00"
+  },
+  {
+    "id": "pol-015",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, clearly phrased, and free of hallucinations. The correctIndex (1) accurately points to 'All adult citizens have the right to vote' in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept is explained exceptionally well for a complete beginner. Jargon is clearly defined, the example of voting in India is relatable, the takeaway is crisp (under 15 words), and the difficulty tag 'easy' is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content exhibit perfect semantic parity, correct grammar, and natural phrasing. The options and correct index match accurately."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:37:24.849323+00:00"
+  },
+  {
+    "id": "pol-016",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept of hegemony is accurately defined in both English and Hindi. The MCQ clearly distinguishes hegemony from direct military conquest, focusing on ideological/cultural dominance and consent, and correctIndex 1 correctly points to this option in both languages."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "The definition breaks down a complex political science term clearly for beginners. The real-life example of the Cold War is relatable, the takeaway is concise and under 15 words, and the 'hard' difficulty tag appropriately reflects the abstract nature of the concept."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show excellent parity, accurate translation, and natural phrasing. The terminology ('Hegemony' as 'प्रभुत्व') is consistent, and the options align correctly in both language versions with no mismatch in the correctIndex."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:37:35.096214+00:00"
+  },
+  {
+    "id": "geo-014",
+    "subject": "geography",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, and quiz are 100% factually accurate. The correctIndex (1) accurately points to the correct option in both English ('It cools down and causes precipitation') and Hindi ('यह ठंडा होता है और वर्षा का कारण बनता है')."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition clearly explains the process using simple terms, the example is extremely relatable (Mumbai/Western Ghats), the takeaway is concise and well under 15 words, and the medium difficulty tag fits well."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "Parity, grammar, and natural phrasing are accurate in both English and Hindi. The quiz options match correctly in order and meaning, with no broken transliteration."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:38:23.811856+00:00"
+  },
+  {
+    "id": "geo-015",
+    "subject": "geography",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definitions, examples, and quiz are factually accurate, unambiguous, and the correctIndex properly points to the correct option in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "Jargon is well avoided, the Yamuna-Ganga example is extremely relatable for the target audience, and the takeaway is crisp and under 15 words."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show excellent parity, accurate translation, natural phrasing, and the quiz options match precisely with correct index 1."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:38:33.977920+00:00"
+  },
+  {
+    "id": "geo-016",
+    "subject": "geography",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 8.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, and quiz are scientifically accurate. The question clearly tests the Albedo Effect, and correctIndex 1 properly identifies the mechanism in both English and Hindi options."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 6.0,
+            "issues": [
+              "The difficulty tag 'hard' is inappropriate for a beginner concept; it should be 'easy' or 'medium'.",
+              "Jargon like 'stratosphere' is used in the quiz option without prior beginner-friendly explanation."
+            ],
+            "notes": "The definition, example, and takeaway are great and very beginner-friendly, but the difficulty rating and quiz options need adjustment to truly fit a beginner audience."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "The Hindi translation for 'Albedo Effect' in 'termHi' is provided in Urdu/Perso-Arabic script ('البيدو प्रभाव') instead of Devanagari script ('अल्बेडो प्रभाव')."
+            ],
+            "notes": "All other translations, options parity, grammar, and natural phrasing are correct, but the termHi script must be Devanagari to match the rest of the Hindi content."
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.0/10; passed=1/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, examples, takeaway, and quiz are factually accurate, well-phrased, and completely aligned in both English and Hindi. The correctIndex (1) accurately points to the correct option in both languages."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept is explained simply with no complex jargon, the real-life example of snow and ocean water is very relatable, the takeaway is crisp (8 words), and the 'hard' difficulty appropriately reflects the nuance of the concept being tested in the quiz."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show excellent parity, accurate translation, natural phrasing, and correct alignment of the quiz options."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:39:13.326985+00:00"
+  },
+  {
+    "id": "soc-014",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, unambiguous, and well-aligned in both English and Hindi. The correct index (1) accurately points to 'The family' / 'परिवार', which is universally recognized as the primary social institution for early socialization."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is clear, jargon is well-explained, the example is highly relatable, and the takeaway is concise and under 15 words."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content show excellent parity, natural phrasing, correct grammar, and precise alignment in quiz options and explanations."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:39:28.481306+00:00"
+  },
+  {
+    "id": "soc-015",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, and MCQ are factually accurate, unambiguous, and linguistically aligned in both English and Hindi. The correctIndex '1' correctly points to 'Societal expectations for men and women' / 'पुरुषों और महिलाओं के लिए सामाजिक अपेक्षाएं'."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept is explained simply with no complex jargon, the real-life example is extremely relatable, the takeaway is concise (8 words), and the 'easy' difficulty tag is accurate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show excellent parity, correct grammar, and natural phrasing. The options match precisely in order and meaning."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T12:39:49.405011+00:00"
+  },
+  {
+    "id": "soc-016",
+    "subject": "sociology",
+    "finalStatus": "ERROR",
+    "error": "LLM API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "timestamp": "2026-12-30T12:40:24.560144+00:00"
+  },
+  {
+    "id": "pol-017",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definitions, examples, and MCQ are factually accurate, well-phrased, and free of hallucinations. The correctIndex (2) accurately points to the correct option in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definitions are clear, the example is relatable to absolute beginners, the takeaway is 12 words (under the 15-word limit), and the medium difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi content show complete parity, accurate translation, natural phrasing, and correct option alignment with matching indices."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:03:44.104980+00:00"
+  },
+  {
+    "id": "geo-017",
+    "subject": "geography",
+    "finalStatus": "ERROR",
+    "error": "LLM API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "timestamp": "2026-12-30T15:04:09.651138+00:00"
+  },
+  {
+    "id": "soc-016",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, clearly phrased, and correctIndex 1 properly maps to the definition of 'status' in sociology in both English and Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "Jargon is well explained, example is relatable, takeaway is under 15 words, and difficulty tag 'easy' is appropriate for beginners."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content exhibit perfect parity, natural phrasing, and correct alignment of options and indices."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:04:30.589290+00:00"
+  }
+]
