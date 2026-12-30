@@ -278,42 +278,6 @@ fun HomeScreen(
           )
         }
 
-        if (state.newlySyncedBannerCount > 0) {
-          Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
-            color = if (isDark) Color(0xFF10323B) else Color(0xFFE0F4F6),
-            border = BorderStroke(1.dp, CognitiveTeal),
-          ) {
-            Row(
-              modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
-              Text(
-                text = if (isHindi) "✨ ${state.newlySyncedBannerCount} नए कॉन्सेप्ट जुड़े!"
-                else "✨ ${state.newlySyncedBannerCount} fresh AI concepts added today!",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = tealTextColor(isDark),
-                modifier = Modifier.weight(1f),
-              )
-              Box(
-                modifier = Modifier
-                  .size(48.dp)
-                  .clip(CircleShape)
-                  .clickable(
-                    role = Role.Button,
-                    onClickLabel = if (isHindi) "सूचना बंद करें" else "Dismiss sync notice",
-                  ) { onDismissSyncBanner() },
-                contentAlignment = Alignment.Center,
-              ) {
-                Text("✕", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
-              }
-            }
-          }
-        }
-
         // Compact Midnight Navy Cycle Strip with Animated Ring
         Box(
           modifier = Modifier
@@ -1111,7 +1075,7 @@ private fun FlipStoryFlashcard(
                 verticalArrangement = Arrangement.spacedBy(3.dp),
               ) {
                 Text(
-                  text = if (isHindi) "🔗 स्टैटिक GK लिंक (UPSC / SSC)" else "🔗 STATIC GK LINK (UPSC / SSC)",
+                  text = if (isHindi) "🔗 स्टैटिक GK लिंक" else "🔗 STATIC GK LINK",
                   fontSize = 10.sp,
                   fontWeight = FontWeight.ExtraBold,
                   letterSpacing = 0.7.sp,

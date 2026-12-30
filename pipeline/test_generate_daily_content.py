@@ -147,10 +147,9 @@ class TestGroqDualAiPipeline(unittest.TestCase):
                 "explanationHi": "फ्रेमवर्क में 85% या ₹25,000 तक सीमा है।",
             },
         }
-        # Missing examTags / staticLinkEn / staticLinkHi must be flagged
+        # Missing staticLinkEn / staticLinkHi must be flagged
         issues = gdc.validate_schema(ca_draft, set())
-        self.assertTrue(any("examTags" in i for i in issues))
-        ca_draft["examTags"] = ["SSC CGL", "UPSC"]
+        self.assertTrue(any("staticLinkEn" in i for i in issues))
         ca_draft["staticLinkEn"] = "RBI established 1935 under RBI Act 1934."
         ca_draft["staticLinkHi"] = "आरबीआई की स्थापना 1935 में आरबीआई अधिनियम 1934 के तहत हुई।"
         self.assertEqual(gdc.validate_schema(ca_draft, set()), [])

@@ -102,9 +102,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (url.startsWith("https://")) {
           repo.syncFromRemote(url).onSuccess { added ->
             if (added > 0) {
-              store.setSyncStatus("Synced • +$added new concepts")
+              store.setSyncStatus("Synced • +$added new")
               DailySparkWidget.requestRefresh(getApplication())
-              _uiState.update { it.copy(newlySyncedBannerCount = added) }
             }
           }
         }

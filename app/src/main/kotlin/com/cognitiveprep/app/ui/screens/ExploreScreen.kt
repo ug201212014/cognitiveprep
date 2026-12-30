@@ -328,8 +328,7 @@ fun ExploreScreen(
                         overflow = TextOverflow.Ellipsis,
                       )
                       Text(
-                        text = if (subj == Subject.CURRENT_AFFAIRS) "$mastered / $totalInSubj • SSC/UPSC/PCS"
-                        else "$mastered / $totalInSubj",
+                        text = "$mastered / $totalInSubj",
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White.copy(alpha = 0.9f),

@@ -7,6 +7,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -58,6 +60,7 @@ object NotificationHelper {
     val baseReqCode = (safeNotifId % 10_000_000) * 10
 
     val bitmap = FlashcardRenderer.render(concept, language, asQuestion)
+    val logoBitmap = loadLogoBitmap(context)
     val openIntent = Intent(context, MainActivity::class.java).apply {
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
       putExtra(EXTRA_CONCEPT_ID, concept.id)
@@ -114,14 +117,14 @@ object NotificationHelper {
 
     val builder = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_cognitiveprep)
-      .setColor(android.graphics.Color.parseColor("#2A8B98"))
+      .setColor(android.graphics.Color.parseColor("#0B1B34"))
       .setContentTitle(title)
       .setContentText(body)
-      .setLargeIcon(bitmap)
+      .setLargeIcon(logoBitmap)
       .setStyle(
         NotificationCompat.BigPictureStyle()
           .bigPicture(bitmap)
-          .bigLargeIcon(null as android.graphics.Bitmap?)
+          .bigLargeIcon(logoBitmap)
           .setSummaryText(summary),
       )
       .setContentIntent(openPending)
@@ -174,9 +177,11 @@ object NotificationHelper {
     val body = if (isHindi) "आज के कार्ड्स में नया अपडेट जुड़ गया है — देखने के लिए टैप करें।"
     else "Your daily study feed just updated with new beginner-friendly cards."
 
+    val logoBitmap = loadLogoBitmap(context)
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_cognitiveprep)
-      .setColor(android.graphics.Color.parseColor("#2A8B98"))
+      .setColor(android.graphics.Color.parseColor("#0B1B34"))
+      .setLargeIcon(logoBitmap)
       .setContentTitle(title)
       .setContentText(body)
       .setContentIntent(openPending)
@@ -190,4 +195,9 @@ object NotificationHelper {
       // Ignored cleanly
     }
   }
+
+  private fun loadLogoBitmap(context: Context): Bitmap? = runCatching {
+    val raw = BitmapFactory.decodeResource(context.resources, R.drawable.ic_launcher_art) ?: return null
+    Bitmap.createScaledBitmap(raw, 128, 128, true)
+  }.getOrNull()
 }

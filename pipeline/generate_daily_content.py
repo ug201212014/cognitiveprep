@@ -54,12 +54,12 @@ INDIA_CA_RSS_SOURCES = [
     ),
 ]
 CA_EXAM_BUCKETS = [
-    "National Policy, Bills, Polity & Governance (UPSC / State PCS)",
-    "Economy, RBI, Banking & Global Reports/Indices (UPSC + SSC)",
-    "Appointments, Awards, Sports & Books (SSC CGL high-weightage)",
-    "Defence, ISRO Space, Science & Environment (All Exams)",
-    "International Relations, Summits & Bilateral Pacts (UPSC / PCS)",
-    "State Highlights, GI Tags, UNESCO & Static-GK Bridge (State PCS + SSC)",
+    "National Policy, Bills, Polity & Governance",
+    "Economy, RBI, Banking & Global Reports/Indices",
+    "Appointments, Awards, Sports & Books",
+    "Defence, ISRO Space, Science & Environment",
+    "International Relations, Summits & Bilateral Pacts",
+    "State Highlights, GI Tags, UNESCO & Static-GK Bridge",
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -338,7 +338,7 @@ def fetch_india_current_affairs_headlines(max_items: int = 36) -> list[dict[str,
 
 AUTHOR_SYSTEM = """You are the AuthorAgent for CognitivePrep, an educational app teaching
 complete beginners Political Science, Geography, Sociology, AND India Current Affairs
-(targeted at SSC CGL, UPSC CSE, and State PCS aspirants) in BOTH English and Hindi (Devanagari).
+in BOTH English and Hindi (Devanagari).
 Output ONLY a valid JSON object matching this exact schema:
 {
   "id": "<string>",
@@ -347,13 +347,12 @@ Output ONLY a valid JSON object matching this exact schema:
   "difficulty": "<easy|medium|hard>",
   "termEn": "<string>",
   "termHi": "<Devanagari string>",
-  "definitionEn": "<clear 1-2 sentence beginner definition or key exam update>",
+  "definitionEn": "<clear 1-2 sentence beginner definition or key update>",
   "definitionHi": "<natural Hindi equivalent>",
   "exampleEn": "<concrete everyday India/global example or scheme/event impact>",
   "exampleHi": "<natural Hindi equivalent>",
   "takeawayEn": "<punchy max 14-word memory hook>",
   "takeawayHi": "<punchy Hindi memory hook>",
-  "examTags": ["<optional e.g. UPSC|State PCS|SSC CGL — required for current_affairs>"],
   "staticLinkEn": "<optional crisp 1-line Static GK / Constitutional / RBI / Treaty link for current_affairs>",
   "staticLinkHi": "<optional Hindi Static GK link for current_affairs>",
   "dateLabel": "<optional YYYY-MM-DD date string>",
@@ -404,10 +403,10 @@ def author_draft(
             f"Reviewer issues:\n- " + "\n- ".join(feedback)
         )
     elif subject == "current_affairs":
-        exam_style = {
-            "easy": "SSC CGL / CHSL direct one-liner fact (who/what/where/rank/ministry/scheme)",
-            "medium": "State PCS style (policy/scheme details + state/committee + 2-fact precision)",
-            "hard": "UPSC Prelims style (analytical institutional/constitutional significance)",
+        depth_style = {
+            "easy": "direct beginner-friendly one-liner fact (who/what/where/rank/ministry/scheme)",
+            "medium": "policy/scheme details with state/institution context and clear precision",
+            "hard": "analytical institutional or constitutional significance",
         }[difficulty]
         headline_block = (
             "\nGrounded India news headlines fetched today:\n"
@@ -418,10 +417,10 @@ def author_draft(
         prompt = (
             f"Create ONE verified India Current Affairs card (id='{concept_id}', dayIndex={day_index}, "
             f"difficulty='{difficulty}', dateLabel='{today_iso}').\n"
-            f"Exam style: {exam_style}.\n"
+            f"Depth style: {depth_style}.\n"
             f"Focus bucket: {ca_bucket or CA_EXAM_BUCKETS[0]}.\n"
-            f"MUST include non-empty examTags (from ['SSC CGL','UPSC','State PCS']), staticLinkEn, staticLinkHi "
-            f"(a crisp Static GK/Article/Act/HQ anchor), and dateLabel='{today_iso}'.\n"
+            f"MUST include staticLinkEn, staticLinkHi (a crisp Static GK/Article/Act/HQ anchor), "
+            f"and dateLabel='{today_iso}'. Do NOT add exam names like SSC, UPSC, or PCS in the text.\n"
             f"Use ONLY verified real facts — do NOT invent fake awards, fake summits, or unconfirmed ranks."
             f"{headline_block}\n"
             f"Do NOT duplicate any of these existing terms: {existing_terms}"
@@ -521,9 +520,6 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
     if concept.get("difficulty") not in DIFFICULTIES:
         issues.append(f"Invalid difficulty: {concept.get('difficulty')}")
     if concept.get("subject") == "current_affairs":
-        tags = concept.get("examTags")
-        if not isinstance(tags, list) or not tags or not all(isinstance(t, str) and t.strip() for t in tags):
-            issues.append("current_affairs requires non-empty examTags (e.g. ['UPSC', 'SSC CGL']).")
         if not isinstance(concept.get("staticLinkEn"), str) or not concept.get("staticLinkEn", "").strip():
             issues.append("current_affairs requires non-empty staticLinkEn.")
         if not isinstance(concept.get("staticLinkHi"), str) or not concept.get("staticLinkHi", "").strip():

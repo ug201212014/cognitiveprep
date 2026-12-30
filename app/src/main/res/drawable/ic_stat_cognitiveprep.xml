@@ -3,25 +3,42 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Left geometric brain silhouette -->
+    <!-- Left hemisphere outline -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M11,3.5L6.2,6.2L4.2,11.5L7.1,16.5L11,19.2Z" />
-    <!-- Right geometric brain silhouette -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M13,3.5L17.8,6.2L19.8,11.5L16.9,16.5L13,19.2Z" />
-    <!-- Upward growth arrow cutout -->
-    <path
-        android:strokeColor="#000000"
-        android:strokeWidth="1.9"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M4.5,18.2L9.6,13.2L12.1,15.6L19.2,7.5" />
-    <path
+        android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.9"
+        android:strokeWidth="1.65"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M15.4,7.5L19.2,7.5L19.2,11.2" />
+        android:pathData="M11.2,4.6C8.1,4.6 5.4,6.7 4.7,9.4C3.5,11.0 3.7,13.6 5.3,15.0" />
+    <!-- Right hemisphere outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.65"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.8,4.6C15.9,4.6 18.6,6.7 19.3,9.4C20.5,11.0 20.3,13.8 18.6,15.3C17.9,17.2 15.8,18.6 13.4,18.6" />
+    <!-- Center brain stem accent -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M12,5.2V12.2M12,17.2V19.6" />
+    <!-- Signature upward zig-zag growth arrow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.2,18.8L9.6,13.4L12.5,16.1L19.6,7.8" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.4,7.6L19.8,7.6L19.8,12.0" />
 </vector>
