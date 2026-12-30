@@ -1,0 +1,40 @@
+{
+  "batchDate": "2026-12-30",
+  "totalDrafted": 36,
+  "totalApproved": 36,
+  "totalRevisedAndApproved": 25,
+  "totalRejected": 0,
+  "agentScoresRound1": {
+    "fact_checker": 9.0,
+    "beginner_clarity": 8.0,
+    "bilingual_reviewer": 8.5
+  },
+  "revisedIds": [
+    "geo-002",
+    "geo-005",
+    "geo-008",
+    "geo-009",
+    "geo-011",
+    "geo-012",
+    "pol-001",
+    "pol-002",
+    "pol-004",
+    "pol-008",
+    "pol-009",
+    "pol-010",
+    "pol-011",
+    "soc-001",
+    "soc-002",
+    "soc-003",
+    "soc-004",
+    "soc-005",
+    "soc-006",
+    "soc-007",
+    "soc-008",
+    "soc-009",
+    "soc-010",
+    "soc-011",
+    "soc-012"
+  ],
+  "gatekeeperVerdict": "APPROVED_FOR_PUBLISH"
+}
