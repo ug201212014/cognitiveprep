@@ -953,5 +953,465 @@
       }
     ],
     "timestamp": "2026-12-30T15:21:49.610317+00:00"
+  },
+  {
+    "id": "pol-018",
+    "subject": "political_science",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 7.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Hindi term contains a Latin character typo (\"प्रत्याyोजित\" should be \"प्रत्यायोजित\").",
+              "Hindi definition has a typo \"प्रद\" instead of \"प्रदान\"."
+            ],
+            "notes": "Question and answer are factually correct and unambiguous. Minor language typographical errors in Hindi do not affect factual correctness.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Jargon like \"executive authorities\" and \"umbrella law\" not explained in simple terms",
+              "Difficulty tag \"hard\" is likely too high for beginners; \"medium\" would be more appropriate",
+              "Hindi term contains a typo (\"प्रत्याyोजित\")"
+            ],
+            "notes": "Definition is clear but could simplify government agency language; example is relatable; takeaway is concise and within word limit; adjust difficulty and fix Hindi typo for better beginner suitability.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "termHi contains a broken transliteration \"प्रत्याyोजित\" – should be \"प्रत्यायोजित\"",
+              "questionHi uses \"प्रत्यायोजित\" which does not match the malformed termHi",
+              "definitionHi has typographical errors: \"प्रद\" should be \"प्रदान\" and the phrase \"स्पष्ट रूप से प्रद शक्तियों\" is ungrammatical; recommend \"स्पष्ट रूप से प्रदान की गई शक्तियों\""
+            ],
+            "notes": "English content is clear and options are correctly aligned with Hindi translations. Hindi sections need correction of transliteration, typo fixes, and smoother phrasing for grammatical accuracy.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 7.67/10; passed=1/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All content is factually accurate, question is clear, correctIndex correctly points to the Committee on Subordinate Legislation in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Difficulty tag \"hard\" is too high for a beginner audience; \"medium\" would be more appropriate.",
+              "Terms like \"executive bodies\" and \"subordinate legislation\" are not fully explained in simple language."
+            ],
+            "notes": "Overall the definition and example are clear and the takeaway is concise, but the difficulty rating and some jargon need adjustment for true beginner clarity.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "The Hindi term \"प्रत्यायोजित विधान\" is not the common translation for \"Delegated Legislation\"; a more standard term is \"अधीनस्थ विधायन\" or \"उपविधायन\"."
+            ],
+            "notes": "Overall English‑Hindi parity is strong: definitions, examples, takeaways, quiz question, options, and explanations align correctly. Grammar and natural phrasing are good in both languages. Only the term translation could be improved for standard usage.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, and quiz content are factually accurate. The question is clear, the correctIndex correctly points to the Committee on Subordinate Legislation in both English and Hindi, and there are no hallucinations.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Some jargon like \"Parliament\", \"executive bodies\" and \"subordinate authorities\" aren't fully explained for absolute beginners",
+              "Difficulty tag \"hard\" seems too high for the provided material; \"medium\" would be more appropriate"
+            ],
+            "notes": "Definition is mostly clear but could simplify political terms further. Example is relatable and takeaway is concise. Adjust difficulty level for better alignment.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Example Hindi sentence has redundant phrase \"के लिए\" twice"
+            ],
+            "notes": "English and Hindi content are well‑matched in meaning, terminology, and order. Translations are accurate and natural overall; only minor redundancy in the Hindi example sentence.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:42:28.150719+00:00"
+  },
+  {
+    "id": "geo-018",
+    "subject": "geography",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, and quiz content are factually accurate. Question and options are unambiguous in both English and Hindi. correctIndex=1 correctly points to the second option in both language lists.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Jargon like \"meteorological\", \"altitude\", \"thermal inversion layer\" not explained in simple terms",
+              "Difficulty tagged as \"hard\" but content is suitable for a medium‑level beginner"
+            ],
+            "notes": "Definition is clear but could simplify technical terms; example is relatable for Indian readers but could include a more universal scenario; takeaway meets length requirement.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Example Hindi sentence has awkward phrasing: \"स्मॉग और बदतर हो जाता है\" should be \"स्मॉग को और बदतर बना देता है\"",
+              "Explanation Hindi could improve flow (e.g., \"तेज़ी से\" instead of \"तेजी से\")"
+            ],
+            "notes": "English and Hindi content are well‑aligned; terminology, definitions, and quiz options match correctly. Minor Hindi phrasing issues do not affect factual accuracy.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, takeaways, and quiz content are factually accurate. Question phrasing is clear and unambiguous. correctIndex=1 correctly points to the second option (clear, calm winter night) in both English and Hindi. No hallucinations or inconsistencies detected.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Difficulty tag \"hard\" is too high for a beginner audience; \"medium\" would be more appropriate",
+              "The term \"layer\" could be briefly clarified for absolute beginners"
+            ],
+            "notes": "Overall the definition explains the jargon simply, the real-life example (Delhi winter smog) is relatable, and the takeaway is concise (12 words). The quiz reinforces understanding. Adjust difficulty and add a short note on what a \"layer\" of air means to fully meet beginner criteria.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Hindi example sentence has awkward phrasing: \"स्मॉग और बढ़ जाता है\" should be \"स्मॉग बढ़ जाता है\" or similar."
+            ],
+            "notes": "English–Hindi terms, definitions, takeaways, quiz question, options and explanations are well‑matched and natural. Minor grammatical tweak needed in the Hindi example.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, quiz question, options, and correct answer are factually accurate and unambiguous in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Jargon like \"layer\" and \"traps\" could be explained more simply for absolute beginners",
+              "Example is region-specific (Delhi) and may not be relatable to all readers",
+              "Difficulty tag \"hard\" is too high; the concept is more medium difficulty for beginners"
+            ],
+            "notes": "Overall the definition and takeaway are clear and concise, but the jargon needs simpler framing, the example could be more universal, and the difficulty level should be adjusted to medium.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Example Hindi sentence has awkward phrasing \"स्मॉग और बढ़ जाता है\"; should be \"स्मॉग बढ़ जाता है\" or similar.",
+              "Explanation Hindi contains minor grammatical awkwardness: \"बाहर जाने देता है\" and \"इसे मिलने नहीं देती\" could be refined."
+            ],
+            "notes": "English and Hindi content are well‑aligned; options are correctly matched and ordered. Minor Hindi phrasing issues do not affect comprehension.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:44:05.322326+00:00"
+  },
+  {
+    "id": "soc-017",
+    "subject": "sociology",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 7.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Hindi option 1 translates to \"understanding other cultures from your own perspective without prejudice\" which contradicts cultural relativism's principle of viewing cultures from their own perspective",
+              "CorrectIndex points to option 1 which is correct in English but not accurately represented in Hindi"
+            ],
+            "notes": "Definition, example, and English quiz are accurate. Hindi translation of the correct answer needs revision to reflect \"their own perspective\" rather than \"your perspective\".",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [
+              "Definition uses moderately complex phrasing; could be simplified for absolute beginners",
+              "Example is India‑specific; a more universally familiar example would aid global novices"
+            ],
+            "notes": "Overall clear with concise takeaway and relevant example; difficulty rating reasonable.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Option 1 Hindi does not clearly convey “from their own perspective”; it says “बिना किसी पूर्वाग्रह के अपने दृष्टिकोण से” which can be read as the speaker’s perspective. It should be “बिना किसी पूर्वाग्रह के उनके अपने दृष्टिकोण से”.",
+              "Definition Hindi uses redundant phrase “अपने खुद के मानदंडों”; smoother wording is “अपने मानदंडों”.",
+              "Minor stylistic tweaks: “अपनी दृष्टि से” could be “अपनी ही दृष्टि से” for natural flow."
+            ],
+            "notes": "Overall the English‑Hindi pair is well‑aligned with clear grammar and meaning. The mismatched nuance in option 1 and a few redundant words in the definition prevent a full pass. Minor edits will bring perfect parity.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 7.67/10; passed=1/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, and takeaways are accurate. Quiz question is clear, options correctly reflect the concept, and correctIndex (1) correctly points to the second option in both English and Hindi (zero‑based indexing). No hallucinations or ambiguities detected.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Jargon in definition could be simplified for true beginners",
+              "Example is culturally specific to India, may not be relatable to all beginners"
+            ],
+            "notes": "Takeaway is crisp and within word limit. Difficulty tag seems appropriate, but definition uses abstract terms like 'principle' and 'criteria' that could be broken down further for novices.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi content are grammatically correct, naturally phrased, and perfectly aligned. Options correspond correctly across languages with accurate translation and ordering. No issues detected.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All definitions, examples, and takeaways are accurate. Question phrasing is clear, options are unambiguous, and correctIndex correctly points to the single correct answer in both English and Hindi. No hallucinations detected.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Difficulty tag likely too high; concept is basic and should be 'easy'"
+            ],
+            "notes": "Definitions are clear, jargon explained, example relatable, takeaway concise (<15 words). Only issue is difficulty rating misaligned with beginner level.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are grammatically correct, natural, and semantically aligned. Options are correctly paired and ordered, with accurate translation and no transliteration errors.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.33/10; passed=2/3)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:46:02.178134+00:00"
+  },
+  {
+    "id": "ca-013",
+    "subject": "current_affairs",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 8.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "The term \"bi-annual\" (and its Hindi translation \"द्विवार्षिक\") can be ambiguous, potentially meaning either twice a year or every two years."
+            ],
+            "notes": "All factual statements are correct, the correct answer index matches the RBI option in both English and Hindi, and the question is clear aside from the minor ambiguity in the frequency term.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 6.0,
+            "issues": [
+              "Technical terms like \"capital adequacy ratios\" and \"macro-economic stability\" are not explained in simple language",
+              "The real‑life example is still quite technical and not relatable to a layperson",
+              "Difficulty is marked as \"easy\" but the content may be more appropriate for a medium level"
+            ],
+            "notes": "The definition is concise but could benefit from plain‑English explanations of key financial jargon. Replace the example with a more everyday analogy (e.g., a health check‑up for banks). Adjust difficulty tag to medium to match the conceptual depth.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "The Hindi translation of \"bi-annual\" as \"द्विवार्षिक\" can be interpreted as \"biennial\" (once every two years) rather than \"twice a year\"; consider using \"अर्धवार्षिक\" for clearer meaning."
+            ],
+            "notes": "Overall English‑Hindi parity, grammar, and option alignment are excellent. Minor nuance in the quiz question translation noted.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All content is factually accurate, question phrasing is clear, correctIndex correctly points to RBI in both English and Hindi, no hallucinations detected.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Jargon is explained in plain terms, example is relatable, takeaway is concise (13 words), difficulty 'easy' matches simplicity. Minor wording could be even simpler, but overall clear for beginners.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Definition English uses \"peoples' savings\" instead of the correct \"people's savings\".",
+              "The phrase \"money crashes\" in the takeaway is slightly unnatural; \"financial crashes\" would be clearer."
+            ],
+            "notes": "Overall English‑Hindi parity is strong. Translations are accurate and options are correctly aligned. Minor grammatical typo and phrasing issue noted.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T15:46:57.042098+00:00"
   }
 ]

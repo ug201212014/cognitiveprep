@@ -2846,5 +2846,57 @@
       "notes": "Verified PIB Dec 2026 update.",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "ca-013",
+    "subject": "current_affairs",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Financial Stability Report",
+    "termHi": "वित्तीय स्थिरता रिपोर्ट",
+    "definitionEn": "The Reserve Bank of India's report that checks if banks have enough money safely stored to protect peoples' savings from sudden economic crashes.",
+    "definitionHi": "भारतीय रिजर्व बैंक की वह रिपोर्ट जो यह जांचती है कि क्या अचानक आर्थिक संकट से लोगों की बचत को बचाने के लिए बैंकों के पास पर्याप्त धन सुरक्षित है।",
+    "exampleEn": "Just like keeping emergency savings at home for unexpected medical bills, this report checks if banks have enough emergency cash to survive sudden money panics.",
+    "exampleHi": "अचानक चिकित्सा बिलों के लिए घर पर आपातकालीन बचत रखने की तरह, यह रिपोर्ट जांचती है कि क्या बैंकों के पास अचानक पैसों की घबराहट से निपटने के लिए पर्याप्त आपातकालीन नकदी है।",
+    "takeawayEn": "RBI report checks if Indian banks are safe and strong against money crashes.",
+    "takeawayHi": "RBI रिपोर्ट जांचती है कि भारतीय बैंक पैसों के संकट के खिलाफ सुरक्षित और मजबूत हैं या नहीं।",
+    "staticLinkEn": "Static GK: Reserve Bank of India (RBI) was established on April 1, 1935, under the Reserve Bank of India Act, 1934.",
+    "staticLinkHi": "स्टेटिक जीके: भारतीय रिजर्व बैंक (RBI) की स्थापना 1 अप्रैल 1935 को भारतीय रिजर्व बैंक अधिनियम, 1934 के तहत की गई थी।",
+    "dateLabel": "2026-12-30",
+    "quiz": {
+      "questionEn": "Which institution releases the Financial Stability Report in India to check the health of banks?",
+      "questionHi": "बैंकों के स्वास्थ्य की जांच के लिए भारत में वित्तीय स्थिरता रिपोर्ट कौन सी संस्था जारी करती है?",
+      "optionsEn": [
+        "Securities and Exchange Board of India (SEBI)",
+        "Reserve Bank of India (RBI)",
+        "Ministry of Finance",
+        "NITI Aayog"
+      ],
+      "optionsHi": [
+        "भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI)",
+        "भारतीय रिजर्व बैंक (RBI)",
+        "वित्त मंत्रालय",
+        "नीति आयोग"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The Reserve Bank of India (RBI) publishes the Financial Stability Report to evaluate the overall health and safety of the nation's banking system.",
+      "explanationHi": "भारतीय रिजर्व बैंक (RBI) देश की बैंकिंग प्रणाली के समग्र स्वास्थ्य और सुरक्षा का मूल्यांकन करने के लिए वित्तीय स्थिरता रिपोर्ट प्रकाशित करता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]
