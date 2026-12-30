@@ -1618,5 +1618,140 @@
       "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "pol-013",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Citizenship",
+    "termHi": "नागरिकता",
+    "definitionEn": "Citizenship is the legal status of being a full member of a country, giving you specific rights and duties.",
+    "definitionHi": "नागरिकता किसी देश का पूर्ण सदस्य होने की कानूनी स्थिति है, जो आपको विशेष अधिकार और कर्तव्य देती है।",
+    "exampleEn": "Voter ID cards allow Indian citizens to vote in elections and choose their leaders.",
+    "exampleHi": "मतदाता पहचान पत्र भारतीय नागरिकों को चुनावों में वोट डालने और अपने नेताओं को चुनने की अनुमति देते हैं।",
+    "takeawayEn": "Citizenship means belonging to a country with recognized rights and duties.",
+    "takeawayHi": "नागरिकता का अर्थ है मान्यता प्राप्त अधिकारों और कर्तव्यों के साथ देश का हिस्सा होना।",
+    "quiz": {
+      "questionEn": "What does having citizenship in a country primarily grant an individual?",
+      "questionHi": "किसी देश में नागरिकता होने से मुख्य रूप से किसी व्यक्ति को क्या प्राप्त होता है?",
+      "optionsEn": [
+        "Only the right to pay taxes",
+        "Specific legal rights and duties",
+        "Automatic ownership of all land",
+        "Immunity from all laws"
+      ],
+      "optionsHi": [
+        "केवल कर चुकाने का अधिकार",
+        "विशिष्ट कानूनी अधिकार और कर्तव्य",
+        "सारी ज़मीन का स्वचालित स्वामित्व",
+        "सभी कानूनों से छूट"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Citizenship provides individuals with recognized legal membership, entitling them to rights and imposing civic duties.",
+      "explanationHi": "नागरिकता व्यक्तियों को मान्यता प्राप्त कानूनी सदस्यता प्रदान करती है, जो उन्हें अधिकार देती है और नागरिक कर्तव्य तय करती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-013",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Delta",
+    "termHi": "डेल्टा",
+    "definitionEn": "A wetland that forms as river waters empty into a slower-moving or standing body of water, depositing sediment.",
+    "definitionHi": "एक आर्द्रभूमि जो तब बनती है जब नदी का पानी किसी शांत या धीमी गति से चलने वाले जल निकाय में गिरता है, जिससे तलछट जमा होती है।",
+    "exampleEn": "The Sundarbans delta in West Bengal is formed by the confluence of the Ganges, Brahmaputra, and Meghna rivers.",
+    "exampleHi": "पश्चिम बंगाल में सुंदरबन डेल्टा गंगा, ब्रह्मपुत्र और मेघना नदियों के संगम से बनता है।",
+    "takeawayEn": "Rivers drop their load at the mouth, creating flat, fertile deltas.",
+    "takeawayHi": "नदियाँ मुहाने पर अपना भार गिराती हैं, जिससे समतल और उपजाऊ डेल्टा बनते हैं।",
+    "quiz": {
+      "questionEn": "What primarily causes a river to form a delta before entering the sea?",
+      "questionHi": "समुद्र में प्रवेश करने से पहले नदी के डेल्टा बनाने का मुख्य कारण क्या है?",
+      "optionsEn": [
+        "Speeding up of water flow",
+        "Deposition of carried sediments",
+        "Freezing of river water",
+        "Strong underground earthquakes"
+      ],
+      "optionsHi": [
+        "पानी के प्रवाह में तेजी आना",
+        "लाई गई तलछट का जमा होना",
+        "नदी के पानी का जमना",
+        "तेज भूगर्भीय भूकंप"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "As rivers slow down near their mouth, they drop the sediments they carry, forming a delta.",
+      "explanationHi": "जैसे-जैसे नदियाँ अपने मुहाने के पास धीमी होती हैं, वे अपने साथ लाई गई तलछट को छोड़ देती हैं, जिससे डेल्टा बनता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-013",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Stereotype",
+    "termHi": "रूढ़िबद्ध धारणा",
+    "definitionEn": "A generalized belief or fixed idea about a particular group of people that may not be true for every individual.",
+    "definitionHi": "किसी विशेष समूह के लोगों के बारे में एक सामान्यीकृत विश्वास या निश्चित विचार जो हर व्यक्ति के लिए सच नहीं हो सकता है।",
+    "exampleEn": "Assuming that all elderly people do not understand modern technology is a common stereotype.",
+    "exampleHi": "यह मान लेना कि सभी बुजुर्ग लोग आधुनिक तकनीक को नहीं समझते हैं, एक आम रूढ़िबद्ध धारणा है।",
+    "takeawayEn": "Stereotypes box people into fixed labels without seeing their true individuality.",
+    "takeawayHi": "रूढ़िबद्ध धारणाएं लोगों को उनकी वास्तविक व्यक्तिगतता को देखे बिना निश्चित लेबलों में बांध देती हैं।",
+    "quiz": {
+      "questionEn": "What best describes a social stereotype?",
+      "questionHi": "सामाजिक रूढ़िबद्ध धारणा को सबसे अच्छी तरह क्या परिभाषित करता है?",
+      "optionsEn": [
+        "A proven scientific fact about a community",
+        "A fixed and oversimplified idea about a group",
+        "An individual's unique personal preference",
+        "A legal rule enforced by the government"
+      ],
+      "optionsHi": [
+        "किसी समुदाय के बारे में एक सिद्ध वैज्ञानिक तथ्य",
+        "किसी समूह के बारे में एक निश्चित और अत्यधिक सरलीकृत विचार",
+        "किसी व्यक्ति की अनूठी व्यक्तिगत पसंद",
+        "सरकार द्वारा लागू किया गया एक कानूनी नियम"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Stereotypes are generalized, oversimplified beliefs applied to an entire group of people.",
+      "explanationHi": "रूढ़िबद्ध धारणाएं लोगों के पूरे समूह पर लागू होने वाले सामान्यीकृत, अत्यधिक सरलीकृत विश्वास हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]

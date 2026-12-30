@@ -1,40 +1,156 @@
-{
-  "batchDate": "2026-12-30",
-  "totalDrafted": 36,
-  "totalApproved": 36,
-  "totalRevisedAndApproved": 25,
-  "totalRejected": 0,
-  "agentScoresRound1": {
-    "fact_checker": 9.0,
-    "beginner_clarity": 8.0,
-    "bilingual_reviewer": 8.5
+[
+  {
+    "batchDate": "2026-12-30",
+    "totalDrafted": 36,
+    "totalApproved": 36,
+    "totalRevisedAndApproved": 25,
+    "totalRejected": 0,
+    "agentScoresRound1": {
+      "fact_checker": 9.0,
+      "beginner_clarity": 8.0,
+      "bilingual_reviewer": 8.5
+    },
+    "revisedIds": [
+      "geo-002",
+      "geo-005",
+      "geo-008",
+      "geo-009",
+      "geo-011",
+      "geo-012",
+      "pol-001",
+      "pol-002",
+      "pol-004",
+      "pol-008",
+      "pol-009",
+      "pol-010",
+      "pol-011",
+      "soc-001",
+      "soc-002",
+      "soc-003",
+      "soc-004",
+      "soc-005",
+      "soc-006",
+      "soc-007",
+      "soc-008",
+      "soc-009",
+      "soc-010",
+      "soc-011",
+      "soc-012"
+    ],
+    "gatekeeperVerdict": "APPROVED_FOR_PUBLISH"
   },
-  "revisedIds": [
-    "geo-002",
-    "geo-005",
-    "geo-008",
-    "geo-009",
-    "geo-011",
-    "geo-012",
-    "pol-001",
-    "pol-002",
-    "pol-004",
-    "pol-008",
-    "pol-009",
-    "pol-010",
-    "pol-011",
-    "soc-001",
-    "soc-002",
-    "soc-003",
-    "soc-004",
-    "soc-005",
-    "soc-006",
-    "soc-007",
-    "soc-008",
-    "soc-009",
-    "soc-010",
-    "soc-011",
-    "soc-012"
-  ],
-  "gatekeeperVerdict": "APPROVED_FOR_PUBLISH"
-}
+  {
+    "id": "pol-013",
+    "subject": "political_science",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept and MCQ are factually accurate, unambiguous, and well-aligned in both English and Hindi. The correctIndex correctly points to the intended option."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept is extremely beginner-friendly, jargon is well-explained, the example is relatable, the takeaway is concise, and the difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All fields show high parity, correct grammar, and natural phrasing in both English and Hindi. Options match accurately in order and meaning."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:57:57.312978+00:00"
+  },
+  {
+    "id": "geo-013",
+    "subject": "geography",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, takeaway, and quiz questions are factually accurate, unambiguous, and well-translated. The correctIndex (1) accurately points to 'Deposition of carried sediments' in English and 'लाई गई तलछट का जमा होना' in Hindi."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is clear, the example is globally and regionally relatable, the takeaway is concise and under 15 words (11 words), and the easy difficulty tag is appropriate for absolute beginners."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi contents show excellent parity, accurate translation, natural phrasing, and correctly aligned options with no broken transliteration."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:58:37.099217+00:00"
+  },
+  {
+    "id": "soc-013",
+    "subject": "sociology",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The concept, definition, example, and MCQ are factually accurate, unambiguous, and linguistically sound in both English and Hindi. The correctIndex (1) accurately points to the correct option in both languages."
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The definition is simple and clear for a complete beginner, the real-life example involving elderly people and technology is highly relatable, the takeaway is concise and well under the 15-word limit (12 words), and the 'easy' difficulty tag is appropriate."
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The English and Hindi contents are in excellent semantic, grammatical, and structural parity. The terminology is accurately translated and natural, and the options match correctly in order and meaning."
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-30T06:58:45.544410+00:00"
+  }
+]
