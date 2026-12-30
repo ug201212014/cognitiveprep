@@ -6,7 +6,8 @@ on:
     # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12/day)
     # 16:00, 20:00 UTC               -> 4 per subject (8/day)
     # Total = EXACTLY 20 Polity + 20 Geography + 20 Sociology = 60 verified concepts/day!
-    - cron: "0 0,4,8,12,16,20 * * *"
+    - cron: "0 0,4,8,12 * * *"
+    - cron: "0 16,20 * * *"
   workflow_dispatch:
     inputs:
       count_per_subject:
@@ -16,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-ai-content
+  cancel-in-progress: false
 
 jobs:
   generate-and-verify:
@@ -38,13 +43,10 @@ jobs:
         run: |
           if [ -n "${{ github.event.inputs.count_per_subject }}" ]; then
             COUNT="${{ github.event.inputs.count_per_subject }}"
+          elif [ "${{ github.event.schedule }}" = "0 16,20 * * *" ]; then
+            COUNT="4"
           else
-            HOUR=$(date -u +%H)
-            if [ "$HOUR" -ge 16 ]; then
-              COUNT="4"
-            else
-              COUNT="3"
-            fi
+            COUNT="3"
           fi
           echo "Generating $COUNT multi-agent verified concepts per subject (target: 20 each/day across 6 runs)..."
           python3 pipeline/generate_daily_content.py --count-per-subject "$COUNT"
