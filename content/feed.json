@@ -2203,5 +2203,54 @@
       "notes": "Approved by all 3 agents (avg 10.0/10).",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "geo-017",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Continental Drift",
+    "termHi": "महाद्वीपीय विस्थापन",
+    "definitionEn": "The slow, ongoing movement of the Earth's huge land masses across the globe over very long periods.",
+    "definitionHi": "बहुत लंबे समय में पृथ्वी के विशाल भूभागों का आपस में धीरे-धीरे खिसकना।",
+    "exampleEn": "Picture large wooden blocks slowly floating apart in a bathtub over many years.",
+    "exampleHi": "कल्पना कीजिए कि लकड़ी के बड़े टुकड़े कई वर्षों में पानी से भरे टब में धीरे-धीरे अलग तैर रहे हैं।",
+    "takeawayEn": "Continents are massive puzzle pieces slowly drifting across the globe.",
+    "takeawayHi": "महाद्वीप विशाल पहेली के टुकड़े हैं जो धीरे-धीरे खिसक रहे हैं।",
+    "quiz": {
+      "questionEn": "What does the idea of 'Continental Drift' describe?",
+      "questionHi": "'महाद्वीपीय विस्थापन' का विचार क्या वर्णन करता है?",
+      "optionsEn": [
+        "The fast daily rotation of the Earth",
+        "The slow movement of large land masses",
+        "The flowing of rivers into the ocean",
+        "The melting of polar ice caps"
+      ],
+      "optionsHi": [
+        "पृथ्वी का तेज दैनिक घूर्णन",
+        "बड़े भूभागों की धीमी गति",
+        "नदियों का महासागर में बहना",
+        "ध्रुवीय बर्फ की टोपी का पिघलना"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Continental drift refers to the slow, continuous movement of the Earth's continents over time.",
+      "explanationHi": "महाद्वीपीय विस्थापन लंबे समय में पृथ्वी के महाद्वीपों की धीमी और निरंतर गति को दर्शाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "score": 9.0,
+      "notes": "Approved by all 3 agents (avg 9.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]
