@@ -157,7 +157,7 @@ fun AnimatedProgressRing(
   )
   Box(modifier = modifier.size(sizeDp), contentAlignment = Alignment.Center) {
     Canvas(modifier = Modifier.fillMaxSize()) {
-      val stroke = 3.5.dp.toPx()
+      val stroke = if (sizeDp <= 36.dp) 3.dp.toPx() else 3.5.dp.toPx()
       drawArc(
         color = trackColor,
         startAngle = 0f,
@@ -177,7 +177,9 @@ fun AnimatedProgressRing(
     }
     Text(
       text = "$done/$total",
-      fontSize = 9.5.sp,
+      fontSize = if (total >= 10 || done >= 10) 8.sp else 9.5.sp,
+      letterSpacing = (-0.2).sp,
+      maxLines = 1,
       fontWeight = FontWeight.ExtraBold,
       color = Color.White,
     )
@@ -359,6 +361,23 @@ fun RecapBottomSheet(
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
+
+      if (concepts.isEmpty()) {
+        Surface(
+          modifier = Modifier.fillMaxWidth(),
+          shape = RoundedCornerShape(16.dp),
+          color = MaterialTheme.colorScheme.surfaceContainer,
+          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+          Text(
+            text = if (isHindi) "दोहराने के लिए अभी कोई कार्ड उपलब्ध नहीं है।"
+            else "No recap cards ready yet — explore Today's batch to begin.",
+            fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(16.dp),
+          )
+        }
+      }
 
       concepts.take(3).forEachIndexed { idx, c ->
         Surface(

@@ -141,7 +141,7 @@ class TestGroqDualAiPipeline(unittest.TestCase):
                 "questionEn": "What is the proposed cap?",
                 "questionHi": "प्रस्तावित सीमा क्या है?",
                 "optionsEn": ["Rs 25,000", "Rs 50,000", "Rs 1,00,000", "Rs 10,000"],
-                "optionsHi": ["₹25,000", "₹50,000", "₹1,00,000", "₹10,000"],
+                "optionsHi": ["₹25,000 सीमा", "₹50,000 सीमा", "₹1,00,000 सीमा", "₹10,000 सीमा"],
                 "correctIndex": 0,
                 "explanationEn": "The framework proposes 85% up to Rs 25,000.",
                 "explanationHi": "फ्रेमवर्क में 85% या ₹25,000 तक सीमा है।",
@@ -153,6 +153,14 @@ class TestGroqDualAiPipeline(unittest.TestCase):
         ca_draft["staticLinkEn"] = "RBI established 1935 under RBI Act 1934."
         ca_draft["staticLinkHi"] = "आरबीआई की स्थापना 1935 में आरबीआई अधिनियम 1934 के तहत हुई।"
         self.assertEqual(gdc.validate_schema(ca_draft, set()), [])
+
+        # Malformed RSS XML returns [] cleanly without crashing
+        self.assertEqual(gdc.parse_rss_headlines("<html>blocked</html>", "PIB"), [])
+
+        # Non-Devanagari or forbidden exam tags fail schema deterministically
+        bad_draft = dict(ca_draft)
+        bad_draft["staticLinkEn"] = "UPSC exam fact."
+        self.assertTrue(any("exam labels" in i for i in gdc.validate_schema(bad_draft, set())))
 
     def test_attach_followup_to_feed_updates_parent_card(self):
         feed = [{"id": "ca-001", "subject": "current_affairs", "termEn": "RBI Digital Fraud Rule"}]

@@ -39,25 +39,28 @@ object NotificationHelper {
     }
   }
 
-  fun hasPermission(context: Context): Boolean =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+  fun hasPermission(context: Context): Boolean {
+    if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
         PackageManager.PERMISSION_GRANTED
     } else true
+  }
 
   fun showFlashcardNotification(
     context: Context,
     concept: Concept,
     language: AppLanguage,
     asQuestion: Boolean = false,
-    notificationId: Int = (concept.id.hashCode() and 0x07FFFFFF).coerceAtLeast(100),
+    notificationId: Int = 100 + ((concept.id.hashCode() and 0x07FFFFFF) % 1_000_000),
   ): Boolean {
     ensureChannel(context)
     if (!hasPermission(context)) return false
 
-    // Bounded positive request code base prevents 32-bit Int overflow or PendingIntent collisions
-    val safeNotifId = (notificationId and 0x07FFFFFF).coerceAtLeast(100)
-    val baseReqCode = (safeNotifId % 10_000_000) * 10
+    // Bounded non-colliding notificationId avoiding reserved sync (7701) & manual preview (4201) IDs
+    var safeNotifId = 100 + ((notificationId and 0x07FFFFFF) % 1_000_000)
+    if (safeNotifId == 7701 || safeNotifId == 4201) safeNotifId += 1
+    val baseReqCode = (safeNotifId % 1_000_000) * 10
 
     val bitmap = FlashcardRenderer.render(concept, language, asQuestion)
     val logoBitmap = loadLogoBitmap(context)
@@ -117,7 +120,7 @@ object NotificationHelper {
 
     val builder = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_cognitiveprep)
-      .setColor(android.graphics.Color.parseColor("#0B1B34"))
+      .setColor(android.graphics.Color.parseColor("#2A8B98"))
       .setContentTitle(title)
       .setContentText(body)
       .setLargeIcon(logoBitmap)
@@ -170,17 +173,17 @@ object NotificationHelper {
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
     }
     val openPending = PendingIntent.getActivity(
-      context, 77010, openIntent,
+      context, 900_007_701, openIntent,
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
-    val title = if (isHindi) "$addedCount नए कॉन्सेप्ट तैयार हैं ✨" else "$addedCount Fresh Concepts Added ✨"
-    val body = if (isHindi) "आज के कार्ड्स में नया अपडेट जुड़ गया है — देखने के लिए टैप करें।"
-    else "Your daily study feed just updated with new beginner-friendly cards."
+    val title = if (isHindi) "$addedCount नए अपडेट जुड़े ✨" else "$addedCount Fresh Updates Ready ✨"
+    val body = if (isHindi) "आज के कार्ड्स और फ़ॉलो-अप में नया अपडेट जुड़ गया है।"
+    else "Your daily feed has new verified cards and story follow-ups."
 
     val logoBitmap = loadLogoBitmap(context)
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_cognitiveprep)
-      .setColor(android.graphics.Color.parseColor("#0B1B34"))
+      .setColor(android.graphics.Color.parseColor("#2A8B98"))
       .setLargeIcon(logoBitmap)
       .setContentTitle(title)
       .setContentText(body)
@@ -196,8 +199,26 @@ object NotificationHelper {
     }
   }
 
-  private fun loadLogoBitmap(context: Context): Bitmap? = runCatching {
-    val raw = BitmapFactory.decodeResource(context.resources, R.drawable.ic_launcher_art) ?: return null
-    Bitmap.createScaledBitmap(raw, 128, 128, true)
-  }.getOrNull()
+  @Volatile private var cachedLogo: Bitmap? = null
+
+  private fun loadLogoBitmap(context: Context): Bitmap? {
+    cachedLogo?.takeIf { !it.isRecycled }?.let { return it }
+    return runCatching {
+      val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+      BitmapFactory.decodeResource(context.resources, R.drawable.ic_launcher_art, bounds)
+      var sample = 1
+      while (bounds.outWidth / (sample * 2) >= 128 && bounds.outHeight / (sample * 2) >= 128) {
+        sample *= 2
+      }
+      val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+      val raw = BitmapFactory.decodeResource(context.resources, R.drawable.ic_launcher_art, opts) ?: return null
+      val scaled = if (raw.width != 128 || raw.height != 128) {
+        Bitmap.createScaledBitmap(raw, 128, 128, true).also {
+          if (it !== raw) raw.recycle()
+        }
+      } else raw
+      cachedLogo = scaled
+      scaled
+    }.getOrNull()
+  }
 }

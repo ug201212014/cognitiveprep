@@ -16,6 +16,7 @@ import com.cognitiveprep.app.notifications.NotificationHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 class DailySparkWidget : AppWidgetProvider() {
   override fun onUpdate(
@@ -26,7 +27,8 @@ class DailySparkWidget : AppWidgetProvider() {
     val pending = goAsync()
     CoroutineScope(Dispatchers.IO).launch {
       try {
-        val store = SettingsStore(context.applicationContext)
+        withTimeoutOrNull(8_500L) {
+          val store = SettingsStore(context.applicationContext)
         val repo = ContentRepository(context.applicationContext)
         val settings = store.getCurrent()
         val batch = repo.buildDailyBatch(
@@ -75,6 +77,7 @@ class DailySparkWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_takeaway, if (isHindi) "दैनिक कार्ड देखने के लिए खोलें" else "Open app to load your daily card")
           }
           appWidgetManager.updateAppWidget(id, views)
+        }
         }
       } catch (_: Throwable) {
         // Keep widget safe from uncaught exceptions during background update

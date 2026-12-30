@@ -3,9 +3,9 @@ name: Daily Multi-Agent AI Content Pipeline
 on:
   schedule:
     # Runs 6 times a day (every 4 hours):
-    # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12/day)
-    # 16:00, 20:00 UTC               -> 4 per subject (8/day)
-    # Total = EXACTLY 20 Polity + 20 Geography + 20 Sociology + 20 Current Affairs = 80 verified/day!
+    # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12 per subject/day from these 4 runs)
+    # 16:00, 20:00 UTC               -> 4 per subject (8 per subject/day from these 2 runs)
+    # Total = 20 per subject/day across 4 subjects (Polity, Geography, Sociology, Current Affairs) = 80 verified/day!
     - cron: "0 0,4,8,12 * * *"
     - cron: "0 16,20 * * *"
   workflow_dispatch:
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   generate-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -128,7 +130,6 @@ fun HomeScreen(
   onAdvanceDay: () -> Unit,
   onConsumeDayConfetti: () -> Unit,
   onConsumeDeepLink: () -> Unit,
-  onDismissSyncBanner: () -> Unit,
 ) {
   val isDark = LocalIsDarkTheme.current
   val s = state.settings
@@ -237,12 +238,19 @@ fun HomeScreen(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           CognitivePrepBrandRow(iconSize = 26.dp, fontSize = 16.sp)
-          Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+          Row(
+            modifier = Modifier.weight(1f, fill = false),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
             Text(
               text = greeting,
               fontSize = 11.5.sp,
               fontWeight = FontWeight.Medium,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.weight(1f, fill = false),
             )
             Surface(
               modifier = Modifier
@@ -347,16 +355,16 @@ fun HomeScreen(
                 shape = RoundedCornerShape(10.dp),
               ) {
                 Row(
-                  modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+                  modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                   horizontalArrangement = Arrangement.Center,
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
                   if (state.isAudioPlaying) {
                     AnimatedAudioWaveform(color = MidnightNavy, modifier = Modifier.width(14.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(if (isHindi) "रोकें" else "Stop", color = MidnightNavy, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if (isHindi) "रोकें" else "Stop", color = MidnightNavy, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                   } else {
-                    Text(if (isHindi) "▶ सुनें" else "▶ Listen All", color = Color.White, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if (isHindi) "▶ सुनें" else "▶ Listen All", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                   }
                 }
               }
@@ -369,8 +377,8 @@ fun HomeScreen(
                 color = Color.White.copy(alpha = 0.14f),
                 shape = RoundedCornerShape(10.dp),
               ) {
-                Box(modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                  Text(if (isHindi) "1मि. दोहराई" else "1m Recap", color = GrowthGold, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Box(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+                  Text(if (isHindi) "1मि. दोहराई" else "1m Recap", color = GrowthGold, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
               }
               Surface(
@@ -390,12 +398,12 @@ fun HomeScreen(
                 border = if (s.cycleDay == 4) null else BorderStroke(1.dp, CognitiveTeal.copy(alpha = 0.7f)),
                 shape = RoundedCornerShape(10.dp),
               ) {
-                Box(modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
                   Text(
                     text = if (s.cycleDay == 4) (if (isHindi) "क्विज़ →" else "Quiz →")
                     else (if (isHindi) "अगला दिन →" else "Next Day →"),
                     color = if (s.cycleDay == 4) MidnightNavy else Color.White,
-                    fontSize = 11.5.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -534,14 +542,25 @@ fun HomeScreen(
                 Box(
                   modifier = Modifier
                     .weight(1f)
-                    .height(5.dp)
+                    .height(14.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(when {
-                      doneToday -> GrowthGold
-                      isCurrent -> CognitiveTeal
-                      else -> MaterialTheme.colorScheme.outlineVariant
-                    }),
-                )
+                    .clickable(role = Role.Tab) {
+                      scope.launch { pagerState.animateScrollToPage(idx) }
+                    },
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Box(
+                    modifier = Modifier
+                      .fillMaxWidth()
+                      .height(5.dp)
+                      .clip(RoundedCornerShape(50))
+                      .background(when {
+                        doneToday -> GrowthGold
+                        isCurrent -> CognitiveTeal
+                        else -> MaterialTheme.colorScheme.outlineVariant
+                      }),
+                  )
+                }
               }
             }
             Text(
@@ -764,7 +783,7 @@ private fun FlipStoryFlashcard(
   ElevatedCard(
     modifier = Modifier
       .fillMaxWidth()
-      .height(438.dp)
+      .height(446.dp)
       .nestedScroll(isolateVerticalScroll)
       .graphicsLayer {
         rotationY = rotation
@@ -775,6 +794,7 @@ private fun FlipStoryFlashcard(
     elevation = CardDefaults.elevatedCardElevation(defaultElevation = if (isDark) 2.dp else 3.dp),
   ) {
     val showBack = rotation > 90f
+    val faceScrollState = remember(concept.id, showBack) { ScrollState(0) }
     Column(modifier = Modifier.fillMaxSize().graphicsLayer { rotationY = if (showBack) 180f else 0f }) {
       val bannerRes = when (concept.subjectEnum) {
         Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
@@ -783,31 +803,39 @@ private fun FlipStoryFlashcard(
         Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
       }
 
-      // Clean compact artwork banner (82dp) with draw-phase parallax (zero recomposition lag!)
-      Box(modifier = Modifier.fillMaxWidth().height(82.dp)) {
-        Image(
-          painter = painterResource(id = bannerRes),
-          contentDescription = null,
-          contentScale = ContentScale.Crop,
-          modifier = Modifier
-            .fillMaxSize()
-            .graphicsLayer {
-              scaleX = 1.12f
-              scaleY = 1.12f
-              translationX = pageOffsetProvider() * 44f
-            },
-        )
-        Box(
-          modifier = Modifier
-            .fillMaxSize()
-            .background(
-              Brush.verticalGradient(
-                0.0f to Color.Black.copy(alpha = 0.25f),
-                0.70f to Color.Black.copy(alpha = 0.50f),
-                1.0f to cardSurface,
+      // Compact banner on front (80dp), ultra-slim header strip on back (48dp) so MCQ options breathe cleanly
+      Box(modifier = Modifier.fillMaxWidth().height(if (showBack) 48.dp else 80.dp)) {
+        if (!showBack) {
+          Image(
+            painter = painterResource(id = bannerRes),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+              .fillMaxSize()
+              .graphicsLayer {
+                scaleX = 1.12f
+                scaleY = 1.12f
+                translationX = pageOffsetProvider() * 44f
+              },
+          )
+          Box(
+            modifier = Modifier
+              .fillMaxSize()
+              .background(
+                Brush.verticalGradient(
+                  0.0f to Color.Black.copy(alpha = 0.25f),
+                  0.70f to Color.Black.copy(alpha = 0.50f),
+                  1.0f to cardSurface,
+                ),
               ),
-            ),
-        )
+          )
+        } else {
+          Box(
+            modifier = Modifier
+              .fillMaxSize()
+              .background(tint.copy(alpha = if (isDark) 0.85f else 0.75f)),
+          )
+        }
         Row(
           modifier = Modifier
             .fillMaxWidth()
@@ -816,19 +844,23 @@ private fun FlipStoryFlashcard(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+          Row(
+            modifier = Modifier.weight(1f, fill = false).padding(end = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
             PillBadge(
               text = "${concept.subjectEnum.shortTag} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn.uppercase()}",
               bgColor = Color.Black.copy(alpha = 0.62f),
               textColor = Color.White,
             )
-            if (concept.followUps.isNotEmpty()) {
+            if (concept.followUps.isNotEmpty() && !showBack) {
               PillBadge(
                 text = if (isHindi) "🔄 अपडेट (${concept.followUps.size})" else "🔄 Update (${concept.followUps.size})",
                 bgColor = CognitiveTeal,
                 textColor = MidnightNavy,
               )
-            } else if (isFreshConcept(concept.verification.verifiedAt)) {
+            } else if (isFreshConcept(concept.verification.verifiedAt) && !showBack) {
               PillBadge(
                 text = if (isHindi) "✨ नया" else "✨ New",
                 bgColor = GrowthGold,
@@ -875,59 +907,57 @@ private fun FlipStoryFlashcard(
       Column(
         modifier = Modifier
           .weight(1f)
-          .verticalScroll(rememberScrollState())
+          .verticalScroll(faceScrollState)
           .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.Top,
-        ) {
-          Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-            if (!showBack) {
-              Text(
-                text = if (isHindi) concept.termHi else concept.termEn,
-                fontFamily = EditorialSerif,
-                fontSize = 23.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-              )
-              if (language == AppLanguage.BOTH) {
+        if (!showBack) {
+          Text(
+            text = if (isHindi) concept.termHi else concept.termEn,
+            fontFamily = EditorialSerif,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+          if (language == AppLanguage.BOTH) {
+            Text(
+              text = concept.termHi,
+              fontSize = 14.5.sp,
+              lineHeight = 21.sp,
+              fontWeight = FontWeight.Bold,
+              color = accent,
+            )
+          }
+        } else {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = if (isHindi) "मिनी-क्विज़ आज़माएँ" else "QUICK MINI-CHECK",
+              fontSize = 12.5.sp,
+              fontWeight = FontWeight.ExtraBold,
+              letterSpacing = 0.8.sp,
+              color = tealTextColor(isDark),
+            )
+            Surface(
+              modifier = Modifier
+                .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
+                .clip(RoundedCornerShape(50))
+                .clickable(role = Role.Button) { onFlip() },
+              color = MaterialTheme.colorScheme.surfaceVariant,
+              shape = RoundedCornerShape(50),
+            ) {
+              Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
                 Text(
-                  text = concept.termHi,
-                  fontSize = 14.5.sp,
-                  lineHeight = 21.sp,
+                  text = if (isHindi) "परिभाषा ↻" else "Front ↻",
+                  fontSize = 11.sp,
                   fontWeight = FontWeight.Bold,
-                  color = accent,
+                  color = tealTextColor(isDark),
                 )
               }
-            } else {
-              Text(
-                text = if (isHindi) "मिनी-क्विज़ आज़माएँ" else "QUICK MINI-CHECK",
-                fontSize = 13.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.8.sp,
-                color = tealTextColor(isDark),
-              )
-            }
-          }
-          Surface(
-            modifier = Modifier
-              .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-              .clip(RoundedCornerShape(50))
-              .clickable(role = Role.Button) { onFlip() },
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            shape = RoundedCornerShape(50),
-          ) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-              Text(
-                text = if (showBack) (if (isHindi) "परिभाषा ↻" else "Front ↻")
-                else (if (isHindi) "क्विज़ ↻" else "Flip ↻"),
-                fontSize = 11.5.sp,
-                fontWeight = FontWeight.Bold,
-                color = tealTextColor(isDark),
-              )
             }
           }
         }
@@ -1302,23 +1332,25 @@ private fun FlipStoryFlashcard(
           horizontalArrangement = Arrangement.spacedBy(if (isCurrentAffairs) 5.dp else 6.dp),
         ) {
           SecondaryCardPill(
-            label = if (isPlayingThisCard) (if (isHindi) "रोकें" else "Stop") else (if (isHindi) "🔊 सुनें" else "🔊 Listen"),
+            label = if (isPlayingThisCard) (if (isHindi) "रोकें" else "Stop") else (if (isHindi) "सुनें" else "Listen"),
             active = isPlayingThisCard,
             showWaveform = isPlayingThisCard,
             onClick = onSpeak,
+            compact = isCurrentAffairs,
             modifier = Modifier.weight(1f),
           )
           if (isCurrentAffairs) {
             SecondaryCardPill(
               label = when {
-                isFollowed && isHindi -> "🔔 फ़ॉलो ✓"
-                isFollowed -> "🔔 Follow ✓"
-                isHindi -> "🔔 फ़ॉलो"
-                else -> "🔔 Follow"
+                isFollowed && isHindi -> "फ़ॉलो ✓"
+                isFollowed -> "Followed"
+                isHindi -> "फ़ॉलो"
+                else -> "Follow"
               },
               active = isFollowed,
               showWaveform = false,
               onClick = onToggleFollowUp,
+              compact = true,
               modifier = Modifier.weight(1f),
             )
           }
@@ -1327,6 +1359,7 @@ private fun FlipStoryFlashcard(
             active = false,
             showWaveform = false,
             onClick = onShare,
+            compact = isCurrentAffairs,
             modifier = Modifier.weight(1f),
           )
           SecondaryCardPill(
@@ -1334,6 +1367,7 @@ private fun FlipStoryFlashcard(
             active = false,
             showWaveform = false,
             onClick = onSendCard,
+            compact = isCurrentAffairs,
             modifier = Modifier.weight(1f),
           )
         }
@@ -1348,6 +1382,7 @@ private fun SecondaryCardPill(
   active: Boolean,
   showWaveform: Boolean,
   onClick: () -> Unit,
+  compact: Boolean = false,
   modifier: Modifier = Modifier,
 ) {
   val isDark = LocalIsDarkTheme.current
@@ -1366,20 +1401,20 @@ private fun SecondaryCardPill(
     shape = RoundedCornerShape(12.dp),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+      modifier = Modifier.padding(horizontal = if (compact) 4.dp else 6.dp, vertical = 8.dp),
       horizontalArrangement = Arrangement.Center,
       verticalAlignment = Alignment.CenterVertically,
     ) {
       if (showWaveform) {
-        AnimatedAudioWaveform(color = MidnightNavy, modifier = Modifier.width(14.dp))
-        Spacer(Modifier.width(4.dp))
+        AnimatedAudioWaveform(color = MidnightNavy, modifier = Modifier.width(12.dp))
+        Spacer(Modifier.width(3.dp))
       }
       Text(
         text = label,
-        fontSize = 11.5.sp,
+        fontSize = if (compact) 11.sp else 11.5.sp,
         fontWeight = FontWeight.Bold,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        softWrap = false,
         color = if (active) MidnightNavy else if (isDark) Color.White else MidnightNavy,
       )
     }

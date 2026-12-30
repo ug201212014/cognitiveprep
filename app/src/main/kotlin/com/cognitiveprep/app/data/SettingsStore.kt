@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -12,12 +13,15 @@ import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Difficulty
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.model.UserSettings
+import com.cognitiveprep.app.model.UserSettings.Companion.DEFAULT_REMOTE_FEED_URL
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -46,15 +50,15 @@ class SettingsStore(private val context: Context) {
     val WEAK_IDS = stringSetPreferencesKey("weak_ids")
     val TODAY_COMPLETED_IDS = stringSetPreferencesKey("today_completed_ids")
     val LAST_ACTIVE_DATE = stringPreferencesKey("last_active_date")
-    val LAST_SYNC_STATUS = stringPreferencesKey("last_sync_status")
-    val QUIZZES_COMPLETED = intPreferencesKey("quizzes_completed")
-    val LAST_QUIZ_SCORE = intPreferencesKey("last_quiz_score")
-    val LAST_QUIZ_TOTAL = intPreferencesKey("last_quiz_total")
     val NOTIF_CURSOR = intPreferencesKey("notif_cursor")
     val ACTIVE_DATE_KEYS = stringSetPreferencesKey("active_date_keys")
   }
 
-  val settingsFlow: Flow<UserSettings> = context.dataStore.data.map { prefs ->
+  val settingsFlow: Flow<UserSettings> = context.dataStore.data
+    .catch { exc ->
+      if (exc is IOException) emit(emptyPreferences()) else throw exc
+    }
+    .map { prefs ->
     val today = currentDateKey()
     val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
     val todayCompleted =
@@ -85,11 +89,6 @@ class SettingsStore(private val context: Context) {
       weakIds = prefs[Keys.WEAK_IDS].orEmpty(),
       todayCompletedIds = todayCompleted,
       lastActiveDate = savedDate,
-      lastSyncStatus = prefs[Keys.LAST_SYNC_STATUS]
-        ?: "Multi-agent concepts ready offline",
-      quizzesCompleted = prefs[Keys.QUIZZES_COMPLETED] ?: 0,
-      lastQuizScore = prefs[Keys.LAST_QUIZ_SCORE] ?: 0,
-      lastQuizTotal = prefs[Keys.LAST_QUIZ_TOTAL] ?: 0,
       notificationCursor = prefs[Keys.NOTIF_CURSOR] ?: 0,
       activeDateKeys = prefs[Keys.ACTIVE_DATE_KEYS].orEmpty(),
     )
@@ -131,10 +130,6 @@ class SettingsStore(private val context: Context) {
 
   suspend fun setNotificationsEnabled(enabled: Boolean) {
     context.dataStore.edit { it[Keys.NOTIF_ENABLED] = enabled }
-  }
-
-  suspend fun setSyncStatus(status: String) {
-    context.dataStore.edit { it[Keys.LAST_SYNC_STATUS] = status }
   }
 
   suspend fun markConceptLearned(conceptId: String, forceAdd: Boolean = false) {
@@ -246,10 +241,9 @@ class SettingsStore(private val context: Context) {
     val today = currentDateKey()
     context.dataStore.edit { prefs ->
       val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
-      prefs[Keys.QUIZZES_COMPLETED] = (prefs[Keys.QUIZZES_COMPLETED] ?: 0) + 1
-      prefs[Keys.LAST_QUIZ_SCORE] = score
-      prefs[Keys.LAST_QUIZ_TOTAL] = total
-      prefs[Keys.CYCLE_DAY] = 1
+      if ((prefs[Keys.CYCLE_DAY] ?: 1) >= 4) {
+        prefs[Keys.CYCLE_DAY] = 1
+      }
       val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
       weak.addAll(wrongIds)
       weak.removeAll(correctIds)
@@ -315,8 +309,4 @@ class SettingsStore(private val context: Context) {
 
   private fun currentDateKey(): String =
     SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-
-  companion object {
-    const val DEFAULT_REMOTE_FEED_URL = UserSettings.DEFAULT_REMOTE_FEED_URL
-  }
 }

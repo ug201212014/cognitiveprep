@@ -15,12 +15,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
@@ -41,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.model.AppLanguage
@@ -194,7 +190,7 @@ fun SettingsScreen(
               shape = RoundedCornerShape(12.dp),
             ) {
               Column(
-                modifier = Modifier.padding(vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
               ) {
@@ -242,12 +238,11 @@ fun SettingsScreen(
         }
         Slider(
           value = sliderGoal,
-          onValueChange = {
-            sliderGoal = it
-            val rounded = it.roundToInt()
+          onValueChange = { sliderGoal = it },
+          onValueChangeFinished = {
+            val rounded = sliderGoal.roundToInt()
             if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
           },
-          onValueChangeFinished = { onDailyGoalChange(sliderGoal.roundToInt()) },
           valueRange = 3f..20f,
           steps = 16,
           colors = SliderDefaults.colors(

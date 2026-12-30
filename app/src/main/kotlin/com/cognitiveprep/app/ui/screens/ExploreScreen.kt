@@ -11,6 +11,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -95,6 +98,7 @@ import kotlin.math.sin
 
 private enum class LibraryFilter { ALL, FOLLOWING, SAVED, WEAK }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExploreScreen(
   state: MainUiState,
@@ -133,7 +137,6 @@ fun ExploreScreen(
         c.definitionHi.lowercase().contains(q) ||
         c.staticLinkEn.lowercase().contains(q) ||
         c.staticLinkHi.lowercase().contains(q) ||
-        c.examTags.any { it.lowercase().contains(q) } ||
         c.followUps.any { it.titleEn.lowercase().contains(q) || it.titleHi.lowercase().contains(q) }
       subjOk && deckOk && searchOk
     }
@@ -250,7 +253,7 @@ fun ExploreScreen(
               ratioCa = ratioCa,
               isHindi = isHindi,
               modifier = Modifier
-                .size(106.dp)
+                .size(116.dp)
                 .semantics {
                   contentDescription = if (isHindi) {
                     "विषय दक्षता: राजनीति विज्ञान ${(ratioPol * 100).toInt()} प्रतिशत, भूगोल ${(ratioGeo * 100).toInt()} प्रतिशत, समाजशास्त्र ${(ratioSoc * 100).toInt()} प्रतिशत, समसामयिकी ${(ratioCa * 100).toInt()} प्रतिशत"
@@ -350,6 +353,10 @@ fun ExploreScreen(
     }
 
     item {
+      val validIds = remember(state.allConcepts) { state.allConcepts.map { it.id }.toSet() }
+      val followedCount = remember(s.followedIds, validIds) { s.followedIds.count { it in validIds } }
+      val savedCount = remember(s.bookmarkedIds, validIds) { s.bookmarkedIds.count { it in validIds } }
+      val weakCount = remember(s.weakIds, validIds) { s.weakIds.count { it in validIds } }
       LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (subjFilter != null) {
           item {
@@ -372,9 +379,9 @@ fun ExploreScreen(
             label = {
               Text(
                 text = when (f) {
-                  LibraryFilter.FOLLOWING -> if (isHindi) "🔔 फ़ॉलो-अप (${s.followedIds.size})" else "🔔 Follow-Ups (${s.followedIds.size})"
-                  LibraryFilter.SAVED -> if (isHindi) "★ सहेजे (${s.bookmarkedIds.size})" else "★ Saved (${s.bookmarkedIds.size})"
-                  LibraryFilter.WEAK -> if (isHindi) "रिवीज़न (${s.weakIds.size})" else "Revision (${s.weakIds.size})"
+                  LibraryFilter.FOLLOWING -> if (isHindi) "🔔 फ़ॉलो-अप ($followedCount)" else "🔔 Follow-Ups ($followedCount)"
+                  LibraryFilter.SAVED -> if (isHindi) "★ सहेजे ($savedCount)" else "★ Saved ($savedCount)"
+                  LibraryFilter.WEAK -> if (isHindi) "रिवीज़न ($weakCount)" else "Revision ($weakCount)"
                   LibraryFilter.ALL -> if (isHindi) "सभी (${state.allConcepts.size})" else "All (${state.allConcepts.size})"
                 },
                 fontSize = 12.sp,
@@ -500,6 +507,7 @@ fun ExploreScreen(
               text = concept.termEn,
               fontFamily = EditorialSerif,
               fontSize = 17.sp,
+              lineHeight = 23.sp,
               fontWeight = FontWeight.Bold,
               color = MaterialTheme.colorScheme.onSurface,
             )
@@ -509,7 +517,7 @@ fun ExploreScreen(
               text = concept.termHi,
               fontFamily = if (isHindi) EditorialSerif else MaterialTheme.typography.titleMedium.fontFamily,
               fontSize = if (isHindi) 17.sp else 14.5.sp,
-              lineHeight = 21.sp,
+              lineHeight = if (isHindi) 24.sp else 21.sp,
               fontWeight = FontWeight.Bold,
               color = if (isHindi) MaterialTheme.colorScheme.onSurface else accent,
             )
@@ -691,13 +699,18 @@ fun ExploreScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(
+              modifier = Modifier.weight(1f),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
               Box(
                 modifier = Modifier
+                  .widthIn(min = 48.dp)
                   .heightIn(min = 48.dp)
                   .clip(RoundedCornerShape(10.dp))
                   .clickable(role = Role.Button) { onToggleLearned(concept.id) }
-                  .padding(horizontal = 4.dp),
+                  .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
               ) {
                 Text(
@@ -711,10 +724,11 @@ fun ExploreScreen(
               val isPlayingThis = state.isAudioPlaying && state.speakingConceptId == concept.id
               Box(
                 modifier = Modifier
+                  .widthIn(min = 48.dp)
                   .heightIn(min = 48.dp)
                   .clip(RoundedCornerShape(10.dp))
                   .clickable(role = Role.Button) { onSpeak(concept) }
-                  .padding(horizontal = 4.dp),
+                  .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
               ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -732,10 +746,11 @@ fun ExploreScreen(
               }
               Box(
                 modifier = Modifier
+                  .widthIn(min = 48.dp)
                   .heightIn(min = 48.dp)
                   .clip(RoundedCornerShape(10.dp))
                   .clickable(role = Role.Button) { onShare(concept) }
-                  .padding(horizontal = 4.dp),
+                  .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
               ) {
                 Text(
@@ -749,10 +764,11 @@ fun ExploreScreen(
                 val followed = concept.id in s.followedIds
                 Box(
                   modifier = Modifier
+                    .widthIn(min = 48.dp)
                     .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .clickable(role = Role.Button) { onToggleFollowUp(concept.id) }
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = 6.dp),
                   contentAlignment = Alignment.Center,
                 ) {
                   Text(
@@ -769,12 +785,21 @@ fun ExploreScreen(
                 }
               }
             }
-            Text(
-              text = if (isExpanded) (if (isHindi) "कम ▴" else "Less ▴") else (if (isHindi) "प्रैक्टिस ▾" else "Practice ▾"),
-              fontSize = 11.5.sp,
-              fontWeight = FontWeight.Bold,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Box(
+              modifier = Modifier
+                .widthIn(min = 48.dp)
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .padding(horizontal = 4.dp),
+              contentAlignment = Alignment.CenterEnd,
+            ) {
+              Text(
+                text = if (isExpanded) (if (isHindi) "कम ▴" else "Less ▴") else (if (isHindi) "प्रैक्टिस ▾" else "Practice ▾"),
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
           }
         }
       }
@@ -793,9 +818,9 @@ private fun masteryRatio(all: List<Concept>, learned: Set<String>, subject: Subj
 @Composable
 private fun RadarLegendLine(label: String, ratio: Float, color: Color) {
   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = Modifier.weight(1f).padding(end = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
       Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(color))
-      Text(label, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      Text(label, fontSize = 11.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Text("${(ratio * 100).toInt()}%", fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = color)
   }
@@ -821,7 +846,7 @@ private fun MasteryRadarChart(
   Canvas(modifier = modifier) {
     val cx = size.width / 2f
     val cy = size.height / 2f
-    val r = size.minDimension * 0.32f
+    val r = size.minDimension * 0.28f
     val angles = listOf(-PI / 2, 0.0, PI / 2, PI)
 
     fun vertex(angle: Double, scale: Float) =
@@ -862,14 +887,14 @@ private fun MasteryRadarChart(
 
     val textPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
       color = labelColor
-      textSize = 9.sp.toPx()
+      textSize = 8.5.sp.toPx()
       textAlign = android.graphics.Paint.Align.CENTER
       typeface = android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, android.graphics.Typeface.BOLD)
     }
-    val topLbl = vertex(angles[0], 1.24f)
-    val rightLbl = vertex(angles[1], 1.32f)
-    val botLbl = vertex(angles[2], 1.36f)
-    val leftLbl = vertex(angles[3], 1.32f)
+    val topLbl = vertex(angles[0], 1.25f)
+    val rightLbl = vertex(angles[1], 1.38f)
+    val botLbl = vertex(angles[2], 1.40f)
+    val leftLbl = vertex(angles[3], 1.38f)
     drawContext.canvas.nativeCanvas.drawText(if (isHindi) "राज." else "POL", topLbl.x, topLbl.y, textPaint)
     drawContext.canvas.nativeCanvas.drawText(if (isHindi) "भू." else "GEO", rightLbl.x, rightLbl.y + 3f, textPaint)
     drawContext.canvas.nativeCanvas.drawText(if (isHindi) "सम." else "SOC", botLbl.x, botLbl.y, textPaint)

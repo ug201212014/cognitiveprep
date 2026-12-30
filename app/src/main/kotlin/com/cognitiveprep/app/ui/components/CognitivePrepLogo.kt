@@ -23,7 +23,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.ui.theme.CognitiveTeal
+import com.cognitiveprep.app.ui.theme.CognitiveTealAccessibleLight
 import com.cognitiveprep.app.ui.theme.GrowthGold
+import com.cognitiveprep.app.ui.theme.GrowthGoldAccessibleLight
+import com.cognitiveprep.app.ui.theme.LocalIsDarkTheme
 
 /**
  * Geometric low-poly brain + upward growth arrow logo inspired directly
@@ -126,13 +129,16 @@ fun CognitivePrepBrainIcon(
 fun CognitivePrepWordmark(
   fontSize: TextUnit = 19.sp,
   letterSpacing: TextUnit = (-0.3).sp,
+  onDarkBackground: Boolean = LocalIsDarkTheme.current,
 ) {
+  val leftColor = if (onDarkBackground) CognitiveTeal else CognitiveTealAccessibleLight
+  val rightColor = if (onDarkBackground) GrowthGold else GrowthGoldAccessibleLight
   Text(
     text = buildAnnotatedString {
-      withStyle(SpanStyle(color = CognitiveTeal, fontWeight = FontWeight.ExtraBold)) {
+      withStyle(SpanStyle(color = leftColor, fontWeight = FontWeight.ExtraBold)) {
         append("COGNITIVE")
       }
-      withStyle(SpanStyle(color = GrowthGold, fontWeight = FontWeight.ExtraBold)) {
+      withStyle(SpanStyle(color = rightColor, fontWeight = FontWeight.ExtraBold)) {
         append("PREP")
       }
     },
@@ -145,12 +151,13 @@ fun CognitivePrepWordmark(
 fun CognitivePrepBrandRow(
   iconSize: Dp = 32.dp,
   fontSize: TextUnit = 18.sp,
+  onDarkBackground: Boolean = LocalIsDarkTheme.current,
 ) {
   Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     CognitivePrepBrainIcon(size = iconSize)
-    CognitivePrepWordmark(fontSize = fontSize)
+    CognitivePrepWordmark(fontSize = fontSize, onDarkBackground = onDarkBackground)
   }
 }

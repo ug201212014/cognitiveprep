@@ -79,7 +79,6 @@ data class Concept(
   val takeawayHi: String,
   val quiz: QuizQuestion,
   val verification: VerificationMeta = VerificationMeta(),
-  val examTags: List<String> = emptyList(),
   val staticLinkEn: String = "",
   val staticLinkHi: String = "",
   val dateLabel: String = "",
@@ -111,10 +110,6 @@ data class UserSettings(
   val weakIds: Set<String> = emptySet(),
   val todayCompletedIds: Set<String> = emptySet(),
   val lastActiveDate: String = "",
-  val lastSyncStatus: String = "Multi-agent concepts ready offline",
-  val quizzesCompleted: Int = 0,
-  val lastQuizScore: Int = 0,
-  val lastQuizTotal: Int = 0,
   val notificationCursor: Int = 0,
   val activeDateKeys: Set<String> = emptySet(),
 ) {

@@ -11,12 +11,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Lightweight harmonic study chimes using pure PCM AudioTrack with strict lifecycle cleanup.
  */
 object SoundFxHelper {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+  private val trackMutex = Mutex()
   private var activeJob: Job? = null
 
   fun playTap() = playTones(listOf(660.0 to 38), volume = 0.08f)
@@ -28,7 +31,8 @@ object SoundFxHelper {
     val prev = activeJob
     prev?.cancel()
     activeJob = scope.launch {
-      runCatching {
+      trackMutex.withLock {
+        runCatching {
         val sampleRate = 22050
         val totalSamples = notes.sumOf { (_, ms) -> (sampleRate * ms) / 1000 }
         if (totalSamples <= 0) return@runCatching
@@ -85,6 +89,7 @@ object SoundFxHelper {
           }
           runCatching { track.release() }
         }
+      }
       }
     }
   }

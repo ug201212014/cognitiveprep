@@ -43,16 +43,14 @@ class ContentRepository(private val context: Context) {
         emptyList()
       }
 
-      // Remote-cached extras supplement starter_feed.json while keeping bundled starter updates intact
-      val starterIds = starterConcepts.map { it.id }.toSet()
-      val merged = linkedMapOf<String, Concept>()
-      cachedConcepts.filter { it.id !in starterIds }.forEach { merged[it.id] = it }
-      starterConcepts.forEach { merged[it.id] = it }
-      cachedConcepts.filter { it.id !in starterIds }.forEach { merged[it.id] = it }
-
-      // Keep starter order followed by newer remote concepts cleanly sorted by id suffix
-      val remoteExtras = cachedConcepts.filter { it.id !in starterIds }
-      val result = (starterConcepts + remoteExtras).distinctBy { it.id }
+      // Merge starter_feed + cached concepts without losing remote updates (e.g. followUps or fresher timestamps)
+      val byId = LinkedHashMap<String, Concept>(starterConcepts.size + cachedConcepts.size)
+      starterConcepts.forEach { byId[it.id] = it }
+      cachedConcepts.forEach { cached ->
+        val existing = byId[cached.id]
+        byId[cached.id] = if (existing == null || shouldPreferCandidate(existing, cached)) cached else existing
+      }
+      val result = byId.values.toList()
 
       if (!cacheFile.exists() || cachedConcepts.isEmpty()) {
         if (result.isNotEmpty()) {
@@ -62,6 +60,13 @@ class ContentRepository(private val context: Context) {
       _conceptsFlow.value = result
       result
     }
+  }
+
+  private fun shouldPreferCandidate(current: Concept, candidate: Concept): Boolean {
+    if (candidate.followUps.size > current.followUps.size) return true
+    val candDate = candidate.verification.verifiedAt
+    val currDate = current.verification.verifiedAt
+    return candDate.isNotBlank() && candDate > currDate
   }
 
   suspend fun syncFromRemote(urlString: String): Result<Int> = withContext(Dispatchers.IO) {
@@ -79,7 +84,7 @@ class ContentRepository(private val context: Context) {
       val body = try {
         val code = conn.responseCode
         check(code in 200..299) { "Feed returned HTTP $code" }
-        conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        readBoundedUtf8(conn.inputStream, MAX_REMOTE_BYTES)
       } finally {
         conn.disconnect()
       }
@@ -96,11 +101,25 @@ class ContentRepository(private val context: Context) {
         val cached = if (cacheFile.exists()) {
           runCatching { parseApproved(cacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
         } else emptyList()
-        val existing = (starter + cached).associateBy { it.id }.toMutableMap()
+        val existing = LinkedHashMap<String, Concept>(starter.size + cached.size)
+        starter.forEach { existing[it.id] = it }
+        cached.forEach { c ->
+          val prev = existing[c.id]
+          if (prev == null || shouldPreferCandidate(prev, c)) existing[c.id] = c
+        }
         var newlyAdded = 0
         for (item in incomingApproved) {
-          if (item.id !in existing) newlyAdded++
-          existing[item.id] = item
+          val prev = existing[item.id]
+          if (prev == null) {
+            newlyAdded++
+            existing[item.id] = item
+          } else {
+            val gainedFollowUp = item.followUps.size > prev.followUps.size
+            if (gainedFollowUp) newlyAdded++
+            if (gainedFollowUp || shouldPreferCandidate(prev, item) || item != prev) {
+              existing[item.id] = item
+            }
+          }
         }
         val merged = existing.values.toList()
         writeCacheAtomicLocked(json.encodeToString(merged))
@@ -138,8 +157,7 @@ class ContentRepository(private val context: Context) {
     val combined = exactDifficulty + others
 
     val goal = dailyGoal.coerceIn(1, 20).coerceAtMost(subjectItems.size)
-    val offset = if (subject == Subject.CURRENT_AFFAIRS) 0
-    else ((cycleDay - 1).coerceAtLeast(0) * goal.coerceAtMost(3)) % combined.size
+    val offset = ((cycleDay - 1).coerceAtLeast(0) * goal) % combined.size
     val batch = rotate(combined, offset).take(goal)
 
     return if (pinned != null && batch.none { it.id == pinned.id }) {
@@ -197,12 +215,29 @@ class ContentRepository(private val context: Context) {
       runCatching { json.decodeFromJsonElement<Concept>(el) }.getOrNull()
     }.filter {
       it.isApproved &&
+        it.id.isNotBlank() &&
+        it.termEn.isNotBlank() &&
+        it.termHi.isNotBlank() &&
         it.quiz.optionsEn.size == 4 &&
         it.quiz.optionsHi.size == 4 &&
         it.quiz.optionsEn.all { o -> o.isNotBlank() } &&
         it.quiz.optionsHi.all { o -> o.isNotBlank() } &&
         it.quiz.correctIndex in 0..3
     }
+  }
+
+  private fun readBoundedUtf8(stream: java.io.InputStream, maxBytes: Int): String {
+    val buffer = ByteArray(8192)
+    val out = java.io.ByteArrayOutputStream()
+    var total = 0
+    while (true) {
+      val read = stream.read(buffer)
+      if (read <= 0) break
+      total += read
+      check(total <= maxBytes) { "Remote feed exceeds ${maxBytes / (1024 * 1024)} MB safety cap." }
+      out.write(buffer, 0, read)
+    }
+    return out.toString(Charsets.UTF_8.name())
   }
 
   private fun <T> rotate(list: List<T>, offset: Int): List<T> {
@@ -212,6 +247,7 @@ class ContentRepository(private val context: Context) {
   }
 
   companion object {
+    private const val MAX_REMOTE_BYTES = 4 * 1024 * 1024
     private val cacheMutex = Mutex()
     private val _conceptsFlow = MutableStateFlow<List<Concept>>(emptyList())
     val conceptsFlow: StateFlow<List<Concept>> = _conceptsFlow.asStateFlow()

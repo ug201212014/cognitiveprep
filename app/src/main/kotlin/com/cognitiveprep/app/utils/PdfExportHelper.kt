@@ -65,7 +65,10 @@ object PdfExportHelper {
               textSize = 13f
               typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
             }
-            canvas.drawText(title, MARGIN, 62f, sub)
+            val titleLayout = buildLayout(title, (PAGE_W - MARGIN * 2).toInt(), sub)
+            titleLayout?.let {
+              canvas.save(); canvas.translate(MARGIN, 48f); it.draw(canvas); canvas.restore()
+            }
             val tag = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
               color = Color.parseColor("#CBD5E1")
               textSize = 9.5f
@@ -113,8 +116,16 @@ object PdfExportHelper {
           val termLayout = buildLayout(term, textWidth, termPaint)
           val defEnLayout = if (language != AppLanguage.HINDI && c.definitionEn.isNotEmpty()) buildLayout(c.definitionEn, textWidth, bodyPaint) else null
           val defHiLayout = if (language != AppLanguage.ENGLISH && c.definitionHi.isNotEmpty()) buildLayout(c.definitionHi, textWidth, bodyPaint) else null
-          val ex = if (language == AppLanguage.HINDI) "उदाहरण: ${c.exampleHi}" else "Example: ${c.exampleEn}"
-          val exLayout = if (ex.isNotEmpty()) buildLayout(ex, textWidth, exPaint) else null
+          val ex = when {
+            language == AppLanguage.HINDI && c.exampleHi.isNotBlank() -> "उदाहरण: ${c.exampleHi}"
+            language == AppLanguage.ENGLISH && c.exampleEn.isNotBlank() -> "Example: ${c.exampleEn}"
+            language == AppLanguage.BOTH -> listOfNotNull(
+              c.exampleEn.takeIf { it.isNotBlank() }?.let { "Example: $it" },
+              c.exampleHi.takeIf { it.isNotBlank() }?.let { "उदाहरण: $it" },
+            ).joinToString("\n")
+            else -> ""
+          }
+          val exLayout = if (ex.isNotBlank()) buildLayout(ex, textWidth, exPaint) else null
 
           val blockHeight = 14f +
             (termLayout?.height ?: 0) + 4f +
@@ -132,6 +143,17 @@ object PdfExportHelper {
             y = 66f
           }
 
+          fun ensureSpace(needed: Float) {
+            if (y + needed > PAGE_H - MARGIN && y > 70f) {
+              doc.finishPage(page)
+              pageNum++
+              page = doc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create())
+              canvas = page.canvas
+              drawHeader(isFirst = false)
+              y = 66f
+            }
+          }
+
           canvas.drawText(
             "${idx + 1}.  ${c.subjectEnum.shortTag}  •  ${c.difficultyEnum.labelEn.uppercase()}",
             MARGIN, y, metaPaint,
@@ -139,18 +161,22 @@ object PdfExportHelper {
           y += 6f
 
           termLayout?.let {
+            ensureSpace(it.height + 4f)
             canvas.save(); canvas.translate(MARGIN, y); it.draw(canvas); canvas.restore()
             y += it.height + 4f
           }
           defEnLayout?.let {
+            ensureSpace(it.height + 3f)
             canvas.save(); canvas.translate(MARGIN, y); it.draw(canvas); canvas.restore()
             y += it.height + 3f
           }
           defHiLayout?.let {
+            ensureSpace(it.height + 3f)
             canvas.save(); canvas.translate(MARGIN, y); it.draw(canvas); canvas.restore()
             y += it.height + 3f
           }
           exLayout?.let {
+            ensureSpace(it.height + 10f)
             canvas.save(); canvas.translate(MARGIN, y); it.draw(canvas); canvas.restore()
             y += it.height + 10f
           }

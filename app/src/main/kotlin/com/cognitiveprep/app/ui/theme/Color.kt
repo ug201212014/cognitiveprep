@@ -50,7 +50,7 @@ val SocAccentDark = Color(0xFFA78BFA)
 val SocBgLight = Color(0xFFF3E8FF)
 val SocBgDark = Color(0xFF261746)
 
-val CurrentAffairsAccent = Color(0xFFC2410C)
+val CurrentAffairsAccent = Color(0xFFB43403)
 val CurrentAffairsAccentDark = Color(0xFFFB923C)
 val CurrentAffairsBgLight = Color(0xFFFFF7ED)
 val CurrentAffairsBgDark = Color(0xFF331B0E)

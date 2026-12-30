@@ -17,6 +17,7 @@ class CognitivePrepApp : Application() {
     NotificationHelper.ensureChannel(this)
     appScope.launch {
       val settings = SettingsStore(this@CognitivePrepApp).getCurrent()
+      if (!settings.onboardingDone) return@launch
       // Use KEEP on cold start so opening the app never resets the periodic notification timer
       Scheduler.syncSchedules(
         context = this@CognitivePrepApp,

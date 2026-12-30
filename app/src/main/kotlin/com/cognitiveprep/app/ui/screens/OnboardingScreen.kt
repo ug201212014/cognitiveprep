@@ -108,11 +108,11 @@ fun OnboardingScreen(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
           for (i in 0..3) {
             Box(
               modifier = Modifier
-                .size(width = 36.dp, height = 48.dp)
+                .size(width = 48.dp, height = 48.dp)
                 .clickable(enabled = i <= step, role = Role.Button) { step = i },
               contentAlignment = Alignment.Center,
             ) {
@@ -132,7 +132,7 @@ fun OnboardingScreen(
           if (step == 0) {
             Surface(
               modifier = Modifier
-                .heightIn(min = 40.dp)
+                .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(50))
                 .clickable(role = Role.Button) {
                   onLanguageChange(if (isHindi) AppLanguage.BOTH else AppLanguage.HINDI)
@@ -207,7 +207,7 @@ fun OnboardingScreen(
                 )
               }
             }
-            CognitivePrepWordmark(fontSize = 30.sp, letterSpacing = 1.sp)
+            CognitivePrepWordmark(fontSize = 30.sp, letterSpacing = 1.sp, onDarkBackground = true)
             Text(
               text = if (isHindi) "आज सीखें  |  कल चमकें" else "LEARN TODAY  |  CRACK TOMORROW",
               color = GrowthGold.copy(alpha = 0.92f),
@@ -216,8 +216,8 @@ fun OnboardingScreen(
               letterSpacing = 1.5.sp,
             )
             Text(
-              text = if (isHindi) "राजनीति, भूगोल और समाजशास्त्र को शून्य से सीखें — रोज़ बस 5 मिनट में।"
-              else "Master Polity, Geography & Sociology from zero — in calm 5-minute daily cards.",
+              text = if (isHindi) "राजनीति, भूगोल, समाजशास्त्र और करंट अफेयर्स को शून्य से सीखें — रोज़ बस 5 मिनट में।"
+              else "Master Polity, Geography, Sociology & Current Affairs — in calm 5-minute daily cards.",
               color = Color.White.copy(alpha = 0.88f),
               fontSize = 16.sp,
               lineHeight = 23.sp,
@@ -255,6 +255,7 @@ fun OnboardingScreen(
               color = Color.White,
               fontSize = 24.sp,
               fontWeight = FontWeight.ExtraBold,
+              textAlign = TextAlign.Center,
             )
             Text(
               text = if (isHindi) "आप कभी भी 1 टैप में भाषा बदल सकते हैं।" else "You can switch anytime with 1 tap.",
@@ -292,6 +293,7 @@ fun OnboardingScreen(
               color = Color.White,
               fontSize = 24.sp,
               fontWeight = FontWeight.ExtraBold,
+              textAlign = TextAlign.Center,
             )
             Text(
               text = if (isHindi) "बिलकुल शुरुआती स्तर से आसान शुरुआत करें।" else "Start gentle — even with zero background.",
@@ -354,7 +356,7 @@ fun OnboardingScreen(
                   border = BorderStroke(1.dp, if (active) GrowthGold else NavyBorderDark),
                 ) {
                   Column(
-                    modifier = Modifier.padding(vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                   ) {
@@ -411,12 +413,11 @@ fun OnboardingScreen(
                 Spacer(modifier = Modifier.height(6.dp))
                 Slider(
                   value = sliderValue,
-                  onValueChange = {
-                    sliderValue = it
-                    val rounded = it.roundToInt()
+                  onValueChange = { sliderValue = it },
+                  onValueChangeFinished = {
+                    val rounded = sliderValue.roundToInt()
                     if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
                   },
-                  onValueChangeFinished = { onDailyGoalChange(sliderValue.roundToInt()) },
                   valueRange = 3f..20f,
                   steps = 16,
                   colors = SliderDefaults.colors(

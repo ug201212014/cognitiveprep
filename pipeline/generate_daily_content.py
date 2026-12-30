@@ -181,9 +181,15 @@ def _call_groq(system_prompt: str, user_prompt: str, temperature: float) -> tupl
                     last_err = retry_exc
             else:
                 last_err = exc
-            if idx + 1 < len(candidates):
+            # Only fail over to backup Groq models for model-level errors, not account-wide 429/401/5xx
+            is_model_err = any(
+                tok in err_msg.lower()
+                for tok in ("http 404", "model_not_found", "decommissioned", "does not exist", "response_format")
+            )
+            if is_model_err and idx + 1 < len(candidates):
                 print(f"   [GROQ FALLBACK] Model '{model}' failed; trying '{candidates[idx + 1]}'...")
                 continue
+            break
     raise last_err or RuntimeError("Groq request failed across all fallback models")
 
 
@@ -246,7 +252,7 @@ def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str])
     headers = {"Content-Type": "application/json", **extra_headers}
     body_bytes = json.dumps(payload).encode("utf-8")
     last_err: Exception | None = None
-    for attempt in range(4):
+    for attempt in range(3):
         req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
@@ -254,17 +260,21 @@ def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str])
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
             last_err = RuntimeError(f"LLM API HTTP {exc.code}: {body[:400]}")
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
-                wait = 3 * (2 ** attempt)
-                print(f"   [RETRY] HTTP {exc.code} — waiting {wait}s (attempt {attempt + 1}/3)...")
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    wait = min(max(int(float(retry_after)), 2), 30) if retry_after else 3 * (2 ** attempt)
+                except (TypeError, ValueError):
+                    wait = 3 * (2 ** attempt)
+                print(f"   [RETRY] HTTP {exc.code} — waiting {wait}s (attempt {attempt + 1}/2)...")
                 time.sleep(wait)
                 continue
             raise last_err from exc
         except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as exc:
             last_err = RuntimeError(f"Transient network error: {exc}")
-            if attempt < 3:
+            if attempt < 2:
                 wait = 3 * (2 ** attempt)
-                print(f"   [RETRY] {exc} — waiting {wait}s (attempt {attempt + 1}/3)...")
+                print(f"   [RETRY] {exc} — waiting {wait}s (attempt {attempt + 1}/2)...")
                 time.sleep(wait)
                 continue
             raise last_err from exc
@@ -298,7 +308,10 @@ def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 12) -> lis
     items: list[dict[str, str]] = []
     if not xml_text.strip():
         return items
-    root = ET.fromstring(xml_text)
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return items
     for node in root.findall(".//item")[:limit]:
         title = re.sub(r"\s+", " ", (node.findtext("title") or "")).strip()
         pub_date = re.sub(r"\s+", " ", (node.findtext("pubDate") or "")).strip()
@@ -315,24 +328,44 @@ def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 12) -> lis
 
 
 def fetch_india_current_affairs_headlines(max_items: int = 36) -> list[dict[str, str]]:
-    """Fetch fresh real India news headlines from official PIB/DD/RBI/India RSS feeds."""
-    collected: list[dict[str, str]] = []
-    seen_titles: set[str] = set()
+    """Fetch fresh real India news headlines round-robin across PIB/DD/RBI/Google News RSS feeds."""
+    per_source: list[list[dict[str, str]]] = []
     headers = {"User-Agent": "CognitivePrep-Pipeline/1.1 (+https://github.com/ug201212014/cognitiveprep)"}
     for source_name, url in INDIA_CA_RSS_SOURCES:
-        try:
-            req = urllib.request.Request(url, headers=headers, method="GET")
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                raw_xml = resp.read().decode("utf-8", errors="replace")
-            for item in parse_rss_headlines(raw_xml, source_name, limit=12):
+        parsed_items: list[dict[str, str]] = []
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers=headers, method="GET")
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    raw_xml = resp.read().decode("utf-8", errors="replace")
+                parsed_items = parse_rss_headlines(raw_xml, source_name, limit=12)
+                break
+            except Exception as exc:
+                if attempt == 0:
+                    time.sleep(1.5)
+                else:
+                    print(f"   [RSS WARN] Could not fetch {source_name}: {exc}")
+        if parsed_items:
+            per_source.append(parsed_items)
+
+    collected: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    idx = 0
+    while len(collected) < max_items and per_source:
+        added_this_round = False
+        for bucket in per_source:
+            if idx < len(bucket):
+                item = bucket[idx]
                 norm = item["title"].lower()
                 if norm not in seen_titles:
                     seen_titles.add(norm)
                     collected.append(item)
-        except Exception as exc:
-            print(f"   [RSS WARN] Could not fetch {source_name}: {exc}")
-        if len(collected) >= max_items:
+                    if len(collected) >= max_items:
+                        break
+                added_this_round = True
+        if not added_this_round:
             break
+        idx += 1
     return collected[:max_items]
 
 
@@ -394,6 +427,7 @@ def author_draft(
     previous_draft: dict[str, Any] | None = None,
     ca_headlines: list[dict[str, str]] | None = None,
     ca_bucket: str | None = None,
+    existing_ca_refs: list[str] | None = None,
 ) -> dict[str, Any]:
     today_iso = dt.date.today().isoformat()
     if feedback and previous_draft:
@@ -408,21 +442,24 @@ def author_draft(
             "medium": "policy/scheme details with state/institution context and clear precision",
             "hard": "analytical institutional or constitutional significance",
         }[difficulty]
-        headline_block = (
-            "\nGrounded India news headlines fetched today:\n"
-            + "\n".join(f"- [{h['source']}] {h['title']} ({h['pubDate']})" for h in (ca_headlines or [])[:18])
-            if ca_headlines
-            else "\nFocus on major verified Indian governance, RBI, ISRO, defence, awards, or constitutional current affairs."
+        headline_block = "\nGrounded India news headlines fetched today:\n" + "\n".join(
+            f"- [{h['source']}] {h['title']} ({h['pubDate']})" for h in (ca_headlines or [])[:20]
+        )
+        refs_block = (
+            "\nExisting stories you MAY link via followsId ONLY if today's headline is a direct update:\n"
+            + "\n".join(existing_ca_refs[-15:])
+            if existing_ca_refs
+            else ""
         )
         prompt = (
             f"Create ONE verified India Current Affairs card (id='{concept_id}', dayIndex={day_index}, "
             f"difficulty='{difficulty}', dateLabel='{today_iso}').\n"
             f"Depth style: {depth_style}.\n"
             f"Focus bucket: {ca_bucket or CA_EXAM_BUCKETS[0]}.\n"
-            f"MUST include staticLinkEn, staticLinkHi (a crisp Static GK/Article/Act/HQ anchor), "
-            f"and dateLabel='{today_iso}'. Do NOT add exam names like SSC, UPSC, or PCS in the text.\n"
-            f"Use ONLY verified real facts — do NOT invent fake awards, fake summits, or unconfirmed ranks."
-            f"{headline_block}\n"
+            f"MUST include staticLinkEn, staticLinkHi (a crisp Static GK/Article/Act/HQ anchor without 'Static GK:' prefix), "
+            f"and dateLabel='{today_iso}'. Do NOT include exam names like SSC, UPSC, or PCS.\n"
+            f"Use ONLY verified facts from the headlines below."
+            f"{headline_block}{refs_block}\n"
             f"Do NOT duplicate any of these existing terms: {existing_terms}"
         )
     else:
@@ -467,6 +504,11 @@ def run_reviewer(system_prompt: str, concept: dict[str, Any], expected_agent: st
     return result
 
 
+DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
+FORBIDDEN_SCRIPT_RE = re.compile(r"[\u0600-\u06FF\u4E00-\u9FFF]")
+FORBIDDEN_EXAM_RE = re.compile(r"\b(SSC|UPSC|PCS)\b", re.IGNORECASE)
+
+
 def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> list[str]:
     issues: list[str] = []
     required_str = [
@@ -487,6 +529,26 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
     if term_en and term_en in existing_terms_lower:
         issues.append(f"Duplicate concept termEn: '{concept.get('termEn')}' already exists.")
 
+    takeaway_words = str(concept.get("takeawayEn") or "").split()
+    if len(takeaway_words) > 16:
+        issues.append(f"takeawayEn must be concise (<= 16 words, got {len(takeaway_words)}).")
+
+    hindi_fields = ["termHi", "definitionHi", "exampleHi", "takeawayHi"]
+    for hkey in hindi_fields:
+        val = str(concept.get(hkey) or "")
+        if val.strip() and not DEVANAGARI_RE.search(val):
+            issues.append(f"Hindi field {hkey} must contain Devanagari characters.")
+        if FORBIDDEN_SCRIPT_RE.search(val):
+            issues.append(f"Hindi field {hkey} contains forbidden non-Devanagari/foreign script characters.")
+
+    all_text_fields = [*required_str, "staticLinkEn", "staticLinkHi"]
+    for tkey in all_text_fields:
+        tval = str(concept.get(tkey) or "")
+        if FORBIDDEN_SCRIPT_RE.search(tval):
+            issues.append(f"Field {tkey} contains forbidden script characters.")
+        if FORBIDDEN_EXAM_RE.search(tval):
+            issues.append(f"Field {tkey} must not contain exam labels (SSC/UPSC/PCS).")
+
     quiz = concept.get("quiz")
     if not isinstance(quiz, dict):
         issues.append("Missing or invalid quiz object.")
@@ -496,6 +558,12 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         val = quiz.get(qkey)
         if not isinstance(val, str) or not val.strip():
             issues.append(f"Missing or empty quiz field: {qkey}")
+        elif FORBIDDEN_SCRIPT_RE.search(val) or FORBIDDEN_EXAM_RE.search(val):
+            issues.append(f"Quiz field {qkey} contains invalid script or exam label.")
+    for hqkey in ("questionHi", "explanationHi"):
+        val = str(quiz.get(hqkey) or "")
+        if val.strip() and not DEVANAGARI_RE.search(val):
+            issues.append(f"Quiz field {hqkey} must contain Devanagari script.")
 
     opts_en = quiz.get("optionsEn")
     opts_hi = quiz.get("optionsHi")
@@ -505,12 +573,21 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         or not all(isinstance(o, str) and o.strip() for o in opts_en)
     ):
         issues.append("quiz.optionsEn must contain exactly 4 non-empty strings.")
+    elif len({o.strip().lower() for o in opts_en}) != 4:
+        issues.append("quiz.optionsEn must contain 4 distinct options.")
+
     if (
         not isinstance(opts_hi, list)
         or len(opts_hi) != 4
         or not all(isinstance(o, str) and o.strip() for o in opts_hi)
     ):
         issues.append("quiz.optionsHi must contain exactly 4 non-empty strings.")
+    elif len({o.strip().lower() for o in opts_hi}) != 4:
+        issues.append("quiz.optionsHi must contain 4 distinct options.")
+    elif not all(DEVANAGARI_RE.search(o) for o in opts_hi):
+        issues.append("All quiz.optionsHi entries must contain Devanagari script.")
+    elif any(FORBIDDEN_SCRIPT_RE.search(o) for o in opts_hi):
+        issues.append("quiz.optionsHi contains forbidden foreign script characters.")
 
     idx = quiz.get("correctIndex")
     if not isinstance(idx, int) or isinstance(idx, bool) or idx not in (0, 1, 2, 3):
@@ -524,6 +601,8 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
             issues.append("current_affairs requires non-empty staticLinkEn.")
         if not isinstance(concept.get("staticLinkHi"), str) or not concept.get("staticLinkHi", "").strip():
             issues.append("current_affairs requires non-empty staticLinkHi.")
+        elif not DEVANAGARI_RE.search(concept.get("staticLinkHi", "")):
+            issues.append("current_affairs staticLinkHi must contain Devanagari script.")
     return issues
 
 
@@ -549,6 +628,7 @@ def produce_verified_concept(
     existing_terms: list[str],
     ca_headlines: list[dict[str, str]] | None = None,
     ca_bucket: str | None = None,
+    existing_ca_refs: list[str] | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     feedback: list[str] | None = None
     draft: dict[str, Any] | None = None
@@ -566,6 +646,7 @@ def produce_verified_concept(
             draft,
             ca_headlines=ca_headlines,
             ca_bucket=ca_bucket,
+            existing_ca_refs=existing_ca_refs,
         )
         schema_issues = validate_schema(draft, existing_lower)
         # Skip expensive reviewer LLM calls when structural schema or duplicate check failed
@@ -709,12 +790,25 @@ def main() -> int:
         print(f"Fetched {len(ca_headlines)} grounded India Current Affairs headlines from PIB/DD/RBI/India RSS.")
 
     for subject in SUBJECTS:
+        if subject == "current_affairs" and not ca_headlines:
+            print("   [SKIP] No grounded RSS headlines fetched — skipping ungrounded Current Affairs generation.")
+            continue
         existing_terms = [str(c.get("termEn", "")) for c in feed if c.get("subject") == subject and c.get("termEn")]
+        existing_ca_refs = [
+            f"- {c['id']}: {c['termEn']}"
+            for c in feed
+            if c.get("subject") == "current_affairs" and c.get("id") and c.get("termEn")
+        ]
         for i in range(args.count_per_subject):
             difficulty = DIFFICULTIES[(len(existing_terms) + i) % len(DIFFICULTIES)]
             day_index = ((len(existing_terms) + i) % 4) + 1
             cid = next_id(prefix_map[subject], feed)
             bucket = CA_EXAM_BUCKETS[(len(existing_terms) + i) % len(CA_EXAM_BUCKETS)] if subject == "current_affairs" else None
+            rotated_headlines = (
+                (ca_headlines[i % len(ca_headlines) :] + ca_headlines[: i % len(ca_headlines)])
+                if subject == "current_affairs" and ca_headlines
+                else None
+            )
             print(f"-> Drafting & verifying {cid} ({subject}, {difficulty}, day {day_index})...")
             try:
                 verified, record = produce_verified_concept(
@@ -723,8 +817,9 @@ def main() -> int:
                     day_index,
                     cid,
                     existing_terms,
-                    ca_headlines=ca_headlines if subject == "current_affairs" else None,
+                    ca_headlines=rotated_headlines,
                     ca_bucket=bucket,
+                    existing_ca_refs=existing_ca_refs if subject == "current_affairs" else None,
                 )
             except Exception as exc:
                 error_count += 1
@@ -745,6 +840,8 @@ def main() -> int:
                 linked_parent = attach_followup_to_feed(feed, verified)
                 feed.append(verified)
                 existing_terms.append(verified["termEn"])
+                if subject == "current_affairs":
+                    existing_ca_refs.append(f"- {cid}: {verified['termEn']}")
                 published_count += 1
                 print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
                 if linked_parent:
@@ -754,6 +851,7 @@ def main() -> int:
                 rejected_count += 1
                 print(f"   [BLOCKED] {cid} failed multi-agent verification and was NOT published.")
             save_json(AUDIT_LOG_PATH, audit_log)
+            time.sleep(0.8)
 
     save_json(FEED_PATH, feed)
     save_json(AUDIT_LOG_PATH, audit_log)
@@ -761,7 +859,7 @@ def main() -> int:
         save_json(ASSETS_FEED_PATH, feed)
 
     print(f"Done. Published={published_count}, Blocked={rejected_count}, Errors={error_count}, Total Feed={len(feed)}")
-    return 0 if (published_count > 0 or error_count == 0) else 1
+    return 0 if error_count <= published_count else 1
 
 
 if __name__ == "__main__":

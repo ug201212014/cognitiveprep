@@ -20,8 +20,15 @@ class AudioSpeaker(context: Context) {
   private val _hindiVoiceUnavailable = MutableStateFlow(false)
   val hindiVoiceUnavailable: StateFlow<Boolean> = _hindiVoiceUnavailable.asStateFlow()
 
+  @Volatile private var disposed = false
+
   init {
     tts = TextToSpeech(context.applicationContext) { status ->
+      if (disposed) {
+        runCatching { tts?.shutdown() }
+        tts = null
+        return@TextToSpeech
+      }
       if (status == TextToSpeech.SUCCESS) {
         ready = true
         initFailed = false
@@ -95,8 +102,7 @@ class AudioSpeaker(context: Context) {
         var queuedCount = 0
         chosen.forEachIndexed { idx, line ->
           val mode = if (queuedCount == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-          val id = if (idx == chosen.lastIndex) "cp_last" else "cp_item_$idx"
-          val res = engine.speak(line, mode, null, id)
+          val res = engine.speak(line, mode, null, "cp_item_$idx")
           if (res != TextToSpeech.ERROR) {
             queuedCount++
             if (idx < chosen.lastIndex) {
@@ -147,10 +153,11 @@ class AudioSpeaker(context: Context) {
   }
 
   fun shutdown() {
+    disposed = true
     pendingAction = null
     ready = false
-    tts?.stop()
-    tts?.shutdown()
+    runCatching { tts?.stop() }
+    runCatching { tts?.shutdown() }
     tts = null
     _isPlaying.value = false
   }

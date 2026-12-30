@@ -7,6 +7,7 @@ __pycache__/
 .env
 *.keystore
 *.jks
+*.apk
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -25,3 +26,4 @@ __pycache__/
 .env
 *.keystore
 *.jks
+*.apk

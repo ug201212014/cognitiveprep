@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,6 +30,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -47,6 +49,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -54,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cognitiveprep.app.R
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
@@ -154,25 +158,42 @@ fun QuizScreen(
         items(Subject.entries) { subj ->
           val selected = subj == s.activeSubject
           val chipAccent = subj.accentColor(isDark)
+          val iconRes = when (subj) {
+            Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
+            Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
+            Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
+            Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
+          }
           FilterChip(
             selected = selected,
             onClick = { onSelectSubject(subj) },
             label = {
               Text(
-                text = if (isHindi) "${subj.emoji} ${subj.labelHi}" else "${subj.emoji} ${subj.labelEn}",
+                text = if (isHindi) subj.labelHi else subj.labelEn,
                 fontSize = 12.sp,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
               )
             },
+            leadingIcon = {
+              Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+              )
+            },
             colors = FilterChipDefaults.filterChipColors(
-              selectedContainerColor = chipAccent.copy(alpha = 0.16f),
-              selectedLabelColor = chipAccent,
+              selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+              selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+              selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+              containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+              labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+              iconColor = chipAccent,
             ),
             border = FilterChipDefaults.filterChipBorder(
               enabled = true,
               selected = selected,
               borderColor = MaterialTheme.colorScheme.outlineVariant,
-              selectedBorderColor = chipAccent,
+              selectedBorderColor = Color.Transparent,
             ),
           )
         }
@@ -370,16 +391,22 @@ fun QuizScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                PillBadge(
-                  when (lang) {
-                    AppLanguage.HINDI -> current.termHi
-                    AppLanguage.ENGLISH -> current.termEn
-                    AppLanguage.BOTH -> "${current.termEn} (${current.termHi})"
-                  },
-                  MaterialTheme.colorScheme.surfaceVariant,
-                  accent,
-                  modifier = Modifier.weight(1f, fill = false).padding(end = 6.dp),
-                )
+                Column(modifier = Modifier.weight(1f, fill = false).padding(end = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                  PillBadge(
+                    text = if (lang == AppLanguage.HINDI) current.termHi else current.termEn,
+                    bgColor = MaterialTheme.colorScheme.surfaceVariant,
+                    textColor = accent,
+                  )
+                  if (lang == AppLanguage.BOTH) {
+                    Text(
+                      text = current.termHi,
+                      fontSize = 12.sp,
+                      fontWeight = FontWeight.Bold,
+                      color = accent,
+                      modifier = Modifier.padding(start = 4.dp),
+                    )
+                  }
+                }
                 if (lang == AppLanguage.BOTH) {
                   Surface(
                     modifier = Modifier
@@ -485,7 +512,7 @@ fun QuizScreen(
                       Surface(
                         modifier = Modifier
                           .weight(1f)
-                          .heightIn(min = 44.dp)
+                          .heightIn(min = 48.dp)
                           .clip(RoundedCornerShape(50))
                           .clickable(role = Role.RadioButton) { onConfidenceChange(conf) },
                         color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
@@ -495,7 +522,7 @@ fun QuizScreen(
                         ),
                         shape = RoundedCornerShape(50),
                       ) {
-                        Box(modifier = Modifier.padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
                           Text(
                             text = if (isHindi) conf.labelHi else conf.labelEn,
                             fontSize = 11.5.sp,

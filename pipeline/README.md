@@ -25,5 +25,4 @@ GEMINI_API_KEY="your_key" GROQ_API_KEY="your_groq_key" python3 pipeline/generate
 
 ## Automated Daily Run (GitHub Actions)
 Push this repo to GitHub and add `GEMINI_API_KEY` and `GROQ_API_KEY` under **Settings → Secrets → Actions**.
-`.github/workflows/daily_ai_content.yml` runs automatically 6 times a day (20/subject/day) and cross-verifies every card before publishing.
-Then paste your raw `content/feed.json` URL in **CognitivePrep → Settings → Remote Feed URL** for automatic daily sync inside the Android app!
+`.github/workflows/daily_ai_content.yml` runs automatically 6 times a day (20 concepts/subject/day across Polity, Geography, Sociology & Current Affairs) and cross-verifies every card before publishing to `content/feed.json`, which the Android app syncs automatically.

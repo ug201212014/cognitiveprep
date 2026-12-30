@@ -186,7 +186,7 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
       vm.setPendingNotification(concept, asQuestion)
       permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     } else {
-      vm.sendTestNotification(concept, asQuestion)
+      vm.sendConceptNotification(concept, asQuestion)
     }
   }
 
@@ -301,7 +301,6 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               onAdvanceDay = vm::advanceCycleDay,
               onConsumeDayConfetti = vm::consumeDayConfetti,
               onConsumeDeepLink = vm::clearDeepLink,
-              onDismissSyncBanner = vm::dismissNewConceptsBanner,
             )
             1 -> ExploreScreen(
               state = state,
