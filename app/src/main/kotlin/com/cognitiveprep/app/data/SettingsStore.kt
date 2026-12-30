@@ -42,6 +42,7 @@ class SettingsStore(private val context: Context) {
     val STREAK_DAYS = intPreferencesKey("streak_days")
     val LEARNED_IDS = stringSetPreferencesKey("learned_ids")
     val BOOKMARKED_IDS = stringSetPreferencesKey("bookmarked_ids")
+    val FOLLOWED_IDS = stringSetPreferencesKey("followed_ids")
     val WEAK_IDS = stringSetPreferencesKey("weak_ids")
     val TODAY_COMPLETED_IDS = stringSetPreferencesKey("today_completed_ids")
     val LAST_ACTIVE_DATE = stringPreferencesKey("last_active_date")
@@ -80,6 +81,7 @@ class SettingsStore(private val context: Context) {
       streakDays = effectiveStreak,
       learnedIds = prefs[Keys.LEARNED_IDS].orEmpty(),
       bookmarkedIds = prefs[Keys.BOOKMARKED_IDS].orEmpty(),
+      followedIds = prefs[Keys.FOLLOWED_IDS].orEmpty(),
       weakIds = prefs[Keys.WEAK_IDS].orEmpty(),
       todayCompletedIds = todayCompleted,
       lastActiveDate = savedDate,
@@ -206,6 +208,22 @@ class SettingsStore(private val context: Context) {
       prefs[Keys.BOOKMARKED_IDS] = current
     }
     return saved
+  }
+
+  suspend fun toggleFollowUp(conceptId: String): Boolean {
+    var followed = false
+    context.dataStore.edit { prefs ->
+      val current = prefs[Keys.FOLLOWED_IDS].orEmpty().toMutableSet()
+      followed = if (conceptId in current) {
+        current.remove(conceptId)
+        false
+      } else {
+        current.add(conceptId)
+        true
+      }
+      prefs[Keys.FOLLOWED_IDS] = current
+    }
+    return followed
   }
 
   suspend fun advanceCycleDay() {

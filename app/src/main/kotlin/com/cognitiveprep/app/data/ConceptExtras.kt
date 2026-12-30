@@ -119,6 +119,13 @@ object ConceptExtras {
     val fallbackNcert = when (concept.subjectEnum.key) {
       "political_science" -> "NCERT Class 9–12 • Political Science Foundation"
       "geography" -> "NCERT Class 6–12 • Geography Foundation"
+      "current_affairs" -> buildString {
+        append(if (concept.dateLabel.isNotBlank()) "📅 ${concept.dateLabel} • " else "")
+        append(
+          if (concept.examTags.isNotEmpty()) concept.examTags.joinToString(" • ")
+          else "PIB • RBI • SSC CGL / UPSC / State PCS",
+        )
+      }
       else -> "NCERT Class 11–12 • Sociology Foundation"
     }
     return ConceptBridge(

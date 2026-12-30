@@ -50,6 +50,11 @@ val SocAccentDark = Color(0xFFA78BFA)
 val SocBgLight = Color(0xFFF3E8FF)
 val SocBgDark = Color(0xFF261746)
 
+val CurrentAffairsAccent = Color(0xFFC2410C)
+val CurrentAffairsAccentDark = Color(0xFFFB923C)
+val CurrentAffairsBgLight = Color(0xFFFFF7ED)
+val CurrentAffairsBgDark = Color(0xFF331B0E)
+
 fun tealTextColor(isDark: Boolean): Color = if (isDark) CognitiveTeal else CognitiveTealAccessibleLight
 fun goldTextColor(isDark: Boolean): Color = if (isDark) GrowthGold else GrowthGoldAccessibleLight
 fun errorTextColor(isDark: Boolean): Color = if (isDark) ErrorCrimsonDarkText else ErrorCrimson
@@ -58,16 +63,19 @@ fun Subject.accentColor(isDark: Boolean = false): Color = when (this) {
   Subject.POLITICAL_SCIENCE -> if (isDark) PolityAccentDark else PolityAccent
   Subject.GEOGRAPHY -> if (isDark) GeoAccentDark else GeoAccent
   Subject.SOCIOLOGY -> if (isDark) SocAccentDark else SocAccent
+  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsAccentDark else CurrentAffairsAccent
 }
 
 fun Subject.tintColor(isDark: Boolean = false): Color = when (this) {
   Subject.POLITICAL_SCIENCE -> if (isDark) PolityBgDark else PolityBgLight
   Subject.GEOGRAPHY -> if (isDark) GeoBgDark else GeoBgLight
   Subject.SOCIOLOGY -> if (isDark) SocBgDark else SocBgLight
+  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsBgDark else CurrentAffairsBgLight
 }
 
 fun Subject.gradientPair(): Pair<Color, Color> = when (this) {
   Subject.POLITICAL_SCIENCE -> Pair(Color(0xFF0B1B34), Color(0xFF143A8F))
   Subject.GEOGRAPHY -> Pair(Color(0xFF09162E), Color(0xFF155E67))
   Subject.SOCIOLOGY -> Pair(Color(0xFF0B1B34), Color(0xFF4C1D95))
+  Subject.CURRENT_AFFAIRS -> Pair(Color(0xFF0B1B34), Color(0xFF9A3412))
 }

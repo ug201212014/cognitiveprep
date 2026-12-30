@@ -5,7 +5,7 @@ on:
     # Runs 6 times a day (every 4 hours):
     # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12/day)
     # 16:00, 20:00 UTC               -> 4 per subject (8/day)
-    # Total = EXACTLY 20 Polity + 20 Geography + 20 Sociology = 60 verified concepts/day!
+    # Total = EXACTLY 20 Polity + 20 Geography + 20 Sociology + 20 Current Affairs = 80 verified/day!
     - cron: "0 0,4,8,12 * * *"
     - cron: "0 16,20 * * *"
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new verified concepts to commit."
           else
-            git commit -m "chore(content): auto-verified batch (+pol/geo/soc)"
+            git commit -m "chore(content): auto-verified batch (+pol/geo/soc/ca)"
             git pull --rebase origin main
             git push
           fi

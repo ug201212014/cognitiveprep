@@ -336,6 +336,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
   }
 
+  fun toggleFollowUp(conceptId: String) = viewModelScope.launch {
+    val followed = store.toggleFollowUp(conceptId)
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(
+      when {
+        followed && isHindi -> "🔔 फ़ॉलो-अप चालू! इस खबर के नए अपडेट यहाँ दिखेंगे।"
+        followed -> "🔔 Follow-up on! New updates on this story will appear here."
+        isHindi -> "फ़ॉलो-अप से हटाया गया"
+        else -> "Stopped following updates"
+      },
+    )
+  }
+
   fun openRecap() { _uiState.update { it.copy(isRecapOpen = true) } }
   fun closeRecap() { _uiState.update { it.copy(isRecapOpen = false) } }
 

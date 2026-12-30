@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
 enum class Subject(val key: String, val labelEn: String, val labelHi: String, val shortTag: String, val emoji: String) {
   POLITICAL_SCIENCE("political_science", "Political Science", "राजनीति विज्ञान", "POLITY", "⚖️"),
   GEOGRAPHY("geography", "Geography", "भूगोल", "GEO", "🌍"),
-  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "🤝");
+  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "🤝"),
+  CURRENT_AFFAIRS("current_affairs", "Current Affairs", "समसामयिकी", "CA", "📰");
 
   companion object {
     fun fromKey(key: String): Subject =
@@ -54,6 +55,15 @@ data class VerificationMeta(
 )
 
 @Serializable
+data class FollowUpUpdate(
+  val date: String = "",
+  val titleEn: String = "",
+  val titleHi: String = "",
+  val detailEn: String = "",
+  val detailHi: String = "",
+)
+
+@Serializable
 data class Concept(
   val id: String,
   val subject: String,
@@ -69,6 +79,11 @@ data class Concept(
   val takeawayHi: String,
   val quiz: QuizQuestion,
   val verification: VerificationMeta = VerificationMeta(),
+  val examTags: List<String> = emptyList(),
+  val staticLinkEn: String = "",
+  val staticLinkHi: String = "",
+  val dateLabel: String = "",
+  val followUps: List<FollowUpUpdate> = emptyList(),
 ) {
   val subjectEnum: Subject get() = Subject.fromKey(subject)
   val difficultyEnum: Difficulty get() = Difficulty.fromKey(difficulty)
@@ -92,6 +107,7 @@ data class UserSettings(
   val streakDays: Int = 1,
   val learnedIds: Set<String> = emptySet(),
   val bookmarkedIds: Set<String> = emptySet(),
+  val followedIds: Set<String> = emptySet(),
   val weakIds: Set<String> = emptySet(),
   val todayCompletedIds: Set<String> = emptySet(),
   val lastActiveDate: String = "",

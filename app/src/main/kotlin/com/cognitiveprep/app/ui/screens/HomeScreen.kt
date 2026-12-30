@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -115,6 +116,7 @@ fun HomeScreen(
   onSubjectChange: (Subject) -> Unit,
   onToggleLearned: (String) -> Unit,
   onToggleBookmark: (String) -> Unit,
+  onToggleFollowUp: (String) -> Unit,
   onFlipCard: (String) -> Unit,
   onPickBackQuizOption: (String, Int, Boolean) -> Unit,
   onSpeak: (Concept) -> Unit,
@@ -440,8 +442,13 @@ fun HomeScreen(
           }
         }
 
-        // Subject filter chips row
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Subject filter chips row (auto-scrolls to active subject chip)
+        val subjectRowState = rememberLazyListState()
+        LaunchedEffect(s.activeSubject) {
+          val idx = Subject.entries.indexOf(s.activeSubject)
+          if (idx >= 0) subjectRowState.animateScrollToItem(idx)
+        }
+        LazyRow(state = subjectRowState, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           items(Subject.entries) { subj ->
             val active = subj == s.activeSubject
             val accent = subj.accentColor(isDark)
@@ -449,6 +456,7 @@ fun HomeScreen(
               Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
               Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
               Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
+              Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
             }
             FilterChip(
               selected = active,
@@ -595,6 +603,7 @@ fun HomeScreen(
               language = s.language,
               isFlipped = isFlipped,
               isSaved = concept.id in s.bookmarkedIds,
+              isFollowed = concept.id in s.followedIds,
               isPlayingThisCard = thisCardPlaying,
               pageOffsetProvider = {
                 ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction).coerceIn(-1f, 1f)
@@ -605,6 +614,7 @@ fun HomeScreen(
                 onPickBackQuizOption(concept.id, optIdx, optIdx == concept.quiz.correctIndex)
               },
               onToggleBookmark = { onToggleBookmark(concept.id) },
+              onToggleFollowUp = { onToggleFollowUp(concept.id) },
               onSpeak = { onSpeak(concept) },
               onShare = { onShare(concept) },
               onSendCard = { onSendCard(concept) },
@@ -744,12 +754,14 @@ private fun FlipStoryFlashcard(
   language: AppLanguage,
   isFlipped: Boolean,
   isSaved: Boolean,
+  isFollowed: Boolean,
   isPlayingThisCard: Boolean,
   pageOffsetProvider: () -> Float,
   chosenBackOption: Int?,
   onFlip: () -> Unit,
   onPickBackOption: (Int) -> Unit,
   onToggleBookmark: () -> Unit,
+  onToggleFollowUp: () -> Unit,
   onSpeak: () -> Unit,
   onShare: () -> Unit,
   onSendCard: () -> Unit,
@@ -804,6 +816,7 @@ private fun FlipStoryFlashcard(
         Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
         Subject.GEOGRAPHY -> R.drawable.banner_geography
         Subject.SOCIOLOGY -> R.drawable.banner_sociology
+        Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
       }
 
       // Clean compact artwork banner (82dp) with draw-phase parallax (zero recomposition lag!)
@@ -845,7 +858,13 @@ private fun FlipStoryFlashcard(
               bgColor = Color.Black.copy(alpha = 0.62f),
               textColor = Color.White,
             )
-            if (isFreshConcept(concept.verification.verifiedAt)) {
+            if (concept.followUps.isNotEmpty()) {
+              PillBadge(
+                text = if (isHindi) "🔄 अपडेट (${concept.followUps.size})" else "🔄 Update (${concept.followUps.size})",
+                bgColor = CognitiveTeal,
+                textColor = MidnightNavy,
+              )
+            } else if (isFreshConcept(concept.verification.verifiedAt)) {
               PillBadge(
                 text = if (isHindi) "✨ नया" else "✨ New",
                 bgColor = GrowthGold,
@@ -1080,6 +1099,98 @@ private fun FlipStoryFlashcard(
             }
           }
 
+          if (concept.staticLinkEn.isNotBlank() || concept.staticLinkHi.isNotBlank()) {
+            Surface(
+              modifier = Modifier.fillMaxWidth(),
+              color = if (isDark) Color(0xFF0E2933) else Color(0xFFE0F4F6),
+              shape = RoundedCornerShape(12.dp),
+              border = BorderStroke(1.dp, CognitiveTeal.copy(alpha = 0.45f)),
+            ) {
+              Column(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+              ) {
+                Text(
+                  text = if (isHindi) "🔗 स्टैटिक GK लिंक (UPSC / SSC)" else "🔗 STATIC GK LINK (UPSC / SSC)",
+                  fontSize = 10.sp,
+                  fontWeight = FontWeight.ExtraBold,
+                  letterSpacing = 0.7.sp,
+                  color = tealTextColor(isDark),
+                )
+                if (language != AppLanguage.HINDI && concept.staticLinkEn.isNotBlank()) {
+                  Text(concept.staticLinkEn, fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface)
+                }
+                if (language != AppLanguage.ENGLISH && concept.staticLinkHi.isNotBlank()) {
+                  Text(concept.staticLinkHi, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+              }
+            }
+          }
+
+          if (concept.followUps.isNotEmpty() || isFollowed) {
+            Surface(
+              modifier = Modifier.fillMaxWidth(),
+              color = if (isDark) Color(0xFF1F1638) else Color(0xFFF3E8FF),
+              shape = RoundedCornerShape(12.dp),
+              border = BorderStroke(1.dp, if (isFollowed) GrowthGold else accent.copy(alpha = 0.45f)),
+            ) {
+              Column(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+              ) {
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Text(
+                    text = if (isHindi) "🔄 फ़ॉलो-अप अपडेट" else "🔄 FOLLOW-UP DEVELOPMENTS",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.7.sp,
+                    color = accent,
+                  )
+                  if (isFollowed) {
+                    Text(
+                      text = if (isHindi) "🔔 फ़ॉलोइंग ✓" else "🔔 Following ✓",
+                      fontSize = 10.sp,
+                      fontWeight = FontWeight.Bold,
+                      color = goldTextColor(isDark),
+                    )
+                  }
+                }
+                if (concept.followUps.isEmpty()) {
+                  Text(
+                    text = if (isHindi) "इस विषय पर कोई भी नया सरकारी/परीक्षा अपडेट आने पर वह यहीं दिखेगा।"
+                    else "Following! Any new development on this topic will appear right here automatically.",
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  )
+                } else {
+                  concept.followUps.forEach { upd ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                      val head = if (isHindi) upd.titleHi.ifBlank { upd.titleEn } else upd.titleEn.ifBlank { upd.titleHi }
+                      val body = if (isHindi) upd.detailHi.ifBlank { upd.detailEn } else upd.detailEn.ifBlank { upd.detailHi }
+                      Text(
+                        text = buildString {
+                          if (upd.date.isNotBlank()) append("${upd.date} • ")
+                          append(head)
+                        },
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                      )
+                      if (body.isNotBlank()) {
+                        Text(body, fontSize = 11.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
           // Punchy Bilingual Memory Hook
           Surface(
             modifier = Modifier.fillMaxWidth(),
@@ -1219,11 +1330,12 @@ private fun FlipStoryFlashcard(
       }
       if (!showBack) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+        val isCurrentAffairs = concept.subjectEnum == Subject.CURRENT_AFFAIRS
         Row(
           modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-          horizontalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = if (isCurrentAffairs) 12.dp else 16.dp, vertical = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(if (isCurrentAffairs) 5.dp else 6.dp),
         ) {
           SecondaryCardPill(
             label = if (isPlayingThisCard) (if (isHindi) "रोकें" else "Stop") else (if (isHindi) "🔊 सुनें" else "🔊 Listen"),
@@ -1232,6 +1344,20 @@ private fun FlipStoryFlashcard(
             onClick = onSpeak,
             modifier = Modifier.weight(1f),
           )
+          if (isCurrentAffairs) {
+            SecondaryCardPill(
+              label = when {
+                isFollowed && isHindi -> "🔔 फ़ॉलो ✓"
+                isFollowed -> "🔔 Follow ✓"
+                isHindi -> "🔔 फ़ॉलो"
+                else -> "🔔 Follow"
+              },
+              active = isFollowed,
+              showWaveform = false,
+              onClick = onToggleFollowUp,
+              modifier = Modifier.weight(1f),
+            )
+          }
           SecondaryCardPill(
             label = if (isHindi) "शेयर" else "Share",
             active = false,

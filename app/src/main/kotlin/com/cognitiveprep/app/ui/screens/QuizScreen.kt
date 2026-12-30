@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +36,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -139,7 +141,13 @@ fun QuizScreen(
         trackColor = MaterialTheme.colorScheme.outlineVariant,
       )
 
+      val quizSubjectRowState = rememberLazyListState()
+      LaunchedEffect(s.activeSubject) {
+        val idx = Subject.entries.indexOf(s.activeSubject)
+        if (idx >= 0) quizSubjectRowState.animateScrollToItem(idx)
+      }
       LazyRow(
+        state = quizSubjectRowState,
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {

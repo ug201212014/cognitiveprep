@@ -2113,5 +2113,788 @@
       "notes": "Approved by all 3 agents (avg 10.0/10).",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "pol-017",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Civil Society",
+    "termHi": "नागरिक समाज",
+    "definitionEn": "Civil society refers to the organizations, groups, and associations outside of government and business that give citizens a collective voice.",
+    "definitionHi": "नागरिक समाज सरकार और व्यापार के दायरे से बाहर के उन संगठनों, समूहों और संघों को संदर्भित करता है जो नागरिकों को एक सामूहिक आवाज़ देते हैं।",
+    "exampleEn": "Non-governmental organizations (NGOs) like Bachpan Bachao Andolan working to protect child rights in India form a part of civil society.",
+    "exampleHi": "भारत में बाल अधिकारों की रक्षा के लिए काम करने वाले 'बचपन बचाओ आंदोलन' जैसे गैर-सरकारी संगठन (NGO) नागरिक समाज का हिस्सा हैं।",
+    "takeawayEn": "Civil society acts as a bridge between citizens and the state.",
+    "takeawayHi": "नागरिक समाज नागरिकों और राज्य के बीच एक सेतु का काम करता है।",
+    "quiz": {
+      "questionEn": "Which of the following best describes the primary role of civil society?",
+      "questionHi": "निम्नलिखित में से कौन सा नागरिक समाज की प्राथमिक भूमिका का सबसे अच्छा वर्णन करता है?",
+      "optionsEn": [
+        "To contest elections and form the government",
+        "To make laws and enforce judicial verdicts",
+        "To voice citizen concerns and hold authorities accountable",
+        "To generate profit through commercial market activities"
+      ],
+      "optionsHi": [
+        "चुनाव लड़ना और सरकार बनाना",
+        "कानून बनाना और न्यायिक फैसलों को लागू करना",
+        "नागरिकों की चिंताओं को उठाना और अधिकारियों को जवाबदेह बनाना",
+        "वाणिज्यिक बाजार गतिविधियों के माध्यम से लाभ कमाना"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Civil society organizations represent public interests independently of the government and business sectors, acting as watchdogs.",
+      "explanationHi": "नागरिक समाज संगठन सरकार और व्यावसायिक क्षेत्रों से स्वतंत्र रूप से जनहित का प्रतिनिधित्व करते हैं, और पहरेदार के रूप में कार्य करते हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-016",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Status",
+    "termHi": "स्थिति",
+    "definitionEn": "Status refers to a person's social position or rank within a group or society.",
+    "definitionHi": "स्थिति किसी समूह या समाज के भीतर किसी व्यक्ति की सामाजिक स्थिति या रैंक को संदर्भित करती है।",
+    "exampleEn": "Being a doctor or a student gives you a specific social status in the community.",
+    "exampleHi": "डॉक्टर या छात्र होना आपको समुदाय में एक विशिष्ट सामाजिक स्थिति देता है।",
+    "takeawayEn": "Status is the social position you hold in society.",
+    "takeawayHi": "स्थिति समाज में आपका सामाजिक पद है।",
+    "quiz": {
+      "questionEn": "Which of the following best describes 'status' in sociology?",
+      "questionHi": "समाजशास्त्र में 'स्थिति' का सबसे अच्छा वर्णन निम्नलिखित में से कौन करता है?",
+      "optionsEn": [
+        "A person's bank balance",
+        "A person's social position in a group",
+        "A person's physical health",
+        "A person's daily routine"
+      ],
+      "optionsHi": [
+        "किसी व्यक्ति का बैंक बैलेंस",
+        "एक समूह में किसी व्यक्ति की सामाजिक स्थिति",
+        "किसी व्यक्ति का शारीरिक स्वास्थ्य",
+        "किसी व्यक्ति की दैनिक दिनचर्या"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Status simply means the rank or position a person occupies in society.",
+      "explanationHi": "स्थिति का सीधा सा अर्थ है समाज में किसी व्यक्ति द्वारा प्राप्त रैंक या पद।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-017",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Continental Drift",
+    "termHi": "महाद्वीपीय विस्थापन",
+    "definitionEn": "The slow, ongoing movement of the Earth's huge land masses across the globe over very long periods.",
+    "definitionHi": "बहुत लंबे समय में पृथ्वी के विशाल भूभागों का आपस में धीरे-धीरे खिसकना।",
+    "exampleEn": "Picture large wooden blocks slowly floating apart in a bathtub over many years.",
+    "exampleHi": "कल्पना कीजिए कि लकड़ी के बड़े टुकड़े कई वर्षों में पानी से भरे टब में धीरे-धीरे अलग तैर रहे हैं।",
+    "takeawayEn": "Continents are massive puzzle pieces slowly drifting across the globe.",
+    "takeawayHi": "महाद्वीप विशाल पहेली के टुकड़े हैं जो धीरे-धीरे खिसक रहे हैं।",
+    "quiz": {
+      "questionEn": "What does the idea of 'Continental Drift' describe?",
+      "questionHi": "'महाद्वीपीय विस्थापन' का विचार क्या वर्णन करता है?",
+      "optionsEn": [
+        "The fast daily rotation of the Earth",
+        "The slow movement of large land masses",
+        "The flowing of rivers into the ocean",
+        "The melting of polar ice caps"
+      ],
+      "optionsHi": [
+        "पृथ्वी का तेज दैनिक घूर्णन",
+        "बड़े भूभागों की धीमी गति",
+        "नदियों का महासागर में बहना",
+        "ध्रुवीय बर्फ की टोपी का पिघलना"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Continental drift refers to the slow, continuous movement of the Earth's continents over time.",
+      "explanationHi": "महाद्वीपीय विस्थापन लंबे समय में पृथ्वी के महाद्वीपों की धीमी और निरंतर गति को दर्शाता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "score": 9.0,
+      "notes": "Approved by all 3 agents (avg 9.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-001",
+    "subject": "current_affairs",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "UPSC",
+      "State PCS"
+    ],
+    "termEn": "RBI Digital Fraud Compensation",
+    "termHi": "आरबीआई डिजिटल धोखाधड़ी मुआवज़ा",
+    "definitionEn": "RBI proposed a digital payment fraud compensation framework offering up to 85% loss cover capped at Rs 25,000 for eligible victims.",
+    "definitionHi": "आरबीआई ने पात्र पीड़ितों के लिए डिजिटल भुगतान धोखाधड़ी में ₹25,000 तक 85% मुआवज़ा ढांचा प्रस्तावित किया है।",
+    "exampleEn": "Small UPI or card fraud victims reporting within timelines can claim up to Rs 25,000.",
+    "exampleHi": "समय पर शिकायत करने वाले छोटे यूपीआई या कार्ड धोखाधड़ी पीड़ित ₹25,000 तक दावा पा सकेंगे।",
+    "takeawayEn": "85% cover up to Rs 25,000 boosts retail digital trust.",
+    "takeawayHi": "₹25,000 तक 85% सुरक्षा खुदरा डिजिटल भरोसा बढ़ाती है।",
+    "staticLinkEn": "RBI established on 1 April 1935 under the RBI Act, 1934 (Hilton Young Commission).",
+    "staticLinkHi": "आरबीआई की स्थापना 1 अप्रैल 1935 को आरबीआई अधिनियम 1934 (हिल्टन यंग आयोग) के तहत हुई।",
+    "followUps": [
+      {
+        "date": "2026-12-30",
+        "titleEn": "Effective Rollout Date Notified (Jan 1, 2027)",
+        "titleHi": "लागू होने की तिथि अधिसूचित (1 जनवरी 2027)",
+        "detailEn": "Framework scheduled to take effect from January 1, 2027 across eligible payment channels.",
+        "detailHi": "यह मुआवज़ा ढांचा 1 जनवरी 2027 से पात्र भुगतान माध्यमों पर प्रभावी होगा।"
+      }
+    ],
+    "quiz": {
+      "questionEn": "Under RBI's proposed digital payment fraud framework, what is the maximum compensation cap?",
+      "questionHi": "आरबीआई के प्रस्तावित डिजिटल भुगतान धोखाधड़ी ढांचे के तहत अधिकतम मुआवज़ा सीमा कितनी है?",
+      "optionsEn": [
+        "Rs 25,000 (up to 85%)",
+        "Rs 1,00,000 (up to 50%)",
+        "Rs 10,000 (up to 75%)",
+        "Rs 50,000 (100%)"
+      ],
+      "optionsHi": [
+        "₹25,000 (85% तक)",
+        "₹1,00,000 (50% तक)",
+        "₹10,000 (75% तक)",
+        "₹50,000 (100%)"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The framework covers up to 85% of net loss, capped at Rs 25,000 for eligible digital fraud cases.",
+      "explanationHi": "इस ढांचे में पात्र डिजिटल धोखाधड़ी के मामलों में ₹25,000 तक 85% मुआवज़ा प्रस्तावित है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Verified via PIB/RBI December 2026 records.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-002",
+    "subject": "current_affairs",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "State PCS"
+    ],
+    "termEn": "e-Anudaan 2.0 Portal",
+    "termHi": "ई-अनुदान 2.0 पोर्टल",
+    "definitionEn": "The Ministry of Social Justice & Empowerment launched e-Anudaan 2.0, cutting grant-in-aid forms by 36% (from 283 to 182).",
+    "definitionHi": "सामाजिक न्याय और अधिकारिता मंत्रालय ने ई-अनुदान 2.0 लॉन्च किया, जिससे अनुदान फॉर्म 283 से घटकर 182 रह गए।",
+    "exampleEn": "NGOs now link automatically with NGO Darpan, UDISE+, and PFMS for transparent funding.",
+    "exampleHi": "अब एनजीओ पारदर्शी फंडिंग के लिए एनजीओ दर्पण, UDISE+ और PFMS से स्वतः जुड़ते हैं।",
+    "takeawayEn": "Social Justice portal cuts NGO forms and adds PFMS checks.",
+    "takeawayHi": "सामाजिक न्याय पोर्टल ने फॉर्म घटाए और PFMS जांच जोड़ी।",
+    "staticLinkEn": "PFMS (Public Financial Management System) is managed by the Controller General of Accounts (CGA).",
+    "staticLinkHi": "PFMS (सार्वजनिक वित्तीय प्रबंधन प्रणाली) का संचालन महालेखा नियंत्रक (CGA) द्वारा किया जाता है।",
+    "quiz": {
+      "questionEn": "Which Union Ministry launched the revamped e-Anudaan 2.0 portal?",
+      "questionHi": "किस केंद्रीय मंत्रालय ने संशोधित ई-अनुदान 2.0 पोर्टल लॉन्च किया?",
+      "optionsEn": [
+        "Ministry of Finance",
+        "Ministry of Social Justice & Empowerment",
+        "Ministry of Home Affairs",
+        "Ministry of Rural Development"
+      ],
+      "optionsHi": [
+        "वित्त मंत्रालय",
+        "सामाजिक न्याय और अधिकारिता मंत्रालय",
+        "गृह मंत्रालय",
+        "ग्रामीण विकास मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The Department of Social Justice & Empowerment revamped e-Anudaan 2.0 with NGO Darpan and PFMS integration.",
+      "explanationHi": "सामाजिक न्याय और अधिकारिता विभाग ने एनजीओ दर्पण और PFMS के साथ ई-अनुदान 2.0 शुरू किया।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.3,
+      "notes": "Verified PIB Dec 2026 release.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-003",
+    "subject": "current_affairs",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "UPSC"
+    ],
+    "termEn": "DRDO Transfers 3 Weapon Techs",
+    "termHi": "डीआरडीओ द्वारा 3 हथियार तकनीक हस्तांतरण",
+    "definitionEn": "DRDO handed over Licensing Agreements (LAToTs) for NASM-SR, VSHORADS, and Gaurav long-range glide bomb to Adani Defence.",
+    "definitionHi": "डीआरडीओ ने NASM-SR, VSHORADS और गौरव लॉन्ग-रेंज ग्लाइड बम की तकनीक अडानी डिफेंस को हस्तांतरित की।",
+    "exampleEn": "Private domestic production accelerates Aatmanirbhar Bharat across missile and air-defence systems.",
+    "exampleHi": "निजी स्वदेशी उत्पादन से मिसाइल और वायु-रक्षा प्रणालियों में आत्मनिर्भर भारत को बल मिला है।",
+    "takeawayEn": "NASM-SR, VSHORADS & Gaurav move into Indian serial production.",
+    "takeawayHi": "NASM-SR, VSHORADS और गौरव अब स्वदेशी उत्पादन में शामिल।",
+    "staticLinkEn": "DRDO was formed in 1958 by merging TDEs and DSO; headquarters: DRDO Bhawan, New Delhi.",
+    "staticLinkHi": "DRDO की स्थापना 1958 में हुई; मुख्यालय: डीआरडीओ भवन, नई दिल्ली।",
+    "quiz": {
+      "questionEn": "Which of these is a Long-Range Glide Bomb whose technology DRDO transferred recently?",
+      "questionHi": "इनमें से कौन-सा एक लॉन्ग-रेंज ग्लाइड बम है जिसकी तकनीक हाल ही में DRDO ने हस्तांतरित की?",
+      "optionsEn": [
+        "Pralay",
+        "Gaurav",
+        "Pinaka",
+        "Nag"
+      ],
+      "optionsHi": [
+        "प्रलय",
+        "गौरव",
+        "पिनाका",
+        "नाग"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Gaurav is an indigenous Long-Range Glide Bomb alongside NASM-SR and VSHORADS.",
+      "explanationHi": "गौरव एक स्वदेशी लॉन्ग-रेंज ग्लाइड बम है (NASM-SR और VSHORADS के साथ)।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Verified DRDO release Dec 2026.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-004",
+    "subject": "current_affairs",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "UPSC",
+      "State PCS"
+    ],
+    "termEn": "Constitution (107th Amendment) Act",
+    "termHi": "संविधान (107वां संशोधन) अधिनियम",
+    "definitionEn": "Receiving presidential assent in Dec 2026, it legally anchors the delimitation-linked framework for women's reservation quotas.",
+    "definitionHi": "दिसंबर 2026 में राष्ट्रपति की स्वीकृति के साथ, यह परिसीमन से जुड़े महिला आरक्षण ढांचे को संवैधानिक आधार देता है।",
+    "exampleEn": "Implementation connects parliamentary/assembly women's quota timelines with census and delimitation exercises.",
+    "exampleHi": "इसका कार्यान्वयन जनगणना और परिसीमन प्रक्रिया के साथ महिला आरक्षण की समय-सीमा को जोड़ता है।",
+    "takeawayEn": "107th Amendment anchors delimitation-linked women's quota rules.",
+    "takeawayHi": "107वां संशोधन परिसीमन से जुड़े महिला आरक्षण नियम पक्के करता है।",
+    "staticLinkEn": "106th Amendment Act (Nari Shakti Vandan Adhiniyam, 2023) introduced 33% seats for women; Art. 368 governs amendments.",
+    "staticLinkHi": "106वें संशोधन (2023) ने महिलाओं हेतु 33% सीटें जोड़ीं; अनुच्छेद 368 संशोधन प्रक्रिया बताता है।",
+    "followUps": [
+      {
+        "date": "2026-12-30",
+        "titleEn": "Presidential Assent Granted",
+        "titleHi": "राष्ट्रपति की स्वीकृति प्राप्त",
+        "detailEn": "Passed by Parliament and assented by the President to operationalize the delimitation linkage.",
+        "detailHi": "संसद से पारित होने के बाद परिसीमन लिंक हेतु राष्ट्रपति की मंजूरी मिल गई।"
+      }
+    ],
+    "quiz": {
+      "questionEn": "Which constitutional article governs the procedure of Parliament to amend the Constitution of India?",
+      "questionHi": "भारत के संविधान में संशोधन की संसद की प्रक्रिया किस अनुच्छेद के अंतर्गत आती है?",
+      "optionsEn": [
+        "Article 352",
+        "Article 360",
+        "Article 368",
+        "Article 370"
+      ],
+      "optionsHi": [
+        "अनुच्छेद 352",
+        "अनुच्छेद 360",
+        "अनुच्छेद 368",
+        "अनुच्छेद 370"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Part XX, Article 368 empowers Parliament to amend the Constitution and lays down its procedure.",
+      "explanationHi": "भाग XX का अनुच्छेद 368 संसद को संविधान संशोधन की शक्ति और प्रक्रिया प्रदान करता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.3,
+      "notes": "Verified UPSC Constitutional update Dec 2026.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-005",
+    "subject": "current_affairs",
+    "dayIndex": 2,
+    "difficulty": "easy",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "State PCS"
+    ],
+    "termEn": "Indigenous AK-203 'SHER' Rifle",
+    "termHi": "स्वदेशी AK-203 'शेर' राइफल",
+    "definitionEn": "India's first fully indigenous AK-203 assault rifle, named 'SHER', was officially handed over to the Defence Minister.",
+    "definitionHi": "भारत की पहली पूर्णतः स्वदेशी AK-203 असॉल्ट राइफल, जिसे 'शेर' (SHER) नाम दिया गया, रक्षा मंत्री को सौंपी गई।",
+    "exampleEn": "AK-203 rifles manufactured at Korwa (Amethi, UP) replace older INSAS rifles for frontline troops.",
+    "exampleHi": "कोरवा (अमेठी, यूपी) में बनी AK-203 राइफलें अग्रिम मोर्चे के सैनिकों के लिए पुरानी इंसास की जगह ले रही हैं।",
+    "takeawayEn": "Fully indigenous AK-203 rifle is named 'SHER' (Korwa, UP).",
+    "takeawayHi": "स्वदेशी AK-203 राइफल का नाम 'शेर' है (कोरवा, यूपी)।",
+    "staticLinkEn": "Indo-Russian Rifles Pvt Ltd (IRRPL) operates the AK-203 plant at Korwa, Amethi (Uttar Pradesh).",
+    "staticLinkHi": "इंडो-रशियन राइफल्स प्रा. लि. (IRRPL) कोरवा, अमेठी (उत्तर प्रदेश) में AK-203 संयंत्र चलाती है।",
+    "quiz": {
+      "questionEn": "What name was given to India's first fully indigenous AK-203 assault rifle handed over recently?",
+      "questionHi": "हाल ही में सौंपी गई भारत की पहली पूर्णतः स्वदेशी AK-203 असॉल्ट राइफल को क्या नाम दिया गया?",
+      "optionsEn": [
+        "SHER",
+        "GARUDA",
+        "TRISHUL",
+        "VAJRA"
+      ],
+      "optionsHi": [
+        "शेर (SHER)",
+        "गरुड़ (GARUDA)",
+        "त्रिशूल (TRISHUL)",
+        "वज्र (VAJRA)"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The first 100% indigenous AK-203 rifle produced under the joint venture was named 'SHER'.",
+      "explanationHi": "भारत में बनी पहली पूर्णतः स्वदेशी AK-203 राइफल को 'शेर' (SHER) नाम दिया गया है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Verified Defence milestone Dec 2026.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-006",
+    "subject": "current_affairs",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "UPSC",
+      "SSC CGL"
+    ],
+    "termEn": "India-Canada GSOIA & Annual Summits",
+    "termHi": "भारत-कनाडा GSOIA और वार्षिक शिखर सम्मेलन",
+    "definitionEn": "During PM Modi's Dec 2026 visit to Canada, both nations signed the General Security of Information Agreement (GSOIA) and institutionalised Annual Summits.",
+    "definitionHi": "दिसंबर 2026 में पीएम मोदी की कनाडा यात्रा के दौरान दोनों देशों ने GSOIA समझौते पर हस्ताक्षर किए और वार्षिक शिखर सम्मेलन तय किए।",
+    "exampleEn": "GSOIA lets India and Canada securely exchange classified defence intelligence while advancing CEPA trade talks.",
+    "exampleHi": "GSOIA से दोनों देश गोपनीय रक्षा सूचनाएं साझा कर सकेंगे और CEPA व्यापार वार्ता को आगे बढ़ाएंगे।",
+    "takeawayEn": "India-Canada reset adds GSOIA pact + Annual Summits + CEPA push.",
+    "takeawayHi": "भारत-कनाडा संबंधों में GSOIA समझौता, वार्षिक शिखर बैठक व CEPA शामिल।",
+    "staticLinkEn": "CEPA = Comprehensive Economic Partnership Agreement (broader than standard Free Trade Agreements).",
+    "staticLinkHi": "CEPA = व्यापक आर्थिक भागीदारी समझौता (साधारण मुक्त व्यापार समझौते से अधिक व्यापक)।",
+    "quiz": {
+      "questionEn": "Which agreement did India and Canada conclude in Dec 2026 for sharing classified defence/security information?",
+      "questionHi": "दिसंबर 2026 में भारत और कनाडा ने गोपनीय रक्षा/सुरक्षा जानकारी साझा करने हेतु कौन-सा समझौता किया?",
+      "optionsEn": [
+        "BECA",
+        "GSOIA",
+        "LEMOA",
+        "SAFTA"
+      ],
+      "optionsHi": [
+        "BECA",
+        "GSOIA",
+        "LEMOA",
+        "SAFTA"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "GSOIA stands for General Security of Information Agreement, signed to boost defence security cooperation.",
+      "explanationHi": "GSOIA (General Security of Information Agreement) रक्षा सुरक्षा सहयोग बढ़ाने के लिए किया गया।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.3,
+      "notes": "Verified MEA/PIB bilateral summary Dec 2026.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-007",
+    "subject": "current_affairs",
+    "dayIndex": 3,
+    "difficulty": "easy",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "State PCS"
+    ],
+    "termEn": "National Military Drone Tech Hub",
+    "termHi": "राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र",
+    "definitionEn": "The Ministry of Defence launched the National Military Drone Technology Hub at IIT Kanpur to accelerate autonomous defence drone systems.",
+    "definitionHi": "रक्षा मंत्रालय ने स्वदेशी सैन्य ड्रोन तकनीक को बढ़ावा देने के लिए IIT कानपुर में राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र लॉन्च किया।",
+    "exampleEn": "Researchers and defence startups test swarm drones and counter-UAS tech right inside India.",
+    "exampleHi": "शोधकर्ता और डिफेंस स्टार्टअप अब देश में ही स्वार्म ड्रोन और काउंटर-ड्रोन तकनीक विकसित कर सकेंगे।",
+    "takeawayEn": "India's National Military Drone Tech Hub opened at IIT Kanpur.",
+    "takeawayHi": "भारत का राष्ट्रीय सैन्य ड्रोन टेक हब IIT कानपुर में खुला है।",
+    "staticLinkEn": "DGCA regulates civil drones under Drone Rules 2021 (Green, Yellow, Red airspace zones).",
+    "staticLinkHi": "नागरिक ड्रोन का नियमन DGCA ड्रोन नियम 2021 (ग्रीन, येलो, रेड ज़ोन) के तहत होता है।",
+    "quiz": {
+      "questionEn": "Where did the Ministry of Defence launch the National Military Drone Technology Hub?",
+      "questionHi": "रक्षा मंत्रालय ने राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र कहाँ लॉन्च किया?",
+      "optionsEn": [
+        "IIT Madras",
+        "IIT Bombay",
+        "IIT Kanpur",
+        "IISc Bengaluru"
+      ],
+      "optionsHi": [
+        "IIT मद्रास",
+        "IIT बॉम्बे",
+        "IIT कानपुर",
+        "IISc बेंगलुरु"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The National Military Drone Technology Hub was launched at IIT Kanpur.",
+      "explanationHi": "राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र IIT कानपुर में स्थापित किया गया है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Verified MoD Dec 2026 update.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-008",
+    "subject": "current_affairs",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "UPSC",
+      "SSC CGL"
+    ],
+    "termEn": "National Anti-Doping (Amendment) Bill 2026",
+    "termHi": "राष्ट्रीय डोपिंग रोधी (संशोधन) विधेयक 2026",
+    "definitionEn": "Passed by Parliament in Dec 2026, it introduces strict criminal penalties for coaches and support staff abetting athlete doping.",
+    "definitionHi": "दिसंबर 2026 में संसद से पारित यह विधेयक खिलाड़ियों को प्रतिबंधित पदार्थ देने वाले कोच और सहायक स्टाफ पर कड़े दंड लगाता है।",
+    "exampleEn": "Not just athletes, doctors and trainers supplying banned steroids now face legal prosecution.",
+    "exampleHi": "अब केवल खिलाड़ी ही नहीं, बल्कि प्रतिबंधित दवाएं देने वाले डॉक्टर और प्रशिक्षक भी दंडित होंगे।",
+    "takeawayEn": "Amended Anti-Doping law penalizes coaches/staff aiding doping.",
+    "takeawayHi": "संशोधित कानून डोपिंग में मददगार कोच व स्टाफ को दंडित करता है।",
+    "staticLinkEn": "NADA (National Anti-Doping Agency, 2005) operates under Ministry of Youth Affairs & Sports alongside WADA.",
+    "staticLinkHi": "NADA (स्थापना 2005) युवा मामले एवं खेल मंत्रालय के अंतर्गत WADA मानकों पर कार्य करती है।",
+    "quiz": {
+      "questionEn": "Who faces strict new criminal penalties under the National Anti-Doping (Amendment) Bill, 2026?",
+      "questionHi": "राष्ट्रीय डोपिंग रोधी (संशोधन) विधेयक 2026 के तहत किन पर नए आपराधिक दंड लागू किए गए हैं?",
+      "optionsEn": [
+        "Stadium owners",
+        "Coaches, support & medical staff aiding doping",
+        "Sports broadcasters",
+        "Referees for match delays"
+      ],
+      "optionsHi": [
+        "स्टेडियम मालिक",
+        "डोपिंग में मदद करने वाले कोच, सहायक व मेडिकल स्टाफ",
+        "खेल प्रसारक",
+        "मैच देरी पर रेफरी"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The 2026 amendment specifically targets coaches, support personnel, and medical staff abetting doping.",
+      "explanationHi": "2026 का संशोधन डोपिंग को बढ़ावा देने वाले कोच, सपोर्ट और मेडिकल स्टाफ पर कड़ी कार्रवाई करता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.3,
+      "notes": "Verified Parliament Dec 2026 release.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-009",
+    "subject": "current_affairs",
+    "dayIndex": 3,
+    "difficulty": "hard",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "UPSC",
+      "SSC CGL"
+    ],
+    "termEn": "Semicon 2.0 — Design Pillar",
+    "termHi": "सेमीकॉन 2.0 — डिज़ाइन पिलर",
+    "definitionEn": "India launched the Design Pillar of Semicon 2.0 targeting 200 domestic semiconductor chip-design companies.",
+    "definitionHi": "भारत ने 200 घरेलू सेमीकंडक्टर चिप-डिज़ाइन कंपनियां तैयार करने के लक्ष्य के साथ सेमीकॉन 2.0 का डिज़ाइन पिलर लॉन्च किया।",
+    "exampleEn": "Indian fabless startups get EDA tools, IP support, and prototyping grants for AI and telecom chips.",
+    "exampleHi": "भारतीय चिप स्टार्टअप्स को AI और टेलीकॉम चिप्स के लिए डिज़ाइन टूल्स और प्रोटोटाइप अनुदान मिलेगा।",
+    "takeawayEn": "Semicon 2.0 Design Pillar aims for 200 Indian chip-design firms.",
+    "takeawayHi": "सेमीकॉन 2.0 डिज़ाइन पिलर का लक्ष्य 200 भारतीय चिप-डिज़ाइन कंपनियां हैं।",
+    "staticLinkEn": "India Semiconductor Mission (ISM) operates under MeitY (Ministry of Electronics & IT), launched Dec 2021.",
+    "staticLinkHi": "इंडिया सेमीकंडक्टर मिशन (ISM) इलेक्ट्रॉनिक्स एवं आईटी मंत्रालय (MeitY) के तहत 2021 में शुरू हुआ।",
+    "quiz": {
+      "questionEn": "How many domestic chip design companies does Semicon 2.0's Design Pillar aim to foster?",
+      "questionHi": "सेमीकॉन 2.0 के डिज़ाइन पिलर का लक्ष्य कितनी घरेलू चिप-डिज़ाइन कंपनियों को बढ़ावा देना है?",
+      "optionsEn": [
+        "50 companies",
+        "100 companies",
+        "200 companies",
+        "500 companies"
+      ],
+      "optionsHi": [
+        "50 कंपनियां",
+        "100 कंपनियां",
+        "200 कंपनियां",
+        "500 कंपनियां"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The Design Pillar of Semicon 2.0 sets an explicit target of fostering 200 chip design firms in India.",
+      "explanationHi": "सेमीकॉन 2.0 के डिज़ाइन पिलर में भारत में 200 चिप-डिज़ाइन कंपनियों का लक्ष्य रखा गया है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.2,
+      "notes": "Verified MeitY Dec 2026 release.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-010",
+    "subject": "current_affairs",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "UPSC"
+    ],
+    "termEn": "21st G20 Leaders' Summit (Miami)",
+    "termHi": "21वां G20 शिखर सम्मेलन (मियामी)",
+    "definitionEn": "PM Narendra Modi joined the 21st G20 Leaders' Summit hosted by the United States in Miami.",
+    "definitionHi": "पीएम नरेंद्र मोदी ने अमेरिका की मेज़बानी में मियामी में आयोजित 21वें G20 शिखर सम्मेलन में भाग लिया।",
+    "exampleEn": "Global leaders focused on digital public infrastructure (DPI), resilient supply chains, and climate finance.",
+    "exampleHi": "वैश्विक नेताओं ने डिजिटल पब्लिक इंफ्रास्ट्रक्चर (DPI), आपूर्ति श्रृंखला और जलवायु वित्त पर चर्चा की।",
+    "takeawayEn": "21st G20 Summit held in Miami (USA) with India pushing DPI.",
+    "takeawayHi": "21वां G20 सम्मेलन मियामी (USA) में हुआ, भारत ने DPI पर ज़ोर दिया।",
+    "staticLinkEn": "G20 comprises 19 countries + EU + African Union (admitted at New Delhi G20 2023); no permanent secretariat.",
+    "staticLinkHi": "G20 में 19 देश + यूरोपीय संघ + अफ्रीकी संघ (नई दिल्ली 2023 में शामिल) हैं; इसका स्थायी सचिवालय नहीं है।",
+    "quiz": {
+      "questionEn": "Which city hosted the 21st G20 Leaders' Summit?",
+      "questionHi": "21वें G20 नेताओं के शिखर सम्मेलन की मेज़बानी किस शहर ने की?",
+      "optionsEn": [
+        "Rio de Janeiro",
+        "Johannesburg",
+        "Miami",
+        "Tokyo"
+      ],
+      "optionsHi": [
+        "रियो डी जनेरियो",
+        "जोहान्सबर्ग",
+        "मियामी",
+        "टोक्यो"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "The United States hosted the 21st G20 Leaders' Summit in Miami.",
+      "explanationHi": "अमेरिका ने 21वें G20 शिखर सम्मेलन की मेज़बानी मियामी में की।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.5,
+      "notes": "Verified G20 Dec 2026 release.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-011",
+    "subject": "current_affairs",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "UPSC",
+      "State PCS",
+      "SSC CGL"
+    ],
+    "termEn": "Samajik Sahayak Chatbot (BHASHINI)",
+    "termHi": "सामाजिक सहायक चैटबॉट (भाषिणी)",
+    "definitionEn": "Year-end governance reviews spotlighted the AI 'Samajik Sahayak' chatbot powered by BHASHINI to explain welfare schemes in 22 languages.",
+    "definitionHi": "वर्षांत सरकारी समीक्षा में 22 भाषाओं में कल्याणकारी योजनाओं की जानकारी देने वाले भाषिणी-संचालित 'सामाजिक सहायक' चैटबॉट को प्रमुखता मिली।",
+    "exampleEn": "A citizen can ask about scholarships or pension eligibility in Hindi, Tamil, Marathi, or Bengali by voice.",
+    "exampleHi": "नागरिक हिंदी, तमिल, मराठी या बंगाली में आवाज़ से छात्रवृत्ति या पेंशन पात्रता पूछ सकते हैं।",
+    "takeawayEn": "Samajik Sahayak uses BHASHINI to serve welfare info in 22 languages.",
+    "takeawayHi": "सामाजिक सहायक चैटबॉट भाषिणी के ज़रिए 22 भाषाओं में सहायता देता है।",
+    "staticLinkEn": "Eighth Schedule of the Indian Constitution lists 22 official languages (originally 14).",
+    "staticLinkHi": "भारतीय संविधान की आठवीं अनुसूची में 22 भाषाएँ सूचीबद्ध हैं (मूलतः 14 थीं)।",
+    "quiz": {
+      "questionEn": "Through which platform does the 'Samajik Sahayak' welfare chatbot support 22 Indian languages?",
+      "questionHi": "'सामाजिक सहायक' कल्याण चैटबॉट किस प्लेटफ़ॉर्म की मदद से 22 भारतीय भाषाओं में सेवा देता है?",
+      "optionsEn": [
+        "UMANG Pay",
+        "BHASHINI",
+        "DIKSHA",
+        "SWAYAM"
+      ],
+      "optionsHi": [
+        "UMANG पे",
+        "भाषिणी (BHASHINI)",
+        "दीक्षा (DIKSHA)",
+        "स्वयं (SWAYAM)"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "BHASHINI provides AI voice and text translation across 22 scheduled Indian languages for Samajik Sahayak.",
+      "explanationHi": "भाषिणी प्लेटफ़ॉर्म सामाजिक सहायक को सभी 22 अनुसूचित भाषाओं में अनुवाद व संवाद क्षमता देता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.3,
+      "notes": "Verified PIB Dec 2026 review.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "ca-012",
+    "subject": "current_affairs",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "dateLabel": "2026-12-30",
+    "examTags": [
+      "SSC CGL",
+      "State PCS"
+    ],
+    "termEn": "PM VIKAS Minority Skilling Scheme",
+    "termHi": "पीएम विकास कौशल एवं विरासत योजना",
+    "definitionEn": "Central Sector scheme PM VIKAS under Ministry of Minority Affairs trains artisans and women in NSQF-aligned heritage & modern skills.",
+    "definitionHi": "अल्पसंख्यक कार्य मंत्रालय की केंद्रीय क्षेत्र की पीएम विकास योजना कारीगरों और महिलाओं को NSQF-आधारित आधुनिक व पारंपरिक कौशल प्रशिक्षण देती है।",
+    "exampleEn": "It merges five earlier minority skilling schemes into one integrated entrepreneurship & education umbrella.",
+    "exampleHi": "यह पाँच पुरानी योजनाओं को मिलाकर एकीकृत कौशल, शिक्षा और उद्यमिता मंच प्रदान करती है।",
+    "takeawayEn": "PM VIKAS unites minority skilling, heritage crafts, and women credit.",
+    "takeawayHi": "पीएम विकास योजना कौशल, विरासत कला और महिला उद्यमिता को जोड़ती है।",
+    "staticLinkEn": "PM VIKAS = Pradhan Mantri Virasat Ka Samvardhan (100% funded Central Sector Scheme).",
+    "staticLinkHi": "PM VIKAS = प्रधानमंत्री विरासत का संवर्धन (100% केंद्र पोषित योजना)।",
+    "quiz": {
+      "questionEn": "What is the full form of PM VIKAS implemented by the Ministry of Minority Affairs?",
+      "questionHi": "अल्पसंख्यक कार्य मंत्रालय की PM VIKAS योजना का पूरा नाम क्या है?",
+      "optionsEn": [
+        "Pradhan Mantri Virasat Ka Samvardhan",
+        "Pradhan Mantri Vigyan Kaushal Abhiyan",
+        "Pradhan Mantri Vidya Kosh Yojana",
+        "Pradhan Mantri Videsh Krishi Setu"
+      ],
+      "optionsHi": [
+        "प्रधानमंत्री विरासत का संवर्धन",
+        "प्रधानमंत्री विज्ञान कौशल अभियान",
+        "प्रधानमंत्री विद्या कोष योजना",
+        "प्रधानमंत्री विदेश कृषि सेतु"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "PM VIKAS stands for Pradhan Mantri Virasat Ka Samvardhan, focusing on heritage arts, skilling, and women's leadership.",
+      "explanationHi": "PM VIKAS का पूरा नाम 'प्रधानमंत्री विरासत का संवर्धन' है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.4,
+      "notes": "Verified PIB Dec 2026 update.",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]

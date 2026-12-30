@@ -114,6 +114,65 @@ class TestGroqDualAiPipeline(unittest.TestCase):
         self.assertEqual(verified["verification"]["authorProvider"], "gemini:gemini-3.5-flash-lite")
         self.assertEqual(verified["verification"]["verifierProviders"], ["groq:openai/gpt-oss-120b"])
 
+    def test_parse_rss_headlines_and_current_affairs_schema(self):
+        rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss><channel>
+          <item><title>RBI releases digital payment fraud framework</title><pubDate>Tue, 30 Dec 2026</pubDate></item>
+          <item><title>DRDO transfers NASM-SR technology</title><pubDate>Tue, 30 Dec 2026</pubDate></item>
+        </channel></rss>"""
+        parsed = gdc.parse_rss_headlines(rss, "PIB India")
+        self.assertEqual(len(parsed), 2)
+        self.assertEqual(parsed[0]["source"], "PIB India")
+
+        ca_draft = {
+            "id": "ca-001",
+            "subject": "current_affairs",
+            "dayIndex": 1,
+            "difficulty": "easy",
+            "termEn": "RBI Fraud Compensation",
+            "termHi": "आरबीआई डिजिटल धोखाधड़ी मुआवज़ा",
+            "definitionEn": "Up to 85% compensation capped at Rs 25,000 for eligible digital frauds.",
+            "definitionHi": "पात्र डिजिटल धोखाधड़ी में ₹25,000 तक 85% मुआवज़ा प्रस्तावित।",
+            "exampleEn": "UPI fraud victims reporting promptly qualify under the proposed rule.",
+            "exampleHi": "समय पर रिपोर्ट करने वाले यूपीआई पीड़ित पात्र होंगे।",
+            "takeawayEn": "85% cover up to Rs 25k builds digital trust.",
+            "takeawayHi": "₹25,000 तक 85% सुरक्षा डिजिटल विश्वास बढ़ाती है।",
+            "quiz": {
+                "questionEn": "What is the proposed cap?",
+                "questionHi": "प्रस्तावित सीमा क्या है?",
+                "optionsEn": ["Rs 25,000", "Rs 50,000", "Rs 1,00,000", "Rs 10,000"],
+                "optionsHi": ["₹25,000", "₹50,000", "₹1,00,000", "₹10,000"],
+                "correctIndex": 0,
+                "explanationEn": "The framework proposes 85% up to Rs 25,000.",
+                "explanationHi": "फ्रेमवर्क में 85% या ₹25,000 तक सीमा है।",
+            },
+        }
+        # Missing examTags / staticLinkEn / staticLinkHi must be flagged
+        issues = gdc.validate_schema(ca_draft, set())
+        self.assertTrue(any("examTags" in i for i in issues))
+        ca_draft["examTags"] = ["SSC CGL", "UPSC"]
+        ca_draft["staticLinkEn"] = "RBI established 1935 under RBI Act 1934."
+        ca_draft["staticLinkHi"] = "आरबीआई की स्थापना 1935 में आरबीआई अधिनियम 1934 के तहत हुई।"
+        self.assertEqual(gdc.validate_schema(ca_draft, set()), [])
+
+    def test_attach_followup_to_feed_updates_parent_card(self):
+        feed = [{"id": "ca-001", "subject": "current_affairs", "termEn": "RBI Digital Fraud Rule"}]
+        child = {
+            "id": "ca-015",
+            "subject": "current_affairs",
+            "dateLabel": "2026-12-30",
+            "followsId": "ca-001",
+            "termEn": "RBI Launches Fraud Portal",
+            "termHi": "आरबीआई ने फ्रॉड पोर्टल शुरू किया",
+            "takeawayEn": "Banks must settle eligible claims within 30 days.",
+            "takeawayHi": "बैंकों को 30 दिनों के भीतर पात्र दावे निपटाने होंगे।",
+        }
+        linked = gdc.attach_followup_to_feed(feed, child)
+        self.assertEqual(linked, "ca-001")
+        self.assertNotIn("followsId", child)
+        self.assertEqual(len(feed[0]["followUps"]), 1)
+        self.assertEqual(feed[0]["followUps"][0]["date"], "2026-12-30")
+
 
 if __name__ == "__main__":
     unittest.main()

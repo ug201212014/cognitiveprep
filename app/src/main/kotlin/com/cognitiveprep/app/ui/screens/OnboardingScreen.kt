@@ -304,6 +304,7 @@ fun OnboardingScreen(
                 Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
                 Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
                 Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
+                Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
               }
               Surface(
                 modifier = Modifier

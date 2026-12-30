@@ -35,13 +35,32 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-SUBJECTS = ["political_science", "geography", "sociology"]
+SUBJECTS = ["political_science", "geography", "sociology", "current_affairs"]
 DIFFICULTIES = ["easy", "medium", "hard"]
 MAX_REVISIONS = 2
 MIN_AVG_SCORE = 8.0
+
+INDIA_CA_RSS_SOURCES = [
+    ("PIB India", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+    ("DD News India", "https://ddnews.gov.in/en/feed/"),
+    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml"),
+    (
+        "Google News India",
+        "https://news.google.com/rss/headlines/section/topic/NATION.en_in/India?hl=en-IN&gl=IN&ceid=IN:en",
+    ),
+]
+CA_EXAM_BUCKETS = [
+    "National Policy, Bills, Polity & Governance (UPSC / State PCS)",
+    "Economy, RBI, Banking & Global Reports/Indices (UPSC + SSC)",
+    "Appointments, Awards, Sports & Books (SSC CGL high-weightage)",
+    "Defence, ISRO Space, Science & Environment (All Exams)",
+    "International Relations, Summits & Bilateral Pacts (UPSC / PCS)",
+    "State Highlights, GI Tags, UNESCO & Static-GK Bridge (State PCS + SSC)",
+]
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED_PATH = ROOT / "content" / "feed.json"
@@ -274,22 +293,71 @@ def parse_json_object(raw: str) -> dict[str, Any]:
 # 5-Role Multi-Agent Verification Council
 # ---------------------------------------------------------------------------
 
+def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 12) -> list[dict[str, str]]:
+    """Parse standard RSS/Atom feed XML into compact headline dicts without external dependencies."""
+    items: list[dict[str, str]] = []
+    if not xml_text.strip():
+        return items
+    root = ET.fromstring(xml_text)
+    for node in root.findall(".//item")[:limit]:
+        title = re.sub(r"\s+", " ", (node.findtext("title") or "")).strip()
+        pub_date = re.sub(r"\s+", " ", (node.findtext("pubDate") or "")).strip()
+        if title:
+            items.append({"source": source_name, "title": title, "pubDate": pub_date})
+    if not items:
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall(".//atom:entry", ns)[:limit]:
+            title = re.sub(r"\s+", " ", (entry.findtext("atom:title", default="", namespaces=ns) or "")).strip()
+            pub_date = re.sub(r"\s+", " ", (entry.findtext("atom:updated", default="", namespaces=ns) or "")).strip()
+            if title:
+                items.append({"source": source_name, "title": title, "pubDate": pub_date})
+    return items
+
+
+def fetch_india_current_affairs_headlines(max_items: int = 36) -> list[dict[str, str]]:
+    """Fetch fresh real India news headlines from official PIB/DD/RBI/India RSS feeds."""
+    collected: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    headers = {"User-Agent": "CognitivePrep-Pipeline/1.1 (+https://github.com/ug201212014/cognitiveprep)"}
+    for source_name, url in INDIA_CA_RSS_SOURCES:
+        try:
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw_xml = resp.read().decode("utf-8", errors="replace")
+            for item in parse_rss_headlines(raw_xml, source_name, limit=12):
+                norm = item["title"].lower()
+                if norm not in seen_titles:
+                    seen_titles.add(norm)
+                    collected.append(item)
+        except Exception as exc:
+            print(f"   [RSS WARN] Could not fetch {source_name}: {exc}")
+        if len(collected) >= max_items:
+            break
+    return collected[:max_items]
+
+
 AUTHOR_SYSTEM = """You are the AuthorAgent for CognitivePrep, an educational app teaching
-complete beginners Political Science, Geography, and Sociology in BOTH English and Hindi (Devanagari).
+complete beginners Political Science, Geography, Sociology, AND India Current Affairs
+(targeted at SSC CGL, UPSC CSE, and State PCS aspirants) in BOTH English and Hindi (Devanagari).
 Output ONLY a valid JSON object matching this exact schema:
 {
   "id": "<string>",
-  "subject": "<political_science|geography|sociology>",
+  "subject": "<political_science|geography|sociology|current_affairs>",
   "dayIndex": <1|2|3|4>,
   "difficulty": "<easy|medium|hard>",
   "termEn": "<string>",
   "termHi": "<Devanagari string>",
-  "definitionEn": "<clear 1-2 sentence beginner definition>",
+  "definitionEn": "<clear 1-2 sentence beginner definition or key exam update>",
   "definitionHi": "<natural Hindi equivalent>",
-  "exampleEn": "<concrete everyday India/global example>",
+  "exampleEn": "<concrete everyday India/global example or scheme/event impact>",
   "exampleHi": "<natural Hindi equivalent>",
   "takeawayEn": "<punchy max 14-word memory hook>",
   "takeawayHi": "<punchy Hindi memory hook>",
+  "examTags": ["<optional e.g. UPSC|State PCS|SSC CGL — required for current_affairs>"],
+  "staticLinkEn": "<optional crisp 1-line Static GK / Constitutional / RBI / Treaty link for current_affairs>",
+  "staticLinkHi": "<optional Hindi Static GK link for current_affairs>",
+  "dateLabel": "<optional YYYY-MM-DD date string>",
+  "followsId": "<optional existing ca-* id ONLY if this is a direct follow-up development on that story>",
   "quiz": {
     "questionEn": "<conceptual MCQ testing understanding>",
     "questionHi": "<natural Hindi equivalent>",
@@ -325,12 +393,38 @@ def author_draft(
     existing_terms: list[str],
     feedback: list[str] | None = None,
     previous_draft: dict[str, Any] | None = None,
+    ca_headlines: list[dict[str, str]] | None = None,
+    ca_bucket: str | None = None,
 ) -> dict[str, Any]:
+    today_iso = dt.date.today().isoformat()
     if feedback and previous_draft:
         prompt = (
             f"Revise this draft to fix EVERY reviewer issue listed below.\n"
             f"Previous draft:\n{json.dumps(previous_draft, ensure_ascii=False)}\n\n"
             f"Reviewer issues:\n- " + "\n- ".join(feedback)
+        )
+    elif subject == "current_affairs":
+        exam_style = {
+            "easy": "SSC CGL / CHSL direct one-liner fact (who/what/where/rank/ministry/scheme)",
+            "medium": "State PCS style (policy/scheme details + state/committee + 2-fact precision)",
+            "hard": "UPSC Prelims style (analytical institutional/constitutional significance)",
+        }[difficulty]
+        headline_block = (
+            "\nGrounded India news headlines fetched today:\n"
+            + "\n".join(f"- [{h['source']}] {h['title']} ({h['pubDate']})" for h in (ca_headlines or [])[:18])
+            if ca_headlines
+            else "\nFocus on major verified Indian governance, RBI, ISRO, defence, awards, or constitutional current affairs."
+        )
+        prompt = (
+            f"Create ONE verified India Current Affairs card (id='{concept_id}', dayIndex={day_index}, "
+            f"difficulty='{difficulty}', dateLabel='{today_iso}').\n"
+            f"Exam style: {exam_style}.\n"
+            f"Focus bucket: {ca_bucket or CA_EXAM_BUCKETS[0]}.\n"
+            f"MUST include non-empty examTags (from ['SSC CGL','UPSC','State PCS']), staticLinkEn, staticLinkHi "
+            f"(a crisp Static GK/Article/Act/HQ anchor), and dateLabel='{today_iso}'.\n"
+            f"Use ONLY verified real facts — do NOT invent fake awards, fake summits, or unconfirmed ranks."
+            f"{headline_block}\n"
+            f"Do NOT duplicate any of these existing terms: {existing_terms}"
         )
     else:
         prompt = (
@@ -338,13 +432,15 @@ def author_draft(
             f"(id='{concept_id}', dayIndex={day_index}).\n"
             f"Do NOT duplicate any of these existing terms: {existing_terms}"
         )
-    raw_text, author_provider = call_llm_with_meta(AUTHOR_SYSTEM, prompt, temperature=0.4, role="author")
+    raw_text, author_provider = call_llm_with_meta(AUTHOR_SYSTEM, prompt, temperature=0.35 if subject == "current_affairs" else 0.4, role="author")
     draft = parse_json_object(raw_text)
     # Pin immutable identity/scheduling metadata so LLM drift can never corrupt IDs
     draft["id"] = concept_id
     draft["subject"] = subject
     draft["dayIndex"] = day_index
     draft["difficulty"] = difficulty
+    if subject == "current_affairs":
+        draft.setdefault("dateLabel", today_iso)
     draft["_authorProvider"] = author_provider
     return draft
 
@@ -424,6 +520,14 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         issues.append(f"Invalid subject: {concept.get('subject')}")
     if concept.get("difficulty") not in DIFFICULTIES:
         issues.append(f"Invalid difficulty: {concept.get('difficulty')}")
+    if concept.get("subject") == "current_affairs":
+        tags = concept.get("examTags")
+        if not isinstance(tags, list) or not tags or not all(isinstance(t, str) and t.strip() for t in tags):
+            issues.append("current_affairs requires non-empty examTags (e.g. ['UPSC', 'SSC CGL']).")
+        if not isinstance(concept.get("staticLinkEn"), str) or not concept.get("staticLinkEn", "").strip():
+            issues.append("current_affairs requires non-empty staticLinkEn.")
+        if not isinstance(concept.get("staticLinkHi"), str) or not concept.get("staticLinkHi", "").strip():
+            issues.append("current_affairs requires non-empty staticLinkHi.")
     return issues
 
 
@@ -447,6 +551,8 @@ def produce_verified_concept(
     day_index: int,
     concept_id: str,
     existing_terms: list[str],
+    ca_headlines: list[dict[str, str]] | None = None,
+    ca_bucket: str | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     feedback: list[str] | None = None
     draft: dict[str, Any] | None = None
@@ -454,7 +560,17 @@ def produce_verified_concept(
     existing_lower = {t.strip().lower() for t in existing_terms}
 
     for attempt in range(1, MAX_REVISIONS + 2):
-        draft = author_draft(subject, difficulty, day_index, concept_id, existing_terms, feedback, draft)
+        draft = author_draft(
+            subject,
+            difficulty,
+            day_index,
+            concept_id,
+            existing_terms,
+            feedback,
+            draft,
+            ca_headlines=ca_headlines,
+            ca_bucket=ca_bucket,
+        )
         schema_issues = validate_schema(draft, existing_lower)
         # Skip expensive reviewer LLM calls when structural schema or duplicate check failed
         if schema_issues:
@@ -534,6 +650,30 @@ def next_id(prefix: str, existing: list[dict[str, Any]]) -> str:
     return f"{prefix}-{(max(nums) if nums else 0) + 1:03d}"
 
 
+def attach_followup_to_feed(feed: list[dict[str, Any]], new_item: dict[str, Any]) -> str | None:
+    """If a newly verified CA item declares followsId matching an existing card, append a dated follow-up."""
+    parent_id = str(new_item.pop("followsId", "") or "").strip()
+    if not parent_id or new_item.get("subject") != "current_affairs":
+        return None
+    for existing in feed:
+        if existing.get("id") == parent_id:
+            followups = existing.setdefault("followUps", [])
+            if not isinstance(followups, list):
+                followups = []
+                existing["followUps"] = followups
+            update_entry = {
+                "date": str(new_item.get("dateLabel") or dt.date.today().isoformat()),
+                "titleEn": str(new_item.get("termEn") or ""),
+                "titleHi": str(new_item.get("termHi") or ""),
+                "detailEn": str(new_item.get("takeawayEn") or new_item.get("definitionEn") or ""),
+                "detailHi": str(new_item.get("takeawayHi") or new_item.get("definitionHi") or ""),
+            }
+            if not any(u.get("titleEn") == update_entry["titleEn"] for u in followups if isinstance(u, dict)):
+                followups.append(update_entry)
+            return parent_id
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="CognitivePrep Multi-Agent Daily Content Pipeline")
     parser.add_argument("--count-per-subject", type=int, default=1, help="New concepts per subject")
@@ -543,7 +683,12 @@ def main() -> int:
 
     feed = load_json_list(FEED_PATH)
     audit_log = load_json_list(AUDIT_LOG_PATH)
-    prefix_map = {"political_science": "pol", "geography": "geo", "sociology": "soc"}
+    prefix_map = {
+        "political_science": "pol",
+        "geography": "geo",
+        "sociology": "soc",
+        "current_affairs": "ca",
+    }
 
     if args.dry_run:
         try:
@@ -562,15 +707,29 @@ def main() -> int:
     rejected_count = 0
     error_count = 0
 
+    ca_headlines: list[dict[str, str]] = []
+    if "current_affairs" in SUBJECTS and args.count_per_subject > 0:
+        ca_headlines = fetch_india_current_affairs_headlines()
+        print(f"Fetched {len(ca_headlines)} grounded India Current Affairs headlines from PIB/DD/RBI/India RSS.")
+
     for subject in SUBJECTS:
         existing_terms = [str(c.get("termEn", "")) for c in feed if c.get("subject") == subject and c.get("termEn")]
         for i in range(args.count_per_subject):
             difficulty = DIFFICULTIES[(len(existing_terms) + i) % len(DIFFICULTIES)]
             day_index = ((len(existing_terms) + i) % 4) + 1
             cid = next_id(prefix_map[subject], feed)
+            bucket = CA_EXAM_BUCKETS[(len(existing_terms) + i) % len(CA_EXAM_BUCKETS)] if subject == "current_affairs" else None
             print(f"-> Drafting & verifying {cid} ({subject}, {difficulty}, day {day_index})...")
             try:
-                verified, record = produce_verified_concept(subject, difficulty, day_index, cid, existing_terms)
+                verified, record = produce_verified_concept(
+                    subject,
+                    difficulty,
+                    day_index,
+                    cid,
+                    existing_terms,
+                    ca_headlines=ca_headlines if subject == "current_affairs" else None,
+                    ca_bucket=bucket,
+                )
             except Exception as exc:
                 error_count += 1
                 print(f"   [ERROR] {cid} skipped due to runtime error: {exc}")
@@ -587,10 +746,13 @@ def main() -> int:
             record["timestamp"] = dt.datetime.now(dt.timezone.utc).isoformat()
             audit_log.append(record)
             if verified:
+                linked_parent = attach_followup_to_feed(feed, verified)
                 feed.append(verified)
                 existing_terms.append(verified["termEn"])
                 published_count += 1
                 print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
+                if linked_parent:
+                    print(f"   [FOLLOW-UP] Attached live update to {linked_parent}")
                 save_json(FEED_PATH, feed)
             else:
                 rejected_count += 1

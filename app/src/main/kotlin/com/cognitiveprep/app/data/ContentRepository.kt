@@ -118,7 +118,16 @@ class ContentRepository(private val context: Context) {
     cycleDay: Int,
     pinnedConceptId: String? = null,
   ): List<Concept> {
-    val subjectItems = allConcepts.filter { it.subjectEnum == subject }
+    val rawSubjectItems = allConcepts.filter { it.subjectEnum == subject }
+    val subjectItems = if (subject == Subject.CURRENT_AFFAIRS) {
+      rawSubjectItems.sortedWith(
+        compareByDescending<Concept> { it.dateLabel.ifBlank { it.verification.verifiedAt } }
+          .thenByDescending { it.followUps.size }
+          .thenByDescending { it.id },
+      )
+    } else {
+      rawSubjectItems
+    }
     val pinned = pinnedConceptId?.let { id ->
       subjectItems.firstOrNull { it.id == id } ?: allConcepts.firstOrNull { it.id == id }
     }
@@ -129,7 +138,8 @@ class ContentRepository(private val context: Context) {
     val combined = exactDifficulty + others
 
     val goal = dailyGoal.coerceIn(1, 20).coerceAtMost(subjectItems.size)
-    val offset = ((cycleDay - 1).coerceAtLeast(0) * goal.coerceAtMost(3)) % combined.size
+    val offset = if (subject == Subject.CURRENT_AFFAIRS) 0
+    else ((cycleDay - 1).coerceAtLeast(0) * goal.coerceAtMost(3)) % combined.size
     val batch = rotate(combined, offset).take(goal)
 
     return if (pinned != null && batch.none { it.id == pinned.id }) {
@@ -147,7 +157,15 @@ class ContentRepository(private val context: Context) {
     weakIds: Set<String> = emptySet(),
     dailyGoal: Int = 5,
   ): List<Concept> {
-    val subjectItems = allConcepts.filter { it.subjectEnum == subject }
+    val rawSubjectItems = allConcepts.filter { it.subjectEnum == subject }
+    val subjectItems = if (subject == Subject.CURRENT_AFFAIRS) {
+      rawSubjectItems.sortedWith(
+        compareByDescending<Concept> { it.dateLabel.ifBlank { it.verification.verifiedAt } }
+          .thenByDescending { it.id },
+      )
+    } else {
+      rawSubjectItems
+    }
     if (subjectItems.isEmpty()) return emptyList()
 
     val weakInSubj = subjectItems.filter { it.id in weakIds }

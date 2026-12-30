@@ -93,13 +93,14 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-private enum class LibraryFilter { ALL, SAVED, WEAK }
+private enum class LibraryFilter { ALL, FOLLOWING, SAVED, WEAK }
 
 @Composable
 fun ExploreScreen(
   state: MainUiState,
   onToggleLearned: (String) -> Unit,
   onToggleBookmark: (String) -> Unit,
+  onToggleFollowUp: (String) -> Unit,
   onToggleExpand: (String) -> Unit,
   onPickQuizOption: (String, Int, Boolean) -> Unit,
   onSpeak: (Concept) -> Unit,
@@ -115,12 +116,13 @@ fun ExploreScreen(
   val subjFilter = subjFilterName?.let { name -> Subject.entries.firstOrNull { it.name == name } }
   var searchQuery by rememberSaveable { mutableStateOf("") }
 
-  val filtered = remember(state.allConcepts, filter, subjFilter, searchQuery, s.bookmarkedIds, s.weakIds) {
+  val filtered = remember(state.allConcepts, filter, subjFilter, searchQuery, s.bookmarkedIds, s.followedIds, s.weakIds) {
     val q = searchQuery.trim().lowercase()
     state.allConcepts.filter { c ->
       val subjOk = subjFilter == null || c.subjectEnum == subjFilter
       val deckOk = when (filter) {
         LibraryFilter.ALL -> true
+        LibraryFilter.FOLLOWING -> c.id in s.followedIds
         LibraryFilter.SAVED -> c.id in s.bookmarkedIds
         LibraryFilter.WEAK -> c.id in s.weakIds
       }
@@ -128,7 +130,11 @@ fun ExploreScreen(
         c.termEn.lowercase().contains(q) ||
         c.termHi.lowercase().contains(q) ||
         c.definitionEn.lowercase().contains(q) ||
-        c.definitionHi.lowercase().contains(q)
+        c.definitionHi.lowercase().contains(q) ||
+        c.staticLinkEn.lowercase().contains(q) ||
+        c.staticLinkHi.lowercase().contains(q) ||
+        c.examTags.any { it.lowercase().contains(q) } ||
+        c.followUps.any { it.titleEn.lowercase().contains(q) || it.titleHi.lowercase().contains(q) }
       subjOk && deckOk && searchOk
     }
   }
@@ -136,6 +142,7 @@ fun ExploreScreen(
   val ratioPol = masteryRatio(state.allConcepts, s.learnedIds, Subject.POLITICAL_SCIENCE)
   val ratioGeo = masteryRatio(state.allConcepts, s.learnedIds, Subject.GEOGRAPHY)
   val ratioSoc = masteryRatio(state.allConcepts, s.learnedIds, Subject.SOCIOLOGY)
+  val ratioCa = masteryRatio(state.allConcepts, s.learnedIds, Subject.CURRENT_AFFAIRS)
 
   LazyColumn(
     modifier = Modifier.fillMaxSize(),
@@ -240,20 +247,21 @@ fun ExploreScreen(
               ratioPol = ratioPol,
               ratioGeo = ratioGeo,
               ratioSoc = ratioSoc,
+              ratioCa = ratioCa,
               isHindi = isHindi,
               modifier = Modifier
-                .size(102.dp)
+                .size(106.dp)
                 .semantics {
                   contentDescription = if (isHindi) {
-                    "विषय दक्षता: राजनीति विज्ञान ${(ratioPol * 100).toInt()} प्रतिशत, भूगोल ${(ratioGeo * 100).toInt()} प्रतिशत, समाजशास्त्र ${(ratioSoc * 100).toInt()} प्रतिशत"
+                    "विषय दक्षता: राजनीति विज्ञान ${(ratioPol * 100).toInt()} प्रतिशत, भूगोल ${(ratioGeo * 100).toInt()} प्रतिशत, समाजशास्त्र ${(ratioSoc * 100).toInt()} प्रतिशत, समसामयिकी ${(ratioCa * 100).toInt()} प्रतिशत"
                   } else {
-                    "Mastery radar: Political Science ${(ratioPol * 100).toInt()} percent, Geography ${(ratioGeo * 100).toInt()} percent, Sociology ${(ratioSoc * 100).toInt()} percent"
+                    "Mastery radar: Political Science ${(ratioPol * 100).toInt()} percent, Geography ${(ratioGeo * 100).toInt()} percent, Sociology ${(ratioSoc * 100).toInt()} percent, Current Affairs ${(ratioCa * 100).toInt()} percent"
                   }
                 },
             )
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.weight(1f)) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
               Text(
-                text = if (isHindi) "3-विषय दक्षता" else "3-Pillar Mastery",
+                text = if (isHindi) "4-विषय दक्षता" else "4-Pillar Mastery",
                 fontFamily = EditorialSerif,
                 fontSize = 15.5.sp,
                 fontWeight = FontWeight.Bold,
@@ -262,6 +270,7 @@ fun ExploreScreen(
               RadarLegendLine(if (isHindi) "राजनीति विज्ञान" else "Political Science", ratioPol, Subject.POLITICAL_SCIENCE.accentColor(isDark))
               RadarLegendLine(if (isHindi) "भूगोल" else "Geography", ratioGeo, Subject.GEOGRAPHY.accentColor(isDark))
               RadarLegendLine(if (isHindi) "समाजशास्त्र" else "Sociology", ratioSoc, Subject.SOCIOLOGY.accentColor(isDark))
+              RadarLegendLine(if (isHindi) "समसामयिकी" else "Current Affairs", ratioCa, Subject.CURRENT_AFFAIRS.accentColor(isDark))
             }
           }
           WeeklyActivityStrip(activeDateKeys = s.activeDateKeys, isHindi = isHindi, isDark = isDark)
@@ -269,61 +278,72 @@ fun ExploreScreen(
       }
     }
 
-    // Compact Illustrated Subject Filter Strip
+    // Compact 2x2 Illustrated Subject Filter Grid
     item {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        Subject.entries.forEach { subj ->
-          val totalInSubj = state.allConcepts.count { it.subjectEnum == subj }
-          val mastered = state.allConcepts.count { it.subjectEnum == subj && it.id in s.learnedIds }
-          val rawPct = if (totalInSubj == 0) 0f else mastered.toFloat() / totalInSubj.toFloat()
-          val animatedPct by animateFloatAsState(rawPct, tween(600), label = "prog_${subj.key}")
-          val accent = subj.accentColor(isDark)
-          val selected = subjFilter == subj
-          val bannerRes = when (subj) {
-            Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
-            Subject.GEOGRAPHY -> R.drawable.banner_geography
-            Subject.SOCIOLOGY -> R.drawable.banner_sociology
-          }
-          Surface(
-            modifier = Modifier
-              .weight(1f)
-              .clip(RoundedCornerShape(16.dp))
-              .clickable(role = Role.Button) { subjFilterName = if (selected) null else subj.name },
-            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-            shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(
-              if (selected) 2.dp else 1.dp,
-              if (selected) accent else MaterialTheme.colorScheme.outlineVariant,
-            ),
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Subject.entries.chunked(2).forEach { rowSubjects ->
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            Column {
-              Box(modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                Image(painter = painterResource(id = bannerRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.56f)))
-                Column(
-                  modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 6.dp),
-                  verticalArrangement = Arrangement.SpaceBetween,
-                ) {
-                  Text(
-                    text = if (isHindi) subj.labelHi.substringBefore(" ") else subj.shortTag,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = if (selected) GrowthGold else Color.White,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            rowSubjects.forEach { subj ->
+              val totalInSubj = state.allConcepts.count { it.subjectEnum == subj }
+              val mastered = state.allConcepts.count { it.subjectEnum == subj && it.id in s.learnedIds }
+              val rawPct = if (totalInSubj == 0) 0f else mastered.toFloat() / totalInSubj.toFloat()
+              val animatedPct by animateFloatAsState(rawPct, tween(600), label = "prog_${subj.key}")
+              val accent = subj.accentColor(isDark)
+              val selected = subjFilter == subj
+              val bannerRes = when (subj) {
+                Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
+                Subject.GEOGRAPHY -> R.drawable.banner_geography
+                Subject.SOCIOLOGY -> R.drawable.banner_sociology
+                Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
+              }
+              Surface(
+                modifier = Modifier
+                  .weight(1f)
+                  .clip(RoundedCornerShape(16.dp))
+                  .clickable(role = Role.Button) { subjFilterName = if (selected) null else subj.name },
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(
+                  if (selected) 2.dp else 1.dp,
+                  if (selected) accent else MaterialTheme.colorScheme.outlineVariant,
+                ),
+              ) {
+                Column {
+                  Box(modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                    Image(painter = painterResource(id = bannerRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.56f)))
+                    Column(
+                      modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
+                      verticalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                      Text(
+                        text = if (isHindi) subj.labelHi else subj.labelEn,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (selected) GrowthGold else Color.White,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                      Text(
+                        text = if (subj == Subject.CURRENT_AFFAIRS) "$mastered / $totalInSubj • SSC/UPSC/PCS"
+                        else "$mastered / $totalInSubj",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White.copy(alpha = 0.9f),
+                      )
+                    }
+                  }
+                  LinearProgressIndicator(
+                    progress = { animatedPct },
+                    modifier = Modifier.fillMaxWidth().height(4.dp),
+                    color = accent,
+                    trackColor = MaterialTheme.colorScheme.outlineVariant,
                   )
-                  Text("$mastered / $totalInSubj", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f))
                 }
               }
-              LinearProgressIndicator(
-                progress = { animatedPct },
-                modifier = Modifier.fillMaxWidth().height(4.dp),
-                color = accent,
-                trackColor = MaterialTheme.colorScheme.outlineVariant,
-              )
             }
           }
         }
@@ -353,6 +373,7 @@ fun ExploreScreen(
             label = {
               Text(
                 text = when (f) {
+                  LibraryFilter.FOLLOWING -> if (isHindi) "🔔 फ़ॉलो-अप (${s.followedIds.size})" else "🔔 Follow-Ups (${s.followedIds.size})"
                   LibraryFilter.SAVED -> if (isHindi) "★ सहेजे (${s.bookmarkedIds.size})" else "★ Saved (${s.bookmarkedIds.size})"
                   LibraryFilter.WEAK -> if (isHindi) "रिवीज़न (${s.weakIds.size})" else "Revision (${s.weakIds.size})"
                   LibraryFilter.ALL -> if (isHindi) "सभी (${state.allConcepts.size})" else "All (${state.allConcepts.size})"
@@ -395,6 +416,8 @@ fun ExploreScreen(
               text = when {
                 searchQuery.isNotBlank() -> if (isHindi) "\"$searchQuery\" के लिए कोई कॉन्सेप्ट नहीं मिला।"
                 else "No concepts match \"$searchQuery\". Try another word."
+                filter == LibraryFilter.FOLLOWING -> if (isHindi) "नए अपडेट ट्रैक करने के लिए किसी भी करंट अफेयर्स कार्ड पर 🔔 फ़ॉलो दबाएँ।"
+                else "Tap 🔔 Follow on any Current Affairs card to track live updates here."
                 filter == LibraryFilter.SAVED -> if (isHindi) "किसी भी डेली कार्ड पर ★ दबाकर यहाँ सहेजें।"
                 else "Tap ★ on any daily card to save it here."
                 else -> if (isHindi) "शाबाश! अभी कोई रिवीज़न कार्ड बाकी नहीं है।"
@@ -532,6 +555,63 @@ fun ExploreScreen(
                 color = tealTextColor(isDark),
               )
 
+              if (concept.staticLinkEn.isNotBlank() || concept.staticLinkHi.isNotBlank()) {
+                Box(
+                  modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (isDark) Color(0xFF0E2933) else Color(0xFFE0F4F6))
+                    .padding(10.dp),
+                ) {
+                  Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                      text = if (isHindi) "🔗 स्टैटिक GK लिंक" else "🔗 STATIC GK LINK",
+                      fontSize = 10.sp,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = tealTextColor(isDark),
+                    )
+                    if (s.language != AppLanguage.HINDI && concept.staticLinkEn.isNotBlank()) {
+                      Text(concept.staticLinkEn, fontSize = 12.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface)
+                    }
+                    if (s.language != AppLanguage.ENGLISH && concept.staticLinkHi.isNotBlank()) {
+                      Text(concept.staticLinkHi, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                  }
+                }
+              }
+
+              if (concept.followUps.isNotEmpty()) {
+                Box(
+                  modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (isDark) Color(0xFF1F1638) else Color(0xFFF3E8FF))
+                    .padding(10.dp),
+                ) {
+                  Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                      text = if (isHindi) "🔄 फ़ॉलो-अप अपडेट" else "🔄 FOLLOW-UP DEVELOPMENTS",
+                      fontSize = 10.sp,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = accent,
+                    )
+                    concept.followUps.forEach { upd ->
+                      val head = if (isHindi) upd.titleHi.ifBlank { upd.titleEn } else upd.titleEn.ifBlank { upd.titleHi }
+                      val body = if (isHindi) upd.detailHi.ifBlank { upd.detailEn } else upd.detailEn.ifBlank { upd.detailHi }
+                      Text(
+                        text = (if (upd.date.isNotBlank()) "${upd.date} • " else "") + head,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                      )
+                      if (body.isNotBlank()) {
+                        Text(body, fontSize = 11.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                      }
+                    }
+                  }
+                }
+              }
+
               if (s.language != AppLanguage.HINDI) {
                 Text(
                   text = "Quick check: ${concept.quiz.questionEn}",
@@ -666,6 +746,29 @@ fun ExploreScreen(
                   color = tealTextColor(isDark),
                 )
               }
+              if (concept.subjectEnum == Subject.CURRENT_AFFAIRS) {
+                val followed = concept.id in s.followedIds
+                Box(
+                  modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable(role = Role.Button) { onToggleFollowUp(concept.id) }
+                    .padding(horizontal = 4.dp),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Text(
+                    text = when {
+                      followed && isHindi -> "🔔 फ़ॉलो ✓"
+                      followed -> "🔔 Follow ✓"
+                      isHindi -> "🔔 फ़ॉलो"
+                      else -> "🔔 Follow"
+                    },
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (followed) goldTextColor(isDark) else accent,
+                  )
+                }
+              }
             }
             Text(
               text = if (isExpanded) (if (isHindi) "कम ▴" else "Less ▴") else (if (isHindi) "प्रैक्टिस ▾" else "Practice ▾"),
@@ -704,21 +807,23 @@ private fun MasteryRadarChart(
   ratioPol: Float,
   ratioGeo: Float,
   ratioSoc: Float,
+  ratioCa: Float,
   isHindi: Boolean,
   modifier: Modifier = Modifier,
 ) {
   val gridColor = MaterialTheme.colorScheme.outline
   val labelColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
-  val hasAny = ratioPol > 0f || ratioGeo > 0f || ratioSoc > 0f
+  val hasAny = ratioPol > 0f || ratioGeo > 0f || ratioSoc > 0f || ratioCa > 0f
   val p = ratioPol.coerceIn(0f, 1f)
   val g = ratioGeo.coerceIn(0f, 1f)
   val s = ratioSoc.coerceIn(0f, 1f)
+  val c = ratioCa.coerceIn(0f, 1f)
 
   Canvas(modifier = modifier) {
     val cx = size.width / 2f
-    val cy = size.height / 2f + 6f
-    val r = size.minDimension * 0.34f
-    val angles = listOf(-PI / 2, PI / 6, 5 * PI / 6)
+    val cy = size.height / 2f
+    val r = size.minDimension * 0.32f
+    val angles = listOf(-PI / 2, 0.0, PI / 2, PI)
 
     fun vertex(angle: Double, scale: Float) =
       Offset(cx + (r * scale * cos(angle)).toFloat(), cy + (r * scale * sin(angle)).toFloat())
@@ -729,6 +834,7 @@ private fun MasteryRadarChart(
         moveTo(v0.x, v0.y)
         lineTo(vertex(angles[1], ring).x, vertex(angles[1], ring).y)
         lineTo(vertex(angles[2], ring).x, vertex(angles[2], ring).y)
+        lineTo(vertex(angles[3], ring).x, vertex(angles[3], ring).y)
         close()
       }
       drawPath(path, gridColor, style = Stroke(width = 1.2f))
@@ -742,6 +848,7 @@ private fun MasteryRadarChart(
         moveTo(v0.x, v0.y)
         lineTo(vertex(angles[1], g.coerceAtLeast(0.08f)).x, vertex(angles[1], g.coerceAtLeast(0.08f)).y)
         lineTo(vertex(angles[2], s.coerceAtLeast(0.08f)).x, vertex(angles[2], s.coerceAtLeast(0.08f)).y)
+        lineTo(vertex(angles[3], c.coerceAtLeast(0.08f)).x, vertex(angles[3], c.coerceAtLeast(0.08f)).y)
         close()
       }
       drawPath(dataPath, CognitiveTeal.copy(alpha = 0.28f))
@@ -749,22 +856,25 @@ private fun MasteryRadarChart(
       drawCircle(GrowthGold, 4.5f, vertex(angles[0], p.coerceAtLeast(0.08f)))
       drawCircle(CognitiveTeal, 4.5f, vertex(angles[1], g.coerceAtLeast(0.08f)))
       drawCircle(Color(0xFFA78BFA), 4.5f, vertex(angles[2], s.coerceAtLeast(0.08f)))
+      drawCircle(Color(0xFFFB923C), 4.5f, vertex(angles[3], c.coerceAtLeast(0.08f)))
     } else {
       drawCircle(CognitiveTeal.copy(alpha = 0.65f), 4.5f, Offset(cx, cy))
     }
 
     val textPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
       color = labelColor
-      textSize = 9.5.sp.toPx()
+      textSize = 9.sp.toPx()
       textAlign = android.graphics.Paint.Align.CENTER
       typeface = android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, android.graphics.Typeface.BOLD)
     }
     val topLbl = vertex(angles[0], 1.24f)
-    val rightLbl = vertex(angles[1], 1.28f)
-    val leftLbl = vertex(angles[2], 1.28f)
+    val rightLbl = vertex(angles[1], 1.32f)
+    val botLbl = vertex(angles[2], 1.36f)
+    val leftLbl = vertex(angles[3], 1.32f)
     drawContext.canvas.nativeCanvas.drawText(if (isHindi) "राज." else "POL", topLbl.x, topLbl.y, textPaint)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "भू." else "GEO", rightLbl.x, rightLbl.y + 6f, textPaint)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "सम." else "SOC", leftLbl.x, leftLbl.y + 6f, textPaint)
+    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "भू." else "GEO", rightLbl.x, rightLbl.y + 3f, textPaint)
+    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "सम." else "SOC", botLbl.x, botLbl.y, textPaint)
+    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "समसा." else "CA", leftLbl.x, leftLbl.y + 3f, textPaint)
   }
 }
 

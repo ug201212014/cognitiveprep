@@ -336,6 +336,7 @@ object FlashcardRenderer {
     Subject.POLITICAL_SCIENCE -> Triple(Color.parseColor("#09162E"), Color.parseColor("#1D4ED8"), Color.parseColor("#E0AF48"))
     Subject.GEOGRAPHY -> Triple(Color.parseColor("#09162E"), Color.parseColor("#2A8B98"), Color.parseColor("#F2C86A"))
     Subject.SOCIOLOGY -> Triple(Color.parseColor("#0B1B34"), Color.parseColor("#5B21B6"), Color.parseColor("#F59E0B"))
+    Subject.CURRENT_AFFAIRS -> Triple(Color.parseColor("#0B1B34"), Color.parseColor("#C2410C"), Color.parseColor("#F59E0B"))
   }
 
   private fun drawBackground(canvas: Canvas, w: Int, h: Int, start: Int, end: Int) {
@@ -370,6 +371,13 @@ object FlashcardRenderer {
         canvas.drawCircle(cx, cy, 110f, linePaint)
         canvas.drawCircle(cx + 60f, cy - 45f, 80f, linePaint)
         canvas.drawCircle(cx - 55f, cy + 50f, 70f, linePaint)
+      }
+      Subject.CURRENT_AFFAIRS -> {
+        val cx = w - 140f; val cy = h * 0.54f
+        canvas.drawRect(RectF(cx - 120f, cy - 95f, cx + 120f, cy + 95f), linePaint)
+        canvas.drawLine(cx - 90f, cy - 45f, cx + 90f, cy - 45f, linePaint)
+        canvas.drawLine(cx - 90f, cy, cx + 90f, cy, linePaint)
+        canvas.drawLine(cx - 90f, cy + 45f, cx + 30f, cy + 45f, linePaint)
       }
     }
   }
