@@ -221,6 +221,29 @@ class SettingsStore(private val context: Context) {
     return followed
   }
 
+  suspend fun recordBackQuizAttempt(conceptId: String, isCorrect: Boolean) {
+    val today = currentDateKey()
+    context.dataStore.edit { prefs ->
+      val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
+      val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
+      val learned = prefs[Keys.LEARNED_IDS].orEmpty().toMutableSet()
+      val currentToday =
+        if (savedDate == today) prefs[Keys.TODAY_COMPLETED_IDS].orEmpty().toMutableSet()
+        else mutableSetOf()
+      if (isCorrect) {
+        weak.remove(conceptId)
+        learned.add(conceptId)
+        currentToday.add(conceptId)
+        updateStreakLocked(prefs, today, savedDate)
+      } else {
+        weak.add(conceptId)
+      }
+      prefs[Keys.WEAK_IDS] = weak
+      prefs[Keys.LEARNED_IDS] = learned
+      prefs[Keys.TODAY_COMPLETED_IDS] = currentToday
+    }
+  }
+
   suspend fun advanceCycleDay() {
     val today = currentDateKey()
     context.dataStore.edit { prefs ->

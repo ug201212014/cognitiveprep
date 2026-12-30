@@ -221,10 +221,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
   }
 
-  fun pickBackQuizOption(conceptId: String, optIdx: Int, isCorrect: Boolean) {
-    if (conceptId in _uiState.value.backQuizChoices) return
-    if (isCorrect) playCorrectChime() else if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playTap()
+  fun pickBackQuizOption(conceptId: String, optIdx: Int, isCorrect: Boolean) = viewModelScope.launch {
+    if (conceptId in _uiState.value.backQuizChoices) return@launch
+    val beforeBatch = _uiState.value.dailyBatch
+    val wasCompleteBefore = beforeBatch.isNotEmpty() && beforeBatch.all { it.id in _uiState.value.settings.todayCompletedIds }
     _uiState.update { it.copy(backQuizChoices = it.backQuizChoices + (conceptId to optIdx)) }
+    store.recordBackQuizAttempt(conceptId, isCorrect)
+    if (isCorrect) {
+      val s = _uiState.value
+      val doneAfter = s.dailyBatch.count { it.id == conceptId || it.id in s.settings.todayCompletedIds }
+      val justCompletedDay = !wasCompleteBefore && s.dailyBatch.isNotEmpty() && doneAfter >= s.dailyBatch.size
+      if (justCompletedDay) {
+        _uiState.update { it.copy(dayConfettiEventId = it.dayConfettiEventId + 1) }
+        if (s.settings.soundEffectsEnabled) SoundFxHelper.playCelebration()
+      } else {
+        playCorrectChime()
+      }
+      DailySparkWidget.requestRefresh(getApplication())
+    } else if (_uiState.value.settings.soundEffectsEnabled) {
+      SoundFxHelper.playTap()
+    }
   }
 
   fun toggleExploreExpand(conceptId: String) {

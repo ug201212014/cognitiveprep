@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -31,7 +32,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -61,14 +61,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -77,7 +73,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.R
@@ -221,16 +216,15 @@ fun HomeScreen(
     )
   }
 
-  Box(modifier = Modifier.fillMaxSize()) {
-    Column(modifier = Modifier.fillMaxSize()) {
-      Column(
-        modifier = Modifier
-          .weight(1f)
-          .fillMaxWidth()
-          .verticalScroll(scrollState)
-          .padding(horizontal = 16.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
+  BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    val compactViewport = maxHeight < 620.dp
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .then(if (compactViewport) Modifier.verticalScroll(scrollState) else Modifier)
+        .padding(horizontal = 16.dp, vertical = 6.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         // Brand Header + 48dp touch Language selector
         Row(
           modifier = Modifier.fillMaxWidth(),
@@ -574,25 +568,36 @@ fun HomeScreen(
 
           HorizontalPager(
             state = pagerState,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+              .fillMaxWidth()
+              .then(if (compactViewport) Modifier.height(440.dp) else Modifier.weight(1f)),
             contentPadding = PaddingValues(end = 14.dp),
             pageSpacing = 10.dp,
           ) { page ->
             val concept = batch.getOrNull(page) ?: return@HorizontalPager
             val isFlipped = concept.id in state.flippedConceptIds
             val thisCardPlaying = state.isAudioPlaying && state.speakingConceptId == concept.id
+            val hasNextCard = page < batch.lastIndex
             FlipStoryFlashcard(
               concept = concept,
               language = s.language,
               isFlipped = isFlipped,
               isSaved = concept.id in s.bookmarkedIds,
               isFollowed = concept.id in s.followedIds,
+              isDoneToday = concept.id in s.todayCompletedIds,
               isPlayingThisCard = thisCardPlaying,
+              hasNextCard = hasNextCard,
               pageOffsetProvider = {
                 ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction).coerceIn(-1f, 1f)
               },
               chosenBackOption = state.backQuizChoices[concept.id],
               onFlip = { onFlipCard(concept.id) },
+              onToggleLearned = { onToggleLearned(concept.id) },
+              onAdvanceCard = {
+                if (hasNextCard) {
+                  scope.launch { pagerState.animateScrollToPage((page + 1).coerceAtMost(batch.lastIndex)) }
+                }
+              },
               onPickBackOption = { optIdx ->
                 onPickBackQuizOption(concept.id, optIdx, optIdx == concept.quiz.correctIndex)
               },
@@ -604,127 +609,6 @@ fun HomeScreen(
             )
           }
         }
-        Spacer(modifier = Modifier.height(6.dp))
-      }
-
-      // Pinned Thumb-Zone Bottom Bar (← | Got It ✓ | Mini-Quiz ↻ | →)
-      if (batch.isNotEmpty()) {
-        val safePage = pagerState.currentPage.coerceIn(0, batch.lastIndex)
-        val currentConcept = batch.getOrNull(safePage)
-        val doneToday = currentConcept != null && currentConcept.id in s.todayCompletedIds
-        val isFlipped = currentConcept != null && currentConcept.id in state.flippedConceptIds
-
-        Surface(
-          modifier = Modifier.fillMaxWidth(),
-          color = MaterialTheme.colorScheme.surfaceContainerLow,
-          tonalElevation = 2.dp,
-        ) {
-          Column {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Row(
-              modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
-              Surface(
-                modifier = Modifier
-                  .widthIn(min = 48.dp)
-                  .height(48.dp)
-                  .clip(RoundedCornerShape(14.dp))
-                  .clickable(enabled = safePage > 0, role = Role.Button) {
-                    scope.launch { pagerState.animateScrollToPage((safePage - 1).coerceAtLeast(0)) }
-                  }
-                  .semantics { contentDescription = if (isHindi) "पिछला कार्ड" else "Previous card" },
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                shape = RoundedCornerShape(14.dp),
-              ) {
-                Box(modifier = Modifier.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                  Text(
-                    "←",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (safePage > 0) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                  )
-                }
-              }
-
-              Button(
-                onClick = { currentConcept?.let { onToggleLearned(it.id) } },
-                modifier = Modifier.weight(1f).height(48.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                  containerColor = if (doneToday) GrowthGold else CognitiveTeal,
-                  contentColor = MidnightNavy,
-                ),
-              ) {
-                Text(
-                  text = when {
-                    doneToday && isHindi -> "सीखा ✓"
-                    doneToday -> "Learned ✓"
-                    isHindi -> "समझ गया ✓"
-                    else -> "Got It ✓"
-                  },
-                  fontSize = 13.sp,
-                  fontWeight = FontWeight.ExtraBold,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
-
-              OutlinedButton(
-                onClick = { currentConcept?.let { onFlipCard(it.id) } },
-                modifier = Modifier.weight(1f).height(48.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                shape = RoundedCornerShape(14.dp),
-              ) {
-                Text(
-                  text = when {
-                    isFlipped && isHindi -> "कार्ड ↻"
-                    isFlipped -> "Concept ↻"
-                    isHindi -> "मिनी-क्विज़ ↻"
-                    else -> "Mini-Quiz ↻"
-                  },
-                  fontSize = 12.5.sp,
-                  fontWeight = FontWeight.Bold,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
-
-              Surface(
-                modifier = Modifier
-                  .widthIn(min = 48.dp)
-                  .height(48.dp)
-                  .clip(RoundedCornerShape(14.dp))
-                  .clickable(enabled = safePage < batch.lastIndex, role = Role.Button) {
-                    scope.launch { pagerState.animateScrollToPage((safePage + 1).coerceAtMost(batch.lastIndex)) }
-                  }
-                  .semantics { contentDescription = if (isHindi) "अगला कार्ड" else "Next card" },
-                color = if (safePage < batch.lastIndex) {
-                  if (isDark) CognitiveTeal else MidnightNavy
-                } else MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(14.dp),
-              ) {
-                Box(modifier = Modifier.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                  Text(
-                    "→",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (safePage < batch.lastIndex) {
-                      if (isDark) MidnightNavy else CognitiveTeal
-                    } else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                  )
-                }
-              }
-            }
-          }
-        }
-      }
     }
     ConfettiBurstOverlay(triggerKey = state.dayConfettiEventId, onFinished = onConsumeDayConfetti)
   }
@@ -738,10 +622,14 @@ private fun FlipStoryFlashcard(
   isFlipped: Boolean,
   isSaved: Boolean,
   isFollowed: Boolean,
+  isDoneToday: Boolean,
   isPlayingThisCard: Boolean,
+  hasNextCard: Boolean,
   pageOffsetProvider: () -> Float,
   chosenBackOption: Int?,
   onFlip: () -> Unit,
+  onToggleLearned: () -> Unit,
+  onAdvanceCard: () -> Unit,
   onPickBackOption: (Int) -> Unit,
   onToggleBookmark: () -> Unit,
   onToggleFollowUp: () -> Unit,
@@ -765,26 +653,9 @@ private fun FlipStoryFlashcard(
     label = "card_flip",
   )
 
-  val isolateVerticalScroll = remember {
-    object : NestedScrollConnection {
-      override fun onPostScroll(
-        consumed: Offset,
-        available: Offset,
-        source: NestedScrollSource,
-      ): Offset = Offset(0f, available.y)
-
-      override suspend fun onPostFling(
-        consumed: Velocity,
-        available: Velocity,
-      ): Velocity = Velocity(0f, available.y)
-    }
-  }
-
   ElevatedCard(
     modifier = Modifier
-      .fillMaxWidth()
-      .height(446.dp)
-      .nestedScroll(isolateVerticalScroll)
+      .fillMaxSize()
       .graphicsLayer {
         rotationY = rotation
         cameraDistance = 14f * density
@@ -868,37 +739,80 @@ private fun FlipStoryFlashcard(
               )
             }
           }
-          Box(
-            modifier = Modifier
-              .size(48.dp)
-              .clip(CircleShape)
-              .clickable(
-                role = Role.Button,
-                onClickLabel = when {
-                  isSaved && isHindi -> "बुकमार्क हटाएँ"
-                  isSaved -> "Remove bookmark"
-                  isHindi -> "रिवीज़न के लिए सहेजें"
-                  else -> "Save concept"
+          Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .clickable(
+                  role = Role.Button,
+                  onClickLabel = if (isHindi) "कार्ड शेयर करें" else "Share card",
+                  onClick = onShare,
+                ),
+              contentAlignment = Alignment.Center,
+            ) {
+              Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.56f)) {
+                Text(
+                  text = "↗",
+                  fontSize = 15.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = Color.White,
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+              }
+            }
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .clickable(
+                  role = Role.Button,
+                  onClickLabel = if (isHindi) "नोटिफिकेशन भेजें" else "Send poster notification",
+                  onClick = onSendCard,
+                ),
+              contentAlignment = Alignment.Center,
+            ) {
+              Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.56f)) {
+                Text(
+                  text = "🔔",
+                  fontSize = 13.sp,
+                  color = Color.White,
+                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
+                )
+              }
+            }
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .clickable(
+                  role = Role.Button,
+                  onClickLabel = when {
+                    isSaved && isHindi -> "बुकमार्क हटाएँ"
+                    isSaved -> "Remove bookmark"
+                    isHindi -> "रिवीज़न के लिए सहेजें"
+                    else -> "Save concept"
+                  },
+                  onClick = onToggleBookmark,
+                )
+                .semantics {
+                  contentDescription = when {
+                    isSaved && isHindi -> "बुकमार्क में सहेजा गया"
+                    isSaved -> "Saved to bookmarks"
+                    isHindi -> "बुकमार्क में सहेजें"
+                    else -> "Save to bookmarks"
+                  }
                 },
-                onClick = onToggleBookmark,
-              )
-              .semantics {
-                contentDescription = when {
-                  isSaved && isHindi -> "बुकमार्क में सहेजा गया"
-                  isSaved -> "Saved to bookmarks"
-                  isHindi -> "बुकमार्क में सहेजें"
-                  else -> "Save to bookmarks"
-                }
-              },
-            contentAlignment = Alignment.Center,
-          ) {
-            Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.56f)) {
-              Text(
-                text = if (isSaved) "★" else "☆",
-                fontSize = 16.sp,
-                color = if (isSaved) GrowthGold else Color.White,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-              )
+              contentAlignment = Alignment.Center,
+            ) {
+              Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.56f)) {
+                Text(
+                  text = if (isSaved) "★" else "☆",
+                  fontSize = 15.sp,
+                  color = if (isSaved) GrowthGold else Color.White,
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+              }
             }
           }
         }
@@ -930,36 +844,13 @@ private fun FlipStoryFlashcard(
             )
           }
         } else {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            Text(
-              text = if (isHindi) "मिनी-क्विज़ आज़माएँ" else "QUICK MINI-CHECK",
-              fontSize = 12.5.sp,
-              fontWeight = FontWeight.ExtraBold,
-              letterSpacing = 0.8.sp,
-              color = tealTextColor(isDark),
-            )
-            Surface(
-              modifier = Modifier
-                .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
-                .clip(RoundedCornerShape(50))
-                .clickable(role = Role.Button) { onFlip() },
-              color = MaterialTheme.colorScheme.surfaceVariant,
-              shape = RoundedCornerShape(50),
-            ) {
-              Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
-                Text(
-                  text = if (isHindi) "परिभाषा ↻" else "Front ↻",
-                  fontSize = 11.sp,
-                  fontWeight = FontWeight.Bold,
-                  color = tealTextColor(isDark),
-                )
-              }
-            }
-          }
+          Text(
+            text = if (isHindi) "मिनी-क्विज़ आज़माएँ" else "QUICK MINI-CHECK",
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 0.8.sp,
+            color = tealTextColor(isDark),
+          )
         }
 
         if (!showBack) {
@@ -1322,13 +1213,13 @@ private fun FlipStoryFlashcard(
           }
         }
       }
+      HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+      val isCurrentAffairs = concept.subjectEnum == Subject.CURRENT_AFFAIRS
       if (!showBack) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
-        val isCurrentAffairs = concept.subjectEnum == Subject.CURRENT_AFFAIRS
         Row(
           modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = if (isCurrentAffairs) 12.dp else 16.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(if (isCurrentAffairs) 5.dp else 6.dp),
         ) {
           SecondaryCardPill(
@@ -1344,8 +1235,8 @@ private fun FlipStoryFlashcard(
               label = when {
                 isFollowed && isHindi -> "फ़ॉलो ✓"
                 isFollowed -> "Followed"
-                isHindi -> "फ़ॉलो"
-                else -> "Follow"
+                isHindi -> "+ फ़ॉलो"
+                else -> "+ Follow"
               },
               active = isFollowed,
               showWaveform = false,
@@ -1355,23 +1246,94 @@ private fun FlipStoryFlashcard(
             )
           }
           SecondaryCardPill(
-            label = if (isHindi) "शेयर" else "Share",
+            label = if (isHindi) "क्विज़ ↻" else "Quiz ↻",
             active = false,
             showWaveform = false,
-            onClick = onShare,
+            onClick = onFlip,
             compact = isCurrentAffairs,
             modifier = Modifier.weight(1f),
           )
+          CardPrimaryActionPill(
+            label = when {
+              isDoneToday && isHindi -> "सीखा ✓"
+              isDoneToday -> "Done ✓"
+              isHindi -> "सीख लिया"
+              else -> "Got It ✓"
+            },
+            completed = isDoneToday,
+            onClick = onToggleLearned,
+            modifier = Modifier.weight(1.1f),
+          )
+        }
+      } else {
+        val backAnswered = chosenBackOption != null
+        val backCorrect = chosenBackOption == concept.quiz.correctIndex
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
           SecondaryCardPill(
-            label = if (isHindi) "नोटिफ़ाई" else "Notify",
+            label = if (isHindi) "परिभाषा ↻" else "Card ↻",
             active = false,
             showWaveform = false,
-            onClick = onSendCard,
-            compact = isCurrentAffairs,
-            modifier = Modifier.weight(1f),
+            onClick = onFlip,
+            modifier = Modifier.weight(0.9f),
+          )
+          CardPrimaryActionPill(
+            label = when {
+              backAnswered && backCorrect && hasNextCard -> if (isHindi) "सही • आगे →" else "Mastered • Next →"
+              backAnswered && backCorrect -> if (isHindi) "मास्टर ✓" else "Mastered ✓"
+              backAnswered && hasNextCard -> if (isHindi) "रिवीज़न • आगे →" else "Review • Next →"
+              backAnswered -> if (isHindi) "रिवीज़न में जुड़ा" else "Queued Review"
+              isDoneToday -> if (isHindi) "सीखा ✓" else "Done ✓"
+              else -> if (isHindi) "सीख लिया ✓" else "Got It ✓"
+            },
+            completed = (backAnswered && backCorrect) || (!backAnswered && isDoneToday),
+            onClick = {
+              if (backAnswered) {
+                if (hasNextCard) onAdvanceCard() else onFlip()
+              } else {
+                onToggleLearned()
+                if (hasNextCard) onAdvanceCard()
+              }
+            },
+            modifier = Modifier.weight(1.5f),
           )
         }
       }
+    }
+  }
+}
+
+@Composable
+private fun CardPrimaryActionPill(
+  label: String,
+  completed: Boolean,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  Surface(
+    modifier = modifier
+      .heightIn(min = 48.dp)
+      .clip(RoundedCornerShape(12.dp))
+      .clickable(role = Role.Button, onClick = onClick),
+    color = if (completed) GrowthGold else CognitiveTeal,
+    shape = RoundedCornerShape(12.dp),
+  ) {
+    Box(
+      modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+      contentAlignment = Alignment.Center,
+    ) {
+      Text(
+        text = label,
+        fontSize = 11.5.sp,
+        fontWeight = FontWeight.ExtraBold,
+        maxLines = 1,
+        softWrap = false,
+        color = MidnightNavy,
+      )
     }
   }
 }
