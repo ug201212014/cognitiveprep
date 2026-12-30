@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- True evenOdd cutout so inner lines stay crisp under Material 3 Icon tint! -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M6.5,4H17.5A2.5,2.5 0 0,1 20,6.5V17.5A2.5,2.5 0 0,1 17.5,20H6.5A2.5,2.5 0 0,1 4,17.5V6.5A2.5,2.5 0 0,1 6.5,4ZM7.5,8.5H16.5V10.5H7.5ZM7.5,12.5H14V14.5H7.5Z" />
+</vector>

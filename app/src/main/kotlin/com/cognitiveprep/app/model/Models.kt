@@ -78,6 +78,7 @@ data class Concept(
 data class UserSettings(
   val onboardingDone: Boolean = false,
   val darkMode: Boolean = false,
+  val soundEffectsEnabled: Boolean = true,
   val language: AppLanguage = AppLanguage.BOTH,
   val activeSubject: Subject = Subject.POLITICAL_SCIENCE,
   val difficulty: Difficulty = Difficulty.EASY,
@@ -86,7 +87,7 @@ data class UserSettings(
   val notificationsEnabled: Boolean = true,
   val quietEndHour: Int = 8,
   val quietStartHour: Int = 21,
-  val remoteFeedUrl: String = "",
+  val remoteFeedUrl: String = DEFAULT_REMOTE_FEED_URL,
   val cycleDay: Int = 1,
   val streakDays: Int = 1,
   val learnedIds: Set<String> = emptySet(),
@@ -94,9 +95,15 @@ data class UserSettings(
   val weakIds: Set<String> = emptySet(),
   val todayCompletedIds: Set<String> = emptySet(),
   val lastActiveDate: String = "",
-  val lastSyncStatus: String = "36 verified concepts ready offline",
+  val lastSyncStatus: String = "Multi-agent concepts ready offline",
   val quizzesCompleted: Int = 0,
   val lastQuizScore: Int = 0,
   val lastQuizTotal: Int = 0,
   val notificationCursor: Int = 0,
-)
+  val activeDateKeys: Set<String> = emptySet(),
+) {
+  companion object {
+    const val DEFAULT_REMOTE_FEED_URL =
+      "https://raw.githubusercontent.com/ug201212014/cognitiveprep/main/content/feed.json"
+  }
+}

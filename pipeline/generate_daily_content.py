@@ -3,16 +3,21 @@
 CognitivePrep — Automated Daily Multi-Agent AI Content Pipeline
 
 Supports FREE AI tiers out of the box (no paid SDK or pip dependencies required):
-  - GEMINI_API_KEY      -> Google AI Studio free tier (gemini-2.5-flash)
-  - GROQ_API_KEY        -> Groq free tier (llama-3.3-70b-versatile)
+  - GEMINI_API_KEY      -> Google AI Studio free tier (gemini-3.5-flash-lite)
+  - GROQ_API_KEY        -> Groq free tier (openai/gpt-oss-120b + automatic free-model fallbacks)
   - OPENROUTER_API_KEY  -> OpenRouter free models
 
+Cross-AI Dual Verification:
+  When BOTH GEMINI_API_KEY and GROQ_API_KEY are set, AuthorAgent drafts on Gemini
+  while FactCheckerAgent, BeginnerClarityAgent, and BilingualReviewerAgent audit on
+  Groq independently (with automatic cross-provider fallback if a rate limit occurs).
+
 Every generated concept/question passes through a 5-role Agent Council before publishing:
-  1. AuthorAgent           - Drafts bilingual (English + Hindi) concept + MCQ quiz
-  2. FactCheckerAgent      - Audits factual accuracy & answer-key validity
-  3. BeginnerClarityAgent  - Checks zero-background readability & difficulty tag
-  4. BilingualReviewerAgent- Checks natural EN + HI (Devanagari) parity & grammar
-  5. GatekeeperAgent       - Publishes ONLY if ALL reviewers return pass=true (score >= 8.0)
+  1. AuthorAgent            - Drafts bilingual (English + Hindi) concept + MCQ quiz
+  2. FactCheckerAgent       - Audits factual accuracy & answer-key validity
+  3. BeginnerClarityAgent   - Checks zero-background readability & difficulty tag
+  4. BilingualReviewerAgent - Checks natural EN + HI (Devanagari) parity & grammar
+  5. GatekeeperAgent        - Publishes ONLY if ALL reviewers return pass=true (score >= 8.0)
 
 Rejected drafts get up to MAX_REVISIONS feedback loops back to AuthorAgent;
 if still failing, they are logged in content/audit_log.json and NEVER published.
@@ -22,10 +27,12 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import http.client
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -46,36 +53,124 @@ AUDIT_LOG_PATH = ROOT / "content" / "audit_log.json"
 # Free LLM Provider Router (pure stdlib)
 # ---------------------------------------------------------------------------
 
-def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.3) -> str:
-    """Calls whichever free AI provider key is configured in environment."""
-    if os.getenv("GEMINI_API_KEY"):
-        return _call_gemini(system_prompt, user_prompt, temperature)
-    if os.getenv("GROQ_API_KEY"):
-        return _call_openai_compat(
-            url="https://api.groq.com/openai/v1/chat/completions",
-            api_key=os.environ["GROQ_API_KEY"],
-            model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            temperature=temperature,
+GROQ_FALLBACK_MODELS = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "llama-3.3-70b-versatile",
+]
+
+
+def resolve_provider_order(role: str = "author") -> list[str]:
+    """Select configured providers; cross-verify reviews on Groq when both Gemini & Groq exist."""
+    configured = [
+        name
+        for name, env_key in (
+            ("gemini", "GEMINI_API_KEY"),
+            ("groq", "GROQ_API_KEY"),
+            ("openrouter", "OPENROUTER_API_KEY"),
         )
-    if os.getenv("OPENROUTER_API_KEY"):
-        return _call_openai_compat(
-            url="https://openrouter.ai/api/v1/chat/completions",
-            api_key=os.environ["OPENROUTER_API_KEY"],
-            model=os.getenv("OPENROUTER_MODEL", "google/gemma-3-27b-it:free"),
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            temperature=temperature,
+        if os.getenv(env_key, "").strip()
+    ]
+    if not configured:
+        raise RuntimeError(
+            "No free AI API key found. Set GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY."
         )
-    raise RuntimeError(
-        "No free AI API key found. Set GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY."
-    )
+    preferred = ["groq", "openrouter", "gemini"] if role == "reviewer" else ["gemini", "groq", "openrouter"]
+    return [p for p in preferred if p in configured]
+
+
+def call_llm_with_meta(
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float = 0.3,
+    role: str = "author",
+) -> tuple[str, str]:
+    """Call configured AI providers for role ('author'|'reviewer') with automatic cross-provider fallback."""
+    providers = resolve_provider_order(role)
+    errors: list[str] = []
+    for idx, provider in enumerate(providers):
+        try:
+            if provider == "gemini":
+                model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+                return _call_gemini(system_prompt, user_prompt, temperature), f"gemini:{model}"
+            if provider == "groq":
+                return _call_groq(system_prompt, user_prompt, temperature)
+            if provider == "openrouter":
+                model = os.getenv("OPENROUTER_MODEL", "google/gemma-3-27b-it:free")
+                text = _call_openai_compat(
+                    url="https://openrouter.ai/api/v1/chat/completions",
+                    api_key=os.environ["OPENROUTER_API_KEY"],
+                    model=model,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    temperature=temperature,
+                )
+                return text, f"openrouter:{model}"
+        except Exception as exc:
+            errors.append(f"{provider}: {exc}")
+            if idx + 1 < len(providers):
+                print(f"   [FALLBACK] {provider} failed for {role} ({exc}); switching to {providers[idx + 1]}...")
+                continue
+    raise RuntimeError("All configured AI providers failed: " + " | ".join(errors))
+
+
+def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.3, role: str = "author") -> str:
+    """Calls configured AI provider(s) for the requested council role and returns response text."""
+    text, _ = call_llm_with_meta(system_prompt, user_prompt, temperature=temperature, role=role)
+    return text
+
+
+def _call_groq(system_prompt: str, user_prompt: str, temperature: float) -> tuple[str, str]:
+    """Call Groq OpenAI-compatible chat completions across active free-tier models."""
+    api_key = os.environ["GROQ_API_KEY"].strip()
+    primary = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+    candidates: list[str] = []
+    for m in [primary, *GROQ_FALLBACK_MODELS]:
+        if m and m not in candidates:
+            candidates.append(m)
+
+    last_err: Exception | None = None
+    for idx, model in enumerate(candidates):
+        try:
+            text = _call_openai_compat(
+                url="https://api.groq.com/openai/v1/chat/completions",
+                api_key=api_key,
+                model=model,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                temperature=temperature,
+                use_json_format=True,
+            )
+            return text, f"groq:{model}"
+        except Exception as exc:
+            err_msg = str(exc)
+            # Retry once without response_format if that specific model rejects json_object
+            if "HTTP 400" in err_msg and ("response_format" in err_msg or "json_object" in err_msg):
+                try:
+                    text = _call_openai_compat(
+                        url="https://api.groq.com/openai/v1/chat/completions",
+                        api_key=api_key,
+                        model=model,
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        temperature=temperature,
+                        use_json_format=False,
+                    )
+                    return text, f"groq:{model}"
+                except Exception as retry_exc:
+                    last_err = retry_exc
+            else:
+                last_err = exc
+            if idx + 1 < len(candidates):
+                print(f"   [GROQ FALLBACK] Model '{model}' failed; trying '{candidates[idx + 1]}'...")
+                continue
+    raise last_err or RuntimeError("Groq request failed across all fallback models")
 
 
 def _call_gemini(system_prompt: str, user_prompt: str, temperature: float) -> str:
     api_key = os.environ["GEMINI_API_KEY"]
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
@@ -85,7 +180,14 @@ def _call_gemini(system_prompt: str, user_prompt: str, temperature: float) -> st
             "responseMimeType": "application/json",
         },
     }
-    return _post_json(url, payload, {})["candidates"][0]["content"]["parts"][0]["text"]
+    data = _post_json(url, payload, {})
+    try:
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(f"Unexpected Gemini response shape: {str(data)[:300]}") from exc
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("Gemini returned empty response text")
+    return text
 
 
 def _call_openai_compat(
@@ -95,41 +197,77 @@ def _call_openai_compat(
     system_prompt: str,
     user_prompt: str,
     temperature: float,
+    use_json_format: bool = True,
 ) -> str:
-    payload = {
+    payload: dict[str, Any] = {
         "model": model,
         "temperature": temperature,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        "response_format": {"type": "json_object"},
     }
-    headers = {"Authorization": f"Bearer {api_key}"}
-    return _post_json(url, payload, headers)["choices"][0]["message"]["content"]
+    if use_json_format:
+        payload["response_format"] = {"type": "json_object"}
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "User-Agent": "CognitivePrep-Pipeline/1.1",
+    }
+    data = _post_json(url, payload, headers)
+    try:
+        text = data["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(f"Unexpected LLM response shape: {str(data)[:300]}") from exc
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("LLM returned empty response text")
+    return text
 
 
 def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str]) -> dict[str, Any]:
     headers = {"Content-Type": "application/json", **extra_headers}
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"LLM API HTTP {exc.code}: {body[:400]}") from exc
+    body_bytes = json.dumps(payload).encode("utf-8")
+    last_err: Exception | None = None
+    for attempt in range(4):
+        req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            last_err = RuntimeError(f"LLM API HTTP {exc.code}: {body[:400]}")
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                wait = 3 * (2 ** attempt)
+                print(f"   [RETRY] HTTP {exc.code} — waiting {wait}s (attempt {attempt + 1}/3)...")
+                time.sleep(wait)
+                continue
+            raise last_err from exc
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as exc:
+            last_err = RuntimeError(f"Transient network error: {exc}")
+            if attempt < 3:
+                wait = 3 * (2 ** attempt)
+                print(f"   [RETRY] {exc} — waiting {wait}s (attempt {attempt + 1}/3)...")
+                time.sleep(wait)
+                continue
+            raise last_err from exc
+    raise last_err or RuntimeError("LLM request failed after retries")
 
 
 def parse_json_object(raw: str) -> dict[str, Any]:
     cleaned = raw.strip()
+    cleaned = re.sub(r"<think>.*?</think>", "", cleaned, flags=re.DOTALL | re.IGNORECASE).strip()
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
-    return json.loads(cleaned)
+    try:
+        parsed = json.loads(cleaned)
+    except json.JSONDecodeError:
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start == -1 or end <= start:
+            raise
+        parsed = json.loads(cleaned[start : end + 1])
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Expected JSON object, got {type(parsed).__name__}")
+    return parsed
 
 
 # ---------------------------------------------------------------------------
@@ -200,38 +338,87 @@ def author_draft(
             f"(id='{concept_id}', dayIndex={day_index}).\n"
             f"Do NOT duplicate any of these existing terms: {existing_terms}"
         )
-    return parse_json_object(call_llm(AUTHOR_SYSTEM, prompt, temperature=0.4))
+    raw_text, author_provider = call_llm_with_meta(AUTHOR_SYSTEM, prompt, temperature=0.4, role="author")
+    draft = parse_json_object(raw_text)
+    # Pin immutable identity/scheduling metadata so LLM drift can never corrupt IDs
+    draft["id"] = concept_id
+    draft["subject"] = subject
+    draft["dayIndex"] = day_index
+    draft["difficulty"] = difficulty
+    draft["_authorProvider"] = author_provider
+    return draft
 
 
 def run_reviewer(system_prompt: str, concept: dict[str, Any], expected_agent: str) -> dict[str, Any]:
-    result = parse_json_object(
-        call_llm(system_prompt, json.dumps(concept, ensure_ascii=False), temperature=0.1)
+    clean_concept = {k: v for k, v in concept.items() if not str(k).startswith("_")}
+    raw_text, reviewer_provider = call_llm_with_meta(
+        system_prompt,
+        json.dumps(clean_concept, ensure_ascii=False),
+        temperature=0.1,
+        role="reviewer",
     )
+    result = parse_json_object(raw_text)
     result["agent"] = expected_agent
+    result["provider"] = reviewer_provider
     result["pass"] = bool(result.get("pass", False))
-    result["score"] = float(result.get("score", 0.0))
-    result.setdefault("issues", [])
-    result.setdefault("notes", "")
+    try:
+        score = float(result.get("score", 0.0))
+    except (TypeError, ValueError):
+        score = 0.0
+    result["score"] = max(0.0, min(10.0, score))
+    raw_issues = result.get("issues")
+    result["issues"] = [str(i) for i in raw_issues] if isinstance(raw_issues, list) else []
+    result["notes"] = str(result.get("notes") or "")
     return result
 
 
-def validate_schema(concept: dict[str, Any]) -> list[str]:
+def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> list[str]:
     issues: list[str] = []
-    required = [
-        "id", "subject", "dayIndex", "difficulty",
+    required_str = [
+        "id", "subject", "difficulty",
         "termEn", "termHi", "definitionEn", "definitionHi",
-        "exampleEn", "exampleHi", "takeawayEn", "takeawayHi", "quiz",
+        "exampleEn", "exampleHi", "takeawayEn", "takeawayHi",
     ]
-    for key in required:
-        if key not in concept or concept[key] in ("", None):
-            issues.append(f"Missing or empty field: {key}")
-    quiz = concept.get("quiz") or {}
-    opts_en = quiz.get("optionsEn") or []
-    opts_hi = quiz.get("optionsHi") or []
+    for key in required_str:
+        val = concept.get(key)
+        if not isinstance(val, str) or not val.strip():
+            issues.append(f"Missing or empty string field: {key}")
+
+    day_idx = concept.get("dayIndex")
+    if not isinstance(day_idx, int) or day_idx not in (1, 2, 3, 4):
+        issues.append("dayIndex must be an integer 1..4.")
+
+    term_en = str(concept.get("termEn") or "").strip().lower()
+    if term_en and term_en in existing_terms_lower:
+        issues.append(f"Duplicate concept termEn: '{concept.get('termEn')}' already exists.")
+
+    quiz = concept.get("quiz")
+    if not isinstance(quiz, dict):
+        issues.append("Missing or invalid quiz object.")
+        return issues
+
+    for qkey in ("questionEn", "questionHi", "explanationEn", "explanationHi"):
+        val = quiz.get(qkey)
+        if not isinstance(val, str) or not val.strip():
+            issues.append(f"Missing or empty quiz field: {qkey}")
+
+    opts_en = quiz.get("optionsEn")
+    opts_hi = quiz.get("optionsHi")
+    if (
+        not isinstance(opts_en, list)
+        or len(opts_en) != 4
+        or not all(isinstance(o, str) and o.strip() for o in opts_en)
+    ):
+        issues.append("quiz.optionsEn must contain exactly 4 non-empty strings.")
+    if (
+        not isinstance(opts_hi, list)
+        or len(opts_hi) != 4
+        or not all(isinstance(o, str) and o.strip() for o in opts_hi)
+    ):
+        issues.append("quiz.optionsHi must contain exactly 4 non-empty strings.")
+
     idx = quiz.get("correctIndex")
-    if len(opts_en) != 4 or len(opts_hi) != 4:
-        issues.append("Quiz must have exactly 4 English and 4 Hindi options.")
-    if not isinstance(idx, int) or idx not in (0, 1, 2, 3):
+    if not isinstance(idx, int) or isinstance(idx, bool) or idx not in (0, 1, 2, 3):
         issues.append("quiz.correctIndex must be an integer 0..3.")
     if concept.get("subject") not in SUBJECTS:
         issues.append(f"Invalid subject: {concept.get('subject')}")
@@ -264,15 +451,20 @@ def produce_verified_concept(
     feedback: list[str] | None = None
     draft: dict[str, Any] | None = None
     attempts: list[dict[str, Any]] = []
+    existing_lower = {t.strip().lower() for t in existing_terms}
 
     for attempt in range(1, MAX_REVISIONS + 2):
         draft = author_draft(subject, difficulty, day_index, concept_id, existing_terms, feedback, draft)
-        schema_issues = validate_schema(draft)
-        reviews = [
-            run_reviewer(FACT_CHECKER_SYSTEM, draft, "fact_checker"),
-            run_reviewer(CLARITY_SYSTEM, draft, "beginner_clarity"),
-            run_reviewer(BILINGUAL_SYSTEM, draft, "bilingual_reviewer"),
-        ]
+        schema_issues = validate_schema(draft, existing_lower)
+        # Skip expensive reviewer LLM calls when structural schema or duplicate check failed
+        if schema_issues:
+            reviews: list[dict[str, Any]] = []
+        else:
+            reviews = [
+                run_reviewer(FACT_CHECKER_SYSTEM, draft, "fact_checker"),
+                run_reviewer(CLARITY_SYSTEM, draft, "beginner_clarity"),
+                run_reviewer(BILINGUAL_SYSTEM, draft, "bilingual_reviewer"),
+            ]
         approved, avg_score, summary = gatekeeper_decide(reviews, schema_issues)
         attempts.append({
             "attempt": attempt,
@@ -284,14 +476,20 @@ def produce_verified_concept(
         })
         if approved:
             today = dt.date.today().isoformat()
+            author_provider = str(draft.pop("_authorProvider", "unknown"))
+            reviewer_providers = sorted({str(r.get("provider", "")) for r in reviews if r.get("provider")})
             draft["verification"] = {
                 "status": "APPROVED",
                 "verifiedBy": ["fact_checker", "beginner_clarity", "bilingual_reviewer", "gatekeeper"],
+                "authorProvider": author_provider,
+                "verifierProviders": reviewer_providers,
                 "score": avg_score,
                 "notes": summary,
                 "verifiedAt": today,
             }
             return draft, {"id": concept_id, "subject": subject, "finalStatus": "APPROVED", "attempts": attempts}
+
+        draft.pop("_authorProvider", None)
 
         feedback = list(schema_issues)
         for r in reviews:
@@ -299,6 +497,8 @@ def produce_verified_concept(
                 feedback.extend([f"[{r['agent']}] {iss}" for iss in r["issues"]])
                 if not r["issues"] and r["notes"]:
                     feedback.append(f"[{r['agent']}] {r['notes']}")
+        if not feedback:
+            feedback.append("Improve clarity, factual precision, and natural English/Hindi parity.")
 
     return None, {"id": concept_id, "subject": subject, "finalStatus": "REJECTED", "attempts": attempts}
 
@@ -310,12 +510,19 @@ def produce_verified_concept(
 def load_json_list(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        return [item for item in data if isinstance(item, dict)]
+    if isinstance(data, dict):
+        return [data]
+    return []
 
 
 def save_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def next_id(prefix: str, existing: list[dict[str, Any]]) -> str:
@@ -339,21 +546,44 @@ def main() -> int:
     prefix_map = {"political_science": "pol", "geography": "geo", "sociology": "soc"}
 
     if args.dry_run:
+        try:
+            author_chain = resolve_provider_order("author")
+            reviewer_chain = resolve_provider_order("reviewer")
+        except RuntimeError:
+            author_chain = []
+            reviewer_chain = []
         print(f"[DRY RUN] Existing published concepts: {len(feed)}")
+        print(f"[DRY RUN] Author AI priority: {author_chain or 'none configured'}")
+        print(f"[DRY RUN] Cross-Verifier AI priority: {reviewer_chain or 'none configured'}")
         print(f"[DRY RUN] Would generate & verify {args.count_per_subject} per subject across {SUBJECTS}.")
         return 0
 
     published_count = 0
     rejected_count = 0
+    error_count = 0
 
     for subject in SUBJECTS:
-        existing_terms = [c["termEn"] for c in feed if c.get("subject") == subject]
+        existing_terms = [str(c.get("termEn", "")) for c in feed if c.get("subject") == subject and c.get("termEn")]
         for i in range(args.count_per_subject):
             difficulty = DIFFICULTIES[(len(existing_terms) + i) % len(DIFFICULTIES)]
             day_index = ((len(existing_terms) + i) % 4) + 1
             cid = next_id(prefix_map[subject], feed)
             print(f"-> Drafting & verifying {cid} ({subject}, {difficulty}, day {day_index})...")
-            verified, record = produce_verified_concept(subject, difficulty, day_index, cid, existing_terms)
+            try:
+                verified, record = produce_verified_concept(subject, difficulty, day_index, cid, existing_terms)
+            except Exception as exc:
+                error_count += 1
+                print(f"   [ERROR] {cid} skipped due to runtime error: {exc}")
+                audit_log.append({
+                    "id": cid,
+                    "subject": subject,
+                    "finalStatus": "ERROR",
+                    "error": str(exc)[:400],
+                    "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
+                })
+                save_json(AUDIT_LOG_PATH, audit_log)
+                continue
+
             record["timestamp"] = dt.datetime.now(dt.timezone.utc).isoformat()
             audit_log.append(record)
             if verified:
@@ -361,17 +591,19 @@ def main() -> int:
                 existing_terms.append(verified["termEn"])
                 published_count += 1
                 print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
+                save_json(FEED_PATH, feed)
             else:
                 rejected_count += 1
                 print(f"   [BLOCKED] {cid} failed multi-agent verification and was NOT published.")
+            save_json(AUDIT_LOG_PATH, audit_log)
 
     save_json(FEED_PATH, feed)
     save_json(AUDIT_LOG_PATH, audit_log)
     if args.sync_assets:
         save_json(ASSETS_FEED_PATH, feed)
 
-    print(f"Done. Published={published_count}, Blocked={rejected_count}, Total Feed={len(feed)}")
-    return 0
+    print(f"Done. Published={published_count}, Blocked={rejected_count}, Errors={error_count}, Total Feed={len(feed)}")
+    return 0 if (published_count > 0 or error_count == 0) else 1
 
 
 if __name__ == "__main__":

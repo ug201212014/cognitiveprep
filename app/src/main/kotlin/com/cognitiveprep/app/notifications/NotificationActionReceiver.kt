@@ -6,9 +6,11 @@ import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
 import com.cognitiveprep.app.data.ContentRepository
 import com.cognitiveprep.app.data.SettingsStore
+import com.cognitiveprep.app.widget.DailySparkWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 class NotificationActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
@@ -19,33 +21,39 @@ class NotificationActionReceiver : BroadcastReceiver() {
 
     CoroutineScope(Dispatchers.IO).launch {
       try {
-        val store = SettingsStore(context.applicationContext)
-        val repo = ContentRepository(context.applicationContext)
-        val settings = store.getCurrent()
+        withTimeoutOrNull(8_500L) {
+          val store = SettingsStore(context.applicationContext)
+          val repo = ContentRepository(context.applicationContext)
+          val settings = store.getCurrent()
 
-        when (action) {
-          ACTION_GOT_IT -> {
-            if (conceptId.isNotBlank()) store.markConceptLearned(conceptId, forceAdd = true)
-            NotificationManagerCompat.from(context).cancel(notifId)
-          }
-          ACTION_NEXT_CARD -> {
-            val all = repo.loadAllApprovedConcepts()
-            val batch = repo.buildDailyBatch(
-              all, settings.activeSubject, settings.difficulty, settings.dailyGoal, settings.cycleDay
-            )
-            if (batch.isNotEmpty()) {
-              val cursor = store.bumpNotificationCursor()
-              val next = batch[cursor % batch.size]
-              NotificationHelper.showFlashcardNotification(
-                context = context.applicationContext,
-                concept = next,
-                language = settings.language,
-                asQuestion = cursor % 3 == 2,
-                notificationId = notifId,
+          when (action) {
+            ACTION_GOT_IT -> {
+              if (conceptId.isNotBlank()) store.markConceptLearned(conceptId, forceAdd = true)
+              NotificationManagerCompat.from(context).cancel(notifId)
+              DailySparkWidget.requestRefresh(context.applicationContext)
+            }
+            ACTION_NEXT_CARD -> {
+              val all = repo.loadAllApprovedConcepts()
+              val batch = repo.buildDailyBatch(
+                all, settings.activeSubject, settings.difficulty, settings.dailyGoal, settings.cycleDay
               )
+              if (batch.isNotEmpty()) {
+                val cursor = store.bumpNotificationCursor()
+                val idx = (cursor and Int.MAX_VALUE) % batch.size
+                val next = batch[idx]
+                NotificationHelper.showFlashcardNotification(
+                  context = context.applicationContext,
+                  concept = next,
+                  language = settings.language,
+                  asQuestion = (cursor and Int.MAX_VALUE) % 3 == 2,
+                  notificationId = notifId,
+                )
+              }
             }
           }
         }
+      } catch (_: Throwable) {
+        // Prevent uncaught exceptions inside goAsync() broadcast receiver from crashing process
       } finally {
         pendingResult.finish()
       }

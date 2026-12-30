@@ -1618,5 +1618,500 @@
       "notes": "Revised after 3-agent audit and approved by Gatekeeper.",
       "verifiedAt": "2026-12-30"
     }
+  },
+  {
+    "id": "pol-013",
+    "subject": "political_science",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Citizenship",
+    "termHi": "नागरिकता",
+    "definitionEn": "Citizenship is the legal status of being a full member of a country, giving you specific rights and duties.",
+    "definitionHi": "नागरिकता किसी देश का पूर्ण सदस्य होने की कानूनी स्थिति है, जो आपको विशेष अधिकार और कर्तव्य देती है।",
+    "exampleEn": "Voter ID cards allow Indian citizens to vote in elections and choose their leaders.",
+    "exampleHi": "मतदाता पहचान पत्र भारतीय नागरिकों को चुनावों में वोट डालने और अपने नेताओं को चुनने की अनुमति देते हैं।",
+    "takeawayEn": "Citizenship means belonging to a country with recognized rights and duties.",
+    "takeawayHi": "नागरिकता का अर्थ है मान्यता प्राप्त अधिकारों और कर्तव्यों के साथ देश का हिस्सा होना।",
+    "quiz": {
+      "questionEn": "What does having citizenship in a country primarily grant an individual?",
+      "questionHi": "किसी देश में नागरिकता होने से मुख्य रूप से किसी व्यक्ति को क्या प्राप्त होता है?",
+      "optionsEn": [
+        "Only the right to pay taxes",
+        "Specific legal rights and duties",
+        "Automatic ownership of all land",
+        "Immunity from all laws"
+      ],
+      "optionsHi": [
+        "केवल कर चुकाने का अधिकार",
+        "विशिष्ट कानूनी अधिकार और कर्तव्य",
+        "सारी ज़मीन का स्वचालित स्वामित्व",
+        "सभी कानूनों से छूट"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Citizenship provides individuals with recognized legal membership, entitling them to rights and imposing civic duties.",
+      "explanationHi": "नागरिकता व्यक्तियों को मान्यता प्राप्त कानूनी सदस्यता प्रदान करती है, जो उन्हें अधिकार देती है और नागरिक कर्तव्य तय करती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-013",
+    "subject": "geography",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Delta",
+    "termHi": "डेल्टा",
+    "definitionEn": "A wetland that forms as river waters empty into a slower-moving or standing body of water, depositing sediment.",
+    "definitionHi": "एक आर्द्रभूमि जो तब बनती है जब नदी का पानी किसी शांत या धीमी गति से चलने वाले जल निकाय में गिरता है, जिससे तलछट जमा होती है।",
+    "exampleEn": "The Sundarbans delta in West Bengal is formed by the confluence of the Ganges, Brahmaputra, and Meghna rivers.",
+    "exampleHi": "पश्चिम बंगाल में सुंदरबन डेल्टा गंगा, ब्रह्मपुत्र और मेघना नदियों के संगम से बनता है।",
+    "takeawayEn": "Rivers drop their load at the mouth, creating flat, fertile deltas.",
+    "takeawayHi": "नदियाँ मुहाने पर अपना भार गिराती हैं, जिससे समतल और उपजाऊ डेल्टा बनते हैं।",
+    "quiz": {
+      "questionEn": "What primarily causes a river to form a delta before entering the sea?",
+      "questionHi": "समुद्र में प्रवेश करने से पहले नदी के डेल्टा बनाने का मुख्य कारण क्या है?",
+      "optionsEn": [
+        "Speeding up of water flow",
+        "Deposition of carried sediments",
+        "Freezing of river water",
+        "Strong underground earthquakes"
+      ],
+      "optionsHi": [
+        "पानी के प्रवाह में तेजी आना",
+        "लाई गई तलछट का जमा होना",
+        "नदी के पानी का जमना",
+        "तेज भूगर्भीय भूकंप"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "As rivers slow down near their mouth, they drop the sediments they carry, forming a delta.",
+      "explanationHi": "जैसे-जैसे नदियाँ अपने मुहाने के पास धीमी होती हैं, वे अपने साथ लाई गई तलछट को छोड़ देती हैं, जिससे डेल्टा बनता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-013",
+    "subject": "sociology",
+    "dayIndex": 1,
+    "difficulty": "easy",
+    "termEn": "Stereotype",
+    "termHi": "रूढ़िबद्ध धारणा",
+    "definitionEn": "A generalized belief or fixed idea about a particular group of people that may not be true for every individual.",
+    "definitionHi": "किसी विशेष समूह के लोगों के बारे में एक सामान्यीकृत विश्वास या निश्चित विचार जो हर व्यक्ति के लिए सच नहीं हो सकता है।",
+    "exampleEn": "Assuming that all elderly people do not understand modern technology is a common stereotype.",
+    "exampleHi": "यह मान लेना कि सभी बुजुर्ग लोग आधुनिक तकनीक को नहीं समझते हैं, एक आम रूढ़िबद्ध धारणा है।",
+    "takeawayEn": "Stereotypes box people into fixed labels without seeing their true individuality.",
+    "takeawayHi": "रूढ़िबद्ध धारणाएं लोगों को उनकी वास्तविक व्यक्तिगतता को देखे बिना निश्चित लेबलों में बांध देती हैं।",
+    "quiz": {
+      "questionEn": "What best describes a social stereotype?",
+      "questionHi": "सामाजिक रूढ़िबद्ध धारणा को सबसे अच्छी तरह क्या परिभाषित करता है?",
+      "optionsEn": [
+        "A proven scientific fact about a community",
+        "A fixed and oversimplified idea about a group",
+        "An individual's unique personal preference",
+        "A legal rule enforced by the government"
+      ],
+      "optionsHi": [
+        "किसी समुदाय के बारे में एक सिद्ध वैज्ञानिक तथ्य",
+        "किसी समूह के बारे में एक निश्चित और अत्यधिक सरलीकृत विचार",
+        "किसी व्यक्ति की अनूठी व्यक्तिगत पसंद",
+        "सरकार द्वारा लागू किया गया एक कानूनी नियम"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Stereotypes are generalized, oversimplified beliefs applied to an entire group of people.",
+      "explanationHi": "रूढ़िबद्ध धारणाएं लोगों के पूरे समूह पर लागू होने वाले सामान्यीकृत, अत्यधिक सरलीकृत विश्वास हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-014",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Rule of Law",
+    "termHi": "कानून का शासन",
+    "definitionEn": "The principle that no person, including government leaders and lawmakers, is above the law and that laws apply equally to all citizens.",
+    "definitionHi": "यह सिद्धांत कि सरकार के नेताओं और कानून निर्माताओं सहित कोई भी व्यक्ति कानून से ऊपर नहीं है और कानून सभी नागरिकों पर समान रूप से लागू होता है।",
+    "exampleEn": "In India, even a powerful politician must face trial if they break a traffic or corruption law, just like an ordinary citizen.",
+    "exampleHi": "भारत में, एक शक्तिशाली राजनेता को भी यातायात या भ्रष्टाचार का कानून तोड़ने पर एक आम नागरिक की तरह ही मुकदमा भुगतना पड़ता है।",
+    "takeawayEn": "Law is supreme; everyone is equal before it.",
+    "takeawayHi": "कानून सर्वोपरि है; इसके सामने सभी समान हैं।",
+    "quiz": {
+      "questionEn": "Which of the following best describes the core idea of the 'Rule of Law'?",
+      "questionHi": "'कानून का शासन' के मुख्य विचार को निम्नलिखित में से कौन सबसे अच्छी तरह दर्शाता है?",
+      "optionsEn": [
+        "Government leaders can change laws anytime they want",
+        "Judges are the only ones who must follow laws",
+        "No one is above the law, and all are treated equally",
+        "Only wealthy citizens have legal protection"
+      ],
+      "optionsHi": [
+        "सरकार के नेता जब चाहें कानून बदल सकते हैं",
+        "न्यायाधीश ही एकमात्र ऐसे व्यक्ति हैं जिन्हें कानूनों का पालन करना चाहिए",
+        "कोई भी व्यक्ति कानून से ऊपर नहीं है, और सभी के साथ समान व्यवहार किया जाता है",
+        "केवल अमीर नागरिकों को ही कानूनी सुरक्षा मिलती है"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Rule of Law ensures that laws apply equally to every individual regardless of their status or power.",
+      "explanationHi": "कानून का शासन यह सुनिश्चित करता है कि कानून उनकी स्थिति या शक्ति की परवाह किए बिना प्रत्येक व्यक्ति पर समान रूप से लागू हो।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-015",
+    "subject": "political_science",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Universal Adult Suffrage",
+    "termHi": "सार्वभौमिक वयस्क मताधिकार",
+    "definitionEn": "The right of all adult citizens to vote in elections, regardless of their wealth, gender, caste, or religion.",
+    "definitionHi": "बिना किसी भेदभाव के सभी वयस्क नागरिकों को मतदान करने का अधिकार।",
+    "exampleEn": "Every Indian citizen who is 18 years or older can vote in the Lok Sabha elections, just like a rich person or a poor person.",
+    "exampleHi": "भारत में 18 वर्ष या उससे अधिक आयु का हर नागरिक लोकसभा चुनाव में वोट डाल सकता है, चाहे वह अमीर हो या गरीब।",
+    "takeawayEn": "One person, one vote, one value for all adults.",
+    "takeawayHi": "हर वयस्क के लिए एक व्यक्ति, एक वोट, एक मूल्य।",
+    "quiz": {
+      "questionEn": "What does Universal Adult Suffrage mean in a democracy?",
+      "questionHi": "लोकतंत्र में सार्वभौमिक वयस्क मताधिकार का क्या अर्थ है?",
+      "optionsEn": [
+        "Only educated people can vote",
+        "All adult citizens have the right to vote",
+        "Only wealthy citizens can contest elections",
+        "Voting is mandatory for everyone"
+      ],
+      "optionsHi": [
+        "केवल शिक्षित लोग ही वोट डाल सकते हैं",
+        "सभी वयस्क नागरिकों को वोट देने का अधिकार है",
+        "केवल अमीर नागरिक चुनाव लड़ सकते हैं",
+        "सभी के लिए वोट देना अनिवार्य है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Universal Adult Suffrage ensures that every adult citizen gets equal voting rights without discrimination.",
+      "explanationHi": "सार्वभौमिक वयस्क मताधिकार यह सुनिश्चित करता है कि बिना किसी भेदभाव के हर वयस्क नागरिक को समान मतदान अधिकार मिले।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "pol-016",
+    "subject": "political_science",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Hegemony",
+    "termHi": "प्रभुत्व",
+    "definitionEn": "Hegemony refers to the political, economic, or cultural predominance of one state or social group over others, often maintained through ideological control rather than direct force.",
+    "definitionHi": "प्रभुत्व से तात्पर्य अन्य राज्यों या सामाजिक समूहों पर किसी एक राज्य या समूह के राजनीतिक, आर्थिक या सांस्कृतिक वर्चस्व से है, जिसे अक्सर प्रत्यक्ष बल के बजाय वैचारिक नियंत्रण के माध्यम से बनाए रखा जाता है।",
+    "exampleEn": "During the Cold War, the United States and the Soviet Union exercised global hegemony through cultural influence, economic aid, and military alliances.",
+    "exampleHi": "शीत युद्ध के दौरान, संयुक्त राष्ट्र अमेरिका और सोवियत संघ ने सांस्कृतिक प्रभाव, आर्थिक सहायता और सैन्य गठबंधनों के माध्यम से वैश्विक प्रभुत्व का प्रयोग किया।",
+    "takeawayEn": "Hegemony is leadership without force, ruling through consent and dominant culture.",
+    "takeawayHi": "प्रभुत्व बिना बल के नेतृत्व है, जो सहमति और प्रमुख संस्कृति के माध्यम से शासन करता है।",
+    "quiz": {
+      "questionEn": "Which of the following best distinguishes hegemony from direct military conquest?",
+      "questionHi": "निम्नलिखित में से कौन सा प्रत्यक्ष सैन्य विजय से प्रभुत्व को सबसे अच्छी तरह अलग करता है?",
+      "optionsEn": [
+        "It relies exclusively on total economic destruction.",
+        "It relies on voluntary submission through cultural and ideological dominance.",
+        "It requires a permanent physical occupation of enemy territory.",
+        "It is only practiced by developing nations."
+      ],
+      "optionsHi": [
+        "यह पूरी तरह से कुल आर्थिक तबाही पर निर्भर करता है।",
+        "यह सांस्कृतिक और वैचारिक प्रभुत्व के माध्यम से स्वैच्छिक अधीनता पर निर्भर करता है।",
+        "इसके लिए शत्रु क्षेत्र पर स्थायी भौतिक कब्जे की आवश्यकता होती है।",
+        "यह केवल विकासशील देशों द्वारा अभ्यास किया जाता है।"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Hegemony achieves dominance by making its leadership appear natural and beneficial through cultural and ideological influence, minimizing the need for direct coercion.",
+      "explanationHi": "प्रभुत्व सांस्कृतिक और वैचारिक प्रभाव के माध्यम से अपने नेतृत्व को प्राकृतिक और लाभकारी बनाकर वर्चस्व हासिल करता है, जिससे प्रत्यक्ष जबरदस्ती की आवश्यकता कम हो जाती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-014",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Orographic Lift",
+    "termHi": "पर्वतकृत उत्थान",
+    "definitionEn": "When moist air is forced to rise over a mountain range, it cools, condenses, and creates heavy precipitation on the windward side.",
+    "definitionHi": "जब नम हवा को किसी पर्वत श्रृंखला के ऊपर उठने के लिए मजबूर किया जाता है, तो यह ठंडी होती है, संघनित होती है, और हवा की दिशा वाले हिस्से पर भारी वर्षा करती है.",
+    "exampleEn": "The Western Ghats force moisture-laden winds upwards, causing heavy rainfall in coastal cities like Mumbai while leaving regions inland relatively dry.",
+    "exampleHi": "पश्चिमी घाट नमी से भरी हवाओं को ऊपर की ओर धकेलते हैं, जिससे मुंबई जैसे तटीय शहरों में भारी वर्षा होती है जबकि अंदरूनी इलाके अपेक्षाकृत सूखे रहते हैं.",
+    "takeawayEn": "Mountains force air up to make rain on one side.",
+    "takeawayHi": "पर्वत हवा को ऊपर धकेलकर एक तरफ बारिश कराते हैं.",
+    "quiz": {
+      "questionEn": "What typically happens to moist air as it travels up the windward slope of a high mountain?",
+      "questionHi": "ऊंचे पहाड़ की ढलान पर ऊपर चढ़ते समय नम हवा के साथ आमतौर पर क्या होता है?",
+      "optionsEn": [
+        "It warms up and creates deserts",
+        "It cools down and causes precipitation",
+        "It remains completely unchanged",
+        "It sinks down and forms a deep valley"
+      ],
+      "optionsHi": [
+        "यह गर्म हो जाता है और रेगिस्तान बनाता है",
+        "यह ठंडा होता है और वर्षा का कारण बनता है",
+        "यह पूरी तरह से अपरिवर्तित रहता है",
+        "यह नीचे बैठ जाता है और एक गहरी घाटी बनाता है"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "As moist air rises up the mountain, it expands and cools, leading to cloud formation and rain on the windward side.",
+      "explanationHi": "जैसे ही नम हवा पहाड़ पर ऊपर उठती है, यह फैलती है और ठंडी हो जाती है, जिससे हवा की तरफ बादल बनते हैं और बारिश होती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-015",
+    "subject": "geography",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Tributary",
+    "termHi": "सहायक नदी",
+    "definitionEn": "A smaller river or stream that flows into and joins a larger main river.",
+    "definitionHi": "एक छोटी नदी या धारा जो बहकर किसी बड़ी मुख्य नदी में मिल जाती है।",
+    "exampleEn": "The Yamuna river is a major tributary that joins the Ganga river at Prayagraj.",
+    "exampleHi": "यमुना नदी एक प्रमुख सहायक नदी है जो प्रयागराज में गंगा नदी से मिलती है।",
+    "takeawayEn": "Small streams join together to feed a big river.",
+    "takeawayHi": "छोटी नदियाँ मिलकर बड़ी नदी को पानी देती हैं।",
+    "quiz": {
+      "questionEn": "What is a tributary?",
+      "questionHi": "सहायक नदी क्या होती है?",
+      "optionsEn": [
+        "A river that splits into the ocean",
+        "A small river that flows into a larger river",
+        "A frozen river high up in mountains",
+        "An artificial canal built for farming"
+      ],
+      "optionsHi": [
+        "वह नदी जो महासागर में विभाजित होती है",
+        "एक छोटी नदी जो बड़ी नदी में मिलती है",
+        "पहाड़ों पर जमी हुई नदी",
+        "खेती के लिए बनाई गई कृत्रिम नहर"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "A tributary is a feeder stream that empties its water into a larger main river.",
+      "explanationHi": "सहायक नदी वह धारा होती है जो अपना पानी किसी बड़ी मुख्य नदी में गिराती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "geo-016",
+    "subject": "geography",
+    "dayIndex": 2,
+    "difficulty": "hard",
+    "termEn": "Albedo Effect",
+    "termHi": "अल्बेडो प्रभाव",
+    "definitionEn": "The measure of how much sunlight is reflected by a surface without being absorbed, which influences local and global temperatures.",
+    "definitionHi": "यह इस बात का माप है कि किसी सतह द्वारा बिना अवशोषित किए कितनी सूर्य की रोशनी परावर्तित की जाती है, जो तापमान को प्रभावित करती है।",
+    "exampleEn": "Fresh white snow reflects most sunlight, while dark ocean water absorbs it and heats up.",
+    "exampleHi": "ताजा सफेद बर्फ अधिकांश सूर्य के प्रकाश को परावर्तित करती है, जबकि गहरे समुद्र का पानी इसे अवशोषित करता है और गर्म हो जाता है।",
+    "takeawayEn": "Light surfaces reflect heat; dark surfaces absorb it.",
+    "takeawayHi": "हल्की सतहें गर्मी को परावर्तित करती हैं; गहरी सतहें इसे अवशोषित करती हैं।",
+    "quiz": {
+      "questionEn": "Why does melting arctic ice accelerate global warming?",
+      "questionHi": "पिघलती हुई आर्कटिक बर्फ वैश्विक तापमान को क्यों तेज करती है?",
+      "optionsEn": [
+        "It releases trapped greenhouse gases into the air.",
+        "It replaces reflective ice with dark water, increasing heat absorption.",
+        "It stops ocean currents from flowing.",
+        "It makes the atmosphere thicker."
+      ],
+      "optionsHi": [
+        "यह हवा में फंसी हुई ग्रीनहाउस गैसों को छोड़ती है।",
+        "यह परावर्तक बर्फ को गहरे पानी से बदल देती है, जिससे गर्मी का अवशोषण बढ़ता है।",
+        "यह महासागरीय धाराओं के प्रवाह को रोकती है।",
+        "यह वायुमंडल को सघन बनाती है।"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Replacing reflective white ice with dark ocean water lowers the albedo, causing more solar energy to be absorbed and speeding up warming.",
+      "explanationHi": "परावर्तक सफेद बर्फ को गहरे समुद्र के पानी से बदलने से अल्बेडो कम हो जाता है, जिससे अधिक सौर ऊर्जा अवशोषित होती है और वार्मिंग तेज हो जाती है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-014",
+    "subject": "sociology",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Social Institution",
+    "termHi": "सामाजिक संस्था",
+    "definitionEn": "An established and organized system of social behavior with a recognized purpose, such as family, education, or religion.",
+    "definitionHi": "सामाजिक व्यवहार की एक स्थापित और संगठित प्रणाली जिसका एक निश्चित उद्देश्य होता है, जैसे परिवार, शिक्षा या धर्म।",
+    "exampleEn": "The school system is a social institution that educates children and prepares them for future roles in society.",
+    "exampleHi": "स्कूल प्रणाली एक सामाजिक संस्था है जो बच्चों को शिक्षित करती है और समाज में उनकी भविष्य की भूमिकाओं के लिए तैयार करती है.",
+    "takeawayEn": "Organized systems like family and schools that shape our lives are social institutions.",
+    "takeawayHi": "परिवार और स्कूल जैसी संगठित प्रणालियाँ जो हमारे जीवन को आकार देती हैं, सामाजिक संस्थाएँ हैं।",
+    "quiz": {
+      "questionEn": "Which of the following is considered a primary social institution responsible for early socialization?",
+      "questionHi": "निम्नलिखित में से किसे प्रारंभिक समाजीकरण के लिए जिम्मेदार एक प्रमुख सामाजिक संस्था माना जाता है?",
+      "optionsEn": [
+        "A commercial bank",
+        "The family",
+        "A movie theatre",
+        "A sports club"
+      ],
+      "optionsHi": [
+        "एक वाणिज्यिक बैंक",
+        "परिवार",
+        "एक सिनेमा हॉल",
+        "एक स्पोर्ट्स क्लब"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The family is the foundational social institution where a child first learns societal norms, values, and behaviors.",
+      "explanationHi": "परिवार वह बुनियादी सामाजिक संस्था है जहाँ बच्चा सबसे पहले समाज के मानदंडों, मूल्यों और व्यवहारों को सीखता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "soc-015",
+    "subject": "sociology",
+    "dayIndex": 4,
+    "difficulty": "easy",
+    "termEn": "Gender Roles",
+    "termHi": "लैंगिक भूमिकाएँ",
+    "definitionEn": "Expectations and behaviors that a society considers appropriate for men and women.",
+    "definitionHi": "वे अपेक्षाएं और व्यवहार जिन्हें समाज पुरुषों और महिलाओं के लिए उपयुक्त मानता है।",
+    "exampleEn": "Expecting girls to play with dolls while boys play with cricket bats.",
+    "exampleHi": "लड़कियों से गुड़ियों के साथ खेलने की उम्मीद करना जबकि लड़के क्रिकेट बैट से खेलें।",
+    "takeawayEn": "Society teaches us how boys and girls should behave.",
+    "takeawayHi": "समाज हमें सिखाता है कि लड़कों और लड़कियों को कैसे व्यवहार करना चाहिए।",
+    "quiz": {
+      "questionEn": "What are gender roles?",
+      "questionHi": "लैंगिक भूमिकाएँ क्या हैं?",
+      "optionsEn": [
+        "Biological differences between humans",
+        "Societal expectations for men and women",
+        "Rules for playing sports in school",
+        "Laws made by the government"
+      ],
+      "optionsHi": [
+        "मनुष्यों के बीच जैविक अंतर",
+        "पुरुषों और महिलाओं के लिए सामाजिक अपेक्षाएं",
+        "स्कूल में खेल खेलने के नियम",
+        "सरकार द्वारा बनाए गए कानून"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Gender roles are socially constructed expectations and behaviors for males and females.",
+      "explanationHi": "लैंगिक भूमिकाएँ पुरुषों और महिलाओं के लिए सामाजिक रूप से निर्मित अपेक्षाएँ और व्यवहार हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2026-12-30"
+    }
   }
 ]

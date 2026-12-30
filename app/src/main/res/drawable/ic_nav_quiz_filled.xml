@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- True evenOdd checkmark cutout for crisp tinting -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2.5A9.5,9.5 0 1,1 2.5,12A9.5,9.5 0 0,1 12,2.5ZM10.7,16.1L16.7,9.9L15.3,8.5L10.7,13.2L8.7,11.2L7.3,12.6Z" />
+</vector>

@@ -19,7 +19,7 @@
             android:layout_weight="1"
             android:text="COGNITIVEPREP  •  DAILY SPARK"
             android:textColor="#4EB5C0"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
         <TextView
             android:id="@+id/widget_streak"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:text="Day 1/4"
             android:textColor="#E0AF48"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 

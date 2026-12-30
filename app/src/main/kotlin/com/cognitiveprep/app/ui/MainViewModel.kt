@@ -13,17 +13,24 @@ import com.cognitiveprep.app.model.UserSettings
 import com.cognitiveprep.app.notifications.NotificationHelper
 import com.cognitiveprep.app.notifications.Scheduler
 import com.cognitiveprep.app.utils.AudioSpeaker
+import com.cognitiveprep.app.utils.PdfExportHelper
 import com.cognitiveprep.app.utils.ShareHelper
+import com.cognitiveprep.app.utils.SoundFxHelper
+import com.cognitiveprep.app.widget.DailySparkWidget
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class QuizConfidence(val label: String) {
-  SURE("Sure"),
-  SHAKY("Shaky"),
-  GUESSING("Guessing"),
+enum class QuizConfidence(val labelEn: String, val labelHi: String) {
+  SURE("Sure", "पक्का"),
+  SHAKY("Shaky", "थोड़ा शक"),
+  GUESSING("Guessing", "अंदाज़ा"),
 }
 
 data class MainUiState(
@@ -32,18 +39,31 @@ data class MainUiState(
   val allConcepts: List<Concept> = emptyList(),
   val dailyBatch: List<Concept> = emptyList(),
   val quizBatch: List<Concept> = emptyList(),
+  val quizSubject: Subject = Subject.POLITICAL_SCIENCE,
   val quizIndex: Int = 0,
   val quizAnswers: Map<String, Int> = emptyMap(),
   val quizConfidence: Map<String, QuizConfidence> = emptyMap(),
-  val selectedConfidence: QuizConfidence = QuizConfidence.SURE,
+  val selectedConfidence: QuizConfidence? = null,
   val quizFinished: Boolean = false,
   val quizScore: Int = 0,
   val highConfidenceMisses: Int = 0,
-  val auditConcept: Concept? = null,
   val isRecapOpen: Boolean = false,
-  val streakFreezeAvailable: Boolean = true,
-  val isSyncing: Boolean = false,
+  val isAudioPlaying: Boolean = false,
+  val speakingConceptId: String? = null,
+  val isExporting: Boolean = false,
+  val deepLinkConceptId: String? = null,
+  val deepLinkFlipQuiz: Boolean = false,
+  val newlySyncedBannerCount: Int = 0,
   val feedbackMessage: String? = null,
+  // ViewModel-preserved interactive & celebration state (survives tab Crossfade & rotations)
+  val flippedConceptIds: Set<String> = emptySet(),
+  val backQuizChoices: Map<String, Int> = emptyMap(),
+  val expandedExploreIds: Set<String> = emptySet(),
+  val exploreQuizPicks: Map<String, Int> = emptyMap(),
+  val dayConfettiEventId: Int = 0,
+  val quizConfettiEventId: Int = 0,
+  val pendingNotificationConceptId: String? = null,
+  val pendingNotificationAsQuestion: Boolean = false,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -51,33 +71,102 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   private val store = SettingsStore(application)
   private val speaker = AudioSpeaker(application)
 
+  private val deepLinkState = MutableStateFlow<Pair<String?, Boolean>>(null to false)
   private val _uiState = MutableStateFlow(MainUiState())
   val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
   init {
     viewModelScope.launch {
+      speaker.isPlaying.collect { playing ->
+        _uiState.update { it.copy(isAudioPlaying = playing, speakingConceptId = if (playing) it.speakingConceptId else null) }
+      }
+    }
+    viewModelScope.launch {
+      speaker.hindiVoiceUnavailable.collect { missing ->
+        if (missing) {
+          showMessage(
+            if (_uiState.value.settings.language == AppLanguage.HINDI)
+              "डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है — अंग्रेज़ी में सुनाया जा रहा है"
+            else "Hindi TTS voice not installed on device — playing English instead",
+          )
+          speaker.clearHindiWarning()
+        }
+      }
+    }
+    viewModelScope.launch {
       val initialConcepts = repo.loadAllApprovedConcepts()
       _uiState.update { it.copy(allConcepts = initialConcepts, isLoading = false) }
-      store.settingsFlow.collect { settings ->
-        val concepts = _uiState.value.allConcepts
+
+      launch {
+        val url = store.getCurrent().remoteFeedUrl
+        if (url.startsWith("https://")) {
+          repo.syncFromRemote(url).onSuccess { added ->
+            if (added > 0) {
+              store.setSyncStatus("Synced • +$added new concepts")
+              DailySparkWidget.requestRefresh(getApplication())
+              _uiState.update { it.copy(newlySyncedBannerCount = added) }
+            }
+          }
+        }
+      }
+
+      combine(ContentRepository.conceptsFlow, store.settingsFlow, deepLinkState) { liveConcepts, rawSettings, deepLink ->
+        Triple(liveConcepts.ifEmpty { initialConcepts }, rawSettings, deepLink)
+      }.collect { (concepts, rawSettings, deepLink) ->
+        val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val settings = if (rawSettings.lastActiveDate.isNotEmpty() && rawSettings.lastActiveDate != todayKey) {
+          rawSettings.copy(todayCompletedIds = emptySet())
+        } else rawSettings
+
+        val (deepConceptId, deepFlip) = deepLink
+        // If deep-link targets another subject, align store subject reactively even on cold start
+        val targetSubject = if (deepConceptId != null) {
+          val found = concepts.firstOrNull { it.id == deepConceptId }
+          if (found != null && found.subjectEnum != settings.activeSubject) {
+            launch { store.setSubject(found.subjectEnum) }
+            found.subjectEnum
+          } else settings.activeSubject
+        } else settings.activeSubject
+
         val daily = repo.buildDailyBatch(
           allConcepts = concepts,
-          subject = settings.activeSubject,
+          subject = targetSubject,
           difficulty = settings.difficulty,
           dailyGoal = settings.dailyGoal,
           cycleDay = settings.cycleDay,
+          pinnedConceptId = deepConceptId,
         )
         val quiz = repo.buildQuizBatch(
           allConcepts = concepts,
-          subject = settings.activeSubject,
+          subject = targetSubject,
           difficulty = settings.difficulty,
           learnedIds = settings.learnedIds,
+          weakIds = settings.weakIds,
+          dailyGoal = settings.dailyGoal,
         )
-        _uiState.update {
-          it.copy(
+        _uiState.update { state ->
+          val sameSubjectInProgress =
+            state.quizSubject == targetSubject && (state.quizAnswers.isNotEmpty() || state.quizFinished)
+          val nextQuizBatch = if (sameSubjectInProgress) state.quizBatch else quiz
+          val safeQuizIndex = if (nextQuizBatch.isEmpty()) 0 else {
+            if (sameSubjectInProgress) state.quizIndex.coerceIn(0, nextQuizBatch.lastIndex) else 0
+          }
+          state.copy(
             settings = settings,
+            allConcepts = concepts,
             dailyBatch = daily,
-            quizBatch = if (it.quizAnswers.isNotEmpty() || it.quizFinished) it.quizBatch else quiz,
+            quizBatch = nextQuizBatch,
+            quizSubject = targetSubject,
+            quizIndex = safeQuizIndex,
+            quizAnswers = if (sameSubjectInProgress) state.quizAnswers else emptyMap(),
+            quizConfidence = if (sameSubjectInProgress) state.quizConfidence else emptyMap(),
+            selectedConfidence = if (sameSubjectInProgress) state.selectedConfidence else null,
+            quizFinished = if (sameSubjectInProgress) state.quizFinished else false,
+            quizScore = if (sameSubjectInProgress) state.quizScore else 0,
+            highConfidenceMisses = if (sameSubjectInProgress) state.highConfidenceMisses else 0,
+            deepLinkConceptId = deepConceptId,
+            deepLinkFlipQuiz = deepFlip,
+            flippedConceptIds = if (deepConceptId != null && deepFlip) state.flippedConceptIds + deepConceptId else state.flippedConceptIds,
           )
         }
       }
@@ -89,90 +178,260 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     super.onCleared()
   }
 
+  fun openConceptFromNotification(conceptId: String, flipToQuiz: Boolean) {
+    if (conceptId.isBlank()) return
+    deepLinkState.value = conceptId to flipToQuiz
+  }
+
+  fun clearDeepLink() {
+    deepLinkState.value = null to false
+  }
+
+  fun consumeDayConfetti() { _uiState.update { it.copy(dayConfettiEventId = 0) } }
+  fun consumeQuizConfetti() { _uiState.update { it.copy(quizConfettiEventId = 0) } }
+
+  fun setPendingNotification(concept: Concept?, asQuestion: Boolean) {
+    _uiState.update { it.copy(pendingNotificationConceptId = concept?.id, pendingNotificationAsQuestion = asQuestion) }
+  }
+
+  fun consumeAndSendPendingNotification() {
+    val state = _uiState.value
+    val target = state.pendingNotificationConceptId?.let { id -> state.allConcepts.firstOrNull { it.id == id } }
+    val asQuestion = state.pendingNotificationAsQuestion
+    _uiState.update { it.copy(pendingNotificationConceptId = null, pendingNotificationAsQuestion = false) }
+    sendTestNotification(target, asQuestion)
+  }
+
+  fun dismissNewConceptsBanner() {
+    _uiState.update { it.copy(newlySyncedBannerCount = 0) }
+  }
+
+  fun toggleFlipConcept(conceptId: String) {
+    playFlipChime()
+    _uiState.update { state ->
+      val next = if (conceptId in state.flippedConceptIds) state.flippedConceptIds - conceptId
+      else state.flippedConceptIds + conceptId
+      state.copy(flippedConceptIds = next)
+    }
+  }
+
+  fun pickBackQuizOption(conceptId: String, optIdx: Int, isCorrect: Boolean) {
+    if (conceptId in _uiState.value.backQuizChoices) return
+    if (isCorrect) playCorrectChime() else if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playTap()
+    _uiState.update { it.copy(backQuizChoices = it.backQuizChoices + (conceptId to optIdx)) }
+  }
+
+  fun toggleExploreExpand(conceptId: String) {
+    _uiState.update { state ->
+      val next = if (conceptId in state.expandedExploreIds) state.expandedExploreIds - conceptId
+      else state.expandedExploreIds + conceptId
+      state.copy(expandedExploreIds = next)
+    }
+  }
+
+  fun pickExploreQuizOption(conceptId: String, optIdx: Int, isCorrect: Boolean) {
+    if (conceptId in _uiState.value.exploreQuizPicks) return
+    if (isCorrect) playCorrectChime() else if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playTap()
+    _uiState.update { it.copy(exploreQuizPicks = it.exploreQuizPicks + (conceptId to optIdx)) }
+  }
+
   fun completeOnboarding() = viewModelScope.launch {
     store.completeOnboarding()
     val s = _uiState.value.settings
-    Scheduler.syncSchedules(getApplication(), s.notificationsEnabled, s.notificationIntervalHours)
+    Scheduler.syncSchedules(
+      getApplication(),
+      enabled = s.notificationsEnabled,
+      intervalHours = s.notificationIntervalHours,
+      replaceExisting = true,
+    )
+    DailySparkWidget.requestRefresh(getApplication())
   }
 
   fun setDarkMode(enabled: Boolean) = viewModelScope.launch { store.setDarkMode(enabled) }
-  fun setLanguage(language: AppLanguage) = viewModelScope.launch { store.setLanguage(language) }
+  fun setSoundEffectsEnabled(enabled: Boolean) = viewModelScope.launch { store.setSoundEffectsEnabled(enabled) }
+
+  fun playFlipChime() {
+    if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playFlip()
+  }
+
+  fun playCorrectChime() {
+    if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playCorrect()
+  }
+
+  fun setLanguage(language: AppLanguage) = viewModelScope.launch {
+    store.setLanguage(language)
+    DailySparkWidget.requestRefresh(getApplication())
+  }
 
   fun setSubject(subject: Subject) = viewModelScope.launch {
     store.setSubject(subject)
-    resetQuizInternal(subject)
+    // Always synchronize Quiz strictly to the student's selected subject
+    resetQuizInternal(subject = subject)
+    DailySparkWidget.requestRefresh(getApplication())
   }
 
   fun setDifficulty(difficulty: Difficulty) = viewModelScope.launch {
     store.setDifficulty(difficulty)
-    resetQuizInternal(difficulty = difficulty)
+    val state = _uiState.value
+    if (state.quizAnswers.isEmpty() || state.quizFinished) {
+      resetQuizInternal(difficulty = difficulty)
+    }
+    DailySparkWidget.requestRefresh(getApplication())
   }
 
   fun setDailyGoal(goal: Int) = viewModelScope.launch { store.setDailyGoal(goal) }
 
   fun setNotificationInterval(hours: Int) = viewModelScope.launch {
     store.setNotificationInterval(hours)
-    Scheduler.syncSchedules(getApplication(), _uiState.value.settings.notificationsEnabled, hours)
-    showMessage("Poster cards scheduled every ${hours}h")
+    Scheduler.syncSchedules(
+      getApplication(),
+      enabled = _uiState.value.settings.notificationsEnabled,
+      intervalHours = hours,
+      replaceExisting = true,
+    )
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(
+      if (isHindi) "हर ${hours} घंटे में पिक्चर कार्ड शेड्यूल हो गए"
+      else "Poster cards scheduled every ${hours}h",
+    )
   }
 
   fun setNotificationsEnabled(enabled: Boolean) = viewModelScope.launch {
     store.setNotificationsEnabled(enabled)
-    Scheduler.syncSchedules(getApplication(), enabled, _uiState.value.settings.notificationIntervalHours)
+    Scheduler.syncSchedules(
+      getApplication(),
+      enabled = enabled,
+      intervalHours = _uiState.value.settings.notificationIntervalHours,
+      replaceExisting = true,
+    )
   }
 
-  fun toggleConceptLearned(conceptId: String) = viewModelScope.launch {
-    store.markConceptLearned(conceptId, forceAdd = false)
+  fun toggleConceptLearned(conceptId: String, preferTodayCompletion: Boolean = false) = viewModelScope.launch {
+    val beforeBatch = _uiState.value.dailyBatch
+    val wasCompleteBefore = beforeBatch.isNotEmpty() && beforeBatch.all { it.id in _uiState.value.settings.todayCompletedIds }
+    val nowLearned = store.toggleConceptLearned(conceptId, preferTodayCompletion = preferTodayCompletion)
+    if (nowLearned) {
+      val s = _uiState.value
+      val doneAfter = s.dailyBatch.count { it.id == conceptId || it.id in s.settings.todayCompletedIds }
+      val justCompletedDay = !wasCompleteBefore && s.dailyBatch.isNotEmpty() && doneAfter >= s.dailyBatch.size
+      if (justCompletedDay) {
+        _uiState.update { it.copy(dayConfettiEventId = it.dayConfettiEventId + 1) }
+        if (s.settings.soundEffectsEnabled) SoundFxHelper.playCelebration()
+      } else if (s.settings.soundEffectsEnabled) {
+        SoundFxHelper.playCorrect()
+      }
+    }
   }
 
   fun toggleBookmark(conceptId: String) = viewModelScope.launch {
-    store.toggleBookmark(conceptId)
-    val saved = conceptId !in _uiState.value.settings.bookmarkedIds
-    showMessage(if (saved) "Saved for revision" else "Removed from saved deck")
+    val saved = store.toggleBookmark(conceptId)
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(
+      when {
+        saved && isHindi -> "रिवीज़न के लिए सहेजा गया ★"
+        saved -> "Saved for revision ★"
+        isHindi -> "सेव्ड डेक से हटाया गया"
+        else -> "Removed from saved deck"
+      },
+    )
   }
 
-  fun openAudit(concept: Concept) { _uiState.update { it.copy(auditConcept = concept) } }
-  fun closeAudit() { _uiState.update { it.copy(auditConcept = null) } }
   fun openRecap() { _uiState.update { it.copy(isRecapOpen = true) } }
   fun closeRecap() { _uiState.update { it.copy(isRecapOpen = false) } }
 
   fun speakConcept(concept: Concept) {
-    val lang = _uiState.value.settings.language
-    if (lang == AppLanguage.HINDI) {
-      speaker.speak("${concept.termHi}. ${concept.definitionHi}. उदाहरण: ${concept.exampleHi}", isHindi = true)
-    } else {
-      speaker.speak("${concept.termEn}. ${concept.definitionEn}. Example: ${concept.exampleEn}", isHindi = false)
+    if (_uiState.value.isAudioPlaying && _uiState.value.speakingConceptId == concept.id) {
+      speaker.stop()
+      return
     }
-    showMessage("Playing audio summary...")
+    _uiState.update { it.copy(speakingConceptId = concept.id) }
+    val lang = _uiState.value.settings.language
+    val enText = "${concept.termEn}. ${concept.definitionEn}. Example: ${concept.exampleEn}"
+    val hiText = "${concept.termHi}. ${concept.definitionHi}. उदाहरण: ${concept.exampleHi}"
+    if (lang == AppLanguage.HINDI) {
+      speaker.speak(hiText, fallbackEnglish = enText, isHindi = true)
+    } else {
+      speaker.speak(enText, isHindi = false)
+    }
   }
 
-  fun shareCard(concept: Concept) {
+  fun toggleTodayAudioPlaylist() {
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    if (_uiState.value.isAudioPlaying) {
+      speaker.stop()
+      showMessage(if (isHindi) "ऑडियो रोका गया" else "Audio paused")
+      return
+    }
+    _uiState.update { it.copy(speakingConceptId = "playlist") }
+    val enLines = _uiState.value.dailyBatch.mapIndexed { idx, c ->
+      "Concept ${idx + 1}: ${c.termEn}. ${c.definitionEn}. Remember: ${c.takeawayEn}"
+    }
+    val hiLines = _uiState.value.dailyBatch.mapIndexed { idx, c ->
+      "कॉन्सेप्ट ${idx + 1}: ${c.termHi}. ${c.definitionHi}. याद रखें: ${c.takeawayHi}"
+    }
+    if (enLines.isEmpty()) return
+    if (isHindi) {
+      speaker.speakPlaylist(hiLines, fallbackEnglishItems = enLines, isHindi = true)
+    } else {
+      speaker.speakPlaylist(enLines, isHindi = false)
+    }
+    showMessage(
+      if (isHindi) "आज के ${enLines.size} कार्ड पढ़े जा रहे हैं"
+      else "Playing today's ${enLines.size} cards hands-free",
+    )
+  }
+
+  fun exportRevisionPdf(concepts: List<Concept>, title: String) = viewModelScope.launch {
+    if (concepts.isEmpty()) {
+      showMessage("No concepts to export.")
+      return@launch
+    }
+    _uiState.update { it.copy(isExporting = true) }
+    runCatching {
+      PdfExportHelper.exportAndShare(getApplication(), concepts, title, _uiState.value.settings.language)
+    }.onFailure { showMessage("Could not export PDF: ${it.message}") }
+    _uiState.update { it.copy(isExporting = false) }
+  }
+
+  fun shareCard(concept: Concept) = viewModelScope.launch {
+    _uiState.update { it.copy(isExporting = true) }
     runCatching {
       ShareHelper.shareConceptCard(getApplication(), concept, _uiState.value.settings.language)
     }.onFailure { showMessage("Could not share card: ${it.message}") }
+    _uiState.update { it.copy(isExporting = false) }
   }
 
-  fun shareQuizScore() {
+  fun shareQuizScore() = viewModelScope.launch {
     val s = _uiState.value
+    if (s.quizBatch.isEmpty()) return@launch
+    _uiState.update { it.copy(isExporting = true) }
     runCatching {
       ShareHelper.shareQuizChallenge(
         context = getApplication(),
         score = s.quizScore,
         total = s.quizBatch.size,
-        subject = s.settings.activeSubject,
+        subject = s.quizSubject,
         difficulty = s.settings.difficulty,
         streakDays = s.settings.streakDays,
+        language = s.settings.language,
       )
     }.onFailure { showMessage("Could not share score: ${it.message}") }
+    _uiState.update { it.copy(isExporting = false) }
   }
 
   fun advanceCycleDay() = viewModelScope.launch {
     store.advanceCycleDay()
-    showMessage("Day complete! Next day unlocked.")
+    _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap(), dayConfettiEventId = 0) }
+    DailySparkWidget.requestRefresh(getApplication())
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(if (isHindi) "दिन पूरा हुआ! अगला दिन अनलॉक 🎉" else "Day complete! Next day unlocked 🎉")
   }
 
   fun setQuizConfidence(conf: QuizConfidence) {
-    _uiState.update { it.copy(selectedConfidence = conf) }
+    _uiState.update { state ->
+      val next = if (state.selectedConfidence == conf) null else conf
+      state.copy(selectedConfidence = next)
+    }
   }
 
   fun pickQuizAnswer(conceptId: String, optionIndex: Int) {
@@ -180,11 +439,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     if (conceptId in state.quizAnswers || state.quizFinished) return
     val current = state.quizBatch.getOrNull(state.quizIndex) ?: return
     val isRight = optionIndex == current.quiz.correctIndex
+    if (state.settings.soundEffectsEnabled) {
+      if (isRight) SoundFxHelper.playCorrect() else SoundFxHelper.playTap()
+    }
     val conf = state.selectedConfidence
     _uiState.update {
       it.copy(
         quizAnswers = it.quizAnswers + (conceptId to optionIndex),
-        quizConfidence = it.quizConfidence + (conceptId to conf),
+        quizConfidence = if (conf != null) it.quizConfidence + (conceptId to conf) else it.quizConfidence,
         quizScore = if (isRight) it.quizScore + 1 else it.quizScore,
         highConfidenceMisses = if (!isRight && conf == QuizConfidence.SURE) it.highConfidenceMisses + 1 else it.highConfidenceMisses,
       )
@@ -193,6 +455,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   fun nextQuizStep() = viewModelScope.launch {
     val state = _uiState.value
+    if (state.quizFinished || state.quizBatch.isEmpty()) return@launch
     if (state.quizIndex + 1 >= state.quizBatch.size) {
       val wrongIds = mutableSetOf<String>()
       val correctIds = mutableSetOf<String>()
@@ -200,16 +463,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (state.quizAnswers[item.id] == item.quiz.correctIndex) correctIds.add(item.id)
         else wrongIds.add(item.id)
       }
-      _uiState.update { it.copy(quizFinished = true) }
+      val highScore = state.quizScore * 100 >= state.quizBatch.size * 70
+      _uiState.update {
+        it.copy(
+          quizFinished = true,
+          quizConfettiEventId = if (highScore) it.quizConfettiEventId + 1 else 0,
+        )
+      }
+      if (highScore && state.settings.soundEffectsEnabled) {
+        SoundFxHelper.playCelebration()
+      }
       store.recordQuizResult(state.quizScore, state.quizBatch.size, wrongIds, correctIds)
+      DailySparkWidget.requestRefresh(getApplication())
     } else {
-      _uiState.update { it.copy(quizIndex = it.quizIndex + 1, selectedConfidence = QuizConfidence.SURE) }
+      _uiState.update { it.copy(quizIndex = it.quizIndex + 1, selectedConfidence = null) }
     }
   }
 
   fun restartQuizForNextCycle() {
     resetQuizInternal()
-    showMessage("New 4-day learning cycle ready!")
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(if (isHindi) "नया 4-दिन साइकिल तैयार है!" else "New 4-day learning cycle ready!")
+  }
+
+  fun startFreshQuizForCurrentSubject() {
+    resetQuizInternal()
+  }
+
+  fun startFreshQuizIfFinished() {
+    if (_uiState.value.quizFinished || _uiState.value.quizBatch.isEmpty()) {
+      resetQuizInternal()
+    }
   }
 
   private fun resetQuizInternal(
@@ -217,23 +501,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     difficulty: Difficulty = _uiState.value.settings.difficulty,
   ) {
     val state = _uiState.value
-    val fresh = repo.buildQuizBatch(state.allConcepts, subject, difficulty, state.settings.learnedIds)
+    val fresh = repo.buildQuizBatch(
+      allConcepts = state.allConcepts,
+      subject = subject,
+      difficulty = difficulty,
+      learnedIds = state.settings.learnedIds,
+      weakIds = state.settings.weakIds,
+      dailyGoal = state.settings.dailyGoal,
+    )
     _uiState.update {
       it.copy(
         quizBatch = fresh,
+        quizSubject = subject,
         quizIndex = 0,
         quizAnswers = emptyMap(),
         quizConfidence = emptyMap(),
-        selectedConfidence = QuizConfidence.SURE,
+        selectedConfidence = null,
         quizFinished = false,
         quizScore = 0,
         highConfidenceMisses = 0,
+        quizConfettiEventId = 0,
       )
     }
   }
 
   fun sendTestNotification(concept: Concept? = null, asQuestion: Boolean = false) {
     val state = _uiState.value
+    val isHindi = state.settings.language == AppLanguage.HINDI
     val target = concept ?: state.dailyBatch.firstOrNull() ?: state.allConcepts.firstOrNull() ?: return
     val sent = NotificationHelper.showFlashcardNotification(
       context = getApplication(),
@@ -244,30 +538,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
     showMessage(
       when {
+        !sent && isHindi -> "कृपया पहले नोटिफिकेशन की अनुमति दें।"
         !sent -> "Please allow notifications first."
+        asQuestion && isHindi -> "क्विज़ पोस्टर नोटिफिकेशन भेजा गया!"
         asQuestion -> "Quiz poster notification sent!"
+        isHindi -> "पोस्टर कार्ड नोटिफिकेशन भेजा गया!"
         else -> "Poster card notification sent!"
-      }
+      },
     )
-  }
-
-  fun updateFeedUrlAndSync(url: String) = viewModelScope.launch {
-    store.setRemoteFeedUrl(url)
-    if (url.isBlank()) { showMessage("Using offline verified pack."); return@launch }
-    _uiState.update { it.copy(isSyncing = true) }
-    val result = repo.syncFromRemote(url.trim())
-    val updated = repo.loadAllApprovedConcepts()
-    result
-      .onSuccess { added ->
-        val msg = "Synced • +$added new verified concepts (${updated.size} total)"
-        store.setSyncStatus(msg)
-        _uiState.update { it.copy(allConcepts = updated, isSyncing = false, feedbackMessage = msg) }
-      }
-      .onFailure { err ->
-        val msg = "Sync failed: ${err.message ?: "Check URL"}"
-        store.setSyncStatus(msg)
-        _uiState.update { it.copy(isSyncing = false, feedbackMessage = msg) }
-      }
   }
 
   fun clearMessage() { _uiState.update { it.copy(feedbackMessage = null) } }

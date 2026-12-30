@@ -17,10 +17,12 @@ class CognitivePrepApp : Application() {
     NotificationHelper.ensureChannel(this)
     appScope.launch {
       val settings = SettingsStore(this@CognitivePrepApp).getCurrent()
+      // Use KEEP on cold start so opening the app never resets the periodic notification timer
       Scheduler.syncSchedules(
         context = this@CognitivePrepApp,
         enabled = settings.notificationsEnabled,
         intervalHours = settings.notificationIntervalHours,
+        replaceExisting = false,
       )
     }
   }

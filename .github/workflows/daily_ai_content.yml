@@ -2,21 +2,30 @@ name: Daily Multi-Agent AI Content Pipeline
 
 on:
   schedule:
-    # Runs daily at 05:30 AM IST (00:00 UTC)
-    - cron: "0 0 * * *"
+    # Runs 6 times a day (every 4 hours):
+    # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12/day)
+    # 16:00, 20:00 UTC               -> 4 per subject (8/day)
+    # Total = EXACTLY 20 Polity + 20 Geography + 20 Sociology = 60 verified concepts/day!
+    - cron: "0 0,4,8,12 * * *"
+    - cron: "0 16,20 * * *"
   workflow_dispatch:
     inputs:
       count_per_subject:
-        description: "New verified concepts per subject"
+        description: "New verified concepts per subject for this run"
         required: false
-        default: "2"
+        default: "3"
 
 permissions:
   contents: write
 
+concurrency:
+  group: daily-ai-content
+  cancel-in-progress: false
+
 jobs:
   generate-and-verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,7 +41,14 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          COUNT="${{ github.event.inputs.count_per_subject || '2' }}"
+          if [ -n "${{ github.event.inputs.count_per_subject }}" ]; then
+            COUNT="${{ github.event.inputs.count_per_subject }}"
+          elif [ "${{ github.event.schedule }}" = "0 16,20 * * *" ]; then
+            COUNT="4"
+          else
+            COUNT="3"
+          fi
+          echo "Generating $COUNT multi-agent verified concepts per subject (target: 20 each/day across 6 runs)..."
           python3 pipeline/generate_daily_content.py --count-per-subject "$COUNT"
 
       - name: Commit verified feed & audit log
@@ -43,6 +59,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new verified concepts to commit."
           else
-            git commit -m "chore(content): daily multi-agent verified concepts"
+            git commit -m "chore(content): auto-verified batch (+pol/geo/soc)"
+            git pull --rebase origin main
             git push
           fi

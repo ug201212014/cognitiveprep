@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Single-color Material You monochrome crest inside 66% safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51.5,27L37,35L31,51L39,67L51.5,76Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56.5,27L71,35L77,51L69,67L56.5,76Z" />
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,72L46,56L54,63L75,38" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M65,38L75,38L75,48" />
+</vector>

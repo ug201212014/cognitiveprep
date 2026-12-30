@@ -44,7 +44,12 @@ object FlashcardRenderer {
     drawSubjectMotif(canvas, concept.subjectEnum, NOTIF_W, NOTIF_H)
 
     // Top row: concise pill + CognitivePrep lockup
-    val badgeText = "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}  •  VERIFIED"
+    val isHindi = language == AppLanguage.HINDI
+    val badgeText = if (isHindi) {
+      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelHi}"
+    } else {
+      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}  •  VERIFIED"
+    }
     val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(48, 255, 255, 255) }
     val badgeTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
       color = Color.WHITE
@@ -55,7 +60,7 @@ object FlashcardRenderer {
     val bw = badgeTextPaint.measureText(badgeText) + 42f
     canvas.drawRoundRect(RectF(62f, 44f, 62f + bw, 88f), 22f, 22f, badgePaint)
     canvas.drawText(badgeText, 83f, 73f, badgeTextPaint)
-    drawMiniBrand(canvas, NOTIF_W - 280f, 44f, if (asQuestion) "QUICK QUIZ" else "COGNITIVEPREP")
+    drawMiniBrand(canvas, NOTIF_W - 280f, 44f, if (asQuestion) (if (isHindi) "क्विक क्विज़" else "QUICK QUIZ") else "COGNITIVEPREP")
 
     if (asQuestion) {
       val qPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -63,7 +68,7 @@ object FlashcardRenderer {
         textSize = 42f
         typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
       }
-      val question = if (language == AppLanguage.HINDI) concept.quiz.questionHi else concept.quiz.questionEn
+      val question = if (isHindi) concept.quiz.questionHi else concept.quiz.questionEn
       drawTextBlock(canvas, question, 66f, 152f, NOTIF_W - 240, qPaint, maxLines = 4)
 
       val ctaPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -71,7 +76,9 @@ object FlashcardRenderer {
         textSize = 25f
         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
       }
-      canvas.drawText("Tap to answer & see bilingual explanation →", 66f, NOTIF_H - 58f, ctaPaint)
+      val cta = if (isHindi) "जवाब देने और व्याख्या देखने के लिए टैप करें →"
+      else "Tap to answer & see bilingual explanation →"
+      canvas.drawText(cta, 66f, NOTIF_H - 58f, ctaPaint)
     } else {
       // Bold oversized editorial serif headline!
       val serifPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -231,6 +238,7 @@ object FlashcardRenderer {
     subject: Subject,
     difficulty: Difficulty,
     streakDays: Int,
+    language: AppLanguage = AppLanguage.ENGLISH,
   ): Bitmap {
     val bitmap = Bitmap.createBitmap(SHARE_W, SHARE_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
@@ -278,12 +286,13 @@ object FlashcardRenderer {
     val scoreTxt = "$score/$total"
     canvas.drawText(scoreTxt, cx - bigScore.measureText(scoreTxt) / 2f, cy + 36f, bigScore)
 
+    val isHindi = language == AppLanguage.HINDI
     val pctPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
       color = Color.parseColor("#E0AF48")
       textSize = 36f
       typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
     }
-    val pctTxt = "$pct% MASTERY"
+    val pctTxt = if (isHindi) "$pct% दक्षता" else "$pct% MASTERY"
     canvas.drawText(pctTxt, cx - pctPaint.measureText(pctTxt) / 2f, cy + 92f, pctPaint)
 
     val challengePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -291,7 +300,7 @@ object FlashcardRenderer {
       textSize = 54f
       typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
     }
-    val c1 = "Can you beat my score?"
+    val c1 = if (isHindi) "क्या आप मेरा स्कोर तोड़ सकते हैं?" else "Can you beat my score?"
     canvas.drawText(c1, cx - challengePaint.measureText(c1) / 2f, 940f, challengePaint)
 
     val metaPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -299,7 +308,11 @@ object FlashcardRenderer {
       textSize = 32f
       typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
     }
-    val meta = "${subject.labelEn}  •  ${difficulty.labelEn}  •  ${streakDays}d Streak"
+    val meta = if (isHindi) {
+      "${subject.labelHi}  •  ${difficulty.labelHi}  •  ${streakDays} दिन स्ट्रीक"
+    } else {
+      "${subject.labelEn}  •  ${difficulty.labelEn}  •  ${streakDays}d Streak"
+    }
     canvas.drawText(meta, cx - metaPaint.measureText(meta) / 2f, 1008f, metaPaint)
 
     val footPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -427,6 +440,7 @@ object FlashcardRenderer {
     paint: TextPaint,
     maxLines: Int,
   ): Float {
+    if (text.isEmpty()) return y
     val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, maxWidth)
       .setAlignment(Layout.Alignment.ALIGN_NORMAL)
       .setLineSpacing(3f, 1.06f)

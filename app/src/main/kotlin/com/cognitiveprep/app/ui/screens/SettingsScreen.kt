@@ -1,6 +1,5 @@
 package com.cognitiveprep.app.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,14 +11,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
@@ -28,49 +29,50 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Difficulty
 import com.cognitiveprep.app.ui.MainUiState
 import com.cognitiveprep.app.ui.components.LanguageSelectorPill
-import com.cognitiveprep.app.ui.components.PillBadge
 import com.cognitiveprep.app.ui.theme.CognitiveTeal
+import com.cognitiveprep.app.ui.theme.EditorialSerif
 import com.cognitiveprep.app.ui.theme.GrowthGold
 import com.cognitiveprep.app.ui.theme.LocalIsDarkTheme
 import com.cognitiveprep.app.ui.theme.MidnightNavy
-import com.cognitiveprep.app.ui.theme.VerifiedEmerald
-import com.cognitiveprep.app.ui.theme.VerifiedEmeraldBgLight
 import com.cognitiveprep.app.ui.theme.gradientPair
+import com.cognitiveprep.app.ui.theme.tealTextColor
 import kotlin.math.roundToInt
 
 @Composable
 fun SettingsScreen(
   state: MainUiState,
   onDarkModeToggle: (Boolean) -> Unit,
+  onSoundEffectsToggle: (Boolean) -> Unit,
   onLanguageChange: (AppLanguage) -> Unit,
   onDifficultyChange: (Difficulty) -> Unit,
   onDailyGoalChange: (Int) -> Unit,
   onIntervalChange: (Int) -> Unit,
   onNotificationsToggle: (Boolean) -> Unit,
-  onSendConceptTest: () -> Unit,
-  onSendQuizTest: () -> Unit,
-  onSyncFeed: (String) -> Unit,
 ) {
   val s = state.settings
   val isDark = LocalIsDarkTheme.current
-  var showAdvancedSync by remember { mutableStateOf(false) }
-  var urlInput by remember(s.remoteFeedUrl) { mutableStateOf(s.remoteFeedUrl) }
+  val isHindi = s.language == AppLanguage.HINDI
   val sample = state.dailyBatch.firstOrNull() ?: state.allConcepts.firstOrNull()
+  var sliderGoal by remember(s.dailyGoal) { mutableFloatStateOf(s.dailyGoal.toFloat()) }
 
   LazyColumn(
     modifier = Modifier.fillMaxSize(),
@@ -79,32 +81,53 @@ fun SettingsScreen(
   ) {
     item {
       Column {
-        Text("Settings", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onSurface)
-        Text("Personalize your vibe, pace & daily picture alerts", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+          text = if (isHindi) "सेटिंग्स" else "Settings",
+          fontFamily = EditorialSerif,
+          fontSize = 23.sp,
+          fontWeight = FontWeight.Bold,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+          text = if (isHindi) "अपनी थीम, गति और पिक्चर अलर्ट कस्टमाइज़ करें"
+          else "Personalize your vibe, pace & daily picture alerts",
+          fontSize = 12.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
       }
     }
 
-    // Appearance & Language
+    // Appearance & Language (Full-width LanguageSelectorPill with zero cramping!)
     item {
-      CleanCard(title = "Look & Language") {
+      CleanCard(title = if (isHindi) "थीम और भाषा" else "Look & Language") {
         Row(
           modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Column {
-            Text("Dark Focus Mode", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            Text("Midnight navy theme for night reading", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+              if (isHindi) "डार्क फोकस मोड" else "Dark Focus Mode",
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              if (isHindi) "रात में पढ़ने के लिए नेवी थीम" else "Midnight navy theme for night reading",
+              fontSize = 11.5.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
           }
           Switch(
             checked = s.darkMode,
             onCheckedChange = onDarkModeToggle,
+            thumbContent = if (s.darkMode) { { Text("✓", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = MidnightNavy) } } else null,
             colors = SwitchDefaults.colors(
               checkedThumbColor = Color.White,
               checkedTrackColor = CognitiveTeal,
-              uncheckedThumbColor = Color.White,
-              uncheckedTrackColor = Color(0xFFCBD5E1),
-              uncheckedBorderColor = Color(0xFF94A3B8),
+              uncheckedThumbColor = if (isDark) Color(0xFFCBD5E1) else MaterialTheme.colorScheme.outline,
+              uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+              uncheckedBorderColor = if (isDark) Color(0xFF64748B) else MaterialTheme.colorScheme.outline,
             ),
           )
         }
@@ -113,27 +136,89 @@ fun SettingsScreen(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Text("Language", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-          LanguageSelectorPill(selected = s.language, onSelect = onLanguageChange)
+          Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+              if (isHindi) "अध्ययन ध्वनि प्रभाव" else "Study Sound Effects",
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              if (isHindi) "कार्ड फ्लिप और सही उत्तर पर हल्की धुन" else "Gentle chimes on flips & correct answers",
+              fontSize = 11.5.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+          Switch(
+            checked = s.soundEffectsEnabled,
+            onCheckedChange = onSoundEffectsToggle,
+            thumbContent = if (s.soundEffectsEnabled) { { Text("✓", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = MidnightNavy) } } else null,
+            colors = SwitchDefaults.colors(
+              checkedThumbColor = Color.White,
+              checkedTrackColor = CognitiveTeal,
+              uncheckedThumbColor = if (isDark) Color(0xFFCBD5E1) else MaterialTheme.colorScheme.outline,
+              uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+              uncheckedBorderColor = if (isDark) Color(0xFF64748B) else MaterialTheme.colorScheme.outline,
+            ),
+          )
         }
-        Text("Difficulty Level", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+          Text(
+            if (isHindi) "भाषा" else "Language",
+            fontSize = 13.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+          LanguageSelectorPill(
+            selected = s.language,
+            onSelect = onLanguageChange,
+            modifier = Modifier.fillMaxWidth(),
+          )
+        }
+        Text(
+          if (isHindi) "कठिनाई स्तर" else "Difficulty Level",
+          fontSize = 13.5.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           Difficulty.entries.forEach { diff ->
             val selected = s.difficulty == diff
             Surface(
               modifier = Modifier
                 .weight(1f)
+                .heightIn(min = 52.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable { onDifficultyChange(diff) },
-              color = if (selected) MidnightNavy else MaterialTheme.colorScheme.surfaceVariant,
+                .clickable(role = Role.RadioButton) { onDifficultyChange(diff) },
+              color = if (selected) (if (isDark) CognitiveTeal else MidnightNavy) else MaterialTheme.colorScheme.surfaceVariant,
               shape = RoundedCornerShape(12.dp),
             ) {
               Column(
                 modifier = Modifier.padding(vertical = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
               ) {
-                Text(diff.labelEn, color = if (selected) CognitiveTeal else MaterialTheme.colorScheme.onSurface, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                Text(diff.labelHi, color = if (selected) GrowthGold else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                Text(
+                  text = if (isHindi) diff.labelHi else diff.labelEn,
+                  color = when {
+                    selected && isDark -> MidnightNavy
+                    selected -> CognitiveTeal
+                    else -> MaterialTheme.colorScheme.onSurface
+                  },
+                  fontSize = 12.sp,
+                  fontWeight = FontWeight.Bold,
+                )
+                if (s.language == AppLanguage.BOTH) {
+                  Text(
+                    diff.labelHi,
+                    color = when {
+                      selected && isDark -> MidnightNavy.copy(alpha = 0.85f)
+                      selected -> GrowthGold
+                      else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    fontSize = 11.5.sp,
+                  )
+                }
               }
             }
           }
@@ -141,71 +226,114 @@ fun SettingsScreen(
       }
     }
 
-    // Daily Target
+    // Daily Target with 3..20 range & smooth DataStore commit
     item {
-      CleanCard(title = "Daily Goal") {
+      val goalInt = sliderGoal.roundToInt()
+      val quizQuestions = (goalInt * 2).coerceIn(6, 15)
+      CleanCard(title = if (isHindi) "दैनिक लक्ष्य" else "Daily Goal") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text("New concepts per day", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
-          Text("${s.dailyGoal} / day", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = CognitiveTeal)
+          Text(if (isHindi) "प्रति दिन नए कॉन्सेप्ट" else "New concepts per day", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+          Text(
+            text = if (isHindi) "$goalInt / दिन" else "$goalInt / day",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = tealTextColor(isDark),
+          )
         }
         Slider(
-          value = s.dailyGoal.toFloat(),
-          onValueChange = { onDailyGoalChange(it.roundToInt()) },
-          valueRange = 3f..10f,
-          steps = 6,
-          colors = SliderDefaults.colors(thumbColor = GrowthGold, activeTrackColor = CognitiveTeal),
+          value = sliderGoal,
+          onValueChange = {
+            sliderGoal = it
+            val rounded = it.roundToInt()
+            if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
+          },
+          onValueChangeFinished = { onDailyGoalChange(sliderGoal.roundToInt()) },
+          valueRange = 3f..20f,
+          steps = 16,
+          colors = SliderDefaults.colors(
+            thumbColor = GrowthGold,
+            activeTrackColor = CognitiveTeal,
+            inactiveTrackColor = if (isDark) Color(0xFF28456E) else MaterialTheme.colorScheme.surfaceContainerHighest,
+            activeTickColor = MidnightNavy.copy(alpha = 0.45f),
+            inactiveTickColor = if (isDark) Color(0xFF476996) else MaterialTheme.colorScheme.outline,
+          ),
         )
-        Text("Every 4 days = ${s.dailyGoal * 4} concepts reviewed before your quiz!", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+          Text(if (isHindi) "3 (हल्का)" else "3 (Light)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(
+          text = if (isHindi) "हर 4 दिन में $quizQuestions-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
+          else "Every 4 days: $quizQuestions-question smart mastery quiz!",
+          fontSize = 11.5.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
       }
     }
 
-    // Live Image Notification Studio Preview
+    // Periodic Image Notification Studio Preview (no admin sync status card)
     item {
-      CleanCard(title = "2–3 Hour Image Notifications") {
+      CleanCard(title = if (isHindi) "नियमित इमेज नोटिफिकेशन" else "Periodic Image Notifications") {
         Row(
           modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Column(modifier = Modifier.weight(1f)) {
-            Text("Enable Picture Alerts", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            Text("Quiet at night • Active 8:00 AM – 9:00 PM", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+              if (isHindi) "पिक्चर अलर्ट चालू रखें" else "Enable Picture Alerts",
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              if (isHindi) "रात को शांत • सुबह 8:00 – रात 9:00" else "Quiet at night • Active 8:00 AM – 9:00 PM",
+              fontSize = 11.5.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
           }
           Switch(
             checked = s.notificationsEnabled,
             onCheckedChange = onNotificationsToggle,
+            thumbContent = if (s.notificationsEnabled) { { Text("✓", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = MidnightNavy) } } else null,
             colors = SwitchDefaults.colors(
               checkedThumbColor = Color.White,
               checkedTrackColor = if (isDark) CognitiveTeal else MidnightNavy,
-              uncheckedThumbColor = Color.White,
-              uncheckedTrackColor = Color(0xFF94A3B8),
-              uncheckedBorderColor = Color(0xFF64748B),
+              uncheckedThumbColor = if (isDark) Color(0xFFCBD5E1) else MaterialTheme.colorScheme.outline,
+              uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+              uncheckedBorderColor = if (isDark) Color(0xFF64748B) else MaterialTheme.colorScheme.outline,
             ),
           )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          modifier = Modifier.fillMaxWidth().alpha(if (s.notificationsEnabled) 1f else 0.45f),
+        ) {
           listOf(2, 3, 4).forEach { hrs ->
             val selected = s.notificationIntervalHours == hrs
             Surface(
               modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .clickable { onIntervalChange(hrs) },
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(enabled = s.notificationsEnabled, role = Role.RadioButton) { onIntervalChange(hrs) },
               color = if (selected) CognitiveTeal else MaterialTheme.colorScheme.surfaceVariant,
-              shape = RoundedCornerShape(10.dp),
+              shape = RoundedCornerShape(12.dp),
             ) {
-              Text(
-                text = "Every ${hrs}h",
-                color = if (selected) MidnightNavy else MaterialTheme.colorScheme.onSurface,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(vertical = 9.dp, horizontal = 8.dp),
-              )
+              Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 10.dp, horizontal = 8.dp)) {
+                Text(
+                  text = if (isHindi) "हर ${hrs}घं" else "Every ${hrs}h",
+                  color = if (selected) MidnightNavy else MaterialTheme.colorScheme.onSurface,
+                  fontSize = 12.sp,
+                  fontWeight = FontWeight.Bold,
+                  textAlign = TextAlign.Center,
+                )
+              }
             }
           }
         }
 
-        // Live preview card inside Settings
+        // Non-interactive poster sample preview (avoids false link affordances)
         if (sample != null) {
           val (g1, g2) = sample.subjectEnum.gradientPair()
           Box(
@@ -220,101 +348,43 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
-                Text("${sample.subjectEnum.shortTag} • VERIFIED ✓", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Text("PREVIEW", color = GrowthGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(
+                  text = "${sample.subjectEnum.shortTag} • ${if (isHindi) sample.difficultyEnum.labelHi else sample.difficultyEnum.labelEn.uppercase()}",
+                  color = Color.White,
+                  fontSize = 10.sp,
+                  fontWeight = FontWeight.Bold,
+                )
+                Text(
+                  text = if (isHindi) "नमूना पोस्टर" else "POSTER PREVIEW",
+                  color = GrowthGold,
+                  fontSize = 10.sp,
+                  fontWeight = FontWeight.Bold,
+                )
               }
               Text(
-                text = if (s.language == AppLanguage.HINDI) sample.termHi else sample.termEn,
+                text = if (isHindi) sample.termHi else sample.termEn,
                 color = GrowthGold,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
               )
               Text(
-                text = if (s.language == AppLanguage.HINDI) sample.takeawayHi else sample.takeawayEn,
-                color = Color.White.copy(alpha = 0.9f),
-                fontSize = 11.sp,
+                text = if (isHindi) sample.takeawayHi else sample.takeawayEn,
+                color = Color.White.copy(alpha = 0.92f),
+                fontSize = 11.5.sp,
               )
-              Spacer(modifier = Modifier.height(2.dp))
-              Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Got It ✓", color = CognitiveTeal, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Text("Next Card →", color = GrowthGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-              }
+              Text(
+                text = if (isHindi) "नोटिफिकेशन में 'समझ गया' और 'अगला कार्ड' बटन दिखेंगे"
+                else "Interactive buttons appear inside the phone notification shade",
+                color = Color.White.copy(alpha = 0.68f),
+                fontSize = 10.sp,
+              )
             }
           }
         }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-          Button(
-            onClick = onSendConceptTest,
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-              containerColor = if (isDark) CognitiveTeal else MidnightNavy,
-            ),
-          ) {
-            Text(
-              "Send Concept Pic",
-              color = if (isDark) MidnightNavy else CognitiveTeal,
-              fontSize = 12.sp,
-              fontWeight = FontWeight.Bold,
-            )
-          }
-          OutlinedButton(
-            onClick = onSendQuizTest,
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(12.dp),
-          ) {
-            Text("Send Quiz Pic", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-          }
-        }
       }
     }
 
-    // Subtle hidden Admin / Content Sync toggle (clutter-free for normal users!)
-    item {
-      CleanCard(title = "Verified Content Status") {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          PillBadge("✓ ${state.allConcepts.size} Multi-Agent Approved", VerifiedEmeraldBgLight, VerifiedEmerald)
-          Text(
-            text = if (showAdvancedSync) "Hide Admin ▴" else "Admin Sync ▾",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            color = CognitiveTeal,
-            modifier = Modifier.clickable { showAdvancedSync = !showAdvancedSync },
-          )
-        }
-        Text(s.lastSyncStatus, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-        if (showAdvancedSync) {
-          OutlinedTextField(
-            value = urlInput,
-            onValueChange = { urlInput = it },
-            label = { Text("GitHub raw feed.json URL") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-          )
-          Button(
-            onClick = { onSyncFeed(urlInput) },
-            enabled = !state.isSyncing,
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = CognitiveTeal),
-          ) {
-            Text(
-              if (state.isSyncing) "Syncing..." else "Sync Daily AI Feed",
-              color = MidnightNavy,
-              fontWeight = FontWeight.Bold,
-            )
-          }
-        }
-      }
-    }
-
-    item { Spacer(modifier = Modifier.height(10.dp)) }
+    item { Spacer(modifier = Modifier.height(16.dp)) }
   }
 }
 
@@ -323,17 +393,17 @@ private fun CleanCard(
   title: String,
   content: @Composable () -> Unit,
 ) {
-  Surface(
+  ElevatedCard(
     modifier = Modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(20.dp),
-    color = MaterialTheme.colorScheme.surface,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    shape = RoundedCornerShape(24.dp),
+    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp),
   ) {
     Column(
-      modifier = Modifier.padding(16.dp),
+      modifier = Modifier.padding(18.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-      Text(title, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onSurface)
+      Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
       content()
     }
   }

@@ -1,6 +1,7 @@
 package com.cognitiveprep.app.data
 
 import android.content.Context
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -12,8 +13,10 @@ import com.cognitiveprep.app.model.Difficulty
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.model.UserSettings
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -25,6 +28,7 @@ class SettingsStore(private val context: Context) {
   private object Keys {
     val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
     val DARK_MODE = booleanPreferencesKey("dark_mode")
+    val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
     val LANGUAGE = stringPreferencesKey("language")
     val ACTIVE_SUBJECT = stringPreferencesKey("active_subject")
     val DIFFICULTY = stringPreferencesKey("difficulty")
@@ -46,6 +50,7 @@ class SettingsStore(private val context: Context) {
     val LAST_QUIZ_SCORE = intPreferencesKey("last_quiz_score")
     val LAST_QUIZ_TOTAL = intPreferencesKey("last_quiz_total")
     val NOTIF_CURSOR = intPreferencesKey("notif_cursor")
+    val ACTIVE_DATE_KEYS = stringSetPreferencesKey("active_date_keys")
   }
 
   val settingsFlow: Flow<UserSettings> = context.dataStore.data.map { prefs ->
@@ -53,15 +58,18 @@ class SettingsStore(private val context: Context) {
     val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
     val todayCompleted =
       if (savedDate == today) prefs[Keys.TODAY_COMPLETED_IDS].orEmpty() else emptySet()
+    val storedStreak = (prefs[Keys.STREAK_DAYS] ?: 0).coerceAtLeast(0)
+    val effectiveStreak = if (savedDate.isNotEmpty() && daysBetween(savedDate, today) > 1) 0 else storedStreak
 
     UserSettings(
       onboardingDone = prefs[Keys.ONBOARDING_DONE] ?: false,
       darkMode = prefs[Keys.DARK_MODE] ?: false,
+      soundEffectsEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
       language = runCatching { AppLanguage.valueOf(prefs[Keys.LANGUAGE] ?: "BOTH") }
         .getOrDefault(AppLanguage.BOTH),
       activeSubject = Subject.fromKey(prefs[Keys.ACTIVE_SUBJECT] ?: Subject.POLITICAL_SCIENCE.key),
       difficulty = Difficulty.fromKey(prefs[Keys.DIFFICULTY] ?: Difficulty.EASY.key),
-      dailyGoal = (prefs[Keys.DAILY_GOAL] ?: 5).coerceIn(3, 10),
+      dailyGoal = (prefs[Keys.DAILY_GOAL] ?: 5).coerceIn(3, 20),
       notificationIntervalHours = (prefs[Keys.NOTIF_INTERVAL_HRS] ?: 2).coerceIn(2, 6),
       notificationsEnabled = prefs[Keys.NOTIF_ENABLED] ?: true,
       quietEndHour = (prefs[Keys.QUIET_END_HR] ?: 8).coerceIn(5, 11),
@@ -69,18 +77,19 @@ class SettingsStore(private val context: Context) {
       remoteFeedUrl = prefs[Keys.REMOTE_FEED_URL]?.takeIf { it.isNotBlank() }
         ?: DEFAULT_REMOTE_FEED_URL,
       cycleDay = (prefs[Keys.CYCLE_DAY] ?: 1).coerceIn(1, 4),
-      streakDays = (prefs[Keys.STREAK_DAYS] ?: 1).coerceAtLeast(1),
+      streakDays = effectiveStreak,
       learnedIds = prefs[Keys.LEARNED_IDS].orEmpty(),
       bookmarkedIds = prefs[Keys.BOOKMARKED_IDS].orEmpty(),
       weakIds = prefs[Keys.WEAK_IDS].orEmpty(),
       todayCompletedIds = todayCompleted,
       lastActiveDate = savedDate,
       lastSyncStatus = prefs[Keys.LAST_SYNC_STATUS]
-        ?: "36 verified concepts ready offline",
+        ?: "Multi-agent concepts ready offline",
       quizzesCompleted = prefs[Keys.QUIZZES_COMPLETED] ?: 0,
       lastQuizScore = prefs[Keys.LAST_QUIZ_SCORE] ?: 0,
       lastQuizTotal = prefs[Keys.LAST_QUIZ_TOTAL] ?: 0,
       notificationCursor = prefs[Keys.NOTIF_CURSOR] ?: 0,
+      activeDateKeys = prefs[Keys.ACTIVE_DATE_KEYS].orEmpty(),
     )
   }
 
@@ -92,6 +101,10 @@ class SettingsStore(private val context: Context) {
 
   suspend fun setDarkMode(enabled: Boolean) {
     context.dataStore.edit { it[Keys.DARK_MODE] = enabled }
+  }
+
+  suspend fun setSoundEffectsEnabled(enabled: Boolean) {
+    context.dataStore.edit { it[Keys.SOUND_ENABLED] = enabled }
   }
 
   suspend fun setLanguage(language: AppLanguage) {
@@ -107,7 +120,7 @@ class SettingsStore(private val context: Context) {
   }
 
   suspend fun setDailyGoal(goal: Int) {
-    context.dataStore.edit { it[Keys.DAILY_GOAL] = goal.coerceIn(3, 10) }
+    context.dataStore.edit { it[Keys.DAILY_GOAL] = goal.coerceIn(3, 20) }
   }
 
   suspend fun setNotificationInterval(hours: Int) {
@@ -118,16 +131,38 @@ class SettingsStore(private val context: Context) {
     context.dataStore.edit { it[Keys.NOTIF_ENABLED] = enabled }
   }
 
-  suspend fun setRemoteFeedUrl(url: String) {
-    context.dataStore.edit { it[Keys.REMOTE_FEED_URL] = url.trim() }
-  }
-
   suspend fun setSyncStatus(status: String) {
     context.dataStore.edit { it[Keys.LAST_SYNC_STATUS] = status }
   }
 
   suspend fun markConceptLearned(conceptId: String, forceAdd: Boolean = false) {
+    if (forceAdd) {
+      val today = currentDateKey()
+      context.dataStore.edit { prefs ->
+        val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
+        val currentToday =
+          if (savedDate == today) prefs[Keys.TODAY_COMPLETED_IDS].orEmpty().toMutableSet()
+          else mutableSetOf()
+        val learned = prefs[Keys.LEARNED_IDS].orEmpty().toMutableSet()
+        val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
+
+        currentToday.add(conceptId)
+        learned.add(conceptId)
+        weak.remove(conceptId)
+
+        prefs[Keys.TODAY_COMPLETED_IDS] = currentToday
+        prefs[Keys.LEARNED_IDS] = learned
+        prefs[Keys.WEAK_IDS] = weak
+        updateStreakLocked(prefs, today, savedDate)
+      }
+    } else {
+      toggleConceptLearned(conceptId)
+    }
+  }
+
+  suspend fun toggleConceptLearned(conceptId: String, preferTodayCompletion: Boolean = false): Boolean {
     val today = currentDateKey()
+    var nowLearned = false
     context.dataStore.edit { prefs ->
       val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
       val currentToday =
@@ -136,48 +171,72 @@ class SettingsStore(private val context: Context) {
       val learned = prefs[Keys.LEARNED_IDS].orEmpty().toMutableSet()
       val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
 
-      if (forceAdd || conceptId !in currentToday) {
-        currentToday.add(conceptId)
-        learned.add(conceptId)
-        weak.remove(conceptId)
-      } else {
+      val isDoneInContext = if (preferTodayCompletion) conceptId in currentToday else conceptId in learned
+      if (isDoneInContext) {
         currentToday.remove(conceptId)
+        if (!preferTodayCompletion || conceptId in learned) {
+          learned.remove(conceptId)
+        }
+        nowLearned = false
+      } else {
+        learned.add(conceptId)
+        currentToday.add(conceptId)
+        weak.remove(conceptId)
+        nowLearned = true
+        updateStreakLocked(prefs, today, savedDate)
       }
-      prefs[Keys.TODAY_COMPLETED_IDS] = currentToday
       prefs[Keys.LEARNED_IDS] = learned
+      prefs[Keys.TODAY_COMPLETED_IDS] = currentToday
       prefs[Keys.WEAK_IDS] = weak
-      prefs[Keys.LAST_ACTIVE_DATE] = today
     }
+    return nowLearned
   }
 
-  suspend fun toggleBookmark(conceptId: String) {
+  suspend fun toggleBookmark(conceptId: String): Boolean {
+    var saved = false
     context.dataStore.edit { prefs ->
       val current = prefs[Keys.BOOKMARKED_IDS].orEmpty().toMutableSet()
-      if (conceptId in current) current.remove(conceptId) else current.add(conceptId)
+      saved = if (conceptId in current) {
+        current.remove(conceptId)
+        false
+      } else {
+        current.add(conceptId)
+        true
+      }
       prefs[Keys.BOOKMARKED_IDS] = current
     }
+    return saved
   }
 
   suspend fun advanceCycleDay() {
+    val today = currentDateKey()
     context.dataStore.edit { prefs ->
+      val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
       val current = prefs[Keys.CYCLE_DAY] ?: 1
       prefs[Keys.CYCLE_DAY] = if (current >= 4) 1 else current + 1
-      prefs[Keys.STREAK_DAYS] = (prefs[Keys.STREAK_DAYS] ?: 1) + 1
       prefs[Keys.TODAY_COMPLETED_IDS] = emptySet()
+      updateStreakLocked(prefs, today, savedDate)
     }
   }
 
-  suspend fun recordQuizResult(score: Int, total: Int, wrongIds: Set<String>, correctIds: Set<String>) {
+  suspend fun recordQuizResult(
+    score: Int,
+    total: Int,
+    wrongIds: Set<String>,
+    correctIds: Set<String>,
+  ) {
+    val today = currentDateKey()
     context.dataStore.edit { prefs ->
+      val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
       prefs[Keys.QUIZZES_COMPLETED] = (prefs[Keys.QUIZZES_COMPLETED] ?: 0) + 1
       prefs[Keys.LAST_QUIZ_SCORE] = score
       prefs[Keys.LAST_QUIZ_TOTAL] = total
       prefs[Keys.CYCLE_DAY] = 1
-      prefs[Keys.STREAK_DAYS] = (prefs[Keys.STREAK_DAYS] ?: 1) + 1
       val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
       weak.addAll(wrongIds)
       weak.removeAll(correctIds)
       prefs[Keys.WEAK_IDS] = weak
+      updateStreakLocked(prefs, today, savedDate)
     }
   }
 
@@ -191,11 +250,55 @@ class SettingsStore(private val context: Context) {
     return next
   }
 
+  private fun updateStreakLocked(
+    prefs: MutablePreferences,
+    today: String,
+    savedDate: String,
+  ) {
+    val activeDates = prefs[Keys.ACTIVE_DATE_KEYS].orEmpty().toMutableSet()
+    activeDates.add(today)
+    // Retain recent 21 days to keep preferences small
+    prefs[Keys.ACTIVE_DATE_KEYS] = activeDates.sortedDescending().take(21).toSet()
+
+    if (savedDate == today) return
+    val currentStreak = (prefs[Keys.STREAK_DAYS] ?: 0).coerceAtLeast(0)
+    val gap = if (savedDate.isEmpty()) 0 else daysBetween(savedDate, today)
+    prefs[Keys.STREAK_DAYS] = when {
+      savedDate.isEmpty() -> 1
+      gap == 1 -> (currentStreak + 1).coerceAtLeast(1)
+      gap > 1 -> 1
+      else -> currentStreak.coerceAtLeast(1)
+    }
+    prefs[Keys.LAST_ACTIVE_DATE] = today
+  }
+
+  private fun daysBetween(olderKey: String, newerKey: String): Int {
+    return runCatching {
+      val utc = TimeZone.getTimeZone("UTC")
+      val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+        isLenient = false
+        timeZone = utc
+      }
+      val d1 = fmt.parse(olderKey) ?: return 0
+      val d2 = fmt.parse(newerKey) ?: return 0
+      val c1 = Calendar.getInstance(utc).apply {
+        time = d1
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+      }
+      val c2 = Calendar.getInstance(utc).apply {
+        time = d2
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+      }
+      ((c2.timeInMillis - c1.timeInMillis) / (24L * 60 * 60 * 1000)).toInt()
+    }.getOrDefault(0)
+  }
+
   private fun currentDateKey(): String =
     SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
   companion object {
-    const val DEFAULT_REMOTE_FEED_URL =
-      "https://raw.githubusercontent.com/ug201212014/cognitiveprep/main/content/feed.json"
+    const val DEFAULT_REMOTE_FEED_URL = UserSettings.DEFAULT_REMOTE_FEED_URL
   }
 }
