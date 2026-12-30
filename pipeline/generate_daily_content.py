@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -111,18 +112,23 @@ def _call_openai_compat(
 
 def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str]) -> dict[str, Any]:
     headers = {"Content-Type": "application/json", **extra_headers}
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"LLM API HTTP {exc.code}: {body[:400]}") from exc
+    body_bytes = json.dumps(payload).encode("utf-8")
+    last_err: Exception | None = None
+    for attempt in range(4):
+        req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            last_err = RuntimeError(f"LLM API HTTP {exc.code}: {body[:400]}")
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                wait = 3 * (2 ** attempt)
+                print(f"   [RETRY] HTTP {exc.code} — waiting {wait}s (attempt {attempt + 1}/3)...")
+                time.sleep(wait)
+                continue
+            raise last_err from exc
+    raise last_err or RuntimeError("LLM request failed after retries")
 
 
 def parse_json_object(raw: str) -> dict[str, Any]:
@@ -366,9 +372,11 @@ def main() -> int:
                 existing_terms.append(verified["termEn"])
                 published_count += 1
                 print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
+                save_json(FEED_PATH, feed)
             else:
                 rejected_count += 1
                 print(f"   [BLOCKED] {cid} failed multi-agent verification and was NOT published.")
+            save_json(AUDIT_LOG_PATH, audit_log)
 
     save_json(FEED_PATH, feed)
     save_json(AUDIT_LOG_PATH, audit_log)
