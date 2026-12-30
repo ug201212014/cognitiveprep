@@ -3,16 +3,16 @@
 CognitivePrep — Automated Daily Multi-Agent AI Content Pipeline
 
 Supports FREE AI tiers out of the box (no paid SDK or pip dependencies required):
-  - GEMINI_API_KEY      -> Google AI Studio free tier (gemini-2.5-flash)
+  - GEMINI_API_KEY      -> Google AI Studio free tier (gemini-3.5-flash-lite)
   - GROQ_API_KEY        -> Groq free tier (llama-3.3-70b-versatile)
   - OPENROUTER_API_KEY  -> OpenRouter free models
 
 Every generated concept/question passes through a 5-role Agent Council before publishing:
-  1. AuthorAgent           - Drafts bilingual (English + Hindi) concept + MCQ quiz
-  2. FactCheckerAgent      - Audits factual accuracy & answer-key validity
-  3. BeginnerClarityAgent  - Checks zero-background readability & difficulty tag
-  4. BilingualReviewerAgent- Checks natural EN + HI (Devanagari) parity & grammar
-  5. GatekeeperAgent       - Publishes ONLY if ALL reviewers return pass=true (score >= 8.0)
+  1. AuthorAgent            - Drafts bilingual (English + Hindi) concept + MCQ quiz
+  2. FactCheckerAgent       - Audits factual accuracy & answer-key validity
+  3. BeginnerClarityAgent   - Checks zero-background readability & difficulty tag
+  4. BilingualReviewerAgent - Checks natural EN + HI (Devanagari) parity & grammar
+  5. GatekeeperAgent        - Publishes ONLY if ALL reviewers return pass=true (score >= 8.0)
 
 Rejected drafts get up to MAX_REVISIONS feedback loops back to AuthorAgent;
 if still failing, they are logged in content/audit_log.json and NEVER published.
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import http.client
 import json
 import os
 import re
@@ -86,7 +87,14 @@ def _call_gemini(system_prompt: str, user_prompt: str, temperature: float) -> st
             "responseMimeType": "application/json",
         },
     }
-    return _post_json(url, payload, {})["candidates"][0]["content"]["parts"][0]["text"]
+    data = _post_json(url, payload, {})
+    try:
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(f"Unexpected Gemini response shape: {str(data)[:300]}") from exc
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("Gemini returned empty response text")
+    return text
 
 
 def _call_openai_compat(
@@ -107,7 +115,14 @@ def _call_openai_compat(
         "response_format": {"type": "json_object"},
     }
     headers = {"Authorization": f"Bearer {api_key}"}
-    return _post_json(url, payload, headers)["choices"][0]["message"]["content"]
+    data = _post_json(url, payload, headers)
+    try:
+        text = data["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(f"Unexpected LLM response shape: {str(data)[:300]}") from exc
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("LLM returned empty response text")
+    return text
 
 
 def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str]) -> dict[str, Any]:
@@ -128,6 +143,14 @@ def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str])
                 time.sleep(wait)
                 continue
             raise last_err from exc
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as exc:
+            last_err = RuntimeError(f"Transient network error: {exc}")
+            if attempt < 3:
+                wait = 3 * (2 ** attempt)
+                print(f"   [RETRY] {exc} — waiting {wait}s (attempt {attempt + 1}/3)...")
+                time.sleep(wait)
+                continue
+            raise last_err from exc
     raise last_err or RuntimeError("LLM request failed after retries")
 
 
@@ -135,7 +158,10 @@ def parse_json_object(raw: str) -> dict[str, Any]:
     cleaned = raw.strip()
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
-    return json.loads(cleaned)
+    parsed = json.loads(cleaned)
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Expected JSON object, got {type(parsed).__name__}")
+    return parsed
 
 
 # ---------------------------------------------------------------------------
@@ -206,7 +232,13 @@ def author_draft(
             f"(id='{concept_id}', dayIndex={day_index}).\n"
             f"Do NOT duplicate any of these existing terms: {existing_terms}"
         )
-    return parse_json_object(call_llm(AUTHOR_SYSTEM, prompt, temperature=0.4))
+    draft = parse_json_object(call_llm(AUTHOR_SYSTEM, prompt, temperature=0.4))
+    # Pin immutable identity/scheduling metadata so LLM drift can never corrupt IDs
+    draft["id"] = concept_id
+    draft["subject"] = subject
+    draft["dayIndex"] = day_index
+    draft["difficulty"] = difficulty
+    return draft
 
 
 def run_reviewer(system_prompt: str, concept: dict[str, Any], expected_agent: str) -> dict[str, Any]:
@@ -215,29 +247,64 @@ def run_reviewer(system_prompt: str, concept: dict[str, Any], expected_agent: st
     )
     result["agent"] = expected_agent
     result["pass"] = bool(result.get("pass", False))
-    result["score"] = float(result.get("score", 0.0))
-    result.setdefault("issues", [])
-    result.setdefault("notes", "")
+    try:
+        score = float(result.get("score", 0.0))
+    except (TypeError, ValueError):
+        score = 0.0
+    result["score"] = max(0.0, min(10.0, score))
+    raw_issues = result.get("issues")
+    result["issues"] = [str(i) for i in raw_issues] if isinstance(raw_issues, list) else []
+    result["notes"] = str(result.get("notes") or "")
     return result
 
 
-def validate_schema(concept: dict[str, Any]) -> list[str]:
+def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> list[str]:
     issues: list[str] = []
-    required = [
-        "id", "subject", "dayIndex", "difficulty",
+    required_str = [
+        "id", "subject", "difficulty",
         "termEn", "termHi", "definitionEn", "definitionHi",
-        "exampleEn", "exampleHi", "takeawayEn", "takeawayHi", "quiz",
+        "exampleEn", "exampleHi", "takeawayEn", "takeawayHi",
     ]
-    for key in required:
-        if key not in concept or concept[key] in ("", None):
-            issues.append(f"Missing or empty field: {key}")
-    quiz = concept.get("quiz") or {}
-    opts_en = quiz.get("optionsEn") or []
-    opts_hi = quiz.get("optionsHi") or []
+    for key in required_str:
+        val = concept.get(key)
+        if not isinstance(val, str) or not val.strip():
+            issues.append(f"Missing or empty string field: {key}")
+
+    day_idx = concept.get("dayIndex")
+    if not isinstance(day_idx, int) or day_idx not in (1, 2, 3, 4):
+        issues.append("dayIndex must be an integer 1..4.")
+
+    term_en = str(concept.get("termEn") or "").strip().lower()
+    if term_en and term_en in existing_terms_lower:
+        issues.append(f"Duplicate concept termEn: '{concept.get('termEn')}' already exists.")
+
+    quiz = concept.get("quiz")
+    if not isinstance(quiz, dict):
+        issues.append("Missing or invalid quiz object.")
+        return issues
+
+    for qkey in ("questionEn", "questionHi", "explanationEn", "explanationHi"):
+        val = quiz.get(qkey)
+        if not isinstance(val, str) or not val.strip():
+            issues.append(f"Missing or empty quiz field: {qkey}")
+
+    opts_en = quiz.get("optionsEn")
+    opts_hi = quiz.get("optionsHi")
+    if (
+        not isinstance(opts_en, list)
+        or len(opts_en) != 4
+        or not all(isinstance(o, str) and o.strip() for o in opts_en)
+    ):
+        issues.append("quiz.optionsEn must contain exactly 4 non-empty strings.")
+    if (
+        not isinstance(opts_hi, list)
+        or len(opts_hi) != 4
+        or not all(isinstance(o, str) and o.strip() for o in opts_hi)
+    ):
+        issues.append("quiz.optionsHi must contain exactly 4 non-empty strings.")
+
     idx = quiz.get("correctIndex")
-    if len(opts_en) != 4 or len(opts_hi) != 4:
-        issues.append("Quiz must have exactly 4 English and 4 Hindi options.")
-    if not isinstance(idx, int) or idx not in (0, 1, 2, 3):
+    if not isinstance(idx, int) or isinstance(idx, bool) or idx not in (0, 1, 2, 3):
         issues.append("quiz.correctIndex must be an integer 0..3.")
     if concept.get("subject") not in SUBJECTS:
         issues.append(f"Invalid subject: {concept.get('subject')}")
@@ -270,15 +337,20 @@ def produce_verified_concept(
     feedback: list[str] | None = None
     draft: dict[str, Any] | None = None
     attempts: list[dict[str, Any]] = []
+    existing_lower = {t.strip().lower() for t in existing_terms}
 
     for attempt in range(1, MAX_REVISIONS + 2):
         draft = author_draft(subject, difficulty, day_index, concept_id, existing_terms, feedback, draft)
-        schema_issues = validate_schema(draft)
-        reviews = [
-            run_reviewer(FACT_CHECKER_SYSTEM, draft, "fact_checker"),
-            run_reviewer(CLARITY_SYSTEM, draft, "beginner_clarity"),
-            run_reviewer(BILINGUAL_SYSTEM, draft, "bilingual_reviewer"),
-        ]
+        schema_issues = validate_schema(draft, existing_lower)
+        # Skip expensive reviewer LLM calls when structural schema or duplicate check failed
+        if schema_issues:
+            reviews: list[dict[str, Any]] = []
+        else:
+            reviews = [
+                run_reviewer(FACT_CHECKER_SYSTEM, draft, "fact_checker"),
+                run_reviewer(CLARITY_SYSTEM, draft, "beginner_clarity"),
+                run_reviewer(BILINGUAL_SYSTEM, draft, "bilingual_reviewer"),
+            ]
         approved, avg_score, summary = gatekeeper_decide(reviews, schema_issues)
         attempts.append({
             "attempt": attempt,
@@ -305,6 +377,8 @@ def produce_verified_concept(
                 feedback.extend([f"[{r['agent']}] {iss}" for iss in r["issues"]])
                 if not r["issues"] and r["notes"]:
                     feedback.append(f"[{r['agent']}] {r['notes']}")
+        if not feedback:
+            feedback.append("Improve clarity, factual precision, and natural English/Hindi parity.")
 
     return None, {"id": concept_id, "subject": subject, "finalStatus": "REJECTED", "attempts": attempts}
 
@@ -318,7 +392,7 @@ def load_json_list(path: Path) -> list[dict[str, Any]]:
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, list):
-        return data
+        return [item for item in data if isinstance(item, dict)]
     if isinstance(data, dict):
         return [data]
     return []
@@ -326,7 +400,9 @@ def load_json_list(path: Path) -> list[dict[str, Any]]:
 
 def save_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def next_id(prefix: str, existing: list[dict[str, Any]]) -> str:
@@ -356,15 +432,30 @@ def main() -> int:
 
     published_count = 0
     rejected_count = 0
+    error_count = 0
 
     for subject in SUBJECTS:
-        existing_terms = [c["termEn"] for c in feed if c.get("subject") == subject]
+        existing_terms = [str(c.get("termEn", "")) for c in feed if c.get("subject") == subject and c.get("termEn")]
         for i in range(args.count_per_subject):
             difficulty = DIFFICULTIES[(len(existing_terms) + i) % len(DIFFICULTIES)]
             day_index = ((len(existing_terms) + i) % 4) + 1
             cid = next_id(prefix_map[subject], feed)
             print(f"-> Drafting & verifying {cid} ({subject}, {difficulty}, day {day_index})...")
-            verified, record = produce_verified_concept(subject, difficulty, day_index, cid, existing_terms)
+            try:
+                verified, record = produce_verified_concept(subject, difficulty, day_index, cid, existing_terms)
+            except Exception as exc:
+                error_count += 1
+                print(f"   [ERROR] {cid} skipped due to runtime error: {exc}")
+                audit_log.append({
+                    "id": cid,
+                    "subject": subject,
+                    "finalStatus": "ERROR",
+                    "error": str(exc)[:400],
+                    "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
+                })
+                save_json(AUDIT_LOG_PATH, audit_log)
+                continue
+
             record["timestamp"] = dt.datetime.now(dt.timezone.utc).isoformat()
             audit_log.append(record)
             if verified:
@@ -383,8 +474,8 @@ def main() -> int:
     if args.sync_assets:
         save_json(ASSETS_FEED_PATH, feed)
 
-    print(f"Done. Published={published_count}, Blocked={rejected_count}, Total Feed={len(feed)}")
-    return 0
+    print(f"Done. Published={published_count}, Blocked={rejected_count}, Errors={error_count}, Total Feed={len(feed)}")
+    return 0 if (published_count > 0 or error_count == 0) else 1
 
 
 if __name__ == "__main__":
