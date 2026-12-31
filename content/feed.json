@@ -1,5 +1,126 @@
 [
   {
+    "id": "news-024",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "CAQM 146th Enforcement Task Force Review in NCR",
+    "termHi": "एनसीआर में सीएक्यूएम की 146वीं प्रवर्तन कार्यबल समीक्षा",
+    "definitionEn": "The Commission for Air Quality Management (CAQM) held its 146th Enforcement Task Force meeting to review anti-pollution enforcement actions and compliance status across the National Capital Region.",
+    "definitionHi": "राष्ट्रीय राजधानी क्षेत्र (एनसीआर) में प्रदूषण विरोधी प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा के लिए वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) की 146वीं प्रवर्तन कार्यबल बैठक आयोजित की गई।",
+    "exampleEn": "The task force strictly monitors industrial emissions, construction dust, and vehicular pollution control measures in the NCR districts.",
+    "exampleHi": "यह कार्यबल एनसीआर जिलों में औद्योगिक उत्सर्जन, निर्माण धूल और वाहन प्रदूषण नियंत्रण उपायों की सख्ती से निगरानी करता है।",
+    "takeawayEn": "CAQM reviews NCR anti-pollution compliance in its 146th meeting.",
+    "takeawayHi": "सीएक्यूएम ने अपनी 146वीं बैठक में एनसीआर प्रदूषण अनुपालन की समीक्षा की।",
+    "staticLinkEn": "Commission for Air Quality Management (CAQM) is statutory body formed under the CAQM Act 2021 for NCR air quality.",
+    "staticLinkHi": "वायु गुणवत्ता प्रबंधन आयोग (CAQM) एनसीआर वायु गुणवत्ता के लिए CAQM अधिनियम 2021 के तहत गठित एक सांविधिक निकाय है।",
+    "pyqTagEn": "Important for UPSC/State PCS Environment governance and pollution regulatory bodies.",
+    "pyqTagHi": "यूपीएससी/राज्य पीसीएस पर्यावरण शासन और प्रदूषण विनियामक निकायों के लिए महत्वपूर्ण।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357944",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2025-02-24",
+    "quiz": {
+      "questionEn": "Which body recently held its 146th Enforcement Task Force meeting to review NCR anti-pollution measures?",
+      "questionHi": "हाल ही में एनसीआर में प्रदूषण विरोधी उपायों की समीक्षा के लिए किस निकाय ने अपनी 146वीं प्रवर्तन कार्यबल बैठक आयोजित की?",
+      "optionsEn": [
+        "National Green Tribunal (NGT)",
+        "Commission for Air Quality Management (CAQM)",
+        "Central Pollution Control Board (CPCB)",
+        "Ministry of Environment, Forest and Climate Change"
+      ],
+      "optionsHi": [
+        "राष्ट्रीय हरित अधिकरण (NGT)",
+        "वायु गुणवत्ता प्रबंधन आयोग (CAQM)",
+        "केंद्रीय प्रदूषण नियंत्रण बोर्ड (CPCB)",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "CAQM held its 146th Enforcement Task Force meeting to review anti-pollution enforcement actions and compliance status in the NCR.",
+      "explanationHi": "सीएक्यूएम ने एनसीआर में प्रदूषण विरोधी प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा के लिए अपनी 146वीं प्रवर्तन कार्यबल बैठक आयोजित की।"
+    },
+    "publishedAtEpochMs": 1798757038648,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-023",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Thane Crime Branch Arrests ATM Fraud Accused",
+    "termHi": "ठाणे क्राइम ब्रांच ने एटीएम धोखाधड़ी के आरोपी को गिरफ्तार किया",
+    "definitionEn": "The Thane Crime Branch arrested an accused involved in ATM fraud who specifically targeted individuals aged above 50, successfully solving over 25 cases across several Maharashtra districts.",
+    "definitionHi": "ठाणे क्राइम ब्रांच ने 50 वर्ष से अधिक आयु के लोगों को निशाना बनाने वाले एटीएम धोखाधड़ी के आरोपी को गिरफ्तार किया, जिससे महाराष्ट्र के कई जिलों में 25 से अधिक मामले सुलझ गए।",
+    "exampleEn": "The accused operated across various districts by swapping victims' ATM cards and fraudulently withdrawing money from their bank accounts.",
+    "exampleHi": "आरोपी ने पीड़ितों के एटीएम कार्ड बदलकर और उनके बैंक खातों से धोखाधड़ी से पैसे निकालकर कई जिलों में काम किया।",
+    "takeawayEn": "Thane Crime Branch solved 25+ ATM fraud cases targeting senior citizens.",
+    "takeawayHi": "ठाणे क्राइम ब्रांच ने वरिष्ठ नागरिकों को निशाना बनाने वाले 25+ एटीएम धोखाधड़ी मामलों को सुलझाया।",
+    "staticLinkEn": "Banking fraud awareness and cyber security protocols are crucial for protecting vulnerable demographics.",
+    "staticLinkHi": "संवेदनशील जनसांख्यिकी की सुरक्षा के लिए बैंकिंग धोखाधड़ी जागरूकता और साइबर सुरक्षा प्रोटोकॉल महत्वपूर्ण हैं।",
+    "pyqTagEn": "Important for general awareness and questions related to cyber crime operations in banking security exams.",
+    "pyqTagHi": "बैंकिंग सुरक्षा परीक्षाओं में साइबर अपराध संचालन से संबंधित सामान्य जागरूकता और प्रश्नों के लिए महत्वपूर्ण।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/maharashtra/thane-crime-branch-arrests-atm-fraud-accused-who-targeted-people-aged-above-50-over-25-cases-solved/article71877442.ece",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Which police unit arrested the ATM fraud accused targeting individuals aged above 50?",
+      "questionHi": "किस पुलिस इकाई ने 50 वर्ष से अधिक आयु के व्यक्तियों को निशाना बनाने वाले एटीएम धोखाधड़ी के आरोपी को गिरफ्तार किया?",
+      "optionsEn": [
+        "Mumbai Crime Branch",
+        "Thane Crime Branch",
+        "Pune Cyber Cell",
+        "Nagpur Police"
+      ],
+      "optionsHi": [
+        "मुंबई क्राइम ब्रांच",
+        "ठाणे क्राइम ब्रांच",
+        "पुणे साइबर सेल",
+        "नागपुर पुलिस"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The Thane Crime Branch arrested the ATM fraud accused who targeted people aged above 50, solving over 25 cases.",
+      "explanationHi": "ठाणे क्राइम ब्रांच ने 50 वर्ष से अधिक आयु के लोगों को निशाना बनाने वाले एटीएम धोखाधड़ी के आरोपी को गिरफ्तार किया और 25 से अधिक मामलों को सुलझाया।"
+    },
+    "publishedAtEpochMs": 1798756478029,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
     "id": "news-022",
     "subject": "news",
     "examTrack": "all",

@@ -2719,5 +2719,296 @@
       }
     ],
     "timestamp": "2026-12-31T21:50:04.916923+00:00"
+  },
+  {
+    "id": "news-023",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "Statistical claim of 21 lakh visitors in 2026 is likely fabricated and not verifiable from the cited PIB source",
+              "Date label 2026-12-31 is a future date, making the press release unavailable at present",
+              "Source URL may not correspond to a real PIB press release containing this information",
+              "Quiz is based on the unverified claim"
+            ],
+            "notes": "The card contains unverified future data and likely misrepresents the source content. It fails the fact‑checking criteria.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "examTrack set to \"all\" not specific to UPSC/SSC/railways/banking or live news"
+            ],
+            "notes": "Content is clear with a good example and concise takeaway, but examTrack must target a specific exam trend.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 9.0,
+            "issues": [
+              "termEn says \"Records Over 21 Lakh Visitors\" while termHi says \"welcomed over 21 lakh visitors\" – slight semantic mismatch"
+            ],
+            "notes": "All other fields are well‑matched, natural, and contain no broken characters. Options and explanations align perfectly between languages.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.0/10; passed=0/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "Duplicate concept termEn: 'National Zoological Park Wildlife Conservation Initiatives' already exists."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: Duplicate concept termEn: 'National Zoological Park Wildlife Conservation Initiatives' already exists."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All statements are accurate and supported by official sources. The quiz answer and explanation correctly identify the Ministry of Environment, Forest and Climate Change as the governing ministry for the National Zoological Park. No hallucinated figures or fabricated data are present. The source URL points to the official PIB India website, which is a valid and authentic source. No image credit issues exist as no image is provided.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is crystal clear, example relatable, takeaway punchy (8 words). It is a general knowledge card suitable for all exam tracks, though pyqTagEn references UPSC specifically. No major issues found.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Broken character 'a' in 'ढाanch' in definitionHi; should be 'ढांचा'."
+            ],
+            "notes": "The Hindi definition contains a typographical error where the Devanagari word \"ढांचा\" is incorrectly rendered as \"ढाanch\". All other translations are accurate and natural. The quiz options correctly correspond between English and Hindi. The overall quality is high, but the broken character reduces the score.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      }
+    ],
+    "timestamp": "2026-12-31T22:31:31.387111+00:00"
+  },
+  {
+    "id": "news-023",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts match the cited The Hindu article; source URL is valid and authentic; quiz answer correctly identifies Thane Crime Branch; no hallucinated data.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "The card is clear, contains a relatable example, and the takeaway is punchy and within the 15-word limit. It aligns with the banking PYQ trend and is broadly relevant for all exam tracks.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are consistent, natural, and free of broken characters. Options in Hindi accurately reflect the English options. Minor phrasing in the Hindi example could be slightly refined, but overall parity is excellent.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T22:34:38.029878+00:00"
+  },
+  {
+    "id": "news-024",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 9.0,
+            "issues": [
+              "DateLabel (2026-12-31) does not match the actual date of the source press release."
+            ],
+            "notes": "The card's content matches the source except for the dateLabel, which appears to be a future date not present in the source.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is crystal clear, relevant to UPSC/State PCS, example is relatable, takeaway is punchy and <=15 words.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "termHi does not fully match termEn; missing 'Review in NCR' and 'Review' phrase."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=1/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 8.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts verified against the PIB India press release; no hallucinations or inaccuracies detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 6.0,
+            "issues": [
+              "ExamTrack mismatch: card content is specific to UPSC/State PCS but examTrack set to 'all' which implies relevance to all exam tracks."
+            ],
+            "notes": "The card is clear, concise, and includes a relatable example and a punchy takeaway. However, the examTrack designation does not align with the content’s specific relevance to UPSC/State PCS, leading to a mismatch.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "All English and Hindi pairs are consistent, natural, and free of broken characters. Minor translation nuance: \"राष्ट्रीय हरित अधिकरण\" could also be rendered as \"राष्ट्रीय हरित ट्रिब्यूनल\", but the current wording is acceptable.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts in the card are verified against the official PIB India press release (PRID=2357944). The statement that CAQM held its 146th Enforcement Task Force meeting to review anti‑pollution enforcement actions and compliance status in the NCR is accurate, the source URL is valid, and the quiz answer correctly identifies CAQM.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Exam track aligns (UPSC relevance), definitions and example are clear, takeaway is concise (<15 words).",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are grammatically correct, natural, and fully aligned. The Hindi options accurately mirror the English options. No broken characters or parity issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T22:43:58.648077+00:00"
+  },
+  {
+    "id": "news-025",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "All quiz.optionsHi entries must contain Devanagari script."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: All quiz.optionsHi entries must contain Devanagari script."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "All quiz.optionsHi entries must contain Devanagari script."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: All quiz.optionsHi entries must contain Devanagari script."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "All quiz.optionsHi entries must contain Devanagari script."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: All quiz.optionsHi entries must contain Devanagari script."
+      }
+    ],
+    "timestamp": "2026-12-31T22:44:05.377432+00:00"
   }
 ]
