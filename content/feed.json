@@ -1,54 +1,287 @@
 [
   {
-    "id": "news-001",
+    "id": "news-014",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "CAQM 146th Enforcement Task Force Meeting",
+    "termHi": "सीएक्यूएम की 146वीं प्रवर्तन कार्यबल बैठक",
+    "definitionEn": "The Commission for Air Quality Management (CAQM) reviewed enforcement actions and compliance status in the National Capital Region (NCR) during its 146th Enforcement Task Force meeting.",
+    "definitionHi": "राष्ट्रीय राजधानी क्षेत्र (एनसीआर) में वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने अपनी 146वीं प्रवर्तन कार्यबल बैठक के दौरान प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा की।",
+    "exampleEn": "The task force strictly monitors anti-pollution measures and compliance protocols across industrial and urban sectors in the NCR.",
+    "exampleHi": "कार्यबल एनसीआर में औद्योगिक और शहरी क्षेत्रों में प्रदूषण-विरोधी उपायों और अनुपालन प्रोटोकॉल की कड़ाई से निगरानी करता है।",
+    "takeawayEn": "CAQM reviews NCR air compliance in its 146th task force meeting.",
+    "takeawayHi": "सीएक्यूएम ने 146वीं कार्यबल बैठक में एनसीआर वायु अनुपालन की समीक्षा की।",
+    "staticLinkEn": "Commission for Air Quality Management (CAQM) is a statutory body established under the Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021.",
+    "staticLinkHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) राष्ट्रीय राजधानी क्षेत्र और उससे जुड़े क्षेत्रों में वायु गुणवत्ता प्रबंधन आयोग अधिनियम, 2021 के तहत स्थापित एक सांविधिक निकाय है।",
+    "pyqTagEn": "UPSC and SSC exams frequently ask about statutory environmental bodies like CAQM, their jurisdiction, and air pollution mitigation frameworks in the NCR.",
+    "pyqTagHi": "यूपीएससी और एसएससी परीक्षाएं अक्सर सीएक्यूएम जैसे सांविधिक पर्यावरण निकायों, उनके अधिकार क्षेत्र और एनसीआर में वायु प्रदूषण कम करने के ढांचे के बारे में पूछती हैं।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357944",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Which body reviewed the enforcement actions and compliance status in the NCR during its 146th Enforcement Task Force meeting?",
+      "questionHi": "किस निकाय ने अपनी 146वीं प्रवर्तन कार्यबल बैठक के दौरान एनसीआर में प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा की?",
+      "optionsEn": [
+        "Central Pollution Control Board (CPCB)",
+        "Commission for Air Quality Management (CAQM)",
+        "National Green Tribunal (NGT)",
+        "Ministry of Environment, Forest and Climate Change (MoEFCC)"
+      ],
+      "optionsHi": [
+        "केंद्रीय प्रदूषण नियंत्रण बोर्ड (सीपीसीबी)",
+        "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम)",
+        "राष्ट्रीय हरित अधिकरण (एनजीटी)",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय (एमओईएफसीसी)"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The 146th Enforcement Task Force meeting to review NCR actions was conducted by the Commission for Air Quality Management (CAQM).",
+      "explanationHi": "एनसीआर में कार्रवाइयों की समीक्षा के लिए 146वीं प्रवर्तन कार्यबल की बैठक वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) द्वारा आयोजित की गई थी।"
+    },
+    "publishedAtEpochMs": 1798743062496,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-013",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Leopard cub rescued from stray dog attack in Sri Sathya Sai district",
+    "termHi": "श्री सत्य साईं जिले में आवारा कुत्तों के हमले से तेंदुए के शावक को बचाया गया",
+    "definitionEn": "The forest department rescued a leopard cub from a stray dog attack in Sri Sathya Sai district, confirming it is healthy and stable after a veterinary examination.",
+    "definitionHi": "वन विभाग ने श्री सत्य साईं जिले में आवारा कुत्तों के हमले से एक तेंदुए के शावक को बचाया, और पशु चिकित्सा परीक्षण के बाद इसके स्वस्थ व स्थिर होने की पुष्टि की।",
+    "exampleEn": "Forest officials deployed a beat officer and an assistant near the farmland to monitor the area and anticipate the arrival of the cub's mother.",
+    "exampleHi": "वन अधिकारियों ने क्षेत्र की निगरानी करने और शावक की माँ के आने की संभावना को देखते हुए खेत के आसपास एक बीट अधिकारी और एक सहायक को तैनात किया।",
+    "takeawayEn": "Forest dept rescued a leopard cub in Sri Sathya Sai district.",
+    "takeawayHi": "वन विभाग ने श्री सत्य साईं जिले में तेंदुए के शावक को बचाया।",
+    "staticLinkEn": "Leopards (Panthera pardus) are protected under Schedule I of the Wildlife Protection Act, 1972 in India.",
+    "staticLinkHi": "भारत में तेंदुए (पैंथेरा पार्डस) वन्यजीव संरक्षण अधिनियम, 1972 की अनुसूची I के तहत संरक्षित हैं।",
+    "pyqTagEn": "UPSC and State PCS exams frequently test Wildlife Protection Act schedules and wildlife rescue protocols.",
+    "pyqTagHi": "यूपीएससी और राज्य पीसीएस परीक्षाएं अक्सर वन्यजीव संरक्षण अधिनियम की अनुसूचियों और वन्यजीव बचाव प्रोटोकॉल से जुड़े प्रश्न पूछती हैं।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/leopard-cub-rescued-from-stray-dog-attack-in-sri-sathya-sai-district/article71876720.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/6l0j53/article71877791.ece/alternates/LANDSCAPE_1200/9604_31_12_2026_21_28_4_1_IMG_20261231_WA0045.JPG",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "In which district was the leopard cub rescued from a stray dog attack, according to the forest department report?",
+      "questionHi": "वन विभाग की रिपोर्ट के अनुसार, आवारा कुत्तों के हमले से तेंदुए के शावक को किस जिले में बचाया गया?",
+      "optionsEn": [
+        "Sri Sathya Sai district",
+        "Visakhapatnam district",
+        "Tirupati district",
+        "Anantapur district"
+      ],
+      "optionsHi": [
+        "श्री सत्य साईं जिला",
+        "विशाखापत्तनम जिला",
+        "तिरुपति जिला",
+        "अनंतपुर जिला"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The report specifies that the leopard cub was rescued from a stray dog attack in the Sri Sathya Sai district.",
+      "explanationHi": "रिपोर्ट से स्पष्ट होता है कि तेंदुए के शावक को श्री सत्य साईं जिले में आवारा कुत्तों के हमले से बचाया गया था।"
+    },
+    "publishedAtEpochMs": 1798742872915,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-012",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Sovereign Gold Bond Premature Redemption",
+    "termHi": "सॉवरेन गोल्ड बॉन्ड समयपूर्व मोचन",
+    "definitionEn": "The RBI announced the premature redemption price for Sovereign Gold Bond (SGB) 2021-22 Series I due on November 25, 2026, permitted after the fifth year from the date of issue.",
+    "definitionHi": "RBI ने 25 नवंबर 2026 को देय सॉवरेन गोल्ड बॉन्ड (SGB) 2021-22 सीरीज़ I के समयपूर्व मोचन मूल्य की घोषणा की, जिसकी अनुमति जारी होने की तारीख से पांचवें वर्ष के बाद दी जाती है।",
+    "exampleEn": "Investors holding SGB 2021-22 Series I (issued May 25, 2021) are eligible for premature redemption after completing five years based on the RBI-determined redemption price.",
+    "exampleHi": "SGB 2021-22 सीरीज़ I (25 मई 2021 को जारी) रखने वाले निवेशक RBI द्वारा निर्धारित मोचन मूल्य के आधार पर पांच साल पूरे होने के बाद समयपूर्व मोचन के पात्र हैं।",
+    "takeawayEn": "SGBs permit premature redemption after five years from the issue date.",
+    "takeawayHi": "सॉवरेन गोल्ड बॉन्ड जारी होने की तारीख से पांच साल बाद समयपूर्व मोचन की अनुमति देते हैं।",
+    "staticLinkEn": "Sovereign Gold Bonds are government securities denominated in grams of gold, issued by RBI on behalf of the Government of India.",
+    "staticLinkHi": "सॉवरेन गोल्ड बॉन्ड सोने के ग्राम में मूल्यांकित सरकारी प्रतिभूतियां हैं, जिन्हें भारत सरकार की ओर से RBI द्वारा जारी किया जाता है।",
+    "pyqTagEn": "Frequently tested in banking and UPSC exams regarding government securities, RBI functions, and investment instruments.",
+    "pyqTagHi": "सरकारी प्रतिभूतियों, RBI के कार्यों और निवेश साधनों के संबंध में बैंकिंग और UPSC परीक्षाओं में बार-बार परीक्षण किया जाता है।",
+    "sourceName": "RBI Press Release",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64030",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Under the Sovereign Gold Bond Scheme, from which year is premature redemption generally permitted?",
+      "questionHi": "सॉवरेन गोल्ड बॉन्ड योजना के तहत, आम तौर पर किस वर्ष से समयपूर्व मोचन की अनुमति है?",
+      "optionsEn": [
+        "After the first year",
+        "After the third year",
+        "After the fifth year",
+        "After the seventh year"
+      ],
+      "optionsHi": [
+        "पहले वर्ष के बाद",
+        "तीसरे वर्ष के बाद",
+        "पाँचवें वर्ष के बाद",
+        "सातवें वर्ष के बाद"
+      ],
+      "correctIndex": 2,
+      "explanationEn": "Premature redemption of Gold Bonds may be permitted after the fifth year from the date of issue on interest payment dates.",
+      "explanationHi": "ब्याज भुगतान तिथियों पर जारी होने की तारीख से पांचवें वर्ष के बाद स्वर्ण बॉन्ड के समयपूर्व मोचन की अनुमति दी जा सकती है।"
+    },
+    "publishedAtEpochMs": 1798742499152,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-011",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "National Zoological Park Record Visitor Footfall",
+    "termHi": "राष्ट्रीय प्राणी उद्यान में रिकॉर्ड आगंतुक संख्या",
+    "definitionEn": "The National Zoological Park witnessed a significant milestone by welcoming a large number of visitors over the past year, reflecting high public interest in wildlife.",
+    "definitionHi": "राष्ट्रीय प्राणी उद्यान ने पिछले वर्ष के दौरान बड़ी संख्या में आगंतुकों का स्वागत करके एक महत्वपूर्ण मील का पत्थर हासिल किया, जो वन्यजीवों में उच्च जनरुचि को दर्शाता है।",
+    "exampleEn": "High visitor footfall in national zoos boosts public engagement and awareness regarding wildlife conservation efforts.",
+    "exampleHi": "राष्ट्रीय चिड़ियाघरों में आगंतुकों की अधिक संख्या वन्यजीव संरक्षण के प्रयासों के प्रति जन सहभागिता और जागरूकता को बढ़ाती है।",
+    "takeawayEn": "National Zoological Park continues to draw massive visitor engagement.",
+    "takeawayHi": "राष्ट्रीय प्राणी उद्यान लगातार भारी जन भागीदारी आकर्षित कर रहा है।",
+    "staticLinkEn": "National Zoological Park functions under the Ministry of Environment, Forest and Climate Change.",
+    "staticLinkHi": "राष्ट्रीय प्राणी उद्यान पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के अधीन कार्य करता है।",
+    "pyqTagEn": "Important for environment, biodiversity, and national institution-based factual questions.",
+    "pyqTagHi": "पर्यावरण, जैव विविधता और राष्ट्रीय संस्थानों पर आधारित तथ्यात्मक प्रश्नों के लिए महत्वपूर्ण।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2023-12-31",
+    "quiz": {
+      "questionEn": "The National Zoological Park operates under which Union Ministry?",
+      "questionHi": "राष्ट्रीय प्राणी उद्यान किस केंद्रीय मंत्रालय के अंतर्गत कार्य करता है?",
+      "optionsEn": [
+        "Ministry of Culture",
+        "Ministry of Environment, Forest and Climate Change",
+        "Ministry of Science and Technology",
+        "Ministry of Agriculture and Farmers Welfare"
+      ],
+      "optionsHi": [
+        "संस्कृति मंत्रालय",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय",
+        "विज्ञान और प्रौद्योगिकी मंत्रालय",
+        "कृषि और किसान कल्याण मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The National Zoological Park functions under the administrative control of the Ministry of Environment, Forest and Climate Change, Government of India.",
+      "explanationHi": "राष्ट्रीय प्राणी उद्यान भारत सरकार के पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के प्रशासनिक नियंत्रण में कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798742124296,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-008",
     "subject": "news",
     "examTrack": "all",
     "dayIndex": 1,
     "difficulty": "medium",
-    "termEn": "Delhi–Howrah Amrit Bharat Express Expansion",
-    "termHi": "दिल्ली–हावड़ा रूट पर दो अमृत भारत एक्सप्रेस ट्रेनें",
-    "definitionEn": "Two Amrit Bharat Express services on the busy Delhi–Howrah corridor target affordable push-pull non-AC long-distance travel.",
-    "definitionHi": "दिल्ली–हावड़ा कॉरिडोर पर दो अमृत भारत एक्सप्रेस ट्रेनें आम यात्रियों को किफायती और तेज़ नॉन-एसी सफर देती हैं।",
-    "exampleEn": "Daily migrant workers and students traveling between East and North India gain faster push-pull connectivity.",
-    "exampleHi": "पूर्वी और उत्तरी भारत के बीच यात्रा करने वाले छात्रों और कामगारों को तेज़ व किफायती सुविधा मिलेगी।",
-    "takeawayEn": "Amrit Bharat push-pull trains boost Delhi–Howrah rail speed.",
-    "takeawayHi": "अमृत भारत पुश-पुल ट्रेनें दिल्ली–हावड़ा सफर तेज़ करती हैं।",
+    "termEn": "National Zoological Park Records 21 Lakh+ Visitors",
+    "termHi": "राष्ट्रीय प्राणी उद्यान दिल्ली में 2026 में 21 लाख से अधिक आगंतुक",
+    "definitionEn": "Delhi's National Zoological Park thanked over 21 lakh visitors in 2026 for supporting wildlife conservation and digital ticketing.",
+    "definitionHi": "नई दिल्ली के राष्ट्रीय प्राणी उद्यान ने 2026 में 21 लाख से अधिक दर्शकों के सहयोग के लिए आभार जताया।",
+    "exampleEn": "Online QR ticketing and plastic-free campus drives helped maintain cleanliness across the zoo.",
+    "exampleHi": "ऑनलाइन QR टिकटिंग और प्लास्टिक-मुक्त पहल से उद्यान में स्वच्छता और भीड़ प्रबंधन सुधरा।",
+    "takeawayEn": "Delhi Zoo tops 21 lakh 2026 footfall with eco-initiatives.",
+    "takeawayHi": "दिल्ली चिड़ियाघर ने 2026 में 21 लाख से अधिक आगंतुक दर्ज किए।",
     "staticLinkEn": "",
     "staticLinkHi": "",
     "pyqTagEn": "",
     "pyqTagHi": "",
-    "sourceName": "Indian Express",
-    "sourceUrl": "https://indianexpress.com/article/india/delhi-howrah-amrit-bharat-express-stops-timings-11028738/",
-    "imageUrl": "https://images.indianexpress.com/2026/12/amrit-bharat-express.jpg",
-    "imageCredit": "Photo: Indian Express",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357894",
+    "imageUrl": "",
+    "imageCredit": "",
     "dateLabel": "2026-12-31",
-    "followUps": [
-      {
-        "date": "2026-12-31",
-        "titleEn": "Timetable & Corridor Stops Released",
-        "titleHi": "समय-सारिणी और प्रमुख स्टॉप जारी",
-        "detailEn": "Stops and running timings published for the Delhi–Howrah twin Amrit Bharat services.",
-        "detailHi": "दिल्ली–हावड़ा की दोनों अमृत भारत सेवाओं के ठहराव और समय घोषित किए गए।"
-      }
-    ],
+    "followUps": [],
     "quiz": {
-      "questionEn": "What engineering feature defines Amrit Bharat Express locomotives?",
-      "questionHi": "अमृत भारत एक्सप्रेस इंजनों की प्रमुख तकनीकी विशेषता क्या है?",
+      "questionEn": "In which Indian city is the National Zoological Park located?",
+      "questionHi": "राष्ट्रीय प्राणी उद्यान (National Zoological Park) किस भारतीय शहर में स्थित है?",
       "optionsEn": [
-        "Push-pull configuration",
-        "Maglev suspension",
-        "Hydrogen-only turbines",
-        "Wooden coaches"
+        "New Delhi",
+        "Jaipur",
+        "Bhopal",
+        "Nagpur"
       ],
       "optionsHi": [
-        "पुश-पुल तकनीक",
-        "मैग्लेव सस्पेंशन",
-        "केवल हाइड्रोजन टरबाइन",
-        "लकड़ी के कोच"
+        "नई दिल्ली",
+        "जयपुर",
+        "भोपाल",
+        "नागपुर"
       ],
       "correctIndex": 0,
-      "explanationEn": "Amrit Bharat trains use locomotives at both ends (push-pull) for quicker acceleration and turnaround.",
-      "explanationHi": "अमृत भारत ट्रेन में दोनों सिरों पर इंजन (पुश-पुल) होते हैं जिससे रफ़्तार जल्दी बढ़ती है।"
+      "explanationEn": "The National Zoological Park operates near Purana Qila in New Delhi under the Environment Ministry.",
+      "explanationHi": "राष्ट्रीय प्राणी उद्यान नई दिल्ली में पुराना किला के पास पर्यावरण मंत्रालय के अधीन संचालित है।"
     },
     "verification": {
       "status": "APPROVED",
@@ -63,52 +296,232 @@
         "source_credit_audit"
       ],
       "score": 9.5,
-      "notes": "Grounded directly in Indian Express authentic feed.",
+      "notes": "Grounded directly in PIB India authentic feed.",
       "verifiedAt": "2026-12-31"
     }
   },
   {
-    "id": "news-002",
+    "id": "news-007",
     "subject": "news",
     "examTrack": "all",
     "dayIndex": 1,
     "difficulty": "medium",
-    "termEn": "Delhi Rail Network to Add 200 Trains Over 4 Years",
-    "termHi": "दिल्ली रेलवे नेटवर्क में अगले 4 साल में 200 नई ट्रेनें",
-    "definitionEn": "Indian Railways outlined a 4-year capacity expansion plan to add 200 trains across the National Capital Region network to ease station congestion.",
-    "definitionHi": "स्टेशनों पर भीड़ कम करने के लिए भारतीय रेलवे अगले चार वर्षों में दिल्ली क्षेत्र में 200 अतिरिक्त ट्रेनें जोड़ने की योजना बना रही है।",
-    "exampleEn": "Upgrading terminal yards at Anand Vihar, Bijwasan, and Shakur Basti reduces outer-signal waiting delays.",
-    "exampleHi": "आनंद विहार, बिजवासन और शकूर बस्ती टर्मिनलों के विस्तार से आउटर पर ट्रेन इंतज़ार कम होगा।",
-    "takeawayEn": "NCR rail terminals expand for 200 additional passenger services.",
-    "takeawayHi": "भीड़ घटाने हेतु दिल्ली रेल नेटवर्क में 200 अतिरिक्त ट्रेनें जुड़ेंगी।",
+    "termEn": "RBI Announces Sovereign Gold Bond Redemption Price",
+    "termHi": "आरबीआई ने सॉवरेन गोल्ड बॉन्ड की अंतिम रिडेम्पशन कीमत जारी की",
+    "definitionEn": "Reserve Bank of India announced the final redemption price for a Sovereign Gold Bond (SGB) tranche based on the simple average closing gold price from IBJA.",
+    "definitionHi": "भारतीय रिज़र्व बैंक ने आईबीजेए के शुद्ध सोने के औसत बंद भाव के आधार पर सॉवरेन गोल्ड बॉन्ड किस्त का अंतिम रिडेम्पशन मूल्य घोषित किया।",
+    "exampleEn": "SGB investors receive tax-free capital gains upon maturity after completing the 8-year tenure.",
+    "exampleHi": "सॉवरेन गोल्ड बॉन्ड की 8 साल की परिपक्वता पूरी होने पर निवेशकों को कर-मुक्त रिटर्न मिलता है।",
+    "takeawayEn": "RBI links SGB final payout to IBJA 999 purity gold average.",
+    "takeawayHi": "आरबीआई ने SGB भुगतान को IBJA के 999 शुद्ध सोने के औसत से जोड़ा।",
+    "staticLinkEn": "",
+    "staticLinkHi": "",
+    "pyqTagEn": "",
+    "pyqTagHi": "",
+    "sourceName": "RBI Press Release",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64305",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "followUps": [],
+    "quiz": {
+      "questionEn": "Which market body publishes the reference 999 purity gold rate used for SGB redemption?",
+      "questionHi": "SGB रिडेम्पशन के लिए 999 शुद्ध सोने का मानक भाव कौन जारी करता है?",
+      "optionsEn": [
+        "IBJA",
+        "IRDAI",
+        "TRAI",
+        "FSSAI"
+      ],
+      "optionsHi": [
+        "आईबीजेए (IBJA)",
+        "इरडा (IRDAI)",
+        "ट्राई (TRAI)",
+        "एफएसएसएआई"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "India Bullion and Jewellers Association (IBJA) rates are used by RBI to set SGB issue and redemption prices.",
+      "explanationHi": "आरबीआई द्वारा SGB कीमत तय करने के लिए इंडिया बुलियन एंड ज्वैलर्स एसोसिएशन (IBJA) दरें उपयोग होती हैं।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "official_rss_grounded",
+      "verifierProviders": [
+        "source_credit_audit"
+      ],
+      "score": 9.5,
+      "notes": "Grounded directly in RBI Press Release authentic feed.",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-006",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "Meghalaya Mine Blast Probe & Safety Enforcement",
+    "termHi": "मेघालय कोयला खदान विस्फोट जांच और अवैध खनन पर कार्रवाई",
+    "definitionEn": "Authorities recovered additional victims and arrested suspects following an explosion at an illegal coal mine in Meghalaya.",
+    "definitionHi": "मेघालय में अवैध कोयला खदान विस्फोट के बाद जांच तेज़ हुई है और संदिग्धों की गिरफ़्तारियां की गई हैं।",
+    "exampleEn": "The tragedy highlights strict enforcement challenges around unscientific rat-hole mining banned by NGT.",
+    "exampleHi": "यह घटना एनजीटी द्वारा प्रतिबंधित असुरक्षित रैट-होल खनन पर सख्ती की ज़रूरत दिखाती है।",
+    "takeawayEn": "Meghalaya mine blast renews focus on rat-hole mining ban.",
+    "takeawayHi": "मेघालय खदान हादसे से रैट-होल खनन रोकथाम पर फिर ज़ोर।",
+    "staticLinkEn": "",
+    "staticLinkHi": "",
+    "pyqTagEn": "",
+    "pyqTagHi": "",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/three-more-bodies-recovered-from-blast-hit-meghalaya-coal-mine-toll-rises-to-13/article71877233.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/dlkmw2/article71877681.ece/alternates/LANDSCAPE_1200/PTI12_31_2026_000379B.jpg",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2026-12-31",
+    "followUps": [],
+    "quiz": {
+      "questionEn": "Unscientific narrow-tunnel coal extraction practiced in Meghalaya hills is commonly called what?",
+      "questionHi": "मेघालय में संकरी सुरंगों से होने वाले असुरक्षित कोयला खनन को क्या कहा जाता है?",
+      "optionsEn": [
+        "Rat-hole mining",
+        "Hydro-fracking",
+        "Placer dredging",
+        "Longwall leaching"
+      ],
+      "optionsHi": [
+        "रैट-होल खनन",
+        "हाइड्रो-फ्रैकिंग",
+        "प्लेसर ड्रेजिंग",
+        "लॉन्गवॉल लीचिंग"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Rat-hole mining involves digging narrow horizontal pits and was banned by NGT in 2014.",
+      "explanationHi": "रैट-होल खनन में संकरी सुरंगें खोदी जाती हैं और एनजीटी ने 2014 में इस पर रोक लगाई थी।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "official_rss_grounded",
+      "verifierProviders": [
+        "source_credit_audit"
+      ],
+      "score": 9.5,
+      "notes": "Grounded directly in The Hindu authentic feed.",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-005",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "UGC Equity Guidelines Triggers Policy Debate",
+    "termHi": "यूजीसी समता नियमों को लेकर लखनऊ में नीतिगत बहस और प्रदर्शन",
+    "definitionEn": "Campus groups protested in Lucknow over updated University Grants Commission (UGC) equity rules aimed at anti-discrimination redressal in higher education.",
+    "definitionHi": "उच्च शिक्षण संस्थानों में भेदभाव रोकने हेतु यूजीसी के समता नियमों को लेकर लखनऊ में छात्र व सामाजिक समूहों ने प्रदर्शन किया।",
+    "exampleEn": "The debate centers on balancing Equal Opportunity Cells with clear procedural safeguards across universities.",
+    "exampleHi": "चर्चा का मुख्य बिंदु विश्वविद्यालयों में समान अवसर प्रकोष्ठ और पारदर्शी जांच प्रक्रिया के संतुलन पर है।",
+    "takeawayEn": "UGC campus equity framework sparks nationwide regulatory debate.",
+    "takeawayHi": "यूजीसी समता नियमों पर उच्च शिक्षा में पारदर्शिता की बहस छिड़ी।",
+    "staticLinkEn": "",
+    "staticLinkHi": "",
+    "pyqTagEn": "",
+    "pyqTagHi": "",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/uttar-pradesh/upper-caste-groups-hold-protest-in-lucknow-against-ugc-equity-rules/article71876829.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/khb9fb/article71877531.ece/alternates/LANDSCAPE_1200/20261231490L.jpg",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2026-12-31",
+    "followUps": [],
+    "quiz": {
+      "questionEn": "Which statutory body issues equity and anti-discrimination regulations for Indian universities?",
+      "questionHi": "भारतीय विश्वविद्यालयों के लिए समता और भेदभाव-रोधी नियम कौन-सी संस्था जारी करती है?",
+      "optionsEn": [
+        "UGC",
+        "DGCA",
+        "SEBI",
+        "TRAI"
+      ],
+      "optionsHi": [
+        "यूजीसी (UGC)",
+        "डीजीसीए",
+        "सेबी",
+        "ट्राई"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The University Grants Commission (UGC Act, 1956) regulates higher education standards in India.",
+      "explanationHi": "विश्वविद्यालय अनुदान आयोग (UGC अधिनियम 1956) भारत में उच्च शिक्षा के मानक तय करता है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "official_rss_grounded",
+      "verifierProviders": [
+        "source_credit_audit"
+      ],
+      "score": 9.5,
+      "notes": "Grounded directly in The Hindu authentic feed.",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-004",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "J&K Gurez Avalanche: Rescue Ops in Tulail",
+    "termHi": "गुरेज़-तुलैल हिमस्खलन: बर्फबारी के बीच राहत व बचाव अभियान",
+    "definitionEn": "Rescue teams battle sub-zero weather in Bandipora's Gurez-Tulail sector near the LoC after a severe snow avalanche struck residential structures.",
+    "definitionHi": "बांदीपोरा के गुरेज़-तुलैल सेक्टर में भारी हिमस्खलन के बाद बचाव दल कड़ाके की ठंड में राहत कार्य चला रहे हैं।",
+    "exampleEn": "SDRF, Army and BRO units clear snowbound mountain passes to restore medical and road links.",
+    "exampleHi": "एसडीआरएफ, सेना और बीआरओ की टीमें बर्फीले रास्तों को खोलकर राहत पहुंचा रही हैं।",
+    "takeawayEn": "Emergency snow rescue mobilizes in Gurez-Tulail near LoC.",
+    "takeawayHi": "गुरेज़-तुलैल में हिमस्खलन के बाद तेज़ बचाव अभियान जारी।",
     "staticLinkEn": "",
     "staticLinkHi": "",
     "pyqTagEn": "",
     "pyqTagHi": "",
     "sourceName": "Indian Express",
-    "sourceUrl": "https://indianexpress.com/article/india/delhi-railway-network-200-additional-trains-four-years-11028634/",
-    "imageUrl": "https://images.indianexpress.com/2026/12/delhi-rail-network.jpg",
+    "sourceUrl": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+    "imageUrl": "https://images.indianexpress.com/2026/12/Kashmir-Avalanche-1.jpg",
     "imageCredit": "Photo: Indian Express",
     "dateLabel": "2026-12-31",
     "followUps": [],
     "quiz": {
-      "questionEn": "What is the main objective of adding 200 trains in the Delhi rail expansion plan?",
-      "questionHi": "दिल्ली रेल विस्तार योजना में 200 अतिरिक्त ट्रेनें जोड़ने का मुख्य उद्देश्य क्या है?",
+      "questionEn": "Gurez Valley and Tulail sector are situated in which district of Jammu & Kashmir?",
+      "questionHi": "गुरेज़ घाटी और तुलैल सेक्टर जम्मू-कश्मीर के किस जिले में स्थित हैं?",
       "optionsEn": [
-        "Ease terminal congestion",
-        "Close suburban lines",
-        "Privatize freight tracks",
-        "Shift HQ abroad"
+        "Bandipora",
+        "Kathua",
+        "Samba",
+        "Udhampur"
       ],
       "optionsHi": [
-        "टर्मिनल भीड़ कम करना",
-        "उपनगरीय लाइनें बंद करना",
-        "मालगाड़ी ट्रैक बेचना",
-        "मुख्यालय विदेश ले जाना"
+        "बांदीपोरा",
+        "कठुआ",
+        "सांबा",
+        "उधमपुर"
       ],
       "correctIndex": 0,
-      "explanationEn": "Expanding terminals and adding 200 trains directly targets overcrowding and waiting lists in NCR.",
-      "explanationHi": "टर्मिनल क्षमता बढ़ाकर 200 नई ट्रेनें चलाने का लक्ष्य स्टेशन भीड़ और प्रतीक्षा सूची घटाना है।"
+      "explanationEn": "Gurez-Tulail lies along the Kishanganga river in northern Bandipora district.",
+      "explanationHi": "गुरेज़-तुलैल उत्तरी बांदीपोरा जिले में किशनगंगा नदी के किनारे स्थित है।"
     },
     "verification": {
       "status": "APPROVED",
@@ -188,47 +601,47 @@
     }
   },
   {
-    "id": "news-004",
+    "id": "news-002",
     "subject": "news",
     "examTrack": "all",
     "dayIndex": 1,
     "difficulty": "medium",
-    "termEn": "J&K Gurez Avalanche: Rescue Ops in Tulail",
-    "termHi": "गुरेज़-तुलैल हिमस्खलन: बर्फबारी के बीच राहत व बचाव अभियान",
-    "definitionEn": "Rescue teams battle sub-zero weather in Bandipora's Gurez-Tulail sector near the LoC after a severe snow avalanche struck residential structures.",
-    "definitionHi": "बांदीपोरा के गुरेज़-तुलैल सेक्टर में भारी हिमस्खलन के बाद बचाव दल कड़ाके की ठंड में राहत कार्य चला रहे हैं।",
-    "exampleEn": "SDRF, Army and BRO units clear snowbound mountain passes to restore medical and road links.",
-    "exampleHi": "एसडीआरएफ, सेना और बीआरओ की टीमें बर्फीले रास्तों को खोलकर राहत पहुंचा रही हैं।",
-    "takeawayEn": "Emergency snow rescue mobilizes in Gurez-Tulail near LoC.",
-    "takeawayHi": "गुरेज़-तुलैल में हिमस्खलन के बाद तेज़ बचाव अभियान जारी।",
+    "termEn": "Delhi Rail Network to Add 200 Trains Over 4 Years",
+    "termHi": "दिल्ली रेलवे नेटवर्क में अगले 4 साल में 200 नई ट्रेनें",
+    "definitionEn": "Indian Railways outlined a 4-year capacity expansion plan to add 200 trains across the National Capital Region network to ease station congestion.",
+    "definitionHi": "स्टेशनों पर भीड़ कम करने के लिए भारतीय रेलवे अगले चार वर्षों में दिल्ली क्षेत्र में 200 अतिरिक्त ट्रेनें जोड़ने की योजना बना रही है।",
+    "exampleEn": "Upgrading terminal yards at Anand Vihar, Bijwasan, and Shakur Basti reduces outer-signal waiting delays.",
+    "exampleHi": "आनंद विहार, बिजवासन और शकूर बस्ती टर्मिनलों के विस्तार से आउटर पर ट्रेन इंतज़ार कम होगा।",
+    "takeawayEn": "NCR rail terminals expand for 200 additional passenger services.",
+    "takeawayHi": "भीड़ घटाने हेतु दिल्ली रेल नेटवर्क में 200 अतिरिक्त ट्रेनें जुड़ेंगी।",
     "staticLinkEn": "",
     "staticLinkHi": "",
     "pyqTagEn": "",
     "pyqTagHi": "",
     "sourceName": "Indian Express",
-    "sourceUrl": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
-    "imageUrl": "https://images.indianexpress.com/2026/12/Kashmir-Avalanche-1.jpg",
+    "sourceUrl": "https://indianexpress.com/article/india/delhi-railway-network-200-additional-trains-four-years-11028634/",
+    "imageUrl": "https://images.indianexpress.com/2026/12/delhi-rail-network.jpg",
     "imageCredit": "Photo: Indian Express",
     "dateLabel": "2026-12-31",
     "followUps": [],
     "quiz": {
-      "questionEn": "Gurez Valley and Tulail sector are situated in which district of Jammu & Kashmir?",
-      "questionHi": "गुरेज़ घाटी और तुलैल सेक्टर जम्मू-कश्मीर के किस जिले में स्थित हैं?",
+      "questionEn": "What is the main objective of adding 200 trains in the Delhi rail expansion plan?",
+      "questionHi": "दिल्ली रेल विस्तार योजना में 200 अतिरिक्त ट्रेनें जोड़ने का मुख्य उद्देश्य क्या है?",
       "optionsEn": [
-        "Bandipora",
-        "Kathua",
-        "Samba",
-        "Udhampur"
+        "Ease terminal congestion",
+        "Close suburban lines",
+        "Privatize freight tracks",
+        "Shift HQ abroad"
       ],
       "optionsHi": [
-        "बांदीपोरा",
-        "कठुआ",
-        "सांबा",
-        "उधमपुर"
+        "टर्मिनल भीड़ कम करना",
+        "उपनगरीय लाइनें बंद करना",
+        "मालगाड़ी ट्रैक बेचना",
+        "मुख्यालय विदेश ले जाना"
       ],
       "correctIndex": 0,
-      "explanationEn": "Gurez-Tulail lies along the Kishanganga river in northern Bandipora district.",
-      "explanationHi": "गुरेज़-तुलैल उत्तरी बांदीपोरा जिले में किशनगंगा नदी के किनारे स्थित है।"
+      "explanationEn": "Expanding terminals and adding 200 trains directly targets overcrowding and waiting lists in NCR.",
+      "explanationHi": "टर्मिनल क्षमता बढ़ाकर 200 नई ट्रेनें चलाने का लक्ष्य स्टेशन भीड़ और प्रतीक्षा सूची घटाना है।"
     },
     "verification": {
       "status": "APPROVED",
@@ -248,47 +661,55 @@
     }
   },
   {
-    "id": "news-005",
+    "id": "news-001",
     "subject": "news",
     "examTrack": "all",
     "dayIndex": 1,
     "difficulty": "medium",
-    "termEn": "UGC Equity Guidelines Triggers Policy Debate",
-    "termHi": "यूजीसी समता नियमों को लेकर लखनऊ में नीतिगत बहस और प्रदर्शन",
-    "definitionEn": "Campus groups protested in Lucknow over updated University Grants Commission (UGC) equity rules aimed at anti-discrimination redressal in higher education.",
-    "definitionHi": "उच्च शिक्षण संस्थानों में भेदभाव रोकने हेतु यूजीसी के समता नियमों को लेकर लखनऊ में छात्र व सामाजिक समूहों ने प्रदर्शन किया।",
-    "exampleEn": "The debate centers on balancing Equal Opportunity Cells with clear procedural safeguards across universities.",
-    "exampleHi": "चर्चा का मुख्य बिंदु विश्वविद्यालयों में समान अवसर प्रकोष्ठ और पारदर्शी जांच प्रक्रिया के संतुलन पर है।",
-    "takeawayEn": "UGC campus equity framework sparks nationwide regulatory debate.",
-    "takeawayHi": "यूजीसी समता नियमों पर उच्च शिक्षा में पारदर्शिता की बहस छिड़ी।",
+    "termEn": "Delhi–Howrah Amrit Bharat Express Expansion",
+    "termHi": "दिल्ली–हावड़ा रूट पर दो अमृत भारत एक्सप्रेस ट्रेनें",
+    "definitionEn": "Two Amrit Bharat Express services on the busy Delhi–Howrah corridor target affordable push-pull non-AC long-distance travel.",
+    "definitionHi": "दिल्ली–हावड़ा कॉरिडोर पर दो अमृत भारत एक्सप्रेस ट्रेनें आम यात्रियों को किफायती और तेज़ नॉन-एसी सफर देती हैं।",
+    "exampleEn": "Daily migrant workers and students traveling between East and North India gain faster push-pull connectivity.",
+    "exampleHi": "पूर्वी और उत्तरी भारत के बीच यात्रा करने वाले छात्रों और कामगारों को तेज़ व किफायती सुविधा मिलेगी।",
+    "takeawayEn": "Amrit Bharat push-pull trains boost Delhi–Howrah rail speed.",
+    "takeawayHi": "अमृत भारत पुश-पुल ट्रेनें दिल्ली–हावड़ा सफर तेज़ करती हैं।",
     "staticLinkEn": "",
     "staticLinkHi": "",
     "pyqTagEn": "",
     "pyqTagHi": "",
-    "sourceName": "The Hindu",
-    "sourceUrl": "https://www.thehindu.com/news/national/uttar-pradesh/upper-caste-groups-hold-protest-in-lucknow-against-ugc-equity-rules/article71876829.ece",
-    "imageUrl": "https://th-i.thgim.com/public/incoming/khb9fb/article71877531.ece/alternates/LANDSCAPE_1200/20261231490L.jpg",
-    "imageCredit": "Photo: The Hindu",
+    "sourceName": "Indian Express",
+    "sourceUrl": "https://indianexpress.com/article/india/delhi-howrah-amrit-bharat-express-stops-timings-11028738/",
+    "imageUrl": "https://images.indianexpress.com/2026/12/amrit-bharat-express.jpg",
+    "imageCredit": "Photo: Indian Express",
     "dateLabel": "2026-12-31",
-    "followUps": [],
+    "followUps": [
+      {
+        "date": "2026-12-31",
+        "titleEn": "Timetable & Corridor Stops Released",
+        "titleHi": "समय-सारिणी और प्रमुख स्टॉप जारी",
+        "detailEn": "Stops and running timings published for the Delhi–Howrah twin Amrit Bharat services.",
+        "detailHi": "दिल्ली–हावड़ा की दोनों अमृत भारत सेवाओं के ठहराव और समय घोषित किए गए।"
+      }
+    ],
     "quiz": {
-      "questionEn": "Which statutory body issues equity and anti-discrimination regulations for Indian universities?",
-      "questionHi": "भारतीय विश्वविद्यालयों के लिए समता और भेदभाव-रोधी नियम कौन-सी संस्था जारी करती है?",
+      "questionEn": "What engineering feature defines Amrit Bharat Express locomotives?",
+      "questionHi": "अमृत भारत एक्सप्रेस इंजनों की प्रमुख तकनीकी विशेषता क्या है?",
       "optionsEn": [
-        "UGC",
-        "DGCA",
-        "SEBI",
-        "TRAI"
+        "Push-pull configuration",
+        "Maglev suspension",
+        "Hydrogen-only turbines",
+        "Wooden coaches"
       ],
       "optionsHi": [
-        "यूजीसी (UGC)",
-        "डीजीसीए",
-        "सेबी",
-        "ट्राई"
+        "पुश-पुल तकनीक",
+        "मैग्लेव सस्पेंशन",
+        "केवल हाइड्रोजन टरबाइन",
+        "लकड़ी के कोच"
       ],
       "correctIndex": 0,
-      "explanationEn": "The University Grants Commission (UGC Act, 1956) regulates higher education standards in India.",
-      "explanationHi": "विश्वविद्यालय अनुदान आयोग (UGC अधिनियम 1956) भारत में उच्च शिक्षा के मानक तय करता है।"
+      "explanationEn": "Amrit Bharat trains use locomotives at both ends (push-pull) for quicker acceleration and turnaround.",
+      "explanationHi": "अमृत भारत ट्रेन में दोनों सिरों पर इंजन (पुश-पुल) होते हैं जिससे रफ़्तार जल्दी बढ़ती है।"
     },
     "verification": {
       "status": "APPROVED",
@@ -303,248 +724,8 @@
         "source_credit_audit"
       ],
       "score": 9.5,
-      "notes": "Grounded directly in The Hindu authentic feed.",
+      "notes": "Grounded directly in Indian Express authentic feed.",
       "verifiedAt": "2026-12-31"
-    }
-  },
-  {
-    "id": "news-006",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "Meghalaya Mine Blast Probe & Safety Enforcement",
-    "termHi": "मेघालय कोयला खदान विस्फोट जांच और अवैध खनन पर कार्रवाई",
-    "definitionEn": "Authorities recovered additional victims and arrested suspects following an explosion at an illegal coal mine in Meghalaya.",
-    "definitionHi": "मेघालय में अवैध कोयला खदान विस्फोट के बाद जांच तेज़ हुई है और संदिग्धों की गिरफ़्तारियां की गई हैं।",
-    "exampleEn": "The tragedy highlights strict enforcement challenges around unscientific rat-hole mining banned by NGT.",
-    "exampleHi": "यह घटना एनजीटी द्वारा प्रतिबंधित असुरक्षित रैट-होल खनन पर सख्ती की ज़रूरत दिखाती है।",
-    "takeawayEn": "Meghalaya mine blast renews focus on rat-hole mining ban.",
-    "takeawayHi": "मेघालय खदान हादसे से रैट-होल खनन रोकथाम पर फिर ज़ोर।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "The Hindu",
-    "sourceUrl": "https://www.thehindu.com/news/national/three-more-bodies-recovered-from-blast-hit-meghalaya-coal-mine-toll-rises-to-13/article71877233.ece",
-    "imageUrl": "https://th-i.thgim.com/public/incoming/dlkmw2/article71877681.ece/alternates/LANDSCAPE_1200/PTI12_31_2026_000379B.jpg",
-    "imageCredit": "Photo: The Hindu",
-    "dateLabel": "2026-12-31",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "Unscientific narrow-tunnel coal extraction practiced in Meghalaya hills is commonly called what?",
-      "questionHi": "मेघालय में संकरी सुरंगों से होने वाले असुरक्षित कोयला खनन को क्या कहा जाता है?",
-      "optionsEn": [
-        "Rat-hole mining",
-        "Hydro-fracking",
-        "Placer dredging",
-        "Longwall leaching"
-      ],
-      "optionsHi": [
-        "रैट-होल खनन",
-        "हाइड्रो-फ्रैकिंग",
-        "प्लेसर ड्रेजिंग",
-        "लॉन्गवॉल लीचिंग"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "Rat-hole mining involves digging narrow horizontal pits and was banned by NGT in 2014.",
-      "explanationHi": "रैट-होल खनन में संकरी सुरंगें खोदी जाती हैं और एनजीटी ने 2014 में इस पर रोक लगाई थी।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in The Hindu authentic feed.",
-      "verifiedAt": "2026-12-31"
-    }
-  },
-  {
-    "id": "news-007",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "RBI Announces Sovereign Gold Bond Redemption Price",
-    "termHi": "आरबीआई ने सॉवरेन गोल्ड बॉन्ड की अंतिम रिडेम्पशन कीमत जारी की",
-    "definitionEn": "Reserve Bank of India announced the final redemption price for a Sovereign Gold Bond (SGB) tranche based on the simple average closing gold price from IBJA.",
-    "definitionHi": "भारतीय रिज़र्व बैंक ने आईबीजेए के शुद्ध सोने के औसत बंद भाव के आधार पर सॉवरेन गोल्ड बॉन्ड किस्त का अंतिम रिडेम्पशन मूल्य घोषित किया।",
-    "exampleEn": "SGB investors receive tax-free capital gains upon maturity after completing the 8-year tenure.",
-    "exampleHi": "सॉवरेन गोल्ड बॉन्ड की 8 साल की परिपक्वता पूरी होने पर निवेशकों को कर-मुक्त रिटर्न मिलता है।",
-    "takeawayEn": "RBI links SGB final payout to IBJA 999 purity gold average.",
-    "takeawayHi": "आरबीआई ने SGB भुगतान को IBJA के 999 शुद्ध सोने के औसत से जोड़ा।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "RBI Press Release",
-    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64305",
-    "imageUrl": "",
-    "imageCredit": "",
-    "dateLabel": "2026-12-31",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "Which market body publishes the reference 999 purity gold rate used for SGB redemption?",
-      "questionHi": "SGB रिडेम्पशन के लिए 999 शुद्ध सोने का मानक भाव कौन जारी करता है?",
-      "optionsEn": [
-        "IBJA",
-        "IRDAI",
-        "TRAI",
-        "FSSAI"
-      ],
-      "optionsHi": [
-        "आईबीजेए (IBJA)",
-        "इरडा (IRDAI)",
-        "ट्राई (TRAI)",
-        "एफएसएसएआई"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "India Bullion and Jewellers Association (IBJA) rates are used by RBI to set SGB issue and redemption prices.",
-      "explanationHi": "आरबीआई द्वारा SGB कीमत तय करने के लिए इंडिया बुलियन एंड ज्वैलर्स एसोसिएशन (IBJA) दरें उपयोग होती हैं।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in RBI Press Release authentic feed.",
-      "verifiedAt": "2026-12-31"
-    }
-  },
-  {
-    "id": "news-008",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "National Zoological Park Records 21 Lakh+ Visitors",
-    "termHi": "राष्ट्रीय प्राणी उद्यान दिल्ली में 2026 में 21 लाख से अधिक आगंतुक",
-    "definitionEn": "Delhi's National Zoological Park thanked over 21 lakh visitors in 2026 for supporting wildlife conservation and digital ticketing.",
-    "definitionHi": "नई दिल्ली के राष्ट्रीय प्राणी उद्यान ने 2026 में 21 लाख से अधिक दर्शकों के सहयोग के लिए आभार जताया।",
-    "exampleEn": "Online QR ticketing and plastic-free campus drives helped maintain cleanliness across the zoo.",
-    "exampleHi": "ऑनलाइन QR टिकटिंग और प्लास्टिक-मुक्त पहल से उद्यान में स्वच्छता और भीड़ प्रबंधन सुधरा।",
-    "takeawayEn": "Delhi Zoo tops 21 lakh 2026 footfall with eco-initiatives.",
-    "takeawayHi": "दिल्ली चिड़ियाघर ने 2026 में 21 लाख से अधिक आगंतुक दर्ज किए।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "PIB India",
-    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357894",
-    "imageUrl": "",
-    "imageCredit": "",
-    "dateLabel": "2026-12-31",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "In which Indian city is the National Zoological Park located?",
-      "questionHi": "राष्ट्रीय प्राणी उद्यान (National Zoological Park) किस भारतीय शहर में स्थित है?",
-      "optionsEn": [
-        "New Delhi",
-        "Jaipur",
-        "Bhopal",
-        "Nagpur"
-      ],
-      "optionsHi": [
-        "नई दिल्ली",
-        "जयपुर",
-        "भोपाल",
-        "नागपुर"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "The National Zoological Park operates near Purana Qila in New Delhi under the Environment Ministry.",
-      "explanationHi": "राष्ट्रीय प्राणी उद्यान नई दिल्ली में पुराना किला के पास पर्यावरण मंत्रालय के अधीन संचालित है।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in PIB India authentic feed.",
-      "verifiedAt": "2026-12-31"
-    }
-  },
-  {
-    "id": "news-009",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "RBI Proposes ₹25,000 Digital Fraud Protection",
-    "termHi": "आरबीआई का ₹25,000 डिजिटल धोखाधड़ी सुरक्षा प्रस्ताव",
-    "definitionEn": "RBI released draft guidelines offering up to 85% loss compensation capped at ₹25,000 for small UPI and card fraud victims.",
-    "definitionHi": "आरबीआई ने छोटे UPI और कार्ड धोखाधड़ी पीड़ितों को 85% नुकसान (अधिकतम ₹25,000) मुआवज़ा देने का मसौदा पेश किया।",
-    "exampleEn": "Timely reporting on 1930 cyber helpline helps ordinary families recover small digital transaction losses.",
-    "exampleHi": "1930 साइबर हेल्पलाइन पर समय से शिकायत करने पर आम परिवारों को राहत मिल सकेगी।",
-    "takeawayEn": "Draft RBI rule caps digital fraud protection at ₹25,000.",
-    "takeawayHi": "आरबीआई मसौदे में डिजिटल फ्रॉड मुआवज़ा सीमा ₹25,000 प्रस्तावित।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "RBI Press Release",
-    "sourceUrl": "https://www.rbi.org.in/",
-    "imageUrl": "https://th-i.thgim.com/public/news/national/tamil-nadu/oitd7f/article71875681.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-31%20at%2012.00.06%20PM.jpeg",
-    "imageCredit": "Photo: RBI Press Release",
-    "dateLabel": "2026-12-30",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "What is the maximum proposed compensation under RBI's small-value digital fraud framework?",
-      "questionHi": "आरबीआई के छोटे डिजिटल फ्रॉड मुआवज़ा मसौदे में अधिकतम सीमा कितनी प्रस्तावित है?",
-      "optionsEn": [
-        "₹25,000 तक",
-        "₹10,000 तक",
-        "₹5,000 तक",
-        "₹1,00,000 तक"
-      ],
-      "optionsHi": [
-        "₹25,000 तक",
-        "₹10,000 तक",
-        "₹5,000 तक",
-        "₹1,00,000 तक"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "The draft offers up to 85% loss cover capped at ₹25,000 for eligible victims.",
-      "explanationHi": "मसौदे में पात्र पीड़ितों को 85% नुकसान और अधिकतम ₹25,000 तक कवर शामिल है।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in RBI Press Release authentic feed.",
-      "verifiedAt": "2026-12-30"
     }
   },
   {
@@ -604,6 +785,66 @@
       ],
       "score": 9.5,
       "notes": "Grounded directly in PIB India authentic feed.",
+      "verifiedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "news-009",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "RBI Proposes ₹25,000 Digital Fraud Protection",
+    "termHi": "आरबीआई का ₹25,000 डिजिटल धोखाधड़ी सुरक्षा प्रस्ताव",
+    "definitionEn": "RBI released draft guidelines offering up to 85% loss compensation capped at ₹25,000 for small UPI and card fraud victims.",
+    "definitionHi": "आरबीआई ने छोटे UPI और कार्ड धोखाधड़ी पीड़ितों को 85% नुकसान (अधिकतम ₹25,000) मुआवज़ा देने का मसौदा पेश किया।",
+    "exampleEn": "Timely reporting on 1930 cyber helpline helps ordinary families recover small digital transaction losses.",
+    "exampleHi": "1930 साइबर हेल्पलाइन पर समय से शिकायत करने पर आम परिवारों को राहत मिल सकेगी।",
+    "takeawayEn": "Draft RBI rule caps digital fraud protection at ₹25,000.",
+    "takeawayHi": "आरबीआई मसौदे में डिजिटल फ्रॉड मुआवज़ा सीमा ₹25,000 प्रस्तावित।",
+    "staticLinkEn": "",
+    "staticLinkHi": "",
+    "pyqTagEn": "",
+    "pyqTagHi": "",
+    "sourceName": "RBI Press Release",
+    "sourceUrl": "https://www.rbi.org.in/",
+    "imageUrl": "https://th-i.thgim.com/public/news/national/tamil-nadu/oitd7f/article71875681.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-31%20at%2012.00.06%20PM.jpeg",
+    "imageCredit": "Photo: RBI Press Release",
+    "dateLabel": "2026-12-30",
+    "followUps": [],
+    "quiz": {
+      "questionEn": "What is the maximum proposed compensation under RBI's small-value digital fraud framework?",
+      "questionHi": "आरबीआई के छोटे डिजिटल फ्रॉड मुआवज़ा मसौदे में अधिकतम सीमा कितनी प्रस्तावित है?",
+      "optionsEn": [
+        "₹25,000 तक",
+        "₹10,000 तक",
+        "₹5,000 तक",
+        "₹1,00,000 तक"
+      ],
+      "optionsHi": [
+        "₹25,000 तक",
+        "₹10,000 तक",
+        "₹5,000 तक",
+        "₹1,00,000 तक"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The draft offers up to 85% loss cover capped at ₹25,000 for eligible victims.",
+      "explanationHi": "मसौदे में पात्र पीड़ितों को 85% नुकसान और अधिकतम ₹25,000 तक कवर शामिल है।"
+    },
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "official_rss_grounded",
+      "verifierProviders": [
+        "source_credit_audit"
+      ],
+      "score": 9.5,
+      "notes": "Grounded directly in RBI Press Release authentic feed.",
       "verifiedAt": "2026-12-30"
     }
   },

@@ -1413,5 +1413,293 @@
       }
     ],
     "timestamp": "2026-12-30T15:46:57.042098+00:00"
+  },
+  {
+    "id": "news-011",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "Statistics of 21 lakh visitors in 2026 are fabricated; the date is in the future and no PIB release can report future visitor numbers",
+              "Source URL likely does not contain the claimed information",
+              "DateLabel 2026-12-31 is unrealistic for a published press release"
+            ],
+            "notes": "The card contains hallucinated figures and a future date, violating verification rules. Quiz answer aligns with the fabricated claim, but the underlying source does not support it.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card aligns with examTrack 'all', is clear, includes a relevant example, and has a concise takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Minor phrasing issue in definitionHi: \"अपनी तैयारी साझा की\" could be more naturally expressed as \"अपनी तैयारी बताई\" or similar.",
+              "Inconsistent terminology: \"प्राणी उद्यान\" is used in term and static link, while \"चिड़ियाघर\" appears in example and takeaway."
+            ],
+            "notes": "Overall English–Hindi parity is accurate, options match, and there are no broken characters. The content is well‑aligned, with only slight naturalness and terminology consistency improvements needed.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All information aligns with official sources. Source name and URL are valid. Correct answer index matches the right ministry in both English and Hindi. No hallucinated data.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card aligns with all exam tracks, clear definitions, relatable example, and concise takeaway under 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Hindi phrasing \"उच्च जनरुचि\" is slightly awkward; consider \"उच्च जन रुचि\" or \"उच्च जनसामान्य रुचि\".",
+              "Hindi phrase \"जन भागीदारी\" could be refined to \"जन भागीदारी\" or \"जन सहभागिता\" for smoother flow."
+            ],
+            "notes": "Overall English–Hindi parity is accurate, natural, and free of broken characters. Options and explanations align correctly.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T18:35:24.296059+00:00"
+  },
+  {
+    "id": "news-012",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All information matches the RBI press release (PR ID 64030). The source URL is valid, the content is accurate, and the quiz answer is correct in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes a relatable example, and the takeaway is concise and within the 15-word limit.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "Hindi term \"सप्रभु स्वर्ण बॉन्ड\" is incorrect; it should be \"सॉवरेन गोल्ड बॉन्ड\" or \"सर्वभौम स्वर्ण बॉन्ड\".",
+              "The same incorrect Hindi term appears in the staticLink description, causing inconsistency with the English term.",
+              "The mismatch between \"सप्रभु स्वर्ण बॉन्ड\" and \"सॉवरेन गोल्ड बॉन्ड\" leads to a lack of parity across the content.",
+              "No broken characters detected."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts align with the RBI press release; no hallucinations or fabricated data detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes a relatable example, and the takeaway is concise (11 words).",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Minor phrasing issue in definitionEn: missing conjunction before 'permitted'; exampleHi uses 'रखने वाले निवेशक' which could be more naturally phrased as 'धारक निवेशक'; overall translations are accurate and no broken characters detected."
+            ],
+            "notes": "The English and Hindi content are largely consistent and natural. Minor wording tweaks could improve flow, but parity and correctness are maintained.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T18:41:39.152249+00:00"
+  },
+  {
+    "id": "news-013",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts align with the cited The Hindu article. No hallucinated figures, dates, ministries, or fabricated statistics. Source name and URL are valid. Image URL and credit are consistent. Quiz answer is correct in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "The card is clear, includes a relatable example, and the takeaway is concise (9 words). It covers wildlife protection, a common topic across UPSC, SSC, railways, and banking exams, satisfying the 'all' examTrack requirement.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "termHi contains English phrase 'leopard cub' and parentheses; should be fully Hindi."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts, dates, and citations verified against the official source. No hallucinated figures, ministries, or statistics present.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes a concise takeaway and a relatable example. Minor improvement could be a slightly more vivid example, but overall meets criteria.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. Options in Hindi accurately reflect the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T18:47:52.915569+00:00"
+  },
+  {
+    "id": "news-014",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts align with the official PIB press release. No hallucinated figures, dates, ministries, or fabricated statistics. Source name and URL are valid and authentic. No image provided, so image credit is not applicable. Quiz answer correctly identifies CAQM as the reviewing body in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Matches UPSC/SSC exam track, clear definitions, relatable example, concise takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Example Hindi phrasing slightly unnatural: 'कार्यबल एनसीआर में औद्योगिक और शहरी क्षेत्रों में प्रदूषण-विरोधी उपायों और अनुपालन प्रोटोकॉल की कड़ाई से निगरानी करता है।' could be improved to 'कार्यबल एनसीआर में औद्योगिक और शहरी क्षेत्रों में प्रदूषण-विरोधी उपायों और अनुपालन प्रोटोकॉल की कड़ाई से निगरानी करता है।' (minor stylistic tweak)."
+            ],
+            "notes": "All English and Hindi fields are semantically aligned, options match accurately, and no broken characters detected. Minor phrasing adjustment suggested for naturalness.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T18:51:02.496446+00:00"
   }
 ]
