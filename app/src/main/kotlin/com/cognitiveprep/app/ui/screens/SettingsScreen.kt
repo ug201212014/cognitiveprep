@@ -152,36 +152,38 @@ fun SettingsScreen(
             ),
           )
         }
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-            Text(
-              if (isHindi) "अध्ययन ध्वनि प्रभाव" else "Study Sound Effects",
-              fontSize = 14.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-              if (isHindi) "कार्ड फ्लिप और सही उत्तर पर हल्की धुन" else "Gentle chimes on flips & correct answers",
-              fontSize = 11.5.sp,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
+        if (s.activeSubject != Subject.NEWS) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+              Text(
+                if (isHindi) "अध्ययन ध्वनि प्रभाव" else "Study Sound Effects",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              Text(
+                if (isHindi) "कार्ड फ्लिप और सही उत्तर पर हल्की धुन" else "Gentle chimes on flips & correct answers",
+                fontSize = 11.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+            Switch(
+              checked = s.soundEffectsEnabled,
+              onCheckedChange = onSoundEffectsToggle,
+              thumbContent = if (s.soundEffectsEnabled) { { Text("✓", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = MidnightNavy) } } else null,
+              colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = CognitiveTeal,
+                uncheckedThumbColor = if (isDark) Color(0xFFCBD5E1) else MaterialTheme.colorScheme.outline,
+                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                uncheckedBorderColor = if (isDark) Color(0xFF64748B) else MaterialTheme.colorScheme.outline,
+              ),
             )
           }
-          Switch(
-            checked = s.soundEffectsEnabled,
-            onCheckedChange = onSoundEffectsToggle,
-            thumbContent = if (s.soundEffectsEnabled) { { Text("✓", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = MidnightNavy) } } else null,
-            colors = SwitchDefaults.colors(
-              checkedThumbColor = Color.White,
-              checkedTrackColor = CognitiveTeal,
-              uncheckedThumbColor = if (isDark) Color(0xFFCBD5E1) else MaterialTheme.colorScheme.outline,
-              uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-              uncheckedBorderColor = if (isDark) Color(0xFF64748B) else MaterialTheme.colorScheme.outline,
-            ),
-          )
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
           Text(
@@ -259,52 +261,67 @@ fun SettingsScreen(
           }
         }
         Text(
-          text = if (isHindi) s.activeExam.pyqFocusHi else s.activeExam.pyqFocusEn,
+          text = when {
+            s.activeSubject == Subject.NEWS && isHindi -> "बिना किसी क्विज़ के ताज़ा ख़बरें व मुख्य बिंदु"
+            s.activeSubject == Subject.NEWS -> "Real news photos & key highlights • Zero quizzes"
+            isHindi -> s.activeExam.pyqFocusHi
+            else -> s.activeExam.pyqFocusEn
+          },
           fontSize = 11.5.sp,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
     }
 
-    // Daily Target with 3..20 range & smooth DataStore commit
+    // Daily Target with 3..20 range for Exam CA, clean 50-story summary for News
     item {
       val goalInt = sliderGoal.roundToInt()
       val quizQuestions = (goalInt * 2).coerceIn(6, 15)
-      CleanCard(title = if (isHindi) "दैनिक लक्ष्य" else "Daily Goal") {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text(if (isHindi) "प्रति दिन नए कार्ड" else "Cards per day (CA / News)", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+      val isNews = s.activeSubject == Subject.NEWS
+      CleanCard(title = if (isNews) (if (isHindi) "समाचार फीड" else "News Feed") else (if (isHindi) "दैनिक लक्ष्य" else "Daily Goal")) {
+        if (isNews) {
           Text(
-            text = if (isHindi) "$goalInt / दिन" else "$goalInt / day",
+            text = if (isHindi) "रोज़ 50 ताज़ा ख़बरें" else "Up to 50 live stories daily",
             fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold,
             color = tealTextColor(isDark),
           )
-        }
-        Slider(
-          value = sliderGoal,
-          onValueChange = { sliderGoal = it },
-          onValueChangeFinished = {
-            val rounded = sliderGoal.roundToInt()
-            if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
-          },
-          valueRange = 3f..20f,
-          steps = 16,
-          colors = SliderDefaults.colors(
-            thumbColor = GrowthGold,
-            activeTrackColor = CognitiveTeal,
-            inactiveTrackColor = if (isDark) Color(0xFF28456E) else MaterialTheme.colorScheme.surfaceContainerHighest,
-            activeTickColor = MidnightNavy.copy(alpha = 0.45f),
-            inactiveTickColor = if (isDark) Color(0xFF476996) else MaterialTheme.colorScheme.outline,
-          ),
-        )
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text(if (isHindi) "3 (हल्का)" else "3 (Light)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-          Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+          Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(if (isHindi) "प्रति दिन नए कार्ड" else "Cards per day", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+              text = if (isHindi) "$goalInt / दिन" else "$goalInt / day",
+              fontSize = 14.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = tealTextColor(isDark),
+            )
+          }
+          Slider(
+            value = sliderGoal,
+            onValueChange = { sliderGoal = it },
+            onValueChangeFinished = {
+              val rounded = sliderGoal.roundToInt()
+              if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
+            },
+            valueRange = 3f..20f,
+            steps = 16,
+            colors = SliderDefaults.colors(
+              thumbColor = GrowthGold,
+              activeTrackColor = CognitiveTeal,
+              inactiveTrackColor = if (isDark) Color(0xFF28456E) else MaterialTheme.colorScheme.surfaceContainerHighest,
+              activeTickColor = MidnightNavy.copy(alpha = 0.45f),
+              inactiveTickColor = if (isDark) Color(0xFF476996) else MaterialTheme.colorScheme.outline,
+            ),
+          )
+          Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(if (isHindi) "3 (हल्का)" else "3 (Light)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
         }
         Text(
           text = when {
-            s.activeSubject == Subject.NEWS && isHindi -> "ताज़ा ख़बरों की दैनिक संख्या • बिना किसी क्विज़ के"
-            s.activeSubject == Subject.NEWS -> "Stories in your daily Live News digest • Zero quizzes"
+            isNews && isHindi -> "असली तस्वीरों, मुख्य बिंदुओं और ऑडियो बुलेटिन के साथ ताज़ा समाचार • बिना किसी क्विज़ के"
+            isNews -> "Fresh news stories in your daily digest • Zero quizzes"
             isHindi -> "हर 4 दिन में $quizQuestions-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
             else -> "Every 4 days: $quizQuestions-question smart mastery quiz!"
           },
@@ -416,8 +433,11 @@ fun SettingsScreen(
                 fontSize = 11.5.sp,
               )
               Text(
-                text = if (isHindi) "नोटिफिकेशन में 'समझ गया' और 'अगला कार्ड' बटन दिखेंगे"
-                else "Interactive buttons appear inside the phone notification shade",
+                text = when {
+                  s.activeSubject == Subject.NEWS && isHindi -> "ताज़ा समाचार अलर्ट नोटिफिकेशन पैनल में सीधे दिखेंगे"
+                  isHindi -> "नोटिफिकेशन में 'समझ गया' और 'अगला कार्ड' बटन दिखेंगे"
+                  else -> "Interactive buttons appear inside the phone notification shade"
+                },
                 color = Color.White.copy(alpha = 0.68f),
                 fontSize = 10.sp,
               )

@@ -33,7 +33,7 @@ object NotificationHelper {
         CHANNEL_NAME,
         NotificationManager.IMPORTANCE_DEFAULT,
       ).apply {
-        description = "CognitivePrep visual flashcards & quick revision quiz alerts."
+        description = "CognitiveNews live news alerts & visual cards."
       }
       manager.createNotificationChannel(channel)
     }

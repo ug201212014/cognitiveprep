@@ -139,7 +139,7 @@ fun CognitivePrepWordmark(
         append("COGNITIVE")
       }
       withStyle(SpanStyle(color = rightColor, fontWeight = FontWeight.ExtraBold)) {
-        append("PREP")
+        append("NEWS")
       }
     },
     fontSize = fontSize,

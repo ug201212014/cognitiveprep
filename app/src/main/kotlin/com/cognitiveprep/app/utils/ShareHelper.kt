@@ -22,8 +22,8 @@ object ShareHelper {
       Triple(
         FlashcardRenderer.renderShareCard(concept, language),
         "cognitiveprep_${concept.id}.png",
-        if (isHindi) "मैंने CognitivePrep पर '${concept.termHi}' सीखा! आज सीखें, कल बढ़ें।"
-        else "Learned '${concept.termEn}' on CognitivePrep! Learn Smarter. Grow Faster.",
+        if (isHindi) "मैंने CognitiveNews पर '${concept.termHi}' पढ़ा!"
+        else "Read '${concept.termEn}' on CognitiveNews!",
       )
     }
     shareBitmap(context, bitmap, filename, caption)
@@ -43,9 +43,9 @@ object ShareHelper {
       FlashcardRenderer.renderQuizScoreShareCard(score, total, subject, difficulty, streakDays, language)
     }
     val caption = if (isHindi) {
-      "CognitivePrep पर ${subject.labelHi} क्विज़ में $score/$total स्कोर किया! क्या आप इसे तोड़ सकते हैं?"
+      "CognitiveNews पर ${subject.labelHi} क्विज़ में $score/$total स्कोर किया! क्या आप इसे तोड़ सकते हैं?"
     } else {
-      "Scored $score/$total in ${subject.labelEn} on CognitivePrep! Can you beat me?"
+      "Scored $score/$total in ${subject.labelEn} on CognitiveNews! Can you beat me?"
     }
     shareBitmap(
       context = context,
@@ -73,10 +73,10 @@ object ShareHelper {
         type = "image/png"
         putExtra(Intent.EXTRA_STREAM, uri)
         putExtra(Intent.EXTRA_TEXT, caption)
-        clipData = ClipData.newRawUri("CognitivePrep Card", uri)
+        clipData = ClipData.newRawUri("CognitiveNews Card", uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
-      val chooser = Intent.createChooser(shareIntent, "Share via CognitivePrep").apply {
+      val chooser = Intent.createChooser(shareIntent, "Share via CognitiveNews").apply {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
       context.startActivity(chooser)

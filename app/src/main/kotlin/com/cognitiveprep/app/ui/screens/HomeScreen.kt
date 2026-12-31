@@ -158,24 +158,26 @@ fun HomeScreen(
   val s = state.settings
   val isHindi = s.language == AppLanguage.HINDI
   val batch = state.dailyBatch
+  val isNewsMode = s.activeSubject == Subject.NEWS
   val pagerState = rememberPagerState(pageCount = { batch.size.coerceAtLeast(1) })
   val scope = rememberCoroutineScope()
   val scrollState = rememberScrollState()
   var showLangBar by rememberSaveable { mutableStateOf(false) }
   var showAdvanceConfirm by rememberSaveable { mutableStateOf(false) }
 
-  // Reset pager safely when active track, exam, day, or batch changes (unless deep-linking)
+  // Reset Exam CA pager safely when active exam, day, or batch changes (never hijack Live News)
   val batchKey = remember(s.activeSubject, s.activeExam, s.cycleDay, batch.size, batch.firstOrNull()?.id) {
     "${s.activeSubject.key}-${s.activeExam.key}-${s.cycleDay}-${batch.size}-${batch.firstOrNull()?.id}"
   }
-  LaunchedEffect(batchKey) {
-    if (state.deepLinkConceptId == null && batch.isNotEmpty()) {
+  LaunchedEffect(batchKey, isNewsMode) {
+    if (!isNewsMode && state.deepLinkConceptId == null && batch.isNotEmpty()) {
       pagerState.scrollToPage(0)
     }
   }
 
-  // Deep-link jump when student taps a specific poster/quiz notification
-  LaunchedEffect(state.deepLinkConceptId, batch) {
+  // Deep-link jump for Exam CA cards only (Live News deep link handled by newsPagerState)
+  LaunchedEffect(state.deepLinkConceptId, batch, isNewsMode) {
+    if (isNewsMode) return@LaunchedEffect
     val targetId = state.deepLinkConceptId ?: return@LaunchedEffect
     val idx = batch.indexOfFirst { it.id == targetId }
     if (idx >= 0) {
@@ -249,11 +251,25 @@ fun HomeScreen(
     Column(
       modifier = Modifier
         .fillMaxSize()
-        .then(if (compactViewport) Modifier.verticalScroll(scrollState) else Modifier)
+        .then(if (compactViewport && !isNewsMode) Modifier.verticalScroll(scrollState) else Modifier)
         .padding(horizontal = 16.dp, vertical = 6.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        val isNewsMode = s.activeSubject == Subject.NEWS
+        // Dedicated distraction-free Newsroom state (NO exam chips, NO source filter chips)
+        val newsPagerState = rememberPagerState(pageCount = { batch.size.coerceAtLeast(1) })
+        val newsBatchKey = if (isNewsMode) "${batch.size}-${batch.firstOrNull()?.id}" else ""
+        var lastNewsBatchKey by rememberSaveable { mutableStateOf(newsBatchKey) }
+
+        LaunchedEffect(newsBatchKey, isNewsMode) {
+          if (isNewsMode && newsBatchKey != lastNewsBatchKey) {
+            lastNewsBatchKey = newsBatchKey
+            if (state.deepLinkConceptId == null && !state.isAudioPlaying && batch.isNotEmpty()) {
+              newsPagerState.scrollToPage(0)
+            }
+          } else if (!isNewsMode) {
+            lastNewsBatchKey = ""
+          }
+        }
         // Brand Header + 48dp touch Language selector (+ Settings/Mode switch in distraction-free News mode)
         Row(
           modifier = Modifier.fillMaxWidth(),
@@ -333,14 +349,7 @@ fun HomeScreen(
           )
         }
 
-        // Dedicated distraction-free Newsroom state (NO exam chips, NO source filter chips)
-        val newsPagerState = rememberPagerState(pageCount = { batch.size.coerceAtLeast(1) })
-
-        LaunchedEffect(batch.size, batch.firstOrNull()?.id, isNewsMode) {
-          if (isNewsMode && state.deepLinkConceptId == null && !state.isAudioPlaying && batch.isNotEmpty()) {
-            newsPagerState.scrollToPage(0)
-          }
-        }
+        // (Newsroom state initialized above before layout split)
         LaunchedEffect(state.speakingConceptId, isNewsMode, state.isAudioPlaying) {
           if (!isNewsMode || !state.isAudioPlaying) return@LaunchedEffect
           val activeId = state.speakingConceptId ?: return@LaunchedEffect
@@ -586,33 +595,48 @@ fun HomeScreen(
                     else "Playing ${activePos + 1} / ${state.activePlaylistIds.size}",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurface,
                   )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                  TextButton(onClick = { onSkipPlaylist(-1) }, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
-                    Text("⏮", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
-                  }
-                  TextButton(onClick = { onPlayAll(activePos) }, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
-                    Text("⏹", fontSize = 14.sp, color = tealTextColor(isDark))
-                  }
-                  TextButton(onClick = { onSkipPlaylist(1) }, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
-                    Text("⏭", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+                  listOf(
+                    "⏮" to { onSkipPlaylist(-1) },
+                    "⏹" to { onPlayAll(activePos) },
+                    "⏭" to { onSkipPlaylist(1) },
+                  ).forEachIndexed { bIdx, (glyph, action) ->
+                    Box(
+                      modifier = Modifier
+                        .defaultMinSize(minWidth = 40.dp, minHeight = 40.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button, onClick = action),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Text(
+                        text = glyph,
+                        fontSize = 14.sp,
+                        color = if (bIdx == 1) tealTextColor(isDark) else MaterialTheme.colorScheme.onSurface,
+                      )
+                    }
                   }
                   Surface(
                     modifier = Modifier
+                      .defaultMinSize(minHeight = 36.dp)
                       .clip(RoundedCornerShape(50))
                       .clickable(role = Role.Button, onClick = onCycleAudioSpeed),
                     color = CognitiveTeal.copy(alpha = 0.18f),
                     shape = RoundedCornerShape(50),
                   ) {
-                    Text(
-                      text = "${state.audioSpeedRate}x",
-                      fontSize = 11.sp,
-                      fontWeight = FontWeight.ExtraBold,
-                      color = tealTextColor(isDark),
-                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    )
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                      Text(
+                        text = "${state.audioSpeedRate}x",
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = tealTextColor(isDark),
+                      )
+                    }
                   }
                 }
               }
@@ -625,7 +649,7 @@ fun HomeScreen(
             onRefresh = onRefreshLiveNews,
             modifier = Modifier
               .fillMaxWidth()
-              .then(if (compactViewport) Modifier.height(500.dp) else Modifier.weight(1f)),
+              .weight(1f),
           ) {
             if (batch.isNotEmpty()) {
               VerticalPager(
@@ -643,6 +667,7 @@ fun HomeScreen(
                   nextHeadline = nextNewsItem?.let { if (isHindi && it.hasNativeHindi) it.termHi else it.termEn },
                   language = s.language,
                   isPlayingThisCard = thisCardPlaying,
+                  compactViewport = compactViewport,
                   onSpeak = { onSpeak(newsItem) },
                   onShare = { onShare(newsItem) },
                   onNextStory = {
@@ -660,8 +685,8 @@ fun HomeScreen(
               ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                   Text(
-                    text = if (isHindi) "ताज़ा आधिकारिक ख़बरें लोड करने के लिए नीचे खींचें या Live पर टैप करें।"
-                    else "Pull down or tap ↻ Live to fetch fresh verified news stories.",
+                    text = if (isHindi) "ताज़ा ख़बरें लोड करने के लिए नीचे खींचें या Live पर टैप करें।"
+                    else "Pull down or tap ↻ Live to load the latest news stories.",
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                   )
@@ -1819,6 +1844,7 @@ private fun LiveNewsStoryCard(
   nextHeadline: String?,
   language: AppLanguage,
   isPlayingThisCard: Boolean,
+  compactViewport: Boolean,
   onSpeak: () -> Unit,
   onShare: () -> Unit,
   onNextStory: () -> Unit,
@@ -1830,7 +1856,11 @@ private fun LiveNewsStoryCard(
   val cardSurface = MaterialTheme.colorScheme.surfaceContainerLowest
   val imageState = rememberRemoteNewsImageState(concept.imageUrl)
   val scrollState = remember(concept.id) { ScrollState(0) }
-  val heroHeight = if (imageState is NewsImageState.Fallback && concept.imageUrl.isBlank()) 144.dp else 252.dp
+  val heroHeight = when {
+    imageState is NewsImageState.Fallback && concept.imageUrl.isBlank() -> if (compactViewport) 96.dp else 144.dp
+    compactViewport -> 148.dp
+    else -> 252.dp
+  }
   val freshnessText = remember(concept.id, concept.publishedAtEpochMs, concept.dateLabel, isHindi) {
     formatRelativeNewsTime(concept.publishedAtEpochMs, concept.dateLabel, isHindi)
   }
@@ -1905,6 +1935,7 @@ private fun LiveNewsStoryCard(
         ) {
           val srcLabel = concept.sourceName.ifBlank { if (isHindi) "ताज़ा समाचार" else "INDIA NEWS" }
           Surface(
+            modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
             shape = RoundedCornerShape(50),
             color = Color(0xCC070E1C),
             border = BorderStroke(0.5.dp, Color.White.copy(alpha = 0.25f)),
@@ -1960,6 +1991,7 @@ private fun LiveNewsStoryCard(
         ) {
           if (freshnessText.isNotBlank()) {
             Surface(
+              modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
               shape = RoundedCornerShape(50),
               color = Color(0xB8070E1C),
               border = BorderStroke(0.5.dp, Color.White.copy(alpha = 0.22f)),
@@ -1969,6 +2001,8 @@ private fun LiveNewsStoryCard(
                 fontSize = 9.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
               )
             }

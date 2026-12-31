@@ -62,7 +62,7 @@ object FlashcardRenderer {
     val bw = badgeTextPaint.measureText(badgeText) + 42f
     canvas.drawRoundRect(RectF(62f, 44f, 62f + bw, 88f), 22f, 22f, badgePaint)
     canvas.drawText(badgeText, 83f, 73f, badgeTextPaint)
-    drawMiniBrand(canvas, NOTIF_W - 280f, 44f, if (asQuestion) (if (isHindi) "क्विक क्विज़" else "QUICK QUIZ") else "COGNITIVEPREP")
+    drawMiniBrand(canvas, NOTIF_W - 280f, 44f, if (asQuestion) (if (isHindi) "क्विक क्विज़" else "QUICK QUIZ") else "COGNITIVENEWS")
 
     if (asQuestion) {
       val qPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {

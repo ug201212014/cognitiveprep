@@ -116,7 +116,7 @@ fun OnboardingScreen(
           for (i in 0..3) {
             Box(
               modifier = Modifier
-                .size(width = 22.dp, height = 48.dp)
+                .size(width = 18.dp, height = 48.dp)
                 .semantics(mergeDescendants = true) {
                   contentDescription = if (isHindi) "चरण ${i + 1} / 4" else "Step ${i + 1} of 4"
                 }
@@ -128,8 +128,8 @@ fun OnboardingScreen(
                   .clip(RoundedCornerShape(50))
                   .background(if (i <= step) CognitiveTeal else Color.White.copy(alpha = 0.22f))
                   .then(
-                    if (i == step) Modifier.size(width = 18.dp, height = 6.dp)
-                    else Modifier.size(width = 8.dp, height = 6.dp),
+                    if (i == step) Modifier.size(width = 15.dp, height = 6.dp)
+                    else Modifier.size(width = 7.dp, height = 6.dp),
                   ),
               )
             }
@@ -162,13 +162,15 @@ fun OnboardingScreen(
                     color = if (active) GrowthGold else Color.Transparent,
                   ) {
                     Box(
-                      modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 6.dp),
                       contentAlignment = Alignment.Center,
                     ) {
                       Text(
                         text = label,
                         color = if (active) MidnightNavyDeep else Color.White.copy(alpha = 0.88f),
                         fontSize = 11.sp,
+                        maxLines = 1,
+                        softWrap = false,
                         fontWeight = if (active) FontWeight.ExtraBold else FontWeight.SemiBold,
                       )
                     }
@@ -181,6 +183,8 @@ fun OnboardingScreen(
             text = if (isHindi) "छोड़ें" else "Skip",
             color = Color.White.copy(alpha = 0.78f),
             fontSize = 13.sp,
+            maxLines = 1,
+            softWrap = false,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier
               .heightIn(min = 48.dp)
@@ -218,7 +222,7 @@ fun OnboardingScreen(
               ) {
                 Image(
                   painter = painterResource(id = R.drawable.hero_cognitive_prep),
-                  contentDescription = if (isHindi) "कॉग्निटिवप्रेप ब्रेन आर्टवर्क" else "CognitivePrep Brain Artwork",
+                  contentDescription = if (isHindi) "कॉग्निटिवन्यूज़ आर्टवर्क" else "CognitiveNews Artwork",
                   contentScale = ContentScale.Crop,
                   modifier = Modifier.fillMaxSize(),
                 )
@@ -236,15 +240,8 @@ fun OnboardingScreen(
             }
             CognitivePrepWordmark(fontSize = 30.sp, letterSpacing = 1.sp, onDarkBackground = true)
             Text(
-              text = if (isHindi) "आज सीखें  |  कल चमकें" else "LEARN TODAY  |  CRACK TOMORROW",
-              color = GrowthGold.copy(alpha = 0.92f),
-              fontSize = 12.sp,
-              fontWeight = FontWeight.Bold,
-              letterSpacing = 1.5.sp,
-            )
-            Text(
               text = if (isHindi) "ताज़ा ख़बरें और परीक्षा-केंद्रित करंट अफेयर्स — सटीक तथ्यों व PYQ पैटर्न के साथ।"
-              else "Live verified News & PYQ-backed Current Affairs — for UPSC, SSC, Railways & Banking.",
+              else "Live News & PYQ-backed Current Affairs — for UPSC, SSC, Railways & Banking.",
               color = Color.White.copy(alpha = 0.88f),
               fontSize = 15.5.sp,
               lineHeight = 23.sp,
@@ -464,7 +461,7 @@ fun OnboardingScreen(
             Text(
               text = when {
                 isNews && isHindi -> "ताज़ा आधिकारिक ख़बरें बिना किसी क्विज़ के पढ़ें और सुनें।"
-                isNews -> "Read & listen to verified news calmly — zero quizzes."
+                isNews -> "Read & listen to live news calmly — zero quizzes."
                 isHindi -> "हम आपको दिन में आसान पिक्चर कार्ड्स भेजेंगे (सुबह 8 – रात 9 बजे)।"
                 else -> "We'll send crisp visual cards every 2–4 hours (8 AM – 9 PM)."
               },

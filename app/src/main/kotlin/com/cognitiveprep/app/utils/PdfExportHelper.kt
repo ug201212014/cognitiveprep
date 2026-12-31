@@ -187,7 +187,7 @@ object PdfExportHelper {
 
         doc.finishPage(page)
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
-        outFile = File(dir, "CognitivePrep_Revision_Sheet.pdf")
+        outFile = File(dir, "CognitiveNews_Sheet.pdf")
         FileOutputStream(outFile).use { doc.writeTo(it) }
       } finally {
         doc.close()
@@ -199,8 +199,8 @@ object PdfExportHelper {
       val intent = Intent(Intent.ACTION_SEND).apply {
         type = "application/pdf"
         putExtra(Intent.EXTRA_STREAM, uri)
-        putExtra(Intent.EXTRA_TEXT, "CognitivePrep Revision Cheat-Sheet (${concepts.size} concepts)")
-        clipData = ClipData.newRawUri("CognitivePrep PDF", uri)
+        putExtra(Intent.EXTRA_TEXT, "CognitiveNews Study Sheet (${concepts.size} items)")
+        clipData = ClipData.newRawUri("CognitiveNews PDF", uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
       val chooser = Intent.createChooser(intent, "Export Revision PDF").apply {

@@ -74,7 +74,7 @@ class DailySparkWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_term, term)
             views.setTextViewText(R.id.widget_takeaway, hook)
           } else {
-            views.setTextViewText(R.id.widget_term, "CognitivePrep")
+            views.setTextViewText(R.id.widget_term, "CognitiveNews")
             views.setTextViewText(R.id.widget_takeaway, if (isHindi) "दैनिक कार्ड देखने के लिए खोलें" else "Open app to load your daily card")
           }
           appWidgetManager.updateAppWidget(id, views)
