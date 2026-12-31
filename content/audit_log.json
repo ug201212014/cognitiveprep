@@ -3010,5 +3010,287 @@
       }
     ],
     "timestamp": "2026-12-31T22:44:05.377432+00:00"
+  },
+  {
+    "id": "news-025",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "The source URL likely does not contain a press release about National Zoological Park visitors in 2026; the PRID appears fabricated or unrelated.",
+              "The dateLabel is set to 2026-12-31, a future date, which is impossible for a PIB release.",
+              "The claim of \"over 21 lakh visitors in 2026\" is unverified and appears to be a hallucinated statistic.",
+              "If the source does not support the claim, the quiz answer, though internally consistent, is based on false information."
+            ],
+            "notes": "The card contains multiple factual inaccuracies and cannot be validated against the cited PIB source. It should be revised with a real, verifiable press release and correct dates.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card aligns with examTrack (general awareness), clear language, relatable example, and concise takeaway under 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Term English lacks the “over/more than” qualifier present in the Hindi term, causing slight meaning mismatch."
+            ],
+            "notes": "All other fields are well‑matched, natural, and contain no broken characters. Options and explanations are perfectly aligned between languages.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All claims are accurate and supported by the official source. No hallucinated figures, dates, ministries, or fabricated statistics. The source URL is valid and authentic. No image provided, so image credit is not applicable.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, concise, and relevant to all exam tracks. Definitions, example, and takeaway are well-structured. Minor improvement: staticLink could be a clickable URL for better reference.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Hindi example phrasing slightly awkward: 'जैव विविधता संरक्षण पर जन जागरूकता में सहायता करते हुए' could be improved for natural flow."
+            ],
+            "notes": "Overall parity and consistency are good. Minor natural language refinement suggested for the Hindi example sentence.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T23:29:24.766863+00:00"
+  },
+  {
+    "id": "news-026",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts verified against the cited The Hindu article; source URL and image URL are valid, image credit correct, quiz answer accurate.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes a relatable example, and a punchy takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. Options in Hindi accurately match the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T23:32:32.277581+00:00"
+  },
+  {
+    "id": "news-027",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts are corroborated by the official PIB press release (PRID=2357944). No hallucinated figures, dates, ministries, or fabricated statistics are present. The sourceName and sourceUrl are valid and authentic. ImageUrl is empty, so no image credit issue. The quiz correctIndex correctly points to the single right answer in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is a clear, concise news entry relevant to all exam tracks, with a concise takeaway and a relatable example. No issues found.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 9.0,
+            "issues": [
+              "Option 2 in optionsHi ('राष्ट्रीय हरित अधिकरण अधिनियम, 2010') does not accurately match the English equivalent ('National Green Tribunal Act, 2010'); the Hindi translation should use 'न्यायाधिकरण' instead of 'अधिकरण'."
+            ],
+            "notes": "All other fields exhibit correct parity, natural phrasing, and contain no broken characters. The mismatch in the second option of the quiz should be corrected for accurate equivalence.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts align with the official PIB press release (PRID=2357944). No hallucinated figures, dates, ministries, or fabricated statistics. Source URL is valid and authentic. No image URL present, so image credit check not applicable.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, example relatable, takeaway punchy. ExamTrack 'all' is broad; content mainly relevant to UPSC & State PSCs but still generally useful.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. Options in Hindi accurately reflect the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T23:38:46.225005+00:00"
+  },
+  {
+    "id": "news-028",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 9.0,
+            "issues": [
+              "Incorrect dateLabel: 2026-12-31 is not the publication date of the article."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Matches examTrack (all/UPSC relevance), clear definition, relatable example, concise <15‑word takeaway.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are present, natural phrasing is acceptable, no broken characters detected, and Hindi options accurately mirror the English options.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts verified against the cited source. No hallucinations or inaccuracies detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "The card is clear, includes a relatable example, and the takeaway is concise (10 words). It aligns with the 'all' examTrack as a general news item relevant to UPSC and State PCS, though not specifically tailored to SSC, railways, or banking tracks. No major issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Minor terminology inconsistency: 'coercive action' is translated as 'दंडात्मक कार्रवाई' (punitive action) in Hindi, whereas 'coercive' typically implies 'बलवती' or 'अनुचित'. However, in the context of police action, 'दंडात्मक' is acceptable but slightly less precise than 'बलवती'."
+            ],
+            "notes": "The translation is accurate and natural. The options in Hindi correctly correspond to the English options. The legal terminology (LOC, FIR, High Court) is handled well. The Devanagari script is clean with no broken characters.",
+            "provider": "groq:qwen/qwen3.8-27b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T23:46:03.583657+00:00"
   }
 ]

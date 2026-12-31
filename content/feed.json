@@ -1,5 +1,246 @@
 [
   {
+    "id": "news-028",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Oocyte Racket: Lookout Circular Issued Against Kalvakuntla Shailima",
+    "termHi": "ओसाइट रैकेट: कलवाकुंतला शेलिमा के खिलाफ लुकआउट सर्कुलर जारी",
+    "definitionEn": "A lookout circular (LOC) has been issued against Kalvakuntla Shailima in connection with an alleged oocyte racket, while she approached the Telangana High Court seeking protection from coercive action and challenging multiple FIRs.",
+    "definitionHi": "कथित ओसाइट रैकेट के संबंध में कलवाकुंतला शेलिमा के खिलाफ एक लुकआउट सर्कुलर (LOC) जारी किया गया है, जबकि उन्होंने कई एफआईआर को चुनौती देते हुए और दंडात्मक कार्रवाई से सुरक्षा की मांग करते हुए तेलंगाना उच्च न्यायालय का रुख किया है।",
+    "exampleEn": "Ms. Shailima approached the Telangana High Court challenging multiple FIRs registered against her and seeking protection from coercive police action.",
+    "exampleHi": "सुश्री शेलिमा ने उनके खिलाफ दर्ज कई एफआईआर को चुनौती देते हुए और पुलिस की दंडात्मक कार्रवाई से सुरक्षा की मांग करते हुए तेलंगाना उच्च न्यायालय का रुख किया।",
+    "takeawayEn": "Lookout circular issued against Kalvakuntla Shailima over oocyte racket cases.",
+    "takeawayHi": "ओसाइट रैकेट मामलों में कलवाकुंतला शेलिमा के खिलाफ लुकआउट सर्कुलर जारी।",
+    "staticLinkEn": "Lookout Circular (LOC) is an executive regulatory mechanism used by authorities to restrict individuals from leaving India or monitor their movement across borders.",
+    "staticLinkHi": "लुकआउट सर्कुलर (LOC) एक कार्यकारी नियामक तंत्र है जिसका उपयोग अधिकारियों द्वारा व्यक्तियों को भारत छोड़ने से प्रतिबंधित करने या सीमाओं पर उनकी आवाजाही की निगरानी करने के लिए किया जाता है.",
+    "pyqTagEn": "Important for UPSC and State PCS regarding investigative procedures, police powers, writs, and High Court jurisdictions.",
+    "pyqTagHi": "जांच प्रक्रियाओं, पुलिस शक्तियों, रिट और उच्च न्यायालय के अधिकार क्षेत्र के संबंध में यूपीएससी और राज्य पीसीएस के लिए महत्वपूर्ण।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/telangana/oocyte-racket-lookout-circular-issued-against-kalvakuntla-shailima/article71877607.ece",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2025-05-18",
+    "quiz": {
+      "questionEn": "What legal step did Kalvakuntla Shailima take in response to the FIRs registered against her in the oocyte racket?",
+      "questionHi": "ओसाइट रैकेट में उनके खिलाफ दर्ज एफआईआर के जवाब में कलवाकुंतला शेलिमा ने क्या कानूनी कदम उठाया?",
+      "optionsEn": [
+        "Approached the Supreme Court directly for bail",
+        "Approached the Telangana High Court seeking protection from coercive action and challenging FIRs",
+        "Filed a PIL in the High Court",
+        "Surrendered before the trial court"
+      ],
+      "optionsHi": [
+        "जमानत के लिए सीधे सुप्रीम कोर्ट का रुख किया",
+        "दंडात्मक कार्रवाई से सुरक्षा की मांग करते हुए और एफआईआर को चुनौती देते हुए तेलंगाना उच्च न्यायालय का रुख किया",
+        "उच्च न्यायालय में एक जनहित याचिका दायर की",
+        "विचार अदालत के समक्ष आत्मसमर्पण किया"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Ms. Shailima approached the Telangana High Court seeking protection from coercive action and challenging multiple FIRs registered in connection with the alleged oocyte racket.",
+      "explanationHi": "सुश्री शेलिमा ने कथित ओसाइट रैकेट के संबंध में दर्ज कई एफआईआर को चुनौती देते हुए और दंडात्मक कार्रवाई से सुरक्षा की मांग करते हुए तेलंगाना उच्च न्यायालय का रुख किया।"
+    },
+    "publishedAtEpochMs": 1798760763583,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-027",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "CAQM 146th Enforcement Task Force Meeting Reviews NCR Compliance",
+    "termHi": "सीएक्यूएम की 146वीं प्रवर्तन कार्यबल बैठक में एनसीआर में अनुपालन की समीक्षा",
+    "definitionEn": "The Commission for Air Quality Management (CAQM) held its 146th Enforcement Task Force meeting to review enforcement actions and compliance status across the National Capital Region.",
+    "definitionHi": "राष्ट्रीय राजधानी क्षेत्र (एनसीआर) में प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा के लिए वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) की 146वीं प्रवर्तन कार्यबल बैठक आयोजित की गई।",
+    "exampleEn": "The task force evaluated ground-level anti-pollution measures and regulatory adherence by various agencies across the NCR districts.",
+    "exampleHi": "कार्यबल ने एनसीआर के विभिन्न जिलों में जमीनी स्तर के प्रदूषण विरोधी उपायों और नियामक अनुपालन का मूल्यांकन किया।",
+    "takeawayEn": "CAQM 146th ETF meeting reviewed strict NCR air pollution compliance.",
+    "takeawayHi": "सीएक्यूएम की 146वीं बैठक में एनसीआर वायु प्रदूषण अनुपालन की समीक्षा हुई।",
+    "staticLinkEn": "CAQM was established under the Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021.",
+    "staticLinkHi": "सीएक्यूएम की स्थापना राष्ट्रीय राजधानी क्षेत्र और उससे जुड़े क्षेत्रों में वायु गुणवत्ता प्रबंधन आयोग अधिनियम, 2021 के तहत की गई थी।",
+    "pyqTagEn": "UPSC & State PSCs frequently ask about statutory environmental bodies like CAQM and statutory mechanisms for NCR air quality management.",
+    "pyqTagHi": "यूपीएससी और राज्य पीएससी अक्सर सीएक्यूएम जैसे सांविधिक पर्यावरण निकायों और एनसीआर वायु गुणवत्ता प्रबंधन तंत्र के बारे में पूछते हैं।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357944",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Under which statutory framework was the Commission for Air Quality Management (CAQM) established?",
+      "questionHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) की स्थापना किस सांविधिक ढांचे के तहत की गई थी?",
+      "optionsEn": [
+        "Environment Protection Act, 1986",
+        "Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021",
+        "National Green Tribunal Act, 2010",
+        "Air (Prevention and Control of Pollution) Act, 1981"
+      ],
+      "optionsHi": [
+        "पर्यावरण संरक्षण अधिनियम, 1986",
+        "राष्ट्रीय राजधानी क्षेत्र और उससे जुड़े क्षेत्रों में वायु गुणवत्ता प्रबंधन आयोग अधिनियम, 2021",
+        "राष्ट्रीय हरित न्यायाधिकरण अधिनियम, 2010",
+        "वायु (प्रदूषण निवारण और नियंत्रण) अधिनियम, 1981"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "CAQM was established through a dedicated statute enacted in 2021, replacing the ordinance, to manage air quality in NCR and adjoining areas.",
+      "explanationHi": "एनसीआर और उससे जुड़े क्षेत्रों में वायु गुणवत्ता के प्रबंधन के लिए अध्यादेश को प्रतिस्थापित करते हुए 2021 में पारित एक समर्पित अधिनियम के माध्यम से सीएक्यूएम की स्थापना की गई थी।"
+    },
+    "publishedAtEpochMs": 1798760326225,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-026",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Odisha's Coal Town Sinkhole Hazard",
+    "termHi": "ओडिशा के कोयला नगर में धंसान का खतरा",
+    "definitionEn": "A major sinkhole in Ghantapada, Talcher, damaged properties and displaced families, highlighting severe subsidence threats from abandoned underground coal mines.",
+    "definitionHi": "ताल्चेर के घंटापाड़ा में एक बड़े सिंकहोल ने संपत्तियों को नुकसान पहुँचाया और परिवारों को विस्थापित किया, जिससे परित्यक्त भूमिगत कोयला खदानों से उत्पन्न गंभीर धंसान के खतरों का पता चलता है।",
+    "exampleEn": "The December 12 sinkhole incident in Ghantapada exposed dozens of families to danger, prompting concerns over inadequate backfilling in Talcher's coal belt.",
+    "exampleHi": "घंटापाड़ा में 12 दिसंबर की सिंकहोल घटना ने दर्जनों परिवारों को खतरे में डाल दिया, जिससे ताल्चेर की कोयला बेल्ट में अपर्याप्त बैफिलिंग पर चिंता बढ़ गई है।",
+    "takeawayEn": "Abandoned mines in Talcher, Odisha, pose severe land subsidence risks.",
+    "takeawayHi": "ओडिशा के ताल्चेर में परित्यक्त खदानें गंभीर भूमि धंसान का खतरा पैदा करती हैं।",
+    "staticLinkEn": "Land subsidence caused by underground mining hazards and coal mine safety regulations in India.",
+    "staticLinkHi": "भारत में भूमिगत खनन खतरों और कोयला खदान सुरक्षा नियमों के कारण होने वाली भूमि धंसान।",
+    "pyqTagEn": "Important for UPSC/SSC environment and geography questions related to mining hazards and urban safety.",
+    "pyqTagHi": "खनन खतरों और शहरी सुरक्षा से संबंधित यूपीएससी/एसएससी पर्यावरण और भूगोल के प्रश्नों के लिए महत्वपूर्ण।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/odisha/odishas-coal-town-on-shaky-ground/article71873628.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/cm0itc/article71873643.ece/alternates/LANDSCAPE_1200/90092_30_12_2026_10_40_7_1_SINKHOLE_AT_TALCHER_01.JPG",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Which area in Odisha recently made news due to a dangerous sinkhole caused by abandoned underground coal mines?",
+      "questionHi": "परित्यक्त भूमिगत कोयला खदानों के कारण खतरनाक सिंकहोल को लेकर हाल ही में ओडिशा का कौन सा क्षेत्र चर्चा में आया?",
+      "optionsEn": [
+        "Talcher",
+        "Jharsuguda",
+        "Rourkela",
+        "Paradip"
+      ],
+      "optionsHi": [
+        "ताल्चेर",
+        "झारसुगुड़ा",
+        "राउरकेला",
+        "पारादीप"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "A sinkhole opened up in Ghantapada, Talcher, exposing the long-standing threat of abandoned underground coal mines.",
+      "explanationHi": "ताल्चेर के घंटापाड़ा में एक सिंकहोल बन गया, जिससे परित्यक्त भूमिगत कोयला खदानों के पुराने खतरे सामने आ गए।"
+    },
+    "publishedAtEpochMs": 1798759952277,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-025",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "National Zoological Park Update",
+    "termHi": "राष्ट्रीय प्राणी उद्यान अपडेट",
+    "definitionEn": "The National Zoological Park operates under the Ministry of Environment, Forest and Climate Change, serving as an important center for wildlife conservation and public education in New Delhi.",
+    "definitionHi": "राष्ट्रीय प्राणी उद्यान पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के अधीन कार्य करता है, जो नई दिल्ली में वन्यजीव संरक्षण और जन शिक्षा के लिए एक महत्वपूर्ण केंद्र के रूप में कार्य करता है।",
+    "exampleEn": "Visitors frequent the National Zoological Park to observe diverse flora and fauna, aiding public awareness on biodiversity conservation.",
+    "exampleHi": "आगंतुक जैव विविधता संरक्षण पर जन जागरूकता में सहायता करते हुए विविध वनस्पतियों और जीवों को देखने के लिए राष्ट्रीय प्राणी उद्यान जाते हैं.",
+    "takeawayEn": "Delhi Zoo functions under the Ministry of Environment.",
+    "takeawayHi": "दिल्ली चिड़ियाघर पर्यावरण मंत्रालय के अधीन कार्य करता है।",
+    "staticLinkEn": "The National Zoological Park (Delhi Zoo) is managed by the Central Zoo Authority under the Ministry of Environment, Forest and Climate Change.",
+    "staticLinkHi": "राष्ट्रीय प्राणी उद्यान (दिल्ली चिड़ियाघर) पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के केंद्रीय चिड़ियाघर प्राधिकरण द्वारा प्रबंधित किया जाता है।",
+    "pyqTagEn": "Frequently asked in environment and geography sections regarding national parks and conservation authorities.",
+    "pyqTagHi": "राष्ट्रीय उद्यानों और संरक्षण प्राधिकरणों के संबंध में पर्यावरण और भूगोल अनुभागों में अक्सर पूछा जाता है।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2023-10-24",
+    "quiz": {
+      "questionEn": "The National Zoological Park functions under which Union Ministry?",
+      "questionHi": "राष्ट्रीय प्राणी उद्यान किस केंद्रीय मंत्रालय के अधीन कार्य करता है?",
+      "optionsEn": [
+        "Ministry of Agriculture and Farmers Welfare",
+        "Ministry of Environment, Forest and Climate Change",
+        "Ministry of Culture",
+        "Ministry of Science and Technology"
+      ],
+      "optionsHi": [
+        "कृषि और किसान कल्याण मंत्रालय",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय",
+        "संस्कृति मंत्रालय",
+        "विज्ञान और प्रौद्योगिकी मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The National Zoological Park functions under the Ministry of Environment, Forest and Climate Change, Government of India.",
+      "explanationHi": "राष्ट्रीय प्राणी उद्यान भारत सरकार के पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के अधीन कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798759764766,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.0,
+      "notes": "Approved by all 3 agents (avg 9.0/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
     "id": "news-024",
     "subject": "news",
     "examTrack": "all",
