@@ -365,21 +365,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       repo.syncFromRemote(url)
     }
     _uiState.update { it.copy(isSyncingLiveNews = false) }
-    liveResult.fold(
-      onSuccess = { count ->
-        showMessage(
-          when {
-            count > 0 && isHindi -> "🔴 $count ताज़ा आधिकारिक ख़बरें अपडेट हुईं (PIB/DD/RBI)"
-            count > 0 -> "🔴 Updated $count live official stories (PIB / DD News / RBI)"
-            isHindi -> "ताज़ा ख़बरें पहले से अपडेटेड हैं"
-            else -> "Live news is already up to date"
-          },
-        )
-      },
-      onFailure = {
-        showMessage(if (isHindi) "नेटवर्क उपलब्ध नहीं — ऑफलाइन कार्ड दिखाए जा रहे हैं" else "Offline — showing cached verified cards")
-      },
-    )
+    if (liveResult.isFailure) {
+      showMessage(if (isHindi) "नेटवर्क उपलब्ध नहीं — ऑफ़लाइन समाचार दिखाए जा रहे हैं" else "Offline — showing cached news")
+    }
   }
 
   fun setDifficulty(difficulty: Difficulty) = viewModelScope.launch {

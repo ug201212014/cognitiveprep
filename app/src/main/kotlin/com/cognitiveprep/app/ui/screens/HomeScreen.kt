@@ -491,13 +491,13 @@ fun HomeScreen(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                   )
+                  val storyDateText = batch.getOrNull(curIdx)?.dateLabel.orEmpty()
+                    .ifBlank { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) }
                   Text(
                     text = if (batch.isEmpty()) {
                       if (isHindi) "ताज़ा ख़बरें लोड हो रही हैं..." else "Loading news..."
                     } else {
-                      val dateText = batch.getOrNull(curIdx)?.dateLabel.orEmpty()
-                      if (dateText.isNotBlank()) "$dateText  •  ${curIdx + 1} / ${batch.size}"
-                      else "${curIdx + 1} / ${batch.size}"
+                      storyDateText
                     },
                     color = Color.White.copy(alpha = 0.78f),
                     fontSize = 11.sp,
