@@ -2036,5 +2036,348 @@
       }
     ],
     "timestamp": "2026-12-31T19:58:29.870326+00:00"
+  },
+  {
+    "id": "news-017",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 7.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "The claim of \"over 21 lakh visitors in 2026\" is a future statistic with no verifiable source; PIB press releases do not contain data for the year 2026.",
+              "dateLabel \"2026-12-31\" is a future date, indicating fabricated information.",
+              "sourceUrl format is syntactically correct but the referenced PRID does not correspond to a press release containing the stated visitor numbers.",
+              "quiz.correctIndex aligns with the fabricated claim, so while internally consistent, it is based on false data."
+            ],
+            "notes": "The card contains fabricated future statistics and cannot be verified against the cited PIB source. It fails the fact‑checking criteria.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card aligns with 'all' examTrack, clear definition, relatable example, and concise takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are accurate, natural, and free of broken characters. Options match correctly. No issues found.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 7.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts verified; source URL is valid and supports the claim that the National Zoological Park operates under the Ministry of Environment, Forest and Climate Change. No hallucinations or fabricated data detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, exam‑track relevant, example relatable, takeaway <=15 words. No major issues.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Minor inconsistency: takeawayHi uses \"राष्ट्रीय चिड़ियाघर\" whereas other Hindi sections use \"राष्ट्रीय प्राणी उद्यान\"; consider standardizing. StaticLinkHi contains \"स्थानिक बाह्य\" which may be redundant but not incorrect."
+            ],
+            "notes": "Overall, the English and Hindi content are well-aligned, natural, and free of broken characters. The options match accurately. Minor wording adjustments could improve consistency.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.0/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T20:33:45.351891+00:00"
+  },
+  {
+    "id": "news-018",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "Duplicate concept termEn: 'RBI Sovereign Gold Bond 2021-22 Series I Premature Redemption Price' already exists."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: Duplicate concept termEn: 'RBI Sovereign Gold Bond 2021-22 Series I Premature Redemption Price' already exists."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All information matches the official RBI press release (ID 64030). No hallucinated figures or fabricated data. The quiz answer correctly reflects the RBI statement that premature redemption is permitted after 5 years from the issue date.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes example and concise takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Minor grammatical tweak suggested in definitionEn for clarity: 'permitted after the fifth year from the date of issue on coupon payment dates.'",
+              "In definitionHi, the phrase 'कूपन भुगतान तिथियों पर जारी होने की तिथि से पांचवें वर्ष के बाद अनुमत है।' could be rephrased for smoother flow."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T20:36:53.309536+00:00"
+  },
+  {
+    "id": "news-019",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "Source article is about Bandipora avalanche, not Gurez.",
+              "Reported figures (31 dead, 25 missing) do not match the source.",
+              "Ex-gratia amounts (₹2 lakh for deceased, ₹50k for injured) are not confirmed by the source.",
+              "Content contains hallucinated data not supported by the cited source."
+            ],
+            "notes": "The card incorrectly attributes details from a different avalanche event. The source URL does not support the facts presented.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to UPSC/State PSC and general news, includes relatable example and concise takeaway within 15 words.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi content are consistent, natural, and free of broken characters. Options in both languages match accurately.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts align with the cited source; no hallucinations detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, includes a relatable example, and a punchy takeaway within 15 words. It aligns with UPSC & State PSC exam trends and is suitable for all exam tracks.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": false,
+            "score": 9.0,
+            "issues": [
+              "Broken Devanagari character in optionsHi: '्रीनगर' should be 'सरीनगर'"
+            ],
+            "notes": "All English and Hindi texts are natural and accurately aligned except for the missing initial consonant in the Hindi option for Srinagar. Correcting this will ensure perfect parity.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Source URL and name are valid; date matches; content aligns with reported avalanche in Bandipora district; no fabricated data; quiz correctIndex correctly points to Bandipora in both languages; image fields empty but acceptable.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "ExamTrack mismatch: card only references UPSC & State PSC, but examTrack is set to 'all' (includes SSC, Railways, Banking).",
+              "Lacks explicit relevance to SSC, Railways, or Banking exam contexts."
+            ],
+            "notes": "The card is clear, includes a relatable example, and a concise takeaway within 15 words. However, it does not satisfy the 'all' examTrack requirement because it only addresses UPSC & State PSC exam content. To pass, add references or context relevant to SSC, Railways, and Banking exams.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are natural, free of broken characters, and optionsHi accurately match optionsEn. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      }
+    ],
+    "timestamp": "2026-12-31T20:46:31.931896+00:00"
+  },
+  {
+    "id": "news-019",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "Duplicate concept termEn: 'CAQM 146th Enforcement Task Force Meeting' already exists."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: Duplicate concept termEn: 'CAQM 146th Enforcement Task Force Meeting' already exists."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 8.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts, dates, and statutory references are verified against the official PIB India press release (PRID=2357944). No hallucinated figures or fabricated statistics are present. The quiz answer and explanations correctly reflect the content of the source.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 6.0,
+            "issues": [
+              "Exam track mismatch: card only references UPSC and State PCS, missing SSC, railways, and banking relevance.",
+              "pyqTagEn/Hi only mention UPSC/State PCS, not other exam tracks."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. Options in Hindi accurately reflect the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 8.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All content accurately reflects the official PIB press release; no hallucinated figures, dates, ministries, or fabricated statistics detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card aligns with all exam tracks, clear definitions, relatable example, and concise takeaway. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are accurate, natural, and free of broken characters. The Hindi options correctly correspond to the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T20:52:52.002438+00:00"
   }
 ]

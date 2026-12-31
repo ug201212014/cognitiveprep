@@ -1,5 +1,185 @@
 [
   {
+    "id": "news-019",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "CAQM NCR Air Pollution Enforcement Review",
+    "termHi": "सीएक्यूएम एनसीआर वायु प्रदूषण प्रवर्तन समीक्षा",
+    "definitionEn": "The Commission for Air Quality Management (CAQM) evaluated strict anti-pollution compliance measures and enforcement actions across the National Capital Region.",
+    "definitionHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने राष्ट्रीय राजधानी क्षेत्र में कड़े प्रदूषण विरोधी अनुपालन उपायों और प्रवर्तन कार्रवाइयों का मूल्यांकन किया।",
+    "exampleEn": "Field inspection teams and monitoring protocols were evaluated to curb seasonal air quality deterioration in the NCR.",
+    "exampleHi": "एनसीआर में मौसमी वायु गुणवत्ता में गिरावट को रोकने के लिए मैदानी निरीक्षण टीमों और निगरानी प्रोटोकॉल का मूल्यांकन किया गया।",
+    "takeawayEn": "CAQM enforces strict monitoring protocols to curb NCR air pollution.",
+    "takeawayHi": "सीएक्यूएम ने एनसीआर वायु प्रदूषण को रोकने के लिए कड़े निगरानी प्रोटोकॉल लागू किए।",
+    "staticLinkEn": "Commission for Air Quality Management (CAQM) is a statutory body established under the CAQM Act 2021 for better coordination and research regarding air quality in NCR and adjoining areas.",
+    "staticLinkHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) एनसीआर और उससे जुड़े क्षेत्रों में वायु गुणवत्ता के बेहतर समन्वय और अनुसंधान के लिए सीएक्यूएम अधिनियम 2021 के तहत स्थापित एक सांविधिक निकाय है।",
+    "pyqTagEn": "UPSC, SSC, Railways, and Banking exams frequently test statutory environmental bodies and national governance frameworks like CAQM for pollution control.",
+    "pyqTagHi": "यूपीएससी, एसएससी, रेलवे और बैंकिंग परीक्षाएं अक्सर प्रदूषण नियंत्रण के लिए सीएक्यूएम जैसे सांविधिक पर्यावरणीय निकायों और राष्ट्रीय शासन प्रणालियों का परीक्षण करती हैं।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357944",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Which statutory body is responsible for coordinating air quality management and enforcement in the National Capital Region?",
+      "questionHi": "राष्ट्रीय राजधानी क्षेत्र में वायु गुणवत्ता प्रबंधन और प्रवर्तन के समन्वय के लिए कौन सा सांविधिक निकाय जिम्मेदार है?",
+      "optionsEn": [
+        "Central Pollution Control Board (CPCB)",
+        "Commission for Air Quality Management (CAQM)",
+        "National Green Tribunal (NGT)",
+        "Ministry of Environment, Forest and Climate Change (MoEFCC)"
+      ],
+      "optionsHi": [
+        "केंद्रीय प्रदूषण नियंत्रण बोर्ड (सीपीसीबी)",
+        "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम)",
+        "राष्ट्रीय हरित अधिकरण (एनजीटी)",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय (एमओईएफसीसी)"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The Commission for Air Quality Management (CAQM) is tasked with managing, coordinating, and enforcing air quality parameters in the NCR.",
+      "explanationHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) एनसीआर में वायु गुणवत्ता मापदंडों के प्रबंधन, समन्वय और प्रवर्तन के लिए कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798750372002,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-018",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "RBI Sovereign Gold Bond 2021-22 Series II Premature Redemption",
+    "termHi": "RBI सॉवरेण गोल्ड बॉंड 2021-22 सीरीज़ II समयपूर्व मोचन",
+    "definitionEn": "The Reserve Bank of India announced the premature redemption price for the Sovereign Gold Bond (SGB) 2021-22 Series II, permitted after the fifth year from the date of issue on coupon payment dates.",
+    "definitionHi": "भारतीय रिजर्व बैंक ने सॉवरेण गोल्ड बॉंड (SGB) 2021-22 सीरीज़ II के लिए समयपूर्व मोचन मूल्य की घोषणा की है, जो कूपन भुगतान तिथियों पर जारी होने की तिथि से पांचवें वर्ष के बाद अनुमत है।",
+    "exampleEn": "Investors holding SGB 2021-22 Series II bonds can opt for premature redemption based on the official RBI valuation methodology tied to the average closing price of gold.",
+    "exampleHi": "SGB 2021-22 सीरीज़ II बॉंड धारक सोने के औसत बंद भाव से जुड़े आधिकारिक RBI मूल्यांकन पद्धति के आधार पर समयपूर्व मोचन का विकल्प चुन सकते हैं।",
+    "takeawayEn": "SGB premature redemption allowed after 5 years from issue date.",
+    "takeawayHi": "जारी होने की तारीख से 5 साल बाद SGB समयपूर्व मोचन की अनुमति।",
+    "staticLinkEn": "Sovereign Gold Bonds are government securities denominated in grams of gold, issued by RBI on behalf of the Government of India.",
+    "staticLinkHi": "सॉवरेण गोल्ड बॉंड सोने के ग्राम में अंकित सरकारी प्रतिभूतियां हैं, जिन्हें भारत सरकार की ओर से आरबीआई द्वारा जारी किया जाता है।",
+    "pyqTagEn": "Frequent questions in Banking and UPSC exams regarding government securities, RBI monetary instruments, and SGB features.",
+    "pyqTagHi": "सरकारी प्रतिभूतियों, आरबीआई मौद्रिक उपकरणों और SGB विशेषताओं के संबंध में बैंकिंग और यूपीएससी परीक्षाओं में लगातार प्रश्न पूछे जाते हैं।",
+    "sourceName": "RBI Press Release",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64030",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Under the Sovereign Gold Bond Scheme, premature redemption is permitted after how many years from the date of issue?",
+      "questionHi": "सॉवरेण गोल्ड बॉंड योजना के तहत, जारी होने की तारीख से कितने वर्षों के बाद समयपूर्व मोचन की अनुमति है?",
+      "optionsEn": [
+        "After 3 years",
+        "After 5 years",
+        "After 7 years",
+        "After 10 years"
+      ],
+      "optionsHi": [
+        "3 साल बाद",
+        "5 साल बाद",
+        "7 साल बाद",
+        "10 साल बाद"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Premature redemption of Gold Bonds under the SGB scheme may be permitted after the fifth year from the date of issue on coupon payment dates.",
+      "explanationHi": "SGB योजना के तहत गोल्ड बॉंड के समयपूर्व मोचन की अनुमति कूपन भुगतान तिथियों पर जारी होने की तारीख से पांचवें वर्ष के बाद दी जा सकती है।"
+    },
+    "publishedAtEpochMs": 1798749413309,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-017",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "National Zoological Park Delhi Administration and Visitor Footfall",
+    "termHi": "राष्ट्रीय प्राणी उद्यान दिल्ली प्रशासन और आगंतुकों की संख्या",
+    "definitionEn": "The National Zoological Park in New Delhi operates under the Ministry of Environment, Forest and Climate Change, serving as a major center for wildlife conservation and public education.",
+    "definitionHi": "नई दिल्ली में स्थित राष्ट्रीय प्राणी उद्यान पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के अधीन कार्य करता है, जो वन्यजीव संरक्षण और सार्वजनिक शिक्षा के लिए एक प्रमुख केंद्र के रूप में कार्य करता है।",
+    "exampleEn": "Zoos serve as important ex-situ conservation sites where endangered species are bred and public awareness regarding biodiversity is enhanced.",
+    "exampleHi": "चिड़ियाघर महत्वपूर्ण एक्स-सीटू संरक्षण स्थलों के रूप में कार्य करते हैं जहाँ लुप्तप्राय प्रजातियों का प्रजनन होता है और जैव विविधता के प्रति जन जागरूकता बढ़ाई जाती है।",
+    "takeawayEn": "National Zoo functions under MoEFCC for wildlife conservation.",
+    "takeawayHi": "राष्ट्रीय चिड़ियाघर वन्यजीव संरक्षण के लिए MoEFCC के अधीन कार्य करता है।",
+    "staticLinkEn": "Ex-situ conservation involves the maintenance and breeding of endangered species outside their natural habitats, such as in zoos and botanical gardens.",
+    "staticLinkHi": "एक्स-सीटू (स्थानिक बाह्य) संरक्षण में चिड़ियाघरों और वनस्पति उद्यानों जैसे प्राकृतिक आवासों के बाहर लुप्तप्राय प्रजातियों का रखरखाव और प्रजनन शामिल है।",
+    "pyqTagEn": "Frequently tested in UPSC and SSC regarding biodiversity conservation methods like ex-situ vs. in-situ.",
+    "pyqTagHi": "यूपीएससी और एसएससी में एक्स-सीटू बनाम इन-सीटू जैसी जैव विविधता संरक्षण विधियों के संबंध में बार-बार पूछा जाता है।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2023-10-01",
+    "quiz": {
+      "questionEn": "The National Zoological Park in New Delhi functions under which Union Ministry?",
+      "questionHi": "नई दिल्ली स्थित राष्ट्रीय प्राणी उद्यान किस केंद्रीय मंत्रालय के अधीन कार्य करता है?",
+      "optionsEn": [
+        "Ministry of Culture",
+        "Ministry of Environment, Forest and Climate Change",
+        "Ministry of Agriculture and Farmers Welfare",
+        "Ministry of Science and Technology"
+      ],
+      "optionsHi": [
+        "संस्कृति मंत्रालय",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय",
+        "कृषि और किसान कल्याण मंत्रालय",
+        "विज्ञान और प्रौद्योगिकी मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The National Zoological Park operates under the administrative control of the Ministry of Environment, Forest and Climate Change, Government of India.",
+      "explanationHi": "राष्ट्रीय प्राणी उद्यान भारत सरकार के पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के प्रशासनिक नियंत्रण में कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798749225351,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.0,
+      "notes": "Approved by all 3 agents (avg 9.0/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
     "id": "news-016",
     "subject": "news",
     "examTrack": "all",
