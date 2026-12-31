@@ -155,6 +155,9 @@ data class Concept(
   val imageCredit: String = "",
   val isLiveRss: Boolean = false,
   val publishedAtEpochMs: Long = 0L,
+  val categoryTag: String = "",
+  val highlightsEn: List<String> = emptyList(),
+  val highlightsHi: List<String> = emptyList(),
 ) {
   val subjectEnum: Subject get() = Subject.fromKey(subject)
   val examEnum: ExamTrack? get() = ExamTrack.entries.firstOrNull { it.key.equals(examTrack, ignoreCase = true) }

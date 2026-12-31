@@ -247,7 +247,7 @@ class ContentRepository(private val context: Context) {
             .thenByDescending { it.imageUrl.isNotBlank() },
         )
         .distinctBy { normHeadline(it.termEn) }
-        .take(25)
+        .take(50)
 
       cacheMutex.withLock {
         val assetRaw = runCatching {
@@ -313,7 +313,7 @@ class ContentRepository(private val context: Context) {
     if (sortedItems.isEmpty()) return listOfNotNull(pinned)
 
     if (track == Subject.NEWS) {
-      val cap = dailyGoal.coerceIn(5, 25).coerceAtMost(sortedItems.size)
+      val cap = 50.coerceAtMost(sortedItems.size)
       val head = sortedItems.take(cap)
       return if (pinned != null && head.none { it.id == pinned.id }) {
         listOf(pinned) + head.take((cap - 1).coerceAtLeast(0))
@@ -375,18 +375,20 @@ class ContentRepository(private val context: Context) {
       var title = ""
       var link = ""
       var desc = ""
+      var contentEncoded = ""
+      var categoryRaw = ""
       var pubDate = ""
       var mediaUrl = ""
 
       var event = parser.eventType
-      while (event != XmlPullParser.END_DOCUMENT && results.size < 8) {
+      while (event != XmlPullParser.END_DOCUMENT && results.size < 15) {
         when (event) {
           XmlPullParser.START_TAG -> {
             val tag = parser.name.orEmpty().lowercase()
             currentTag = tag
             if (tag == "item" || tag == "entry") {
               inItem = true
-              title = ""; link = ""; desc = ""; pubDate = ""; mediaUrl = ""
+              title = ""; link = ""; desc = ""; contentEncoded = ""; categoryRaw = ""; pubDate = ""; mediaUrl = ""
             } else if (inItem && (tag == "media:content" || tag == "media:thumbnail" || tag == "enclosure")) {
               val candidateUrl = parser.getAttributeValue(null, "url")
                 ?: parser.getAttributeValue(null, "href")
@@ -410,7 +412,9 @@ class ContentRepository(private val context: Context) {
               when (currentTag) {
                 "title" -> title += txt
                 "link" -> link += txt
-                "description", "content:encoded", "summary" -> desc += txt
+                "description", "summary" -> desc += txt
+                "content:encoded" -> contentEncoded += txt
+                "category" -> if (categoryRaw.isBlank()) categoryRaw += txt
                 "pubdate", "published", "updated" -> pubDate += txt
               }
             }
@@ -423,11 +427,13 @@ class ContentRepository(private val context: Context) {
               val cleanLink = link.trim()
               if (cleanTitle.length >= 12 && cleanLink.startsWith("https://")) {
                 if (mediaUrl.isBlank()) {
-                  mediaUrl = extractImageFromHtml(desc)
+                  mediaUrl = extractImageFromHtml(contentEncoded.ifBlank { desc })
                 }
-                val cleanSummary = stripHtml(desc).trim().let { rawSum ->
-                  if (rawSum.length > 280) rawSum.take(277).trimEnd() + "..." else rawSum
-                }.ifBlank { cleanTitle }
+                val rawBody = stripHtml(contentEncoded.ifBlank { desc })
+                  .ifBlank { stripHtml(desc) }
+                  .trim()
+                val (cleanSummary, highlights) = buildNewsBriefAndHighlights(rawBody, cleanTitle)
+                val catTag = inferNewsCategoryTag(categoryRaw, sourceLabel, cleanTitle)
                 val epochMs = parseRssDateEpochMs(pubDate) ?: nowMs
                 val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(epochMs))
                 val idHash = sha256Short("$sourceLabel|$cleanTitle")
@@ -470,6 +476,9 @@ class ContentRepository(private val context: Context) {
                       imageCredit = if (mediaUrl.isNotBlank()) "Photo: $sourceLabel" else "",
                       isLiveRss = true,
                       publishedAtEpochMs = epochMs,
+                      categoryTag = catTag,
+                      highlightsEn = highlights,
+                      highlightsHi = highlights,
                     ),
                   )
                 }
@@ -519,6 +528,45 @@ class ContentRepository(private val context: Context) {
     val url = match?.groupValues?.getOrNull(1)?.trim().orEmpty()
     if (Regex("(?i)(favicon|site-logo|brand-logo|default-avatar)").containsMatchIn(url)) return ""
     return url
+  }
+
+  private fun buildNewsBriefAndHighlights(rawBody: String, fallbackTitle: String): Pair<String, List<String>> {
+    val clean = rawBody
+      .replace(Regex("(?i)(read more|also read|click here|follow us on).*$"), "")
+      .replace(Regex("\\s+"), " ")
+      .trim()
+      .ifBlank { fallbackTitle }
+    val lead = if (clean.length <= 520) clean else {
+      val slice = clean.take(520)
+      val lastStop = maxOf(slice.lastIndexOf(". "), slice.lastIndexOf("? "), slice.lastIndexOf("! "))
+      if (lastStop > 240) slice.substring(0, lastStop + 1).trim()
+      else slice.substringBeforeLast(' ', slice).trimEnd() + "..."
+    }
+    val tailStart = if (clean.length > lead.length) lead.length else 0
+    val remainder = if (tailStart > 0) clean.substring(tailStart).trim() else clean
+    val bullets = remainder
+      .split(Regex("(?<=[.!?])\\s+|;\\s+"))
+      .map { it.trim() }
+      .filter { it.length in 24..160 && !it.equals(lead, ignoreCase = true) && !it.startsWith("http") }
+      .distinct()
+      .take(3)
+    return lead to bullets
+  }
+
+  private fun inferNewsCategoryTag(rawCat: String, sourceLabel: String, title: String): String {
+    val cleaned = stripHtml(rawCat).trim()
+    if (cleaned.length in 3..18) return cleaned.uppercase(Locale.US)
+    val t = title.lowercase(Locale.US)
+    return when {
+      "rbi" in sourceLabel.lowercase() || "business" in sourceLabel.lowercase() ||
+        listOf("gdp", "rbi", "bank", "market", "rupee", "tax", "inflation", "sensex").any { it in t } -> "ECONOMY"
+      "pib" in sourceLabel.lowercase() ||
+        listOf("cabinet", "ministry", "pm ", "modi", "scheme", "bill", "parliament").any { it in t } -> "POLICY"
+      listOf("isro", "ai ", "tech", "space", "satellite", "missile", "rail", "metro").any { it in t } -> "TECH & INFRA"
+      listOf("cricket", "medal", "olympic", "world cup", "match").any { it in t } -> "SPORTS"
+      listOf("trump", "un ", "china", "russia", "ukraine", "summit", "global").any { it in t } -> "WORLD"
+      else -> "INDIA"
+    }
   }
 
   private fun parseRssDateEpochMs(raw: String): Long? {
@@ -621,7 +669,9 @@ class ContentRepository(private val context: Context) {
     private const val MAX_RSS_BYTES = 1024 * 1024
     private val OFFICIAL_NEWS_RSS_FEEDS = listOf(
       "The Hindu" to "https://www.thehindu.com/news/national/feeder/default.rss",
+      "The Hindu Business" to "https://www.thehindu.com/business/feeder/default.rss",
       "Indian Express" to "https://indianexpress.com/section/india/feed/",
+      "Indian Express Biz" to "https://indianexpress.com/section/business/feed/",
       "PIB India" to "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
       "RBI Press Release" to "https://www.rbi.org.in/pressreleases_rss.xml",
     )

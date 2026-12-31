@@ -493,11 +493,11 @@ fun HomeScreen(
                   )
                   Text(
                     text = if (batch.isEmpty()) {
-                      if (isHindi) "ताज़ा ख़बरें लोड हो रही हैं..." else "Syncing live stories..."
-                    } else if (isHindi) {
-                      "${batch.size} सत्यापित ख़बरें  •  ${curIdx + 1} / ${batch.size}"
+                      if (isHindi) "ताज़ा ख़बरें लोड हो रही हैं..." else "Loading news..."
                     } else {
-                      "${batch.size} verified stories  •  ${curIdx + 1} / ${batch.size}"
+                      val dateText = batch.getOrNull(curIdx)?.dateLabel.orEmpty()
+                      if (dateText.isNotBlank()) "$dateText  •  ${curIdx + 1} / ${batch.size}"
+                      else "${curIdx + 1} / ${batch.size}"
                     },
                     color = Color.White.copy(alpha = 0.78f),
                     fontSize = 11.sp,
@@ -636,13 +636,20 @@ fun HomeScreen(
                 pageSpacing = 12.dp,
               ) { page ->
                 val newsItem = batch.getOrNull(page) ?: return@VerticalPager
+                val nextNewsItem = batch.getOrNull(page + 1)
                 val thisCardPlaying = state.isAudioPlaying && state.speakingConceptId == newsItem.id
                 LiveNewsStoryCard(
                   concept = newsItem,
+                  nextHeadline = nextNewsItem?.let { if (isHindi && it.hasNativeHindi) it.termHi else it.termEn },
                   language = s.language,
                   isPlayingThisCard = thisCardPlaying,
                   onSpeak = { onSpeak(newsItem) },
                   onShare = { onShare(newsItem) },
+                  onNextStory = {
+                    if (nextNewsItem != null) {
+                      scope.launch { newsPagerState.animateScrollToPage(page + 1) }
+                    }
+                  },
                 )
               }
             } else {
@@ -1809,10 +1816,12 @@ private fun SecondaryCardPill(
 @Composable
 private fun LiveNewsStoryCard(
   concept: Concept,
+  nextHeadline: String?,
   language: AppLanguage,
   isPlayingThisCard: Boolean,
   onSpeak: () -> Unit,
   onShare: () -> Unit,
+  onNextStory: () -> Unit,
 ) {
   val context = LocalContext.current
   val isDark = LocalIsDarkTheme.current
@@ -1821,9 +1830,30 @@ private fun LiveNewsStoryCard(
   val cardSurface = MaterialTheme.colorScheme.surfaceContainerLowest
   val imageState = rememberRemoteNewsImageState(concept.imageUrl)
   val scrollState = remember(concept.id) { ScrollState(0) }
-  val heroHeight = if (imageState is NewsImageState.Fallback && concept.imageUrl.isBlank()) 128.dp else 208.dp
+  val heroHeight = if (imageState is NewsImageState.Fallback && concept.imageUrl.isBlank()) 144.dp else 252.dp
   val freshnessText = remember(concept.id, concept.publishedAtEpochMs, concept.dateLabel, isHindi) {
     formatRelativeNewsTime(concept.publishedAtEpochMs, concept.dateLabel, isHindi)
+  }
+  val readTimeLabel = remember(concept.id, concept.definitionEn, isHindi) {
+    val words = concept.definitionEn.split(Regex("\\s+")).size
+    val mins = (words / 130).coerceAtLeast(1)
+    if (isHindi) "$mins मिनट पठन" else "$mins min read"
+  }
+  val derivedBullets = remember(concept.id, language) {
+    val explicit = if (isHindi && concept.hasNativeHindi && concept.highlightsHi.isNotEmpty()) {
+      concept.highlightsHi
+    } else {
+      concept.highlightsEn
+    }
+    if (explicit.isNotEmpty()) explicit.take(3)
+    else {
+      val srcText = if (isHindi && concept.hasNativeHindi) concept.definitionHi else concept.definitionEn
+      val splits = srcText
+        .split(Regex("(?<=[.।!?])\\s+|;\\s+"))
+        .map { it.trim() }
+        .filter { it.length >= 22 }
+      if (splits.size >= 2) splits.drop(1).take(3) else emptyList()
+    }
   }
 
   ElevatedCard(
@@ -1833,7 +1863,7 @@ private fun LiveNewsStoryCard(
     elevation = CardDefaults.elevatedCardElevation(defaultElevation = if (isDark) 2.dp else 3.dp),
   ) {
     Column(modifier = Modifier.fillMaxSize()) {
-      // Hero Press Photo / Shimmer / Broadsheet Press Desk Header
+      // Larger Hero Photo / Shimmer / Broadsheet Press Desk Header
       Box(modifier = Modifier.fillMaxWidth().height(heroHeight)) {
         when (imageState) {
           is NewsImageState.Loading -> ShimmerHeroBox(modifier = Modifier.fillMaxSize())
@@ -1864,7 +1894,7 @@ private fun LiveNewsStoryCard(
           )
         }
 
-        // Top Row: Verified Source Shield + single clean Share button
+        // Top Row: Clean Source Tag + Share button (backend verification stays off UI)
         Row(
           modifier = Modifier
             .fillMaxWidth()
@@ -1873,7 +1903,7 @@ private fun LiveNewsStoryCard(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          val srcLabel = concept.sourceName.ifBlank { if (isHindi) "आधिकारिक समाचार" else "OFFICIAL WIRE" }
+          val srcLabel = concept.sourceName.ifBlank { if (isHindi) "ताज़ा समाचार" else "INDIA NEWS" }
           Surface(
             shape = RoundedCornerShape(50),
             color = Color(0xCC070E1C),
@@ -1881,12 +1911,14 @@ private fun LiveNewsStoryCard(
           ) {
             Row(
               modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-              horizontalArrangement = Arrangement.spacedBy(5.dp),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              Text("🛡️", fontSize = 11.sp)
+              if (concept.isLiveRss) {
+                Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFEF4444)))
+              }
               Text(
-                text = if (concept.isLiveRss) "LIVE • $srcLabel" else srcLabel,
+                text = srcLabel,
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White,
@@ -1964,28 +1996,55 @@ private fun LiveNewsStoryCard(
         }
       }
 
-      // Clean Distraction-Free News Reading Body (Zero Exam Callouts, Zero Quizzes, Zero Clutter)
+      // Editorial News Body: Category + Meta -> Headline -> Rich 60-word Brief -> Key Highlights -> Developing Timeline
       Column(
         modifier = Modifier
           .weight(1f)
           .verticalScroll(scrollState)
-          .padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+          .padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
       ) {
+        val catLabel = concept.categoryTag.ifBlank { "INDIA" }
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Surface(
+            shape = RoundedCornerShape(6.dp),
+            color = newsAccent.copy(alpha = 0.16f),
+          ) {
+            Text(
+              text = catLabel,
+              fontSize = 9.5.sp,
+              fontWeight = FontWeight.ExtraBold,
+              letterSpacing = 0.7.sp,
+              color = tealTextColor(isDark),
+              modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+            )
+          }
+          Text(
+            text = listOfNotNull(readTimeLabel, concept.dateLabel.takeIf { it.isNotBlank() }).joinToString("  •  "),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
           Text(
             text = if (isHindi && concept.hasNativeHindi) concept.termHi else concept.termEn,
             fontFamily = EditorialSerif,
-            fontSize = 21.5.sp,
-            lineHeight = 29.sp,
+            fontSize = 20.5.sp,
+            lineHeight = 27.5.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
           )
           if (language == AppLanguage.BOTH && concept.hasNativeHindi) {
             Text(
               text = concept.termHi,
-              fontSize = 14.5.sp,
-              lineHeight = 21.sp,
+              fontSize = 14.sp,
+              lineHeight = 20.sp,
               fontWeight = FontWeight.Bold,
               color = newsAccent,
             )
@@ -1995,18 +2054,60 @@ private fun LiveNewsStoryCard(
         if (language != AppLanguage.HINDI || !concept.hasNativeHindi) {
           Text(
             text = concept.definitionEn,
-            fontSize = 15.5.sp,
-            lineHeight = 24.sp,
+            fontSize = 15.sp,
+            lineHeight = 23.sp,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.92f),
           )
         }
         if (language != AppLanguage.ENGLISH && concept.hasNativeHindi) {
           Text(
             text = concept.definitionHi,
-            fontSize = 15.sp,
-            lineHeight = 23.sp,
+            fontSize = 14.5.sp,
+            lineHeight = 22.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
+        }
+
+        // Pure Editorial Key Highlights (2-3 short news bullets, zero exam clutter)
+        if (derivedBullets.isNotEmpty()) {
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+          ) {
+            Column(
+              modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Text(
+                text = if (isHindi) "मुख्य बिंदु" else "KEY HIGHLIGHTS",
+                fontSize = 9.5.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 0.8.sp,
+                color = tealTextColor(isDark),
+              )
+              derivedBullets.forEach { bullet ->
+                Row(
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  verticalAlignment = Alignment.Top,
+                ) {
+                  Box(
+                    modifier = Modifier
+                      .padding(top = 6.dp)
+                      .size(5.dp)
+                      .clip(CircleShape)
+                      .background(newsAccent),
+                  )
+                  Text(
+                    text = bullet,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
+                  )
+                }
+              }
+            }
+          }
         }
 
         // Developing Story Timeline (rendered ONLY when real official follow-ups exist)
@@ -2058,6 +2159,46 @@ private fun LiveNewsStoryCard(
                 }
               }
             }
+          }
+        }
+      }
+
+      // Subtle Up Next Headline Preview Strip (fills lower space cleanly & invites next swipe)
+      if (!nextHeadline.isNullOrBlank()) {
+        Surface(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onNextStory),
+          color = MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = if (isHindi) "अगली ख़बर:" else "Up Next:",
+              fontSize = 11.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = tealTextColor(isDark),
+            )
+            Text(
+              text = nextHeadline,
+              fontSize = 11.5.sp,
+              fontWeight = FontWeight.Medium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+              modifier = Modifier.weight(1f),
+            )
+            Text(
+              text = "→",
+              fontSize = 12.sp,
+              fontWeight = FontWeight.Bold,
+              color = tealTextColor(isDark),
+            )
           }
         }
       }

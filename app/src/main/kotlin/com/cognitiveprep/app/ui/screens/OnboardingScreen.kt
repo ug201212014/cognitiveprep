@@ -483,44 +483,46 @@ fun OnboardingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
               ) {
                 val g = sliderValue.roundToInt()
-                val newsCount = g.coerceIn(5, 25)
                 val quizQ = (g * 2).coerceIn(6, 15)
                 Text(
                   text = when {
-                    isNews && isHindi -> "$newsCount ख़बरें / बुलेटिन"
-                    isNews -> "$newsCount stories / digest"
+                    isNews && isHindi -> "रोज़ 50 ताज़ा ख़बरें"
+                    isNews -> "Up to 50 live stories daily"
                     isHindi -> "$g कॉन्सेप्ट / दिन"
                     else -> "$g concepts / day"
                   },
                   color = CognitiveTeal,
-                  fontSize = 28.sp,
+                  fontSize = if (isNews) 23.sp else 28.sp,
                   fontWeight = FontWeight.ExtraBold,
+                  textAlign = TextAlign.Center,
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-                Slider(
-                  value = sliderValue,
-                  onValueChange = { sliderValue = it },
-                  onValueChangeFinished = {
-                    val rounded = sliderValue.roundToInt()
-                    if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
-                  },
-                  valueRange = 3f..20f,
-                  steps = 16,
-                  colors = SliderDefaults.colors(
-                    thumbColor = GrowthGold,
-                    activeTrackColor = CognitiveTeal,
-                    inactiveTrackColor = NavyBorderDark,
-                  ),
-                )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                  Text(if (isHindi) "3 (आराम से)" else "3 (Light)", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
-                  Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                if (!isNews) {
+                  Spacer(modifier = Modifier.height(6.dp))
+                  Slider(
+                    value = sliderValue,
+                    onValueChange = { sliderValue = it },
+                    onValueChangeFinished = {
+                      val rounded = sliderValue.roundToInt()
+                      if (rounded != s.dailyGoal) onDailyGoalChange(rounded)
+                    },
+                    valueRange = 3f..20f,
+                    steps = 16,
+                    colors = SliderDefaults.colors(
+                      thumbColor = GrowthGold,
+                      activeTrackColor = CognitiveTeal,
+                      inactiveTrackColor = NavyBorderDark,
+                    ),
+                  )
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(if (isHindi) "3 (आराम से)" else "3 (Light)", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                    Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                  }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                   text = when {
-                    isNews && isHindi -> "असली तस्वीरों और आधिकारिक स्रोतों के साथ सीधी ख़बरें • बिना किसी क्विज़ के"
-                    isNews -> "Verified photos & official sources • Audio digest • Zero quizzes"
+                    isNews && isHindi -> "असली तस्वीरों, मुख्य बिंदुओं और साफ़ सारांश के साथ ताज़ा समाचार • बिना किसी क्विज़ के"
+                    isNews -> "Crisp full briefs, real news photos & audio digest • Zero quizzes"
                     isHindi -> "हर 4 दिन में $quizQ-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
                     else -> "Every 4 days: $quizQ-question smart mastery quiz!"
                   },

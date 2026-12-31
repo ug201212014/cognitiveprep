@@ -809,7 +809,7 @@ def prune_expired_news(
     feed: list[dict[str, Any]],
     now_utc: dt.datetime | None = None,
     max_age_hours: int = 48,
-    max_news_items: int = 30,
+    max_news_items: int = 50,
 ) -> tuple[list[dict[str, Any]], int]:
     """Delete News cards older than max_age_hours (48h) from cloud feed while keeping Exam CA intact."""
     now = now_utc or dt.datetime.now(dt.timezone.utc)
