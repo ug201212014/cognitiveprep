@@ -46,9 +46,9 @@ object FlashcardRenderer {
     // Top row: concise pill + CognitivePrep lockup
     val isHindi = language == AppLanguage.HINDI
     val badgeText = if (isHindi) {
-      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelHi}"
+      "${concept.subjectEnum.shortTagHi}  •  ${concept.difficultyEnum.labelHi}"
     } else {
-      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}  •  VERIFIED"
+      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}"
     }
     val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(48, 255, 255, 255) }
     val badgeTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -140,15 +140,19 @@ object FlashcardRenderer {
       textSize = 23f
       typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
     }
-    val subjLabel = "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}"
+    val subjLabel = if (language == AppLanguage.HINDI) {
+      "${concept.subjectEnum.shortTagHi}  •  ${concept.difficultyEnum.labelHi}"
+    } else {
+      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}"
+    }
     canvas.drawRoundRect(RectF(68f, 178f, 68f + pillText.measureText(subjLabel) + 46f, 232f), 27f, 27f, pillPaint)
     canvas.drawText(subjLabel, 91f, 213f, pillText)
 
-    val verifiedText = "✓ VERIFIED"
+    val dayText = if (language == AppLanguage.HINDI) "दैनिक कार्ड" else "DAILY SPARK"
     val vPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#2A8B98") }
-    val vw = pillText.measureText(verifiedText) + 42f
+    val vw = pillText.measureText(dayText) + 42f
     canvas.drawRoundRect(RectF(SHARE_W - 68f - vw, 178f, SHARE_W - 68f, 232f), 27f, 27f, vPaint)
-    canvas.drawText(verifiedText, SHARE_W - 68f - vw + 21f, 213f, pillText)
+    canvas.drawText(dayText, SHARE_W - 68f - vw + 21f, 213f, pillText)
 
     val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(248, 255, 255, 255) }
     canvas.drawRoundRect(RectF(60f, 272f, SHARE_W - 60f, SHARE_H - 180f), 42f, 42f, cardPaint)

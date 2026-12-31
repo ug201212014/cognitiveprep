@@ -112,7 +112,9 @@ private fun CognitivePrepEntry(vm: MainViewModel) {
   val view = LocalView.current
   SideEffect {
     val window = (view.context as? Activity)?.window ?: return@SideEffect
-    WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !useLightStatusIcons
+    val controller = WindowCompat.getInsetsController(window, view)
+    controller.isAppearanceLightStatusBars = !useLightStatusIcons
+    controller.isAppearanceLightNavigationBars = !useLightStatusIcons
   }
 
   CognitivePrepTheme(darkTheme = isDark) {
@@ -238,7 +240,12 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
       .fillMaxSize()
       .safeDrawingPadding(),
     containerColor = MaterialTheme.colorScheme.background,
-    snackbarHost = { SnackbarHost(snackbarHostState) },
+    snackbarHost = {
+      SnackbarHost(
+        hostState = snackbarHostState,
+        modifier = Modifier.padding(bottom = 72.dp),
+      )
+    },
     bottomBar = {
       NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 0.dp) {
         navTabs.forEachIndexed { index, tab ->
@@ -334,7 +341,15 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               onDifficultyChange = vm::setDifficulty,
               onDailyGoalChange = vm::setDailyGoal,
               onIntervalChange = vm::setNotificationInterval,
-              onNotificationsToggle = vm::setNotificationsEnabled,
+              onNotificationsToggle = { enabled ->
+                val ctx = vm.getApplication<android.app.Application>()
+                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NotificationHelper.hasPermission(ctx)) {
+                  vm.setPendingNotification(null, false)
+                  permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                  vm.setNotificationsEnabled(enabled)
+                }
+              },
             )
           }
         }

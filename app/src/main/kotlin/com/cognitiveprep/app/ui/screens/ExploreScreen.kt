@@ -60,6 +60,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -177,9 +178,13 @@ fun ExploreScreen(
           onClick = {
             val exportList = filtered.ifEmpty { state.allConcepts }
             val label = when {
+              subjFilter != null && isHindi -> "${subjFilter.labelHi} रिवीज़न शीट"
               subjFilter != null -> "${subjFilter.labelEn} Revision Sheet"
+              filter == LibraryFilter.SAVED && isHindi -> "सहेजे गए कॉन्सेप्ट शीट"
               filter == LibraryFilter.SAVED -> "Saved Revision Sheet"
+              filter == LibraryFilter.WEAK && isHindi -> "रिवीज़न कॉन्सेप्ट शीट"
               filter == LibraryFilter.WEAK -> "Revision Concepts Sheet"
+              isHindi -> "संपूर्ण रिवीज़न चीट-शीट"
               else -> "Complete Revision Cheat-Sheet"
             }
             onExportPdf(exportList, label)
@@ -202,20 +207,36 @@ fun ExploreScreen(
         onValueChange = { searchQuery = it },
         placeholder = { Text(if (isHindi) "अंग्रेजी या हिंदी में खोजें..." else "Search in English or हिंदी...", fontSize = 13.sp) },
         leadingIcon = {
-          Text("⌕", fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Text(
+            "⌕",
+            fontSize = 18.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clearAndSetSemantics {
+              contentDescription = if (isHindi) "खोज आइकन" else "Search"
+            },
+          )
         },
         trailingIcon = if (searchQuery.isNotEmpty()) {
           {
             Box(
               modifier = Modifier
                 .size(48.dp)
+                .semantics(mergeDescendants = true) {
+                  contentDescription = if (isHindi) "खोज साफ करें" else "Clear search"
+                }
                 .clickable(
                   role = Role.Button,
                   onClickLabel = if (isHindi) "खोज साफ करें" else "Clear search",
                 ) { searchQuery = "" },
               contentAlignment = Alignment.Center,
             ) {
-              Text("✕", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              Text(
+                "✕",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.clearAndSetSemantics { },
+              )
             }
           }
         } else null,
@@ -444,7 +465,7 @@ fun ExploreScreen(
       val learned = concept.id in s.learnedIds
       val saved = concept.id in s.bookmarkedIds
       val isExpanded = concept.id in state.expandedExploreIds
-      val bridge = remember(concept) { ConceptExtras.forConcept(concept) }
+      val bridge = remember(concept.id) { ConceptExtras.forConcept(concept) }
       val pickedBackOpt = state.exploreQuizPicks[concept.id]
 
       ElevatedCard(
@@ -459,7 +480,7 @@ fun ExploreScreen(
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
               PillBadge(
-                "${concept.subjectEnum.shortTag} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn}",
+                "${concept.subjectEnum.tag(isHindi)} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn}",
                 concept.subjectEnum.tintColor(isDark),
                 accent,
               )
@@ -484,7 +505,7 @@ fun ExploreScreen(
                     else -> "Save concept"
                   },
                 ) { onToggleBookmark(concept.id) }
-                .semantics {
+                .semantics(mergeDescendants = true) {
                   contentDescription = when {
                     saved && isHindi -> "बुकमार्क में सहेजा गया"
                     saved -> "Bookmarked"
@@ -498,6 +519,7 @@ fun ExploreScreen(
                 text = if (saved) "★" else "☆",
                 color = if (saved) goldTextColor(isDark) else MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 20.sp,
+                modifier = Modifier.clearAndSetSemantics { },
               )
             }
           }
@@ -556,7 +578,7 @@ fun ExploreScreen(
               }
 
               Text(
-                text = bridge.ncertRef,
+                text = bridge.displayRef(isHindi),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = tealTextColor(isDark),

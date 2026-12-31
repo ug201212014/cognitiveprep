@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -345,66 +346,74 @@ fun RecapBottomSheet(
     Column(
       modifier = Modifier
         .fillMaxWidth()
-        .verticalScroll(rememberScrollState())
+        .navigationBarsPadding()
         .padding(horizontal = 20.dp)
-        .padding(bottom = 28.dp),
+        .padding(bottom = 18.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      Text(
-        text = if (isHindi) "1-मिनट क्विक रिवीज़न" else "Daily 1-Minute Recap",
-        style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.onSurface,
-      )
-      Text(
-        text = if (isHindi) "आज के ज़रूरी कॉन्सेप्ट की झटपट दोहराई।"
-        else "Quick memory sweep of today's & key revision concepts.",
-        fontSize = 12.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .weight(1f, fill = false)
+          .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+        Text(
+          text = if (isHindi) "1-मिनट क्विक रिवीज़न" else "Daily 1-Minute Recap",
+          style = MaterialTheme.typography.titleLarge,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+          text = if (isHindi) "आज के ज़रूरी कॉन्सेप्ट की झटपट दोहराई।"
+          else "Quick memory sweep of today's & key revision concepts.",
+          fontSize = 12.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
-      if (concepts.isEmpty()) {
-        Surface(
-          modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(16.dp),
-          color = MaterialTheme.colorScheme.surfaceContainer,
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        ) {
-          Text(
-            text = if (isHindi) "दोहराने के लिए अभी कोई कार्ड उपलब्ध नहीं है।"
-            else "No recap cards ready yet — explore Today's batch to begin.",
-            fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(16.dp),
-          )
-        }
-      }
-
-      concepts.take(3).forEachIndexed { idx, c ->
-        Surface(
-          modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(16.dp),
-          color = MaterialTheme.colorScheme.surfaceContainer,
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        ) {
-          Row(
-            modifier = Modifier.padding(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.Top,
+        if (concepts.isEmpty()) {
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
           ) {
-            PillBadge("${idx + 1}", MidnightNavy, GrowthGold)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              if (language != AppLanguage.HINDI) {
-                Text(c.termEn, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                Text(c.takeawayEn, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-              }
-              if (language != AppLanguage.ENGLISH) {
-                Text(
-                  c.termHi,
-                  style = MaterialTheme.typography.titleMedium,
-                  fontSize = if (language == AppLanguage.BOTH) 14.sp else 16.sp,
-                  color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(c.takeawayHi, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+              text = if (isHindi) "दोहराने के लिए अभी कोई कार्ड उपलब्ध नहीं है।"
+              else "No recap cards ready yet — explore Today's batch to begin.",
+              fontSize = 13.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.padding(16.dp),
+            )
+          }
+        }
+
+        concepts.take(3).forEachIndexed { idx, c ->
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+          ) {
+            Row(
+              modifier = Modifier.padding(14.dp),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              verticalAlignment = Alignment.Top,
+            ) {
+              PillBadge("${idx + 1}", MidnightNavy, GrowthGold)
+              Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (language != AppLanguage.HINDI) {
+                  Text(c.termEn, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                  Text(c.takeawayEn, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (language != AppLanguage.ENGLISH) {
+                  Text(
+                    c.termHi,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontSize = if (language == AppLanguage.BOTH) 14.sp else 16.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                  )
+                  Text(c.takeawayHi, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
               }
             }
           }

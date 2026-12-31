@@ -47,6 +47,7 @@ class NotificationActionReceiver : BroadcastReceiver() {
                   language = settings.language,
                   asQuestion = (cursor and Int.MAX_VALUE) % 3 == 2,
                   notificationId = notifId,
+                  preserveNotificationId = notifId >= 100,
                 )
               }
             }

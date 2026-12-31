@@ -53,13 +53,18 @@ object NotificationHelper {
     language: AppLanguage,
     asQuestion: Boolean = false,
     notificationId: Int = 100 + ((concept.id.hashCode() and 0x07FFFFFF) % 1_000_000),
+    preserveNotificationId: Boolean = false,
   ): Boolean {
     ensureChannel(context)
     if (!hasPermission(context)) return false
 
     // Bounded non-colliding notificationId avoiding reserved sync (7701) & manual preview (4201) IDs
-    var safeNotifId = 100 + ((notificationId and 0x07FFFFFF) % 1_000_000)
-    if (safeNotifId == 7701 || safeNotifId == 4201) safeNotifId += 1
+    var safeNotifId = if (preserveNotificationId && notificationId in 100..1_000_100) {
+      notificationId
+    } else {
+      100 + ((notificationId and 0x07FFFFFF) % 1_000_000)
+    }
+    if (!preserveNotificationId && (safeNotifId == 7701 || safeNotifId == 4201)) safeNotifId += 1
     val baseReqCode = (safeNotifId % 1_000_000) * 10
 
     val bitmap = FlashcardRenderer.render(concept, language, asQuestion)

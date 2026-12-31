@@ -116,7 +116,11 @@ class ContentRepository(private val context: Context) {
           } else {
             val gainedFollowUp = item.followUps.size > prev.followUps.size
             if (gainedFollowUp) newlyAdded++
-            if (gainedFollowUp || shouldPreferCandidate(prev, item) || item != prev) {
+            val notDowngrade = item.followUps.size >= prev.followUps.size &&
+              (item.verification.verifiedAt.isBlank() ||
+                prev.verification.verifiedAt.isBlank() ||
+                item.verification.verifiedAt >= prev.verification.verifiedAt)
+            if (gainedFollowUp || shouldPreferCandidate(prev, item) || (notDowngrade && item != prev)) {
               existing[item.id] = item
             }
           }

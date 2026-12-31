@@ -3,11 +3,20 @@ package com.cognitiveprep.app.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class Subject(val key: String, val labelEn: String, val labelHi: String, val shortTag: String, val emoji: String) {
-  POLITICAL_SCIENCE("political_science", "Political Science", "राजनीति विज्ञान", "POLITY", "⚖️"),
-  GEOGRAPHY("geography", "Geography", "भूगोल", "GEO", "🌍"),
-  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "🤝"),
-  CURRENT_AFFAIRS("current_affairs", "Current Affairs", "समसामयिकी", "CA", "📰");
+enum class Subject(
+  val key: String,
+  val labelEn: String,
+  val labelHi: String,
+  val shortTag: String,
+  val shortTagHi: String,
+  val emoji: String,
+) {
+  POLITICAL_SCIENCE("political_science", "Political Science", "राजनीति विज्ञान", "POLITY", "राजनीति", "⚖️"),
+  GEOGRAPHY("geography", "Geography", "भूगोल", "GEO", "भूगोल", "🌍"),
+  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "समाज", "🤝"),
+  CURRENT_AFFAIRS("current_affairs", "Current Affairs", "समसामयिकी", "CA", "समसामयिकी", "📰");
+
+  fun tag(isHindi: Boolean): String = if (isHindi) shortTagHi else shortTag
 
   companion object {
     fun fromKey(key: String): Subject =

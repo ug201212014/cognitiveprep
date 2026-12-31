@@ -69,6 +69,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -536,8 +537,11 @@ fun HomeScreen(
                 Box(
                   modifier = Modifier
                     .weight(1f)
-                    .height(14.dp)
+                    .height(24.dp)
                     .clip(RoundedCornerShape(50))
+                    .semantics(mergeDescendants = true) {
+                      contentDescription = if (isHindi) "कार्ड ${idx + 1} / ${batch.size}" else "Card ${idx + 1} of ${batch.size}"
+                    }
                     .clickable(role = Role.Tab) {
                       scope.launch { pagerState.animateScrollToPage(idx) }
                     },
@@ -568,6 +572,7 @@ fun HomeScreen(
 
           HorizontalPager(
             state = pagerState,
+            key = { page -> batch.getOrNull(page)?.id ?: page },
             modifier = Modifier
               .fillMaxWidth()
               .then(if (compactViewport) Modifier.height(440.dp) else Modifier.weight(1f)),
@@ -608,6 +613,21 @@ fun HomeScreen(
               onSendCard = { onSendCard(concept) },
             )
           }
+        } else {
+          ElevatedCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+          ) {
+            Text(
+              text = if (isHindi) "इस विषय के कार्ड लोड हो रहे हैं — कृपया थोड़ी देर बाद देखें।"
+              else "Cards for this subject are syncing — check back shortly or switch subjects above.",
+              fontSize = 14.sp,
+              lineHeight = 20.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.padding(20.dp),
+            )
+          }
         }
     }
     ConfettiBurstOverlay(triggerKey = state.dayConfettiEventId, onFinished = onConsumeDayConfetti)
@@ -643,9 +663,9 @@ private fun FlipStoryFlashcard(
   val accent = concept.subjectEnum.accentColor(isDark)
   val tint = concept.subjectEnum.tintColor(isDark)
   val cardSurface = MaterialTheme.colorScheme.surfaceContainerLowest
-  val bridge = remember(concept) { ConceptExtras.forConcept(concept) }
-  var selectedGlossary by remember(concept) { mutableStateOf<GlossaryEntry?>(null) }
-  var expandConnect by remember(concept) { mutableStateOf(false) }
+  val bridge = remember(concept.id) { ConceptExtras.forConcept(concept) }
+  var selectedGlossary by remember(concept.id) { mutableStateOf<GlossaryEntry?>(null) }
+  var expandConnect by remember(concept.id) { mutableStateOf(false) }
 
   val rotation by animateFloatAsState(
     targetValue = if (isFlipped) 180f else 0f,
@@ -721,7 +741,7 @@ private fun FlipStoryFlashcard(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             PillBadge(
-              text = "${concept.subjectEnum.shortTag} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn.uppercase()}",
+              text = "${concept.subjectEnum.tag(isHindi)} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn.uppercase()}",
               bgColor = Color.Black.copy(alpha = 0.62f),
               textColor = Color.White,
             )
@@ -739,11 +759,14 @@ private fun FlipStoryFlashcard(
               )
             }
           }
-          Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+          Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
               modifier = Modifier
-                .size(44.dp)
+                .size(48.dp)
                 .clip(CircleShape)
+                .semantics(mergeDescendants = true) {
+                  contentDescription = if (isHindi) "कार्ड शेयर करें" else "Share card"
+                }
                 .clickable(
                   role = Role.Button,
                   onClickLabel = if (isHindi) "कार्ड शेयर करें" else "Share card",
@@ -757,14 +780,19 @@ private fun FlipStoryFlashcard(
                   fontSize = 15.sp,
                   fontWeight = FontWeight.Bold,
                   color = Color.White,
-                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  modifier = Modifier
+                    .clearAndSetSemantics { }
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
                 )
               }
             }
             Box(
               modifier = Modifier
-                .size(44.dp)
+                .size(48.dp)
                 .clip(CircleShape)
+                .semantics(mergeDescendants = true) {
+                  contentDescription = if (isHindi) "नोटिफिकेशन भेजें" else "Send poster notification"
+                }
                 .clickable(
                   role = Role.Button,
                   onClickLabel = if (isHindi) "नोटिफिकेशन भेजें" else "Send poster notification",
@@ -777,14 +805,24 @@ private fun FlipStoryFlashcard(
                   text = "🔔",
                   fontSize = 13.sp,
                   color = Color.White,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
+                  modifier = Modifier
+                    .clearAndSetSemantics { }
+                    .padding(horizontal = 7.dp, vertical = 4.dp),
                 )
               }
             }
             Box(
               modifier = Modifier
-                .size(44.dp)
+                .size(48.dp)
                 .clip(CircleShape)
+                .semantics(mergeDescendants = true) {
+                  contentDescription = when {
+                    isSaved && isHindi -> "बुकमार्क में सहेजा गया"
+                    isSaved -> "Saved to bookmarks"
+                    isHindi -> "बुकमार्क में सहेजें"
+                    else -> "Save to bookmarks"
+                  }
+                }
                 .clickable(
                   role = Role.Button,
                   onClickLabel = when {
@@ -794,15 +832,7 @@ private fun FlipStoryFlashcard(
                     else -> "Save concept"
                   },
                   onClick = onToggleBookmark,
-                )
-                .semantics {
-                  contentDescription = when {
-                    isSaved && isHindi -> "बुकमार्क में सहेजा गया"
-                    isSaved -> "Saved to bookmarks"
-                    isHindi -> "बुकमार्क में सहेजें"
-                    else -> "Save to bookmarks"
-                  }
-                },
+                ),
               contentAlignment = Alignment.Center,
             ) {
               Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.56f)) {
@@ -810,7 +840,9 @@ private fun FlipStoryFlashcard(
                   text = if (isSaved) "★" else "☆",
                   fontSize = 15.sp,
                   color = if (isSaved) GrowthGold else Color.White,
-                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  modifier = Modifier
+                    .clearAndSetSemantics { }
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
                 )
               }
             }
@@ -855,7 +887,7 @@ private fun FlipStoryFlashcard(
 
         if (!showBack) {
           Text(
-            text = bridge.ncertRef,
+            text = bridge.displayRef(isHindi),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             color = tealTextColor(isDark),
@@ -876,12 +908,13 @@ private fun FlipStoryFlashcard(
             ) {
               bridge.glossary.forEach { entry ->
                 val open = selectedGlossary?.word == entry.word
+                val wordLabel = entry.displayWord(isHindi)
                 Box(
                   modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(
                       role = Role.Button,
-                      onClickLabel = if (isHindi) "${entry.word} का अर्थ देखें" else "Toggle glossary meaning for ${entry.word}",
+                      onClickLabel = if (isHindi) "$wordLabel का अर्थ देखें" else "Toggle glossary meaning for $wordLabel",
                     ) { selectedGlossary = if (open) null else entry },
                   contentAlignment = Alignment.Center,
                 ) {
@@ -890,7 +923,7 @@ private fun FlipStoryFlashcard(
                     shape = RoundedCornerShape(50),
                   ) {
                     Text(
-                      text = "📖 ${entry.word} ${if (open) "▴" else "▾"}",
+                      text = "📖 $wordLabel ${if (open) "▴" else "▾"}",
                       fontSize = 11.5.sp,
                       fontWeight = FontWeight.Bold,
                       color = if (open) (if (isDark) MidnightNavy else GrowthGold) else accent,
@@ -901,6 +934,7 @@ private fun FlipStoryFlashcard(
               }
             }
             selectedGlossary?.let { g ->
+              val wordLabel = g.displayWord(isHindi)
               Box(
                 modifier = Modifier
                   .fillMaxWidth()
@@ -913,7 +947,7 @@ private fun FlipStoryFlashcard(
                     Text("${g.word}: ${g.meaningEn}", fontSize = 12.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurface)
                   }
                   if (language != AppLanguage.ENGLISH) {
-                    Text("${g.word}: ${g.meaningHi}", fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("$wordLabel: ${g.meaningHi}", fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                   }
                 }
               }
@@ -1323,14 +1357,15 @@ private fun CardPrimaryActionPill(
     shape = RoundedCornerShape(12.dp),
   ) {
     Box(
-      modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+      modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
       contentAlignment = Alignment.Center,
     ) {
       Text(
         text = label,
-        fontSize = 11.5.sp,
+        fontSize = 11.sp,
         fontWeight = FontWeight.ExtraBold,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         softWrap = false,
         color = MidnightNavy,
       )
@@ -1373,9 +1408,10 @@ private fun SecondaryCardPill(
       }
       Text(
         text = label,
-        fontSize = if (compact) 11.sp else 11.5.sp,
+        fontSize = if (compact) 10.5.sp else 11.sp,
         fontWeight = FontWeight.Bold,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         softWrap = false,
         color = if (active) MidnightNavy else if (isDark) Color.White else MidnightNavy,
       )

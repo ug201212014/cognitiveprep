@@ -72,6 +72,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   private val deepLinkState = MutableStateFlow<Pair<String?, Boolean>>(null to false)
   private val pinnedSessionId = MutableStateFlow<String?>(null)
+  private var lastFinishedCycleDay4 = false
   private val _uiState = MutableStateFlow(MainUiState())
   val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
@@ -287,6 +288,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   fun setSubject(subject: Subject) = viewModelScope.launch {
     pinnedSessionId.value = null
+    _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap()) }
     store.setSubject(subject)
     // Always synchronize Quiz strictly to the student's selected subject
     resetQuizInternal(subject = subject)
@@ -422,28 +424,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   fun exportRevisionPdf(concepts: List<Concept>, title: String) = viewModelScope.launch {
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
     if (concepts.isEmpty()) {
-      showMessage("No concepts to export.")
+      showMessage(if (isHindi) "निर्यात करने के लिए कोई कॉन्सेप्ट नहीं है।" else "No concepts to export.")
       return@launch
     }
     _uiState.update { it.copy(isExporting = true) }
     runCatching {
       PdfExportHelper.exportAndShare(getApplication(), concepts, title, _uiState.value.settings.language)
-    }.onFailure { showMessage("Could not export PDF: ${it.message}") }
+    }.onFailure {
+      showMessage(
+        if (isHindi) "PDF तैयार नहीं हो सका: ${it.message ?: "त्रुटि"}"
+        else "Could not export PDF: ${it.message}",
+      )
+    }
     _uiState.update { it.copy(isExporting = false) }
   }
 
   fun shareCard(concept: Concept) = viewModelScope.launch {
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
     _uiState.update { it.copy(isExporting = true) }
     runCatching {
       ShareHelper.shareConceptCard(getApplication(), concept, _uiState.value.settings.language)
-    }.onFailure { showMessage("Could not share card: ${it.message}") }
+    }.onFailure {
+      showMessage(
+        if (isHindi) "कार्ड शेयर नहीं हो सका: ${it.message ?: "त्रुटि"}"
+        else "Could not share card: ${it.message}",
+      )
+    }
     _uiState.update { it.copy(isExporting = false) }
   }
 
   fun shareQuizScore() = viewModelScope.launch {
     val s = _uiState.value
     if (s.quizBatch.isEmpty()) return@launch
+    val isHindi = s.settings.language == AppLanguage.HINDI
     _uiState.update { it.copy(isExporting = true) }
     runCatching {
       ShareHelper.shareQuizChallenge(
@@ -455,11 +470,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         streakDays = s.settings.streakDays,
         language = s.settings.language,
       )
-    }.onFailure { showMessage("Could not share score: ${it.message}") }
+    }.onFailure {
+      showMessage(
+        if (isHindi) "स्कोर शेयर नहीं हो सका: ${it.message ?: "त्रुटि"}"
+        else "Could not share score: ${it.message}",
+      )
+    }
     _uiState.update { it.copy(isExporting = false) }
   }
 
   fun advanceCycleDay() = viewModelScope.launch {
+    pinnedSessionId.value = null
     store.advanceCycleDay()
     _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap(), dayConfettiEventId = 0) }
     DailySparkWidget.requestRefresh(getApplication())
@@ -496,6 +517,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   fun nextQuizStep() = viewModelScope.launch {
     val state = _uiState.value
     if (state.quizFinished || state.quizBatch.isEmpty()) return@launch
+    val curQuestion = state.quizBatch.getOrNull(state.quizIndex) ?: return@launch
+    // Prevent rapid double-tap before recomposition from advancing two questions at once
+    if (curQuestion.id !in state.quizAnswers) return@launch
     if (state.quizIndex + 1 >= state.quizBatch.size) {
       val wrongIds = mutableSetOf<String>()
       val correctIds = mutableSetOf<String>()
@@ -503,11 +527,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (state.quizAnswers[item.id] == item.quiz.correctIndex) correctIds.add(item.id)
         else wrongIds.add(item.id)
       }
+      val wasDay4 = state.settings.cycleDay >= 4
+      lastFinishedCycleDay4 = wasDay4
       val highScore = state.quizScore * 100 >= state.quizBatch.size * 70
       _uiState.update {
         it.copy(
           quizFinished = true,
           quizConfettiEventId = if (highScore) it.quizConfettiEventId + 1 else 0,
+          flippedConceptIds = if (wasDay4) emptySet() else it.flippedConceptIds,
+          backQuizChoices = if (wasDay4) emptyMap() else it.backQuizChoices,
         )
       }
       if (highScore && state.settings.soundEffectsEnabled) {
@@ -522,9 +550,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   fun restartQuizForNextCycle() {
     pinnedSessionId.value = null
+    val startedNewCycle = lastFinishedCycleDay4
+    lastFinishedCycleDay4 = false
+    if (startedNewCycle) {
+      _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap(), dayConfettiEventId = 0) }
+    }
     resetQuizInternal()
     val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
-    showMessage(if (isHindi) "नया 4-दिन साइकिल तैयार है!" else "New 4-day learning cycle ready!")
+    showMessage(
+      when {
+        startedNewCycle && isHindi -> "नया 4-दिन साइकिल तैयार है!"
+        startedNewCycle -> "New 4-day learning cycle ready!"
+        isHindi -> "नई अभ्यास क्विज़ तैयार है!"
+        else -> "Fresh practice quiz ready!"
+      },
+    )
   }
 
   fun startFreshQuizIfFinished() {

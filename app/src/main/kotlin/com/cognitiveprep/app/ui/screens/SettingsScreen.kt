@@ -344,7 +344,7 @@ fun SettingsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
                 Text(
-                  text = "${sample.subjectEnum.shortTag} • ${if (isHindi) sample.difficultyEnum.labelHi else sample.difficultyEnum.labelEn.uppercase()}",
+                  text = "${sample.subjectEnum.tag(isHindi)} • ${if (isHindi) sample.difficultyEnum.labelHi else sample.difficultyEnum.labelEn.uppercase()}",
                   color = Color.White,
                   fontSize = 10.sp,
                   fontWeight = FontWeight.Bold,

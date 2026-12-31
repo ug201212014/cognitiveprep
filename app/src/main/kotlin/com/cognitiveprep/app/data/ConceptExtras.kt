@@ -2,14 +2,30 @@ package com.cognitiveprep.app.data
 
 import com.cognitiveprep.app.model.Concept
 
-data class GlossaryEntry(val word: String, val meaningEn: String, val meaningHi: String)
+data class GlossaryEntry(
+  val word: String,
+  val meaningEn: String,
+  val meaningHi: String,
+  val wordHi: String = word,
+) {
+  fun displayWord(isHindi: Boolean): String = if (isHindi) wordHi else word
+}
 
 data class ConceptBridge(
   val ncertRef: String,
   val connectTodayEn: String,
   val connectTodayHi: String,
   val glossary: List<GlossaryEntry> = emptyList(),
-)
+  val ncertRefHi: String = ncertRef,
+) {
+  fun displayRef(isHindi: Boolean): String = if (isHindi) {
+    ncertRefHi
+      .replace("NCERT Class", "NCERT कक्षा")
+      .replace("Ch.", "अध्याय")
+  } else {
+    ncertRef
+  }
+}
 
 /**
  * Curated NCERT Class 6–12 curriculum bridge, real-world "Connect to Today" links,
@@ -22,8 +38,8 @@ object ConceptExtras {
       "Free press, opposition voices & EVM audits keep India's 970M+ voter elections credible.",
       "स्वतंत्र मीडिया, मजबूत विपक्ष और पारदर्शी चुनाव भारत के लोकतंत्र को जीवंत रखते हैं।",
       listOf(
-        GlossaryEntry("Accountable", "Leaders must answer to voters and face election consequences.", "नेता अपने काम के लिए जनता के प्रति जवाबदेह होते हैं।"),
-        GlossaryEntry("Elections", "Formal vote where citizens pick who governs.", "वह प्रक्रिया जिसमें नागरिक वोट देकर अपने नेता चुनते हैं।"),
+        GlossaryEntry("Accountable", "Leaders must answer to voters and face election consequences.", "नेता अपने काम के लिए जनता के प्रति जवाबदेह होते हैं।", "जवाबदेह"),
+        GlossaryEntry("Elections", "Formal vote where citizens pick who governs.", "वह प्रक्रिया जिसमें नागरिक वोट देकर अपने नेता चुनते हैं।", "चुनाव"),
       ),
     ),
     "pol-002" to ConceptBridge(
@@ -31,7 +47,7 @@ object ConceptExtras {
       "Whenever a new law faces Supreme Court scrutiny, it's tested against the Constitution.",
       "जब भी किसी नए कानून की जांच सुप्रीम कोर्ट करता है, तो कसौटी संविधान होता है।",
       listOf(
-        GlossaryEntry("Supreme Law", "Highest rulebook that overrides every ordinary law.", "सबसे बड़ा कानून जिसके आगे कोई साधारण कानून नहीं टिकता।"),
+        GlossaryEntry("Supreme Law", "Highest rulebook that overrides every ordinary law.", "सबसे बड़ा कानून जिसके आगे कोई साधारण कानून नहीं टिकता।", "सर्वोच्च कानून"),
       ),
     ),
     "pol-003" to ConceptBridge(
@@ -69,7 +85,7 @@ object ConceptExtras {
       "Global satellite launch pads sit near the Equator for an extra rotational speed boost.",
       "रॉकेट लॉन्चिंग सेंटर भूमध्य रेखा के पास बनाने से धरती के घूर्णन की अतिरिक्त गति मिलती है।",
       listOf(
-        GlossaryEntry("Hemisphere", "Exactly half of Earth split by an imaginary line.", "काल्पनिक रेखा से बंटा पृथ्वी का आधा हिस्सा।"),
+        GlossaryEntry("Hemisphere", "Exactly half of Earth split by an imaginary line.", "काल्पनिक रेखा से बंटा पृथ्वी का आधा हिस्सा।", "गोलार्ध"),
       ),
     ),
     "geo-002" to ConceptBridge(
@@ -125,12 +141,22 @@ object ConceptExtras {
       }
       else -> "NCERT Class 11–12 • Sociology Foundation"
     }
+    val fallbackNcertHi = when (concept.subjectEnum.key) {
+      "political_science" -> "NCERT कक्षा 9–12 • राजनीति विज्ञान आधार"
+      "geography" -> "NCERT कक्षा 6–12 • भूगोल आधार"
+      "current_affairs" -> buildString {
+        if (concept.dateLabel.isNotBlank()) append("📅 ${concept.dateLabel} • ")
+        append("PIB • RBI • भारत समसामयिकी")
+      }
+      else -> "NCERT कक्षा 11–12 • समाजशास्त्र आधार"
+    }
     return ConceptBridge(
       ncertRef = fallbackNcert,
+      ncertRefHi = fallbackNcertHi,
       connectTodayEn = "Notice how '${concept.termEn}' quietly shapes news headlines and everyday life around you.",
       connectTodayHi = "ध्यान दें कि '${concept.termHi}' रोज़मर्रा की खबरों और हमारे जीवन को कैसे प्रभावित करता है।",
       glossary = listOf(
-        GlossaryEntry(concept.termEn, concept.takeawayEn, concept.takeawayHi),
+        GlossaryEntry(concept.termEn, concept.takeawayEn, concept.takeawayHi, concept.termHi),
       ),
     )
   }

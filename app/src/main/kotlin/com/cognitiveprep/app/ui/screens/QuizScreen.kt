@@ -100,6 +100,9 @@ fun QuizScreen(
   val progress = if (total == 0) 0f else ((state.quizIndex + 1).toFloat() / total.toFloat())
   var showBilingualHindiInBoth by rememberSaveable { mutableStateOf(true) }
   var showReviewMistakes by rememberSaveable { mutableStateOf(false) }
+  androidx.compose.runtime.LaunchedEffect(state.quizBatch, state.quizFinished) {
+    if (!state.quizFinished) showReviewMistakes = false
+  }
 
   Box(modifier = Modifier.fillMaxSize()) {
     Column(

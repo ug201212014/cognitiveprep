@@ -266,6 +266,7 @@ class SettingsStore(private val context: Context) {
       val savedDate = prefs[Keys.LAST_ACTIVE_DATE].orEmpty()
       if ((prefs[Keys.CYCLE_DAY] ?: 1) >= 4) {
         prefs[Keys.CYCLE_DAY] = 1
+        prefs[Keys.TODAY_COMPLETED_IDS] = emptySet()
       }
       val weak = prefs[Keys.WEAK_IDS].orEmpty().toMutableSet()
       weak.addAll(wrongIds)

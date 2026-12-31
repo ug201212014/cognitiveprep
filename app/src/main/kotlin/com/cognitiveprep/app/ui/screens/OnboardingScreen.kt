@@ -30,7 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +40,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -67,10 +69,10 @@ fun OnboardingScreen(
   onDailyGoalChange: (Int) -> Unit,
   onFinish: () -> Unit,
 ) {
-  var step by remember { mutableIntStateOf(0) }
+  var step by rememberSaveable { mutableIntStateOf(0) }
   val s = state.settings
   val isHindi = s.language == AppLanguage.HINDI
-  var sliderValue by remember(s.dailyGoal) { mutableFloatStateOf(s.dailyGoal.toFloat()) }
+  var sliderValue by rememberSaveable(s.dailyGoal) { mutableFloatStateOf(s.dailyGoal.toFloat()) }
 
   Box(
     modifier = Modifier
@@ -112,7 +114,10 @@ fun OnboardingScreen(
           for (i in 0..3) {
             Box(
               modifier = Modifier
-                .size(width = 48.dp, height = 48.dp)
+                .size(width = 38.dp, height = 48.dp)
+                .semantics(mergeDescendants = true) {
+                  contentDescription = if (isHindi) "चरण ${i + 1} / 4" else "Step ${i + 1} of 4"
+                }
                 .clickable(enabled = i <= step, role = Role.Button) { step = i },
               contentAlignment = Alignment.Center,
             ) {
@@ -121,8 +126,8 @@ fun OnboardingScreen(
                   .clip(RoundedCornerShape(50))
                   .background(if (i <= step) CognitiveTeal else Color.White.copy(alpha = 0.22f))
                   .then(
-                    if (i == step) Modifier.size(width = 28.dp, height = 6.dp)
-                    else Modifier.size(width = 12.dp, height = 6.dp),
+                    if (i == step) Modifier.size(width = 24.dp, height = 6.dp)
+                    else Modifier.size(width = 10.dp, height = 6.dp),
                   ),
               )
             }
@@ -191,7 +196,7 @@ fun OnboardingScreen(
               ) {
                 Image(
                   painter = painterResource(id = R.drawable.hero_cognitive_prep),
-                  contentDescription = "CognitivePrep Brain Artwork",
+                  contentDescription = if (isHindi) "कॉग्निटिवप्रेप ब्रेन आर्टवर्क" else "CognitivePrep Brain Artwork",
                   contentScale = ContentScale.Crop,
                   modifier = Modifier.fillMaxSize(),
                 )
@@ -264,8 +269,16 @@ fun OnboardingScreen(
             )
             Spacer(modifier = Modifier.height(4.dp))
             val choices = listOf(
-              Triple(AppLanguage.BOTH, "English + हिंदी (Best)", "Read crisp English with simple Hindi right below."),
-              Triple(AppLanguage.ENGLISH, "English Only", "Clean distraction-free English concepts & quizzes."),
+              Triple(
+                AppLanguage.BOTH,
+                if (isHindi) "English + हिंदी (सबसे बेहतर)" else "English + हिंदी (Best)",
+                if (isHindi) "साफ़ अंग्रेज़ी के ठीक नीचे सरल हिंदी अर्थ पढ़ें।" else "Read crisp English with simple Hindi right below.",
+              ),
+              Triple(
+                AppLanguage.ENGLISH,
+                if (isHindi) "केवल अंग्रेज़ी (English Only)" else "English Only",
+                if (isHindi) "केवल अंग्रेज़ी भाषा में कॉन्सेप्ट और क्विज़।" else "Clean distraction-free English concepts & quizzes.",
+              ),
               Triple(AppLanguage.HINDI, "केवल हिंदी", "सरल देवनागरी हिंदी में कॉन्सेप्ट और क्विज़।"),
             )
             choices.forEach { (lang, title, sub) ->
@@ -360,6 +373,11 @@ fun OnboardingScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                   ) {
+                    val vibeHi = when (diff) {
+                      Difficulty.EASY -> "सरल शुरुआत"
+                      Difficulty.MEDIUM -> "गहरी समझ"
+                      Difficulty.HARD -> "उच्च स्तर"
+                    }
                     Text(
                       text = if (isHindi) diff.labelHi else diff.labelEn,
                       color = if (active) MidnightNavyDeep else Color.White,
@@ -367,7 +385,7 @@ fun OnboardingScreen(
                       fontWeight = FontWeight.Bold,
                     )
                     Text(
-                      text = if (isHindi) diff.labelEn else diff.vibe,
+                      text = if (isHindi) vibeHi else diff.vibe,
                       color = if (active) MidnightNavy else Color.White.copy(alpha = 0.65f),
                       fontSize = 10.5.sp,
                     )
@@ -454,6 +472,9 @@ fun OnboardingScreen(
             modifier = Modifier
               .height(54.dp)
               .clip(RoundedCornerShape(16.dp))
+              .semantics(mergeDescendants = true) {
+                contentDescription = if (isHindi) "पिछले चरण पर जाएँ" else "Previous step"
+              }
               .clickable(role = Role.Button) { step-- },
             color = NavySurfaceDark,
             border = BorderStroke(1.dp, NavyBorderDark),
