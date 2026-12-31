@@ -1,5 +1,126 @@
 [
   {
+    "id": "news-016",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "P.C. Mody Relinquishes Charge as Rajya Sabha Secretary-General",
+    "termHi": "पी.सी. मोदी ने राज्यसभा के महासचिव पद का कार्यभार छोड़ा",
+    "definitionEn": "Former Indian Revenue Service officer P.C. Mody has relinquished his charge as the Secretary-General of the Rajya Sabha, a post he held since November 2021.",
+    "definitionHi": "पूर्व भारतीय राजस्व सेवा अधिकारी पी.सी. मोदी ने राज्यसभा के महासचिव पद से कार्यभार छोड़ दिया है, जिस पद पर वे नवंबर 2021 से थे।",
+    "exampleEn": "The Secretary-General holds the rank equivalent to the Cabinet Secretary and is the administrative head of the Rajya Sabha Secretariat.",
+    "exampleHi": "महासचिव का पद कैबिनेट सचिव के समकक्ष होता है और यह राज्यसभा सचिवालय का प्रशासनिक प्रमुख होता है।",
+    "takeawayEn": "P.C. Mody relinquished Rajya Sabha Secretary-General charge, serving since Nov 2021.",
+    "takeawayHi": "पी.सी. मोदी ने नवंबर 2021 से कार्यरत राज्यसभा महासचिव पद का कार्यभार छोड़ा।",
+    "staticLinkEn": "Article 98 of the Constitution provides for a separate secretarial staff for each House of Parliament.",
+    "staticLinkHi": "संविधान का अनुच्छेद 98 संसद के प्रत्येक सदन के लिए एक अलग सचिवालय स्टाफ का प्रावधान करता है।",
+    "pyqTagEn": "UPSC and SSC exams frequently ask questions regarding key parliamentary offices, their appointments, and constitutional provisions.",
+    "pyqTagHi": "यूपीएससी और एसएससी परीक्षाओं में अक्सर प्रमुख संसदीय कार्यालयों, उनकी नियुक्तियों और संवैधानिक प्रावधानों से संबंधित प्रश्न पूछे जाते हैं।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/pc-mody-relinquishes-charge-as-rajya-sabha-secretary-general/article71877860.ece",
+    "imageUrl": "https://th-i.thgim.com/public/business/Economy/5qdjyf/article32252114.ece/alternates/LANDSCAPE_1200/PCMODY",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2025-02-18",
+    "quiz": {
+      "questionEn": "P.C. Mody, who recently relinquished charge, served in which key parliamentary position since November 2021?",
+      "questionHi": "हाल ही में कार्यभार छोड़ने वाले पी.सी. मोदी नवंबर 2021 से किस प्रमुख संसदीय पद पर कार्यरत थे?",
+      "optionsEn": [
+        "Lok Sabha Secretary-General",
+        "Rajya Sabha Secretary-General",
+        "Chief Election Commissioner",
+        "Cabinet Secretary"
+      ],
+      "optionsHi": [
+        "लोकसभा महासचिव",
+        "राज्यसभा महासचिव",
+        "मुख्य चुनाव आयुक्त",
+        "कैबिनेट सचिव"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "P.C. Mody relinquished charge as the Secretary-General of the Rajya Sabha, a post he held since November 2021.",
+      "explanationHi": "पी.सी. मोदी ने राज्यसभा के महासचिव पद से कार्यभार छोड़ा, जिस पर वे नवंबर 2021 से आसीन थे।"
+    },
+    "publishedAtEpochMs": 1798746724515,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-015",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "RBI Sovereign Gold Bond 2021-22 Series I Premature Redemption Price",
+    "termHi": "RBI सॉवरेन गोल्ड बॉन्ड 2021-22 सीरीज़ I समयपूर्व मोचन मूल्य",
+    "definitionEn": "The Reserve Bank of India announced the premature redemption price for the Sovereign Gold Bond (SGB) 2021-22 Series I due on November 25, 2026, permitted after the fifth year from the date of issue.",
+    "definitionHi": "भारतीय रिजर्व बैंक ने सॉवरेन गोल्ड बॉन्ड (SGB) 2021-22 सीरीज़ I के लिए 25 नवंबर 2026 को देय समयपूर्व मोचन मूल्य की घोषणा की, जिसकी अनुमति जारी होने की तिथि से पांचवें वर्ष के बाद दी जाती है।",
+    "exampleEn": "Investors holding SGB 2021-22 Series I issued on May 25, 2021, become eligible for premature redemption after five years as per government notification terms.",
+    "exampleHi": "25 मई 2021 को जारी SGB 2021-22 सीरीज़ I के निवेशक सरकारी अधिसूचना शर्तों के अनुसार पांच साल बाद समयपूर्व मोचन के पात्र हो जाते हैं।",
+    "takeawayEn": "SGB premature redemption is allowed after five years from the issue date.",
+    "takeawayHi": "SGB का समयपूर्व मोचन जारी होने की तारीख से पांच साल बाद अनुमति है।",
+    "staticLinkEn": "Sovereign Gold Bonds are government securities denominated in grams of gold, issued by RBI on behalf of the Government of India.",
+    "staticLinkHi": "सॉवरेन गोल्ड बॉन्ड सोने के ग्राम में मूल्यांकित सरकारी प्रतिभूतियां हैं, जिन्हें भारत सरकार की ओर से आरबीआई द्वारा जारी किया जाता है।",
+    "pyqTagEn": "Frequent questions in Banking and UPSC exams regarding government securities, RBI monetary instruments, and SGB lock-in/redemption norms.",
+    "pyqTagHi": "बैंकिंग और यूपीएससी परीक्षाओं में सरकारी प्रतिभूतियों, आरबीआई मौद्रिक उपकरणों और एसजीबी लॉक-इन/मोचन मानदंडों पर लगातार प्रश्न पूछे जाते हैं।",
+    "sourceName": "RBI Press Release",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64030",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "Under the Sovereign Gold Bond Scheme, premature redemption is generally permitted after how many years from the date of issue?",
+      "questionHi": "सॉवरेन गोल्ड बॉन्ड योजना के तहत, जारी होने की तारीख से कितने वर्षों के बाद समयपूर्व मोचन की अनुमति आम तौर पर दी जाती है?",
+      "optionsEn": [
+        "3 years",
+        "5 years",
+        "7 years",
+        "8 years"
+      ],
+      "optionsHi": [
+        "3 वर्ष",
+        "5 वर्ष",
+        "7 वर्ष",
+        "8 वर्ष"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Premature redemption of Sovereign Gold Bonds may be permitted after the fifth year from the date of issue on interest payment dates.",
+      "explanationHi": "सॉवरेन गोल्ड बॉन्ड के समयपूर्व मोचन की अनुमति ब्याज भुगतान तिथियों पर जारी होने की तिथि से पांचवें वर्ष के बाद दी जा सकती है।"
+    },
+    "publishedAtEpochMs": 1798746347116,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
     "id": "news-014",
     "subject": "news",
     "examTrack": "all",
