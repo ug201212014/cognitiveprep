@@ -40,6 +40,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.PagerSnapDistance
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -643,18 +645,26 @@ fun HomeScreen(
             }
           }
 
-          // Distraction-free VerticalPager + PullToRefreshBox (Inshorts-style vertical swipe News Reader)
-          PullToRefreshBox(
-            isRefreshing = state.isSyncingLiveNews,
-            onRefresh = onRefreshLiveNews,
+          // Buttery Inshorts-style vertical swipe News Reader (no nested PullToRefresh gesture stealing)
+          Box(
             modifier = Modifier
               .fillMaxWidth()
               .weight(1f),
           ) {
             if (batch.isNotEmpty()) {
+              val newsFlingBehavior = PagerDefaults.flingBehavior(
+                state = newsPagerState,
+                pagerSnapDistance = PagerSnapDistance.atMost(1),
+                snapPositionalThreshold = 0.20f,
+                snapAnimationSpec = spring(
+                  dampingRatio = Spring.DampingRatioNoBouncy,
+                  stiffness = Spring.StiffnessMedium,
+                ),
+              )
               VerticalPager(
                 state = newsPagerState,
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = 2,
+                flingBehavior = newsFlingBehavior,
                 key = { page -> batch.getOrNull(page)?.id ?: page },
                 modifier = Modifier.fillMaxSize(),
                 pageSpacing = 12.dp,
@@ -2030,11 +2040,11 @@ private fun LiveNewsStoryCard(
         }
       }
 
-      // Editorial News Body: Category + Meta -> Headline -> Rich 60-word Brief -> Key Highlights -> Developing Timeline
+      // Editorial News Body: only activate inner scroll if text actually overflows so 100% of swipes drive VerticalPager smoothly
       Column(
         modifier = Modifier
           .weight(1f)
-          .verticalScroll(scrollState)
+          .verticalScroll(scrollState, enabled = scrollState.maxValue > 0)
           .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
       ) {
