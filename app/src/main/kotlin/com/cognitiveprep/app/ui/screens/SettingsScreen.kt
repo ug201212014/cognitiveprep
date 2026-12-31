@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.ExamTrack
+import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
 import com.cognitiveprep.app.ui.components.LanguageSelectorPill
 import com.cognitiveprep.app.ui.theme.CognitiveTeal
@@ -59,10 +60,12 @@ fun SettingsScreen(
   onDarkModeToggle: (Boolean) -> Unit,
   onSoundEffectsToggle: (Boolean) -> Unit,
   onLanguageChange: (AppLanguage) -> Unit,
+  onSubjectChange: (Subject) -> Unit,
   onExamChange: (ExamTrack) -> Unit,
   onDailyGoalChange: (Int) -> Unit,
   onIntervalChange: (Int) -> Unit,
   onNotificationsToggle: (Boolean) -> Unit,
+  onBack: (() -> Unit)? = null,
 ) {
   val s = state.settings
   val isDark = LocalIsDarkTheme.current
@@ -76,7 +79,29 @@ fun SettingsScreen(
     verticalArrangement = Arrangement.spacedBy(14.dp),
   ) {
     item {
-      Column {
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (onBack != null) {
+          Surface(
+            modifier = Modifier
+              .heightIn(min = 44.dp)
+              .clip(RoundedCornerShape(50))
+              .clickable(role = Role.Button, onClick = onBack),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            shape = RoundedCornerShape(50),
+          ) {
+            Box(
+              modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+              contentAlignment = Alignment.Center,
+            ) {
+              Text(
+                text = if (isHindi) "← ताज़ा ख़बरों पर लौटें" else "← Back to Live News",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+              )
+            }
+          }
+        }
         Text(
           text = if (isHindi) "सेटिंग्स" else "Settings",
           fontFamily = EditorialSerif,
@@ -172,20 +197,45 @@ fun SettingsScreen(
           )
         }
         Text(
-          if (isHindi) "लक्ष्य परीक्षा स्तर (PYQ आधारित)" else "Target Exam Track (PYQ-Based)",
+          if (isHindi) "मुख्य फ़ीड और लक्ष्य परीक्षा चुनें" else "Feed Mode & Target Exam (PYQ-Based)",
           fontSize = 13.5.sp,
           fontWeight = FontWeight.SemiBold,
           color = MaterialTheme.colorScheme.onSurface,
         )
+        Surface(
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.RadioButton) { onSubjectChange(Subject.NEWS) },
+          color = if (s.activeSubject == Subject.NEWS) (if (isDark) CognitiveTeal else MidnightNavy) else MaterialTheme.colorScheme.surfaceVariant,
+          shape = RoundedCornerShape(12.dp),
+        ) {
+          Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+            Text(
+              text = if (isHindi) "🔴 ताज़ा ख़बरें (Live News • बिना क्विज़)" else "🔴 Live News Briefs (Photos & Sources)",
+              color = when {
+                s.activeSubject == Subject.NEWS && isDark -> MidnightNavy
+                s.activeSubject == Subject.NEWS -> CognitiveTeal
+                else -> MaterialTheme.colorScheme.onSurface
+              },
+              fontSize = 12.sp,
+              fontWeight = FontWeight.Bold,
+            )
+          }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           ExamTrack.entries.forEach { exam ->
-            val selected = s.activeExam == exam
+            val selected = s.activeSubject != Subject.NEWS && s.activeExam == exam
             Surface(
               modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 52.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.RadioButton) { onExamChange(exam) },
+                .clickable(role = Role.RadioButton) {
+                  onExamChange(exam)
+                  onSubjectChange(Subject.CURRENT_AFFAIRS)
+                },
               color = if (selected) (if (isDark) CognitiveTeal else MidnightNavy) else MaterialTheme.colorScheme.surfaceVariant,
               shape = RoundedCornerShape(12.dp),
             ) {
@@ -252,8 +302,12 @@ fun SettingsScreen(
           Text(if (isHindi) "20 (अधिकतम)" else "20 (Max)", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(
-          text = if (isHindi) "हर 4 दिन में $quizQuestions-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
-          else "Every 4 days: $quizQuestions-question smart mastery quiz!",
+          text = when {
+            s.activeSubject == Subject.NEWS && isHindi -> "ताज़ा ख़बरों की दैनिक संख्या • बिना किसी क्विज़ के"
+            s.activeSubject == Subject.NEWS -> "Stories in your daily Live News digest • Zero quizzes"
+            isHindi -> "हर 4 दिन में $quizQuestions-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
+            else -> "Every 4 days: $quizQuestions-question smart mastery quiz!"
+          },
           fontSize = 11.5.sp,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

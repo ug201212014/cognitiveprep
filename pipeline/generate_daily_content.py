@@ -748,6 +748,8 @@ def produce_verified_concept(
             today = dt.date.today().isoformat()
             author_provider = str(draft.pop("_authorProvider", "unknown"))
             reviewer_providers = sorted({str(r.get("provider", "")) for r in reviews if r.get("provider")})
+            if subject == "news":
+                draft["publishedAtEpochMs"] = int(time.time() * 1000)
             draft["verification"] = {
                 "status": "APPROVED",
                 "verifiedBy": ["fact_checker", "beginner_clarity", "bilingual_reviewer", "gatekeeper"],
@@ -803,6 +805,56 @@ def next_id(prefix: str, existing: list[dict[str, Any]]) -> str:
     return f"{prefix}-{(max(nums) if nums else 0) + 1:03d}"
 
 
+def prune_expired_news(
+    feed: list[dict[str, Any]],
+    now_utc: dt.datetime | None = None,
+    max_age_hours: int = 48,
+    max_news_items: int = 30,
+) -> tuple[list[dict[str, Any]], int]:
+    """Delete News cards older than max_age_hours (48h) from cloud feed while keeping Exam CA intact."""
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    cutoff_ms = int((now - dt.timedelta(hours=max_age_hours)).timestamp() * 1000)
+    ca_items: list[dict[str, Any]] = []
+    fresh_news: list[dict[str, Any]] = []
+    removed = 0
+
+    for item in feed:
+        if item.get("subject") != "news":
+            ca_items.append(item)
+            continue
+        epoch = item.get("publishedAtEpochMs")
+        if isinstance(epoch, (int, float)) and epoch > 0:
+            is_fresh = int(epoch) >= cutoff_ms
+        else:
+            date_str = str(item.get("dateLabel") or item.get("verification", {}).get("verifiedAt") or "")
+            is_fresh = True
+            if DATE_ISO_RE.match(date_str):
+                try:
+                    d = dt.date.fromisoformat(date_str)
+                    end_of_day = dt.datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=dt.timezone.utc)
+                    is_fresh = int(end_of_day.timestamp() * 1000) >= cutoff_ms
+                except ValueError:
+                    is_fresh = True
+        if is_fresh:
+            fresh_news.append(item)
+        else:
+            removed += 1
+
+    fresh_news.sort(
+        key=lambda x: (
+            int(x.get("publishedAtEpochMs") or 0),
+            str(x.get("dateLabel") or ""),
+            str(x.get("id") or ""),
+        ),
+        reverse=True,
+    )
+    if len(fresh_news) > max_news_items:
+        removed += len(fresh_news) - max_news_items
+        fresh_news = fresh_news[:max_news_items]
+
+    return fresh_news + ca_items, removed
+
+
 def attach_followup_to_feed(feed: list[dict[str, Any]], new_item: dict[str, Any]) -> str | None:
     parent_id = str(new_item.pop("followsId", "") or "").strip()
     if not parent_id or new_item.get("subject") not in ("ca", "current_affairs", "news"):
@@ -836,6 +888,10 @@ def main() -> int:
     args = parser.parse_args()
 
     feed = load_json_list(FEED_PATH)
+    feed, pruned_count = prune_expired_news(feed, max_age_hours=48)
+    if pruned_count > 0:
+        print(f"Pruned {pruned_count} expired (>48h) news items from cloud feed.")
+        save_json(FEED_PATH, feed)
     audit_log = load_json_list(AUDIT_LOG_PATH)
 
     if args.dry_run:
@@ -930,6 +986,7 @@ def main() -> int:
         save_json(AUDIT_LOG_PATH, audit_log)
         time.sleep(0.8)
 
+    feed, _ = prune_expired_news(feed, max_age_hours=48)
     save_json(FEED_PATH, feed)
     save_json(AUDIT_LOG_PATH, audit_log)
     if args.sync_assets:

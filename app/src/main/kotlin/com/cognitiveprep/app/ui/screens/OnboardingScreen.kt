@@ -116,7 +116,7 @@ fun OnboardingScreen(
           for (i in 0..3) {
             Box(
               modifier = Modifier
-                .size(width = 38.dp, height = 48.dp)
+                .size(width = 22.dp, height = 48.dp)
                 .semantics(mergeDescendants = true) {
                   contentDescription = if (isHindi) "चरण ${i + 1} / 4" else "Step ${i + 1} of 4"
                 }
@@ -128,32 +128,52 @@ fun OnboardingScreen(
                   .clip(RoundedCornerShape(50))
                   .background(if (i <= step) CognitiveTeal else Color.White.copy(alpha = 0.22f))
                   .then(
-                    if (i == step) Modifier.size(width = 24.dp, height = 6.dp)
-                    else Modifier.size(width = 10.dp, height = 6.dp),
+                    if (i == step) Modifier.size(width = 18.dp, height = 6.dp)
+                    else Modifier.size(width = 8.dp, height = 6.dp),
                   ),
               )
             }
           }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
           if (step == 0) {
             Surface(
-              modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(50))
-                .clickable(role = Role.Button) {
-                  onLanguageChange(if (isHindi) AppLanguage.BOTH else AppLanguage.HINDI)
-                },
-              color = Color.White.copy(alpha = 0.12f),
               shape = RoundedCornerShape(50),
+              color = Color.White.copy(alpha = 0.12f),
+              border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
             ) {
-              Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                Text(
-                  text = if (isHindi) "EN" else "हिंदी",
-                  color = GrowthGold,
-                  fontSize = 12.sp,
-                  fontWeight = FontWeight.Bold,
-                )
+              Row(
+                modifier = Modifier.padding(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                listOf(
+                  AppLanguage.ENGLISH to "EN",
+                  AppLanguage.HINDI to "हिंदी",
+                  AppLanguage.BOTH to "EN+हिं",
+                ).forEach { (lang, label) ->
+                  val active = s.language == lang
+                  Surface(
+                    modifier = Modifier
+                      .heightIn(min = 38.dp)
+                      .clip(RoundedCornerShape(50))
+                      .clickable(role = Role.RadioButton) { onLanguageChange(lang) },
+                    shape = RoundedCornerShape(50),
+                    color = if (active) GrowthGold else Color.Transparent,
+                  ) {
+                    Box(
+                      modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Text(
+                        text = label,
+                        color = if (active) MidnightNavyDeep else Color.White.copy(alpha = 0.88f),
+                        fontSize = 11.sp,
+                        fontWeight = if (active) FontWeight.ExtraBold else FontWeight.SemiBold,
+                      )
+                    }
+                  }
+                }
               }
             }
           }
@@ -257,23 +277,63 @@ fun OnboardingScreen(
           }
 
           1 -> {
-            // Second screen immediately asks which exam's specific content the user wants
+            // Second screen puts Live News right alongside UPSC, SSC, Railways & Banking
             Text(
-              text = if (isHindi) "आप किस परीक्षा की तैयारी कर रहे हैं?" else "Pick your target exam",
+              text = if (isHindi) "अपना विषय या परीक्षा चुनें" else "Choose News or your exam",
               color = Color.White,
               fontSize = 23.sp,
               fontWeight = FontWeight.ExtraBold,
               textAlign = TextAlign.Center,
             )
             Text(
-              text = if (isHindi) "CA कार्ड्स और क्विज़ पिछले वर्षों के PYQ पैटर्न पर तैयार होंगे।"
-              else "Current Affairs & quizzes adapt to past years' PYQ patterns.",
+              text = if (isHindi) "ताज़ा ख़बरें पढ़ें या चुनी हुई परीक्षा के PYQ आधारित CA पाएं।"
+              else "Read ad-free Live News or PYQ-based Current Affairs for your exam.",
               color = Color.White.copy(alpha = 0.74f),
-              fontSize = 13.5.sp,
+              fontSize = 13.sp,
               textAlign = TextAlign.Center,
             )
+            val newsActive = s.activeSubject == Subject.NEWS
+            Surface(
+              modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(role = Role.RadioButton) { onSubjectChange(Subject.NEWS) },
+              color = if (newsActive) Color(0xFF0E353A) else NavySurfaceDark,
+              shape = RoundedCornerShape(16.dp),
+              border = BorderStroke(if (newsActive) 2.dp else 1.dp, if (newsActive) CognitiveTeal else NavyBorderDark),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Box(
+                  modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (newsActive) CognitiveTeal else Color.White.copy(alpha = 0.1f)),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Text("🔴", fontSize = 17.sp)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = if (isHindi) "ताज़ा ख़बरें (Live News)" else "Live News Briefs",
+                    color = if (newsActive) CognitiveTeal else Color.White,
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                  )
+                  Text(
+                    text = if (isHindi) "असली तस्वीर, स्रोत श्रेय व लाइव अपडेट • बिना किसी क्विज़ के"
+                    else "Real news photos with source credit • Zero quiz clutter",
+                    color = Color.White.copy(alpha = 0.72f),
+                    fontSize = 11.sp,
+                  )
+                }
+              }
+            }
             ExamTrack.entries.forEach { exam ->
-              val active = s.activeExam == exam
+              val active = s.activeSubject != Subject.NEWS && s.activeExam == exam
               Surface(
                 modifier = Modifier
                   .fillMaxWidth()
@@ -287,13 +347,13 @@ fun OnboardingScreen(
                 border = BorderStroke(if (active) 2.dp else 1.dp, if (active) GrowthGold else NavyBorderDark),
               ) {
                 Row(
-                  modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                  modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
                   horizontalArrangement = Arrangement.spacedBy(12.dp),
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
                   Box(
                     modifier = Modifier
-                      .size(38.dp)
+                      .size(36.dp)
                       .clip(RoundedCornerShape(10.dp))
                       .background(if (active) GrowthGold else Color.White.copy(alpha = 0.1f)),
                     contentAlignment = Alignment.Center,
@@ -305,20 +365,20 @@ fun OnboardingScreen(
                         ExamTrack.RAILWAYS -> "🚆"
                         ExamTrack.BANKING -> "🏦"
                       },
-                      fontSize = 18.sp,
+                      fontSize = 17.sp,
                     )
                   }
                   Column(modifier = Modifier.weight(1f)) {
                     Text(
                       text = if (isHindi) exam.labelHi else exam.labelEn,
                       color = if (active) GrowthGold else Color.White,
-                      fontSize = 16.sp,
+                      fontSize = 15.5.sp,
                       fontWeight = FontWeight.ExtraBold,
                     )
                     Text(
                       text = if (isHindi) exam.pyqFocusHi else exam.pyqFocusEn,
                       color = Color.White.copy(alpha = 0.72f),
-                      fontSize = 11.5.sp,
+                      fontSize = 11.sp,
                     )
                   }
                 }
@@ -340,18 +400,33 @@ fun OnboardingScreen(
               fontSize = 14.sp,
             )
             Spacer(modifier = Modifier.height(4.dp))
+            val isNews = s.activeSubject == Subject.NEWS
             val choices = listOf(
               Triple(
                 AppLanguage.BOTH,
                 if (isHindi) "English + हिंदी (सबसे बेहतर)" else "English + हिंदी (Best)",
-                if (isHindi) "साफ़ अंग्रेज़ी के ठीक नीचे सरल हिंदी अर्थ पढ़ें।" else "Read crisp English with simple Hindi right below.",
+                when {
+                  isNews && isHindi -> "ताज़ा ख़बरें अंग्रेज़ी व सरल हिंदी में साथ पढ़ें।"
+                  isNews -> "Read crisp English news with simple Hindi summary."
+                  isHindi -> "साफ़ अंग्रेज़ी के ठीक नीचे सरल हिंदी अर्थ पढ़ें।"
+                  else -> "Read crisp English with simple Hindi right below."
+                },
               ),
               Triple(
                 AppLanguage.ENGLISH,
                 if (isHindi) "केवल अंग्रेज़ी (English Only)" else "English Only",
-                if (isHindi) "केवल अंग्रेज़ी भाषा में कॉन्सेप्ट और क्विज़।" else "Clean distraction-free English concepts & quizzes.",
+                when {
+                  isNews && isHindi -> "केवल अंग्रेज़ी भाषा में ताज़ा समाचार।"
+                  isNews -> "Clean distraction-free English news stories & bulletins."
+                  isHindi -> "केवल अंग्रेज़ी भाषा में कॉन्सेप्ट और क्विज़।"
+                  else -> "Clean distraction-free English concepts & quizzes."
+                },
               ),
-              Triple(AppLanguage.HINDI, "केवल हिंदी", "सरल देवनागरी हिंदी में कॉन्सेप्ट और क्विज़।"),
+              Triple(
+                AppLanguage.HINDI,
+                "केवल हिंदी",
+                if (isNews) "सरल हिंदी और स्पष्ट समाचार बुलेटिन।" else "सरल देवनागरी हिंदी में कॉन्सेप्ट और क्विज़।",
+              ),
             )
             choices.forEach { (lang, title, sub) ->
               val active = s.language == lang
@@ -373,16 +448,26 @@ fun OnboardingScreen(
           }
 
           3 -> {
+            val isNews = s.activeSubject == Subject.NEWS
             Text(
-              text = if (isHindi) "अपनी दैनिक गति सेट करें" else "Set your calm daily pace",
+              text = when {
+                isNews && isHindi -> "दैनिक समाचार बुलेटिन चुनें"
+                isNews -> "Set your daily news digest"
+                isHindi -> "अपनी दैनिक गति सेट करें"
+                else -> "Set your calm daily pace"
+              },
               color = Color.White,
               fontSize = 24.sp,
               fontWeight = FontWeight.ExtraBold,
               textAlign = TextAlign.Center,
             )
             Text(
-              text = if (isHindi) "हम आपको दिन में आसान पिक्चर कार्ड्स भेजेंगे (सुबह 8 – रात 9 बजे)।"
-              else "We'll send crisp visual cards every 2–4 hours (8 AM – 9 PM).",
+              text = when {
+                isNews && isHindi -> "ताज़ा आधिकारिक ख़बरें बिना किसी क्विज़ के पढ़ें और सुनें।"
+                isNews -> "Read & listen to verified news calmly — zero quizzes."
+                isHindi -> "हम आपको दिन में आसान पिक्चर कार्ड्स भेजेंगे (सुबह 8 – रात 9 बजे)।"
+                else -> "We'll send crisp visual cards every 2–4 hours (8 AM – 9 PM)."
+              },
               color = Color.White.copy(alpha = 0.74f),
               fontSize = 13.sp,
               textAlign = TextAlign.Center,
@@ -398,9 +483,15 @@ fun OnboardingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
               ) {
                 val g = sliderValue.roundToInt()
+                val newsCount = g.coerceIn(5, 25)
                 val quizQ = (g * 2).coerceIn(6, 15)
                 Text(
-                  text = if (isHindi) "$g कॉन्सेप्ट / दिन" else "$g concepts / day",
+                  text = when {
+                    isNews && isHindi -> "$newsCount ख़बरें / बुलेटिन"
+                    isNews -> "$newsCount stories / digest"
+                    isHindi -> "$g कॉन्सेप्ट / दिन"
+                    else -> "$g concepts / day"
+                  },
                   color = CognitiveTeal,
                   fontSize = 28.sp,
                   fontWeight = FontWeight.ExtraBold,
@@ -427,11 +518,16 @@ fun OnboardingScreen(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                  text = if (isHindi) "हर 4 दिन में $quizQ-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
-                  else "Every 4 days: $quizQ-question smart mastery quiz!",
+                  text = when {
+                    isNews && isHindi -> "असली तस्वीरों और आधिकारिक स्रोतों के साथ सीधी ख़बरें • बिना किसी क्विज़ के"
+                    isNews -> "Verified photos & official sources • Audio digest • Zero quizzes"
+                    isHindi -> "हर 4 दिन में $quizQ-प्रश्नों वाली स्मार्ट रिवीज़न क्विज़!"
+                    else -> "Every 4 days: $quizQ-question smart mastery quiz!"
+                  },
                   color = GrowthGold.copy(alpha = 0.92f),
                   fontSize = 12.sp,
                   fontWeight = FontWeight.SemiBold,
+                  textAlign = TextAlign.Center,
                 )
               }
             }
@@ -480,6 +576,8 @@ fun OnboardingScreen(
             text = when {
               step < 3 && isHindi -> "आगे बढ़ें →"
               step < 3 -> "Continue →"
+              s.activeSubject == Subject.NEWS && isHindi -> "ताज़ा ख़बरें पढ़ें 📰"
+              s.activeSubject == Subject.NEWS -> "Read Live News 📰"
               isHindi -> "सीखना शुरू करें ✨"
               else -> "Start Learning ✨"
             },

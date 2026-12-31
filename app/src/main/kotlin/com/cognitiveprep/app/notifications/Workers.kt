@@ -71,7 +71,8 @@ class FlashcardWorker(
 
       val cursor = store.bumpNotificationCursor() and Int.MAX_VALUE
       val concept = prioritized[cursor % prioritized.size]
-      val asQuestion = cursor % 3 == 2
+      // Live News stays strictly quiz-free even in periodic alerts
+      val asQuestion = if (settings.activeSubject == com.cognitiveprep.app.model.Subject.NEWS) false else cursor % 3 == 2
 
       NotificationHelper.showFlashcardNotification(
         context = applicationContext,

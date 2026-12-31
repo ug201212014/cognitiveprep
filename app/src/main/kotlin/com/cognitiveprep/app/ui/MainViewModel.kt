@@ -15,6 +15,7 @@ import com.cognitiveprep.app.notifications.NotificationHelper
 import com.cognitiveprep.app.notifications.Scheduler
 import com.cognitiveprep.app.utils.AudioSpeaker
 import com.cognitiveprep.app.utils.PdfExportHelper
+import com.cognitiveprep.app.utils.PlaylistUtterance
 import com.cognitiveprep.app.utils.ShareHelper
 import com.cognitiveprep.app.utils.SoundFxHelper
 import com.cognitiveprep.app.widget.DailySparkWidget
@@ -54,6 +55,8 @@ data class MainUiState(
   val isRecapOpen: Boolean = false,
   val isAudioPlaying: Boolean = false,
   val speakingConceptId: String? = null,
+  val activePlaylistIds: List<String> = emptyList(),
+  val audioSpeedRate: Float = 1.0f,
   val isExporting: Boolean = false,
   val deepLinkConceptId: String? = null,
   val feedbackMessage: String? = null,
@@ -82,7 +85,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   init {
     viewModelScope.launch {
       speaker.isPlaying.collect { playing ->
-        _uiState.update { it.copy(isAudioPlaying = playing, speakingConceptId = if (playing) it.speakingConceptId else null) }
+        _uiState.update {
+          it.copy(
+            isAudioPlaying = playing,
+            speakingConceptId = if (playing) it.speakingConceptId else null,
+            activePlaylistIds = if (playing) it.activePlaylistIds else emptyList(),
+          )
+        }
+      }
+    }
+    viewModelScope.launch {
+      speaker.currentPlaylistIndex.collect { idx ->
+        if (idx != null) {
+          _uiState.update { state ->
+            val targetId = state.activePlaylistIds.getOrNull(idx)
+            if (targetId != null) state.copy(speakingConceptId = targetId) else state
+          }
+        }
+      }
+    }
+    viewModelScope.launch {
+      speaker.speechRate.collect { rate ->
+        _uiState.update { it.copy(audioSpeedRate = rate) }
       }
     }
     viewModelScope.launch {
@@ -123,6 +147,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         pinnedSessionId,
       ) { liveConcepts, rawSettings, deepLink, sessionPin ->
         val concepts = liveConcepts.ifEmpty { initialConcepts }
+        if (concepts.isNotEmpty()) {
+          val activeNewsIds = concepts.filter { it.subjectEnum == Subject.NEWS }.mapTo(HashSet()) { it.id }
+          launch { store.pruneDeletedNewsIds(activeNewsIds) }
+        }
         val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val settings = if (rawSettings.lastActiveDate.isNotEmpty() && rawSettings.lastActiveDate != todayKey) {
           rawSettings.copy(todayCompletedIds = emptySet())
@@ -296,12 +324,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     if (_uiState.value.settings.soundEffectsEnabled) SoundFxHelper.playCorrect()
   }
 
+  private fun stopAudioInternal() {
+    speaker.stop()
+    _uiState.update { it.copy(isAudioPlaying = false, speakingConceptId = null, activePlaylistIds = emptyList()) }
+  }
+
   fun setLanguage(language: AppLanguage) = viewModelScope.launch {
+    stopAudioInternal()
     store.setLanguage(language)
     DailySparkWidget.requestRefresh(getApplication())
   }
 
   fun setSubject(subject: Subject) = viewModelScope.launch {
+    stopAudioInternal()
     pinnedSessionId.value = null
     _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap()) }
     store.setSubject(subject)
@@ -312,6 +347,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   fun setExamTrack(exam: ExamTrack) = viewModelScope.launch {
+    stopAudioInternal()
     pinnedSessionId.value = null
     _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap()) }
     store.setExamTrack(exam)
@@ -434,44 +470,86 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
   fun speakConcept(concept: Concept) {
     if (_uiState.value.isAudioPlaying && _uiState.value.speakingConceptId == concept.id) {
-      speaker.stop()
+      stopAudioInternal()
       return
     }
-    _uiState.update { it.copy(speakingConceptId = concept.id) }
+    _uiState.update { it.copy(speakingConceptId = concept.id, activePlaylistIds = emptyList()) }
     val lang = _uiState.value.settings.language
-    val enText = "${concept.termEn}. ${concept.definitionEn}. Example: ${concept.exampleEn}"
-    val hiText = "${concept.termHi}. ${concept.definitionHi}. उदाहरण: ${concept.exampleHi}"
-    if (lang == AppLanguage.HINDI) {
+    val isNews = concept.subjectEnum == Subject.NEWS
+    val enText = if (isNews) {
+      val srcPrefix = concept.sourceName.takeIf { it.isNotBlank() }?.let { "$it. " }.orEmpty()
+      "$srcPrefix${concept.termEn}. ${concept.definitionEn}"
+    } else {
+      "${concept.termEn}. ${concept.definitionEn}. Example: ${concept.exampleEn}"
+    }
+    val hiText = if (isNews) {
+      "${concept.termHi}. ${concept.definitionHi}"
+    } else {
+      "${concept.termHi}. ${concept.definitionHi}. उदाहरण: ${concept.exampleHi}"
+    }
+    if (lang == AppLanguage.HINDI && concept.hasNativeHindi) {
       speaker.speak(hiText, fallbackEnglish = enText, isHindi = true)
     } else {
       speaker.speak(enText, isHindi = false)
     }
   }
 
-  fun toggleTodayAudioPlaylist() {
+  fun toggleTodayAudioPlaylist(startIndex: Int = 0) {
     val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
     if (_uiState.value.isAudioPlaying) {
-      speaker.stop()
-      showMessage(if (isHindi) "ऑडियो रोका गया" else "Audio paused")
+      stopAudioInternal()
+      showMessage(if (isHindi) "ऑडियो रोका गया" else "Audio stopped")
       return
     }
-    val enLines = _uiState.value.dailyBatch.mapIndexed { idx, c ->
-      "Concept ${idx + 1}: ${c.termEn}. ${c.definitionEn}. Remember: ${c.takeawayEn}"
+    val batch = _uiState.value.dailyBatch
+    if (batch.isEmpty()) return
+    val isNews = _uiState.value.settings.activeSubject == Subject.NEWS
+    val items = batch.mapIndexed { idx, c ->
+      val enLine = if (isNews) {
+        val src = c.sourceName.ifBlank { "Official Source" }
+        "Story ${idx + 1} from $src: ${c.termEn}. ${c.definitionEn}"
+      } else {
+        "Concept ${idx + 1}: ${c.termEn}. ${c.definitionEn}. Remember: ${c.takeawayEn}"
+      }
+      val useHi = isHindi && c.hasNativeHindi
+      val hiLine = if (useHi) {
+        if (isNews) "ख़बर ${idx + 1}: ${c.termHi}. ${c.definitionHi}"
+        else "कॉन्सेप्ट ${idx + 1}: ${c.termHi}. ${c.definitionHi}. याद रखें: ${c.takeawayHi}"
+      } else enLine
+      PlaylistUtterance(
+        text = if (useHi) hiLine else enLine,
+        fallbackEnglish = enLine,
+        isHindi = useHi,
+      )
     }
-    val hiLines = _uiState.value.dailyBatch.mapIndexed { idx, c ->
-      "कॉन्सेप्ट ${idx + 1}: ${c.termHi}. ${c.definitionHi}. याद रखें: ${c.takeawayHi}"
+    val safeStart = startIndex.coerceIn(0, batch.lastIndex)
+    _uiState.update {
+      it.copy(
+        activePlaylistIds = batch.map { item -> item.id },
+        speakingConceptId = batch[safeStart].id,
+      )
     }
-    if (enLines.isEmpty()) return
-    _uiState.update { it.copy(speakingConceptId = "playlist") }
-    if (isHindi) {
-      speaker.speakPlaylist(hiLines, fallbackEnglishItems = enLines, isHindi = true)
-    } else {
-      speaker.speakPlaylist(enLines, isHindi = false)
+    speaker.speakPlaylist(items, startIndex = safeStart)
+  }
+
+  fun skipAudioPlaylist(delta: Int) {
+    val state = _uiState.value
+    val ids = state.activePlaylistIds
+    if (ids.isEmpty()) return
+    val curIdx = ids.indexOf(state.speakingConceptId).takeIf { it >= 0 } ?: 0
+    val nextIdx = curIdx + delta
+    if (nextIdx !in ids.indices) {
+      stopAudioInternal()
+      return
     }
-    showMessage(
-      if (isHindi) "आज के ${enLines.size} कार्ड पढ़े जा रहे हैं"
-      else "Playing today's ${enLines.size} cards hands-free",
-    )
+    _uiState.update { it.copy(speakingConceptId = ids[nextIdx]) }
+    speaker.skipPlaylistTo(nextIdx)
+  }
+
+  fun cycleAudioSpeed() {
+    val rate = speaker.cycleSpeed()
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    showMessage(if (isHindi) "ऑडियो गति: ${rate}x" else "Audio speed: ${rate}x")
   }
 
   fun exportRevisionPdf(concepts: List<Concept>, title: String) = viewModelScope.launch {

@@ -75,7 +75,8 @@ import com.cognitiveprep.app.model.Concept
 import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
-import com.cognitiveprep.app.utils.rememberRemoteNewsImage
+import com.cognitiveprep.app.utils.NewsImageState
+import com.cognitiveprep.app.utils.rememberRemoteNewsImageState
 import com.cognitiveprep.app.ui.components.AnimatedAudioWaveform
 import com.cognitiveprep.app.ui.components.MascotCompanionAvatar
 import com.cognitiveprep.app.ui.components.PillBadge
@@ -118,18 +119,18 @@ fun ExploreScreen(
   val focusManager = LocalFocusManager.current
   val s = state.settings
   val isHindi = s.language == AppLanguage.HINDI
+  val examCaConcepts = remember(state.allConcepts) {
+    state.allConcepts.filter { it.subjectEnum == Subject.CURRENT_AFFAIRS }
+  }
   var filter by rememberSaveable { mutableStateOf(LibraryFilter.ALL) }
-  var trackFilterName by rememberSaveable { mutableStateOf<String?>(null) }
   var examFilterName by rememberSaveable { mutableStateOf<String?>(null) }
-  val trackFilter = trackFilterName?.let { name -> Subject.activeTracks.firstOrNull { it.name == name } }
   val examFilter = examFilterName?.let { name -> ExamTrack.entries.firstOrNull { it.name == name } }
   var searchQuery by rememberSaveable { mutableStateOf("") }
 
-  val filtered = remember(state.allConcepts, filter, trackFilter, examFilter, searchQuery, s.bookmarkedIds, s.followedIds, s.weakIds) {
+  val filtered = remember(examCaConcepts, filter, examFilter, searchQuery, s.bookmarkedIds, s.followedIds, s.weakIds) {
     val q = searchQuery.trim().lowercase()
-    state.allConcepts.filter { c ->
-      val trackOk = trackFilter == null || c.subjectEnum == trackFilter
-      val examOk = examFilter == null || (c.subjectEnum == Subject.CURRENT_AFFAIRS && c.examEnum == examFilter)
+    examCaConcepts.filter { c ->
+      val examOk = examFilter == null || c.examEnum == examFilter
       val deckOk = when (filter) {
         LibraryFilter.ALL -> true
         LibraryFilter.FOLLOWING -> c.id in s.followedIds
@@ -145,17 +146,17 @@ fun ExploreScreen(
         c.staticLinkHi.lowercase().contains(q) ||
         c.sourceName.lowercase().contains(q) ||
         c.followUps.any { it.titleEn.lowercase().contains(q) || it.titleHi.lowercase().contains(q) }
-      trackOk && examOk && deckOk && searchOk
+      examOk && deckOk && searchOk
     }.sortedWith(
       compareByDescending<Concept> { it.dateLabel.ifBlank { it.verification.verifiedAt } }
         .thenByDescending { it.id },
     )
   }
 
-  val ratioUpsc = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.UPSC)
-  val ratioSsc = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.SSC)
-  val ratioRail = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.RAILWAYS)
-  val ratioBank = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.BANKING)
+  val ratioUpsc = examMasteryRatio(examCaConcepts, s.learnedIds, ExamTrack.UPSC)
+  val ratioSsc = examMasteryRatio(examCaConcepts, s.learnedIds, ExamTrack.SSC)
+  val ratioRail = examMasteryRatio(examCaConcepts, s.learnedIds, ExamTrack.RAILWAYS)
+  val ratioBank = examMasteryRatio(examCaConcepts, s.learnedIds, ExamTrack.BANKING)
 
   LazyColumn(
     modifier = Modifier.fillMaxSize(),
@@ -170,33 +171,34 @@ fun ExploreScreen(
       ) {
         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
           Text(
-            text = if (isHindi) "ख़बरें और CA संग्रह" else "News & CA Hub",
+            text = if (isHindi) "परीक्षा CA संग्रह" else "Exam CA Library",
             fontFamily = EditorialSerif,
             fontSize = 23.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
           )
+          val caLearnedCount = remember(examCaConcepts, s.learnedIds) {
+            examCaConcepts.count { it.id in s.learnedIds }
+          }
           Text(
-            text = if (isHindi) "${state.allConcepts.size} में से ${s.learnedIds.size} सीखे"
-            else "${s.learnedIds.size} of ${state.allConcepts.size} verified items read",
+            text = if (isHindi) "${examCaConcepts.size} में से $caLearnedCount CA कार्ड तैयार"
+            else "$caLearnedCount of ${examCaConcepts.size} CA cards mastered",
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
         OutlinedButton(
           onClick = {
-            val exportList = filtered.ifEmpty { state.allConcepts }
+            val exportList = filtered.ifEmpty { examCaConcepts }
             val label = when {
               examFilter != null && isHindi -> "${examFilter.labelHi} CA शीट"
               examFilter != null -> "${examFilter.labelEn} CA Sheet"
-              trackFilter != null && isHindi -> "${trackFilter.labelHi} शीट"
-              trackFilter != null -> "${trackFilter.labelEn} Sheet"
               filter == LibraryFilter.SAVED && isHindi -> "सहेजे गए कार्ड शीट"
               filter == LibraryFilter.SAVED -> "Saved Cards Sheet"
               filter == LibraryFilter.WEAK && isHindi -> "रिवीज़न कार्ड शीट"
               filter == LibraryFilter.WEAK -> "Revision Cards Sheet"
-              isHindi -> "संपूर्ण CA व ख़बरें चीट-शीट"
-              else -> "Complete CA & News Cheat-Sheet"
+              isHindi -> "संपूर्ण परीक्षा CA चीट-शीट"
+              else -> "Complete Exam CA Cheat-Sheet"
             }
             onExportPdf(exportList, label)
           },
@@ -313,47 +315,17 @@ fun ExploreScreen(
       }
     }
 
-    // Track Toggle (All | Live News | Exam CA) + 2x2 Exam Filter Grid
+    // 2x2 Exam Filter Grid (Exam CA only — ephemeral Live News excluded from Library)
     item {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          val newsCount = state.allConcepts.count { it.subjectEnum == Subject.NEWS }
-          val caCount = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS }
-          listOf(
-            Triple(null, if (isHindi) "सभी (${state.allConcepts.size})" else "All (${state.allConcepts.size})", CognitiveTeal),
-            Triple(Subject.NEWS, if (isHindi) "🔴 ख़बरें ($newsCount)" else "🔴 Live News ($newsCount)", Subject.NEWS.accentColor(isDark)),
-            Triple(Subject.CURRENT_AFFAIRS, if (isHindi) "🎯 CA ($caCount)" else "🎯 Exam CA ($caCount)", Subject.CURRENT_AFFAIRS.accentColor(isDark)),
-          ).forEach { (trk, lbl, col) ->
-            val selected = trackFilter == trk
-            FilterChip(
-              selected = selected,
-              onClick = {
-                trackFilterName = trk?.name
-                if (trk == Subject.NEWS) examFilterName = null
-              },
-              label = { Text(lbl, fontSize = 11.5.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) },
-              colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-              ),
-              border = FilterChipDefaults.filterChipBorder(
-                enabled = true,
-                selected = selected,
-                borderColor = col.copy(alpha = 0.4f),
-                selectedBorderColor = Color.Transparent,
-              ),
-            )
-          }
-        }
         ExamTrack.entries.chunked(2).forEach { rowExams ->
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
           ) {
             rowExams.forEach { exam ->
-              val totalInExam = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam }
-              val mastered = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam && it.id in s.learnedIds }
+              val totalInExam = examCaConcepts.count { it.examEnum == exam }
+              val mastered = examCaConcepts.count { it.examEnum == exam && it.id in s.learnedIds }
               val rawPct = if (totalInExam == 0) 0f else mastered.toFloat() / totalInExam.toFloat()
               val animatedPct by animateFloatAsState(rawPct, tween(600), label = "prog_${exam.key}")
               val accent = exam.accentColor(isDark)
@@ -364,7 +336,6 @@ fun ExploreScreen(
                   .clip(RoundedCornerShape(16.dp))
                   .clickable(role = Role.Button) {
                     examFilterName = if (selected) null else exam.name
-                    if (!selected) trackFilterName = Subject.CURRENT_AFFAIRS.name
                   },
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                 shape = RoundedCornerShape(16.dp),
@@ -417,7 +388,7 @@ fun ExploreScreen(
     }
 
     item {
-      val validIds = remember(state.allConcepts) { state.allConcepts.map { it.id }.toSet() }
+      val validIds = remember(examCaConcepts) { examCaConcepts.map { it.id }.toSet() }
       val followedCount = remember(s.followedIds, validIds) { s.followedIds.count { it in validIds } }
       val savedCount = remember(s.bookmarkedIds, validIds) { s.bookmarkedIds.count { it in validIds } }
       val weakCount = remember(s.weakIds, validIds) { s.weakIds.count { it in validIds } }
@@ -446,7 +417,7 @@ fun ExploreScreen(
                   LibraryFilter.FOLLOWING -> if (isHindi) "🔔 फ़ॉलो-अप ($followedCount)" else "🔔 Follow-Ups ($followedCount)"
                   LibraryFilter.SAVED -> if (isHindi) "★ सहेजे ($savedCount)" else "★ Saved ($savedCount)"
                   LibraryFilter.WEAK -> if (isHindi) "रिवीज़न ($weakCount)" else "Revision ($weakCount)"
-                  LibraryFilter.ALL -> if (isHindi) "सभी (${state.allConcepts.size})" else "All (${state.allConcepts.size})"
+                  LibraryFilter.ALL -> if (isHindi) "सभी (${examCaConcepts.size})" else "All (${examCaConcepts.size})"
                 },
                 fontSize = 12.sp,
                 fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
@@ -603,11 +574,11 @@ fun ExploreScreen(
 
           AnimatedVisibility(visible = isExpanded) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-              val newsThumb = if (concept.imageUrl.isNotBlank()) rememberRemoteNewsImage(concept.imageUrl) else null
-              if (newsThumb != null) {
+              val newsThumbState = if (concept.imageUrl.isNotBlank()) rememberRemoteNewsImageState(concept.imageUrl) else NewsImageState.Fallback
+              if (newsThumbState is NewsImageState.Ready) {
                 Box(modifier = Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(12.dp))) {
                   Image(
-                    bitmap = newsThumb,
+                    bitmap = newsThumbState.bitmap,
                     contentDescription = concept.imageCredit.ifBlank { concept.termEn },
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
@@ -629,25 +600,27 @@ fun ExploreScreen(
                   }
                 }
               }
-              Box(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .clip(RoundedCornerShape(12.dp))
-                  .background(concept.subjectEnum.tintColor(isDark).copy(alpha = 0.7f))
-                  .padding(10.dp),
-              ) {
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                  Text(
-                    text = if (isHindi) "आसान उदाहरण" else "EXAMPLE",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = accent,
-                  )
-                  if (s.language != AppLanguage.HINDI) {
-                    Text(concept.exampleEn, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurface)
-                  }
-                  if (s.language != AppLanguage.ENGLISH) {
-                    Text(concept.exampleHi, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              if (concept.subjectEnum != Subject.NEWS) {
+                Box(
+                  modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(concept.subjectEnum.tintColor(isDark).copy(alpha = 0.7f))
+                    .padding(10.dp),
+                ) {
+                  Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                      text = if (isHindi) "आसान उदाहरण" else "EXAMPLE",
+                      fontSize = 10.sp,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = accent,
+                    )
+                    if (s.language != AppLanguage.HINDI) {
+                      Text(concept.exampleEn, fontSize = 12.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurface)
+                    }
+                    if (s.language != AppLanguage.ENGLISH) {
+                      Text(concept.exampleHi, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                   }
                 }
               }
@@ -716,74 +689,76 @@ fun ExploreScreen(
                 }
               }
 
-              if (s.language != AppLanguage.HINDI) {
-                Text(
-                  text = "Quick check: ${concept.quiz.questionEn}",
-                  fontSize = 12.5.sp,
-                  fontWeight = FontWeight.SemiBold,
-                  color = MaterialTheme.colorScheme.onSurface,
-                )
-              }
-              if (s.language != AppLanguage.ENGLISH) {
-                Text(
-                  text = if (isHindi) "त्वरित जांच: ${concept.quiz.questionHi}" else concept.quiz.questionHi,
-                  fontSize = 13.sp,
-                  lineHeight = 19.sp,
-                  fontWeight = FontWeight.Medium,
-                  color = if (isHindi) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-              }
+              if (concept.subjectEnum != Subject.NEWS) {
+                if (s.language != AppLanguage.HINDI) {
+                  Text(
+                    text = "Quick check: ${concept.quiz.questionEn}",
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                  )
+                }
+                if (s.language != AppLanguage.ENGLISH) {
+                  Text(
+                    text = if (isHindi) "त्वरित जांच: ${concept.quiz.questionHi}" else concept.quiz.questionHi,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (isHindi) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                  )
+                }
 
-              val answered = pickedBackOpt != null
-              val labels = listOf("A", "B", "C", "D")
-              concept.quiz.optionsEn.take(4).forEachIndexed { idx, optEn ->
-                val optHi = concept.quiz.optionsHi.getOrElse(idx) { optEn }
-                val isPicked = pickedBackOpt == idx
-                val isCorrect = idx == concept.quiz.correctIndex
-                Surface(
-                  modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(enabled = !answered, role = Role.Button) {
-                      onPickQuizOption(concept.id, idx, isCorrect)
+                val answered = pickedBackOpt != null
+                val labels = listOf("A", "B", "C", "D")
+                concept.quiz.optionsEn.take(4).forEachIndexed { idx, optEn ->
+                  val optHi = concept.quiz.optionsHi.getOrElse(idx) { optEn }
+                  val isPicked = pickedBackOpt == idx
+                  val isCorrect = idx == concept.quiz.correctIndex
+                  Surface(
+                    modifier = Modifier
+                      .fillMaxWidth()
+                      .heightIn(min = 48.dp)
+                      .clip(RoundedCornerShape(10.dp))
+                      .clickable(enabled = !answered, role = Role.Button) {
+                        onPickQuizOption(concept.id, idx, isCorrect)
+                      },
+                    color = when {
+                      answered && isCorrect -> if (isDark) Color(0xFF10323B) else Color(0xFFE0F4F6)
+                      answered && isPicked && !isCorrect -> if (isDark) ErrorCrimsonBgDark else ErrorCrimsonBgLight
+                      else -> MaterialTheme.colorScheme.surfaceVariant
                     },
-                  color = when {
-                    answered && isCorrect -> if (isDark) Color(0xFF10323B) else Color(0xFFE0F4F6)
-                    answered && isPicked && !isCorrect -> if (isDark) ErrorCrimsonBgDark else ErrorCrimsonBgLight
-                    else -> MaterialTheme.colorScheme.surfaceVariant
-                  },
-                  shape = RoundedCornerShape(10.dp),
-                ) {
-                  Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    shape = RoundedCornerShape(10.dp),
                   ) {
-                    Text("${labels[idx]}.", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                    Column(modifier = Modifier.weight(1f)) {
-                      if (s.language != AppLanguage.HINDI) {
-                        Text(optEn, fontSize = 12.5.sp, lineHeight = 18.sp)
+                    Row(
+                      modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                      Text("${labels[idx]}.", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                      Column(modifier = Modifier.weight(1f)) {
+                        if (s.language != AppLanguage.HINDI) {
+                          Text(optEn, fontSize = 12.5.sp, lineHeight = 18.sp)
+                        }
+                        if (s.language != AppLanguage.ENGLISH) {
+                          Text(optHi, fontSize = 13.sp, lineHeight = 19.sp, color = if (isHindi) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                       }
-                      if (s.language != AppLanguage.ENGLISH) {
-                        Text(optHi, fontSize = 13.sp, lineHeight = 19.sp, color = if (isHindi) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                      if (answered && isCorrect) {
+                        Text(
+                          "✓",
+                          color = tealTextColor(isDark),
+                          fontWeight = FontWeight.Bold,
+                          modifier = Modifier.semantics { contentDescription = if (isHindi) "सही उत्तर" else "Correct answer" },
+                        )
                       }
-                    }
-                    if (answered && isCorrect) {
-                      Text(
-                        "✓",
-                        color = tealTextColor(isDark),
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.semantics { contentDescription = if (isHindi) "सही उत्तर" else "Correct answer" },
-                      )
-                    }
-                    if (answered && isPicked && !isCorrect) {
-                      Text(
-                        "✗",
-                        color = errorTextColor(isDark),
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.semantics { contentDescription = if (isHindi) "गलत उत्तर" else "Incorrect answer" },
-                      )
+                      if (answered && isPicked && !isCorrect) {
+                        Text(
+                          "✗",
+                          color = errorTextColor(isDark),
+                          fontWeight = FontWeight.Bold,
+                          modifier = Modifier.semantics { contentDescription = if (isHindi) "गलत उत्तर" else "Incorrect answer" },
+                        )
+                      }
                     }
                   }
                 }
@@ -890,8 +865,16 @@ fun ExploreScreen(
                 .padding(horizontal = 4.dp),
               contentAlignment = Alignment.CenterEnd,
             ) {
+              val isNewsCard = concept.subjectEnum == Subject.NEWS
               Text(
-                text = if (isExpanded) (if (isHindi) "कम ▴" else "Less ▴") else (if (isHindi) "प्रैक्टिस ▾" else "Practice ▾"),
+                text = when {
+                  isExpanded && isHindi -> "कम ▴"
+                  isExpanded -> "Less ▴"
+                  isNewsCard && isHindi -> "विवरण ▾"
+                  isNewsCard -> "Details ▾"
+                  isHindi -> "प्रैक्टिस ▾"
+                  else -> "Practice ▾"
+                },
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

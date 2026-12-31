@@ -8,15 +8,20 @@ import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.QuizQuestion
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.model.VerificationMeta
+import com.cognitiveprep.app.utils.RemoteNewsImageCache
 import java.io.File
 import java.io.StringReader
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,28 +50,36 @@ class ContentRepository(private val context: Context) {
 
   suspend fun loadAllApprovedConcepts(): List<Concept> = withContext(Dispatchers.IO) {
     cacheMutex.withLock {
+      val nowMs = System.currentTimeMillis()
+      RemoteNewsImageCache.pruneExpiredImages(context, nowMs)
+
       val assetRaw = runCatching {
         context.assets.open("starter_feed.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
       }.getOrDefault("[]")
-      val starterConcepts = parseApproved(assetRaw).filter { it.isNewsOrCa }
+      val starterConcepts = parseApproved(assetRaw)
+        .filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
 
-      val cachedConcepts = if (cacheFile.exists()) {
+      val rawCached = if (cacheFile.exists()) {
         runCatching { parseApproved(cacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
           .filter { it.isNewsOrCa }
-      } else {
-        emptyList()
+      } else emptyList()
+      val freshCached = rawCached.filter { isWithinNewsTtl(it, nowMs) }
+      if (cacheFile.exists() && freshCached.size != rawCached.size) {
+        writeFileAtomicLocked(cacheFile, json.encodeToString(freshCached))
       }
 
-      val liveNews = if (liveNewsCacheFile.exists()) {
+      val rawLive = if (liveNewsCacheFile.exists()) {
         runCatching { parseApproved(liveNewsCacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
           .filter { it.subjectEnum == Subject.NEWS }
-      } else {
-        emptyList()
+      } else emptyList()
+      val freshLive = rawLive.filter { isWithinNewsTtl(it, nowMs) }
+      if (liveNewsCacheFile.exists() && freshLive.size != rawLive.size) {
+        writeFileAtomicLocked(liveNewsCacheFile, json.encodeToString(freshLive))
       }
 
-      val result = mergeFeedsLocked(starterConcepts, cachedConcepts, liveNews)
-      if (!cacheFile.exists() || cachedConcepts.isEmpty()) {
-        val core = (starterConcepts + cachedConcepts).distinctBy { it.id }
+      val result = mergeFeedsLocked(starterConcepts, freshCached, freshLive, nowMs)
+      if (!cacheFile.exists() || freshCached.isEmpty()) {
+        val core = (starterConcepts + freshCached).distinctBy { it.id }
         if (core.isNotEmpty()) {
           writeFileAtomicLocked(cacheFile, json.encodeToString(core))
         }
@@ -76,14 +89,29 @@ class ContentRepository(private val context: Context) {
     }
   }
 
+  private fun isWithinNewsTtl(concept: Concept, nowMs: Long): Boolean {
+    if (concept.subjectEnum != Subject.NEWS) return true
+    val epoch = concept.publishedAtEpochMs
+    if (epoch > 0L) {
+      return (nowMs - epoch) <= NEWS_TTL_MS
+    }
+    val dateStr = concept.dateLabel.ifBlank { concept.verification.verifiedAt }
+    if (dateStr.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) {
+      val endOfDayMs = parseEndOfDateLocalMs(dateStr) ?: return true
+      return (nowMs - endOfDayMs) <= NEWS_TTL_MS
+    }
+    return true
+  }
+
   private fun mergeFeedsLocked(
     starter: List<Concept>,
     cached: List<Concept>,
     liveNews: List<Concept>,
+    nowMs: Long,
   ): List<Concept> {
     val byId = LinkedHashMap<String, Concept>(starter.size + cached.size + liveNews.size)
-    starter.forEach { byId[it.id] = it }
-    cached.forEach { c ->
+    starter.filter { isWithinNewsTtl(it, nowMs) }.forEach { byId[it.id] = it }
+    cached.filter { isWithinNewsTtl(it, nowMs) }.forEach { c ->
       val prev = byId[c.id]
       byId[c.id] = if (prev == null || shouldPreferCandidate(prev, c)) c else prev
     }
@@ -91,7 +119,7 @@ class ContentRepository(private val context: Context) {
       .filter { it.subjectEnum == Subject.NEWS }
       .flatMap { listOfNotNull(it.sourceUrl.takeIf(String::isNotBlank), normHeadline(it.termEn)) }
       .toHashSet()
-    liveNews.forEach { live ->
+    liveNews.filter { isWithinNewsTtl(it, nowMs) }.forEach { live ->
       val urlDup = live.sourceUrl.isNotBlank() && live.sourceUrl in existingNewsKeys
       val titleDup = normHeadline(live.termEn) in existingNewsKeys
       if (!urlDup && !titleDup) {
@@ -113,13 +141,15 @@ class ContentRepository(private val context: Context) {
 
   suspend fun syncFromRemote(urlString: String): Result<Int> = withContext(Dispatchers.IO) {
     runCatching {
+      val nowMs = System.currentTimeMillis()
+      RemoteNewsImageCache.pruneExpiredImages(context, nowMs)
       val trimmed = urlString.trim()
       require(trimmed.startsWith("https://")) {
         "Feed URL must use https://."
       }
       val conn = (URL(trimmed).openConnection() as HttpURLConnection).apply {
-        connectTimeout = 10_000
-        readTimeout = 15_000
+        connectTimeout = 8_000
+        readTimeout = 12_000
         setRequestProperty("Accept", "application/json")
       }
       val raw = try {
@@ -132,21 +162,22 @@ class ContentRepository(private val context: Context) {
         conn.disconnect()
       }
 
-      val incomingApproved = parseApproved(raw).filter { it.isNewsOrCa }
+      val incomingApproved = parseApproved(raw)
+        .filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
       if (incomingApproved.isEmpty()) return@runCatching 0
 
       cacheMutex.withLock {
         val assetRaw = runCatching {
           context.assets.open("starter_feed.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
         }.getOrDefault("[]")
-        val starter = parseApproved(assetRaw).filter { it.isNewsOrCa }
+        val starter = parseApproved(assetRaw).filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
         val cached = if (cacheFile.exists()) {
           runCatching { parseApproved(cacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
-            .filter { it.isNewsOrCa }
+            .filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
         } else emptyList()
         val liveNews = if (liveNewsCacheFile.exists()) {
           runCatching { parseApproved(liveNewsCacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
-            .filter { it.subjectEnum == Subject.NEWS }
+            .filter { it.subjectEnum == Subject.NEWS && isWithinNewsTtl(it, nowMs) }
         } else emptyList()
 
         val existing = LinkedHashMap<String, Concept>(starter.size + cached.size)
@@ -155,11 +186,17 @@ class ContentRepository(private val context: Context) {
           val prev = existing[c.id]
           if (prev == null || shouldPreferCandidate(prev, c)) existing[c.id] = c
         }
+        // Purge cloud-deleted expired News IDs from cached storage as well
+        val remoteNewsIds = incomingApproved.filter { it.subjectEnum == Subject.NEWS }.map { it.id }.toSet()
+        if (remoteNewsIds.isNotEmpty()) {
+          existing.entries.removeAll { (id, c) ->
+            c.subjectEnum == Subject.NEWS && !isWithinNewsTtl(c, nowMs) && id !in remoteNewsIds
+          }
+        }
         var newlyAdded = 0
         for (item in incomingApproved) {
           val prev = existing[item.id]
           if (prev == null) {
-            // Skip legacy untagged remote items once exam-tracked catalog is loaded
             if (item.subjectEnum == Subject.CURRENT_AFFAIRS && item.examTrack.isBlank()) continue
             newlyAdded++
             existing[item.id] = item
@@ -177,40 +214,62 @@ class ContentRepository(private val context: Context) {
             }
           }
         }
-        val core = existing.values.toList()
+        val core = existing.values.filter { isWithinNewsTtl(it, nowMs) }
         writeFileAtomicLocked(cacheFile, json.encodeToString(core))
-        _conceptsFlow.value = mergeFeedsLocked(core, emptyList(), liveNews)
+        writeFileAtomicLocked(liveNewsCacheFile, json.encodeToString(liveNews))
+        _conceptsFlow.value = mergeFeedsLocked(core, emptyList(), liveNews, nowMs)
         newlyAdded
       }
     }
   }
 
   /**
-   * Fetches breaking official headlines + real press images directly from authentic
-   * Government of India / RBI RSS feeds so the Live News option updates in real time.
+   * Fetches breaking official headlines + real press images IN PARALLEL from authentic
+   * Government / National News RSS feeds, purging any >48h expired stories from phone cache.
    */
   suspend fun syncLiveOfficialNews(): Result<Int> = withContext(Dispatchers.IO) {
     runCatching {
-      val fetched = mutableListOf<Concept>()
-      for ((sourceLabel, feedUrl) in OFFICIAL_NEWS_RSS_FEEDS) {
-        val xmlRaw = fetchBoundedUrl(feedUrl, MAX_RSS_BYTES) ?: continue
-        fetched += parseRssToNewsConcepts(xmlRaw, sourceLabel)
-      }
-      if (fetched.isEmpty()) return@runCatching 0
+      val nowMs = System.currentTimeMillis()
+      RemoteNewsImageCache.pruneExpiredImages(context, nowMs)
 
-      val deduped = fetched.distinctBy { normHeadline(it.termEn) }.take(20)
+      val fetched = coroutineScope {
+        OFFICIAL_NEWS_RSS_FEEDS.map { (sourceLabel, feedUrl) ->
+          async {
+            val xmlRaw = fetchBoundedUrl(feedUrl, MAX_RSS_BYTES) ?: return@async emptyList()
+            parseRssToNewsConcepts(xmlRaw, sourceLabel, nowMs)
+          }
+        }.awaitAll().flatten()
+      }.filter { isWithinNewsTtl(it, nowMs) }
+
+      val deduped = fetched
+        .sortedWith(
+          compareByDescending<Concept> { it.publishedAtEpochMs }
+            .thenByDescending { it.imageUrl.isNotBlank() },
+        )
+        .distinctBy { normHeadline(it.termEn) }
+        .take(25)
+
       cacheMutex.withLock {
         val assetRaw = runCatching {
           context.assets.open("starter_feed.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
         }.getOrDefault("[]")
-        val starter = parseApproved(assetRaw).filter { it.isNewsOrCa }
+        val starter = parseApproved(assetRaw).filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
         val cached = if (cacheFile.exists()) {
           runCatching { parseApproved(cacheFile.readText(Charsets.UTF_8)) }.getOrDefault(emptyList())
-            .filter { it.isNewsOrCa }
+            .filter { it.isNewsOrCa && isWithinNewsTtl(it, nowMs) }
         } else emptyList()
 
-        writeFileAtomicLocked(liveNewsCacheFile, json.encodeToString(deduped))
-        _conceptsFlow.value = mergeFeedsLocked(starter, cached, deduped)
+        writeFileAtomicLocked(cacheFile, json.encodeToString(cached))
+        if (deduped.isNotEmpty() || !liveNewsCacheFile.exists()) {
+          writeFileAtomicLocked(liveNewsCacheFile, json.encodeToString(deduped))
+          _conceptsFlow.value = mergeFeedsLocked(starter, cached, deduped, nowMs)
+        } else {
+          val existingLive = runCatching {
+            parseApproved(liveNewsCacheFile.readText(Charsets.UTF_8))
+          }.getOrDefault(emptyList()).filter { it.subjectEnum == Subject.NEWS && isWithinNewsTtl(it, nowMs) }
+          writeFileAtomicLocked(liveNewsCacheFile, json.encodeToString(existingLive))
+          _conceptsFlow.value = mergeFeedsLocked(starter, cached, existingLive, nowMs)
+        }
         deduped.size
       }
     }
@@ -226,11 +285,13 @@ class ContentRepository(private val context: Context) {
     pinnedConceptId: String? = null,
   ): List<Concept> {
     val track = if (subject == Subject.NEWS) Subject.NEWS else Subject.CURRENT_AFFAIRS
-    val rawItems = allConcepts.filter { it.subjectEnum == track }
+    val nowMs = System.currentTimeMillis()
+    val rawItems = allConcepts.filter { it.subjectEnum == track && isWithinNewsTtl(it, nowMs) }
 
     val sortedItems = if (track == Subject.NEWS) {
       rawItems.sortedWith(
-        compareByDescending<Concept> { it.dateLabel.ifBlank { it.verification.verifiedAt } }
+        compareByDescending<Concept> { it.publishedAtEpochMs }
+          .thenByDescending { it.dateLabel.ifBlank { it.verification.verifiedAt } }
           .thenByDescending { it.imageUrl.isNotBlank() }
           .thenByDescending { it.isLiveRss }
           .thenByDescending { it.followUps.size }
@@ -251,11 +312,17 @@ class ContentRepository(private val context: Context) {
     }
     if (sortedItems.isEmpty()) return listOfNotNull(pinned)
 
-    val exactDifficulty = if (track == Subject.CURRENT_AFFAIRS) {
-      sortedItems.filter { it.examEnum == exam }
-    } else {
-      sortedItems.filter { it.difficultyEnum == difficulty }
+    if (track == Subject.NEWS) {
+      val cap = dailyGoal.coerceIn(5, 25).coerceAtMost(sortedItems.size)
+      val head = sortedItems.take(cap)
+      return if (pinned != null && head.none { it.id == pinned.id }) {
+        listOf(pinned) + head.take((cap - 1).coerceAtLeast(0))
+      } else {
+        head
+      }
     }
+
+    val exactDifficulty = sortedItems.filter { it.examEnum == exam }
     val others = sortedItems.filter { it !in exactDifficulty }
     val combined = (exactDifficulty + others).distinctBy { it.id }
 
@@ -295,9 +362,9 @@ class ContentRepository(private val context: Context) {
     return pool.take(maxQuestions)
   }
 
-  private fun parseRssToNewsConcepts(xmlText: String, sourceLabel: String): List<Concept> {
+  private fun parseRssToNewsConcepts(xmlText: String, sourceLabel: String, nowMs: Long): List<Concept> {
     val results = mutableListOf<Concept>()
-    val todayIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    val todayIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(nowMs))
     runCatching {
       val parser = Xml.newPullParser()
       parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
@@ -359,49 +426,53 @@ class ContentRepository(private val context: Context) {
                   mediaUrl = extractImageFromHtml(desc)
                 }
                 val cleanSummary = stripHtml(desc).trim().let { rawSum ->
-                  if (rawSum.length > 260) rawSum.take(257).trimEnd() + "..." else rawSum
+                  if (rawSum.length > 280) rawSum.take(277).trimEnd() + "..." else rawSum
                 }.ifBlank { cleanTitle }
-                val dateIso = parseRssDateIso(pubDate) ?: todayIso
+                val epochMs = parseRssDateEpochMs(pubDate) ?: nowMs
+                val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(epochMs))
                 val idHash = sha256Short("$sourceLabel|$cleanTitle")
-                results.add(
-                  Concept(
-                    id = "live-$idHash",
-                    subject = "news",
-                    dayIndex = 1,
-                    difficulty = "medium",
-                    termEn = cleanTitle,
-                    termHi = cleanTitle,
-                    definitionEn = cleanSummary,
-                    definitionHi = cleanSummary,
-                    exampleEn = "Published officially by $sourceLabel on $dateIso.",
-                    exampleHi = "$sourceLabel द्वारा $dateIso को जारी आधिकारिक सूचना।",
-                    takeawayEn = cleanTitle.split(" ").take(12).joinToString(" "),
-                    takeawayHi = cleanTitle.split(" ").take(12).joinToString(" "),
-                    quiz = QuizQuestion(
-                      questionEn = "Which authentic source issued this update: \"$cleanTitle\"?",
-                      questionHi = "यह आधिकारिक अपडेट किस प्रामाणिक स्रोत से जारी हुआ: \"$cleanTitle\"?",
-                      optionsEn = listOf(sourceLabel, "Unverified Social Blog", "Anonymous Forum", "Rumour Wire"),
-                      optionsHi = listOf(sourceLabel, "अप्रमाणित ब्लॉग", "अनाम मंच", "अपुष्ट स्रोत"),
-                      correctIndex = 0,
-                      explanationEn = "Verified directly from $sourceLabel ($dateIso).",
-                      explanationHi = "यह समाचार सीधे $sourceLabel ($dateIso) के आधिकारिक फ़ीड से सत्यापित है।",
+                if ((nowMs - epochMs) <= NEWS_TTL_MS) {
+                  results.add(
+                    Concept(
+                      id = "live-$idHash",
+                      subject = "news",
+                      dayIndex = 1,
+                      difficulty = "medium",
+                      termEn = cleanTitle,
+                      termHi = cleanTitle,
+                      definitionEn = cleanSummary,
+                      definitionHi = cleanSummary,
+                      exampleEn = "",
+                      exampleHi = "",
+                      takeawayEn = cleanTitle.split(" ").take(12).joinToString(" "),
+                      takeawayHi = cleanTitle.split(" ").take(12).joinToString(" "),
+                      quiz = QuizQuestion(
+                        questionEn = "Source verification for: $cleanTitle",
+                        questionHi = "आधिकारिक स्रोत सत्यापन: $cleanTitle",
+                        optionsEn = listOf(sourceLabel, "Social Media Rumour", "Unverified Forum", "Unknown Blog"),
+                        optionsHi = listOf(sourceLabel, "अपुष्ट सोशल मीडिया", "अनाम मंच", "अप्रमाणित ब्लॉग"),
+                        correctIndex = 0,
+                        explanationEn = "Verified directly from $sourceLabel ($dateIso).",
+                        explanationHi = "यह समाचार सीधे $sourceLabel ($dateIso) के आधिकारिक फ़ीड से सत्यापित है।",
+                      ),
+                      verification = VerificationMeta(
+                        status = "APPROVED",
+                        verifiedBy = listOf("OfficialRSS"),
+                        score = 9.5,
+                        notes = "Direct authentic feed from $sourceLabel",
+                        verifiedAt = dateIso,
+                      ),
+                      dateLabel = dateIso.ifBlank { todayIso },
+                      examTrack = "all",
+                      sourceName = sourceLabel,
+                      sourceUrl = cleanLink,
+                      imageUrl = mediaUrl,
+                      imageCredit = if (mediaUrl.isNotBlank()) "Photo: $sourceLabel" else "",
+                      isLiveRss = true,
+                      publishedAtEpochMs = epochMs,
                     ),
-                    verification = VerificationMeta(
-                      status = "APPROVED",
-                      verifiedBy = listOf("OfficialRSS"),
-                      score = 9.5,
-                      notes = "Direct authentic feed from $sourceLabel",
-                      verifiedAt = dateIso,
-                    ),
-                    dateLabel = dateIso,
-                    examTrack = "all",
-                    sourceName = sourceLabel,
-                    sourceUrl = cleanLink,
-                    imageUrl = mediaUrl,
-                    imageCredit = if (mediaUrl.isNotBlank()) "Photo: $sourceLabel" else "",
-                    isLiveRss = true,
-                  ),
-                )
+                  )
+                }
               }
             }
             currentTag = ""
@@ -450,12 +521,14 @@ class ContentRepository(private val context: Context) {
     return url
   }
 
-  private fun parseRssDateIso(raw: String): String? {
+  private fun parseRssDateEpochMs(raw: String): Long? {
     val clean = raw.trim()
     if (clean.isBlank()) return null
     val patterns = listOf(
       "EEE, dd MMM yyyy HH:mm:ss Z",
       "EEE, dd MMM yyyy HH:mm:ss zzz",
+      "yyyy-MM-dd'T'HH:mm:ssXXX",
+      "yyyy-MM-dd'T'HH:mm:ss'Z'",
       "yyyy-MM-dd'T'HH:mm:ss",
       "yyyy-MM-dd",
     )
@@ -463,11 +536,23 @@ class ContentRepository(private val context: Context) {
       val parsed = runCatching {
         SimpleDateFormat(p, Locale.US).parse(clean)
       }.getOrNull()
-      if (parsed != null) {
-        return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(parsed)
-      }
+      if (parsed != null) return parsed.time
     }
-    return Regex("\\d{4}-\\d{2}-\\d{2}").find(clean)?.value
+    return null
+  }
+
+  private fun parseEndOfDateLocalMs(dateStr: String): Long? {
+    return runCatching {
+      val d = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(dateStr) ?: return null
+      val cal = Calendar.getInstance().apply {
+        time = d
+        set(Calendar.HOUR_OF_DAY, 23)
+        set(Calendar.MINUTE, 59)
+        set(Calendar.SECOND, 59)
+        set(Calendar.MILLISECOND, 999)
+      }
+      cal.timeInMillis
+    }.getOrNull()
   }
 
   private fun normHeadline(title: String): String =
@@ -531,6 +616,7 @@ class ContentRepository(private val context: Context) {
   }
 
   companion object {
+    const val NEWS_TTL_MS = 48L * 60 * 60 * 1000L
     private const val MAX_REMOTE_BYTES = 4 * 1024 * 1024
     private const val MAX_RSS_BYTES = 1024 * 1024
     private val OFFICIAL_NEWS_RSS_FEEDS = listOf(

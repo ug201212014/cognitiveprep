@@ -297,6 +297,26 @@ class SettingsStore(private val context: Context) {
     return next
   }
 
+  /** Removes orphaned >48h expired News IDs from DataStore preferences without touching Exam CA progress. */
+  suspend fun pruneDeletedNewsIds(activeNewsIds: Set<String>) {
+    context.dataStore.edit { prefs ->
+      fun filterSet(key: androidx.datastore.preferences.core.Preferences.Key<Set<String>>) {
+        val cur = prefs[key].orEmpty()
+        if (cur.isEmpty()) return
+        val pruned = cur.filterTo(HashSet()) { id ->
+          val isNewsId = id.startsWith("news-") || id.startsWith("live-")
+          !isNewsId || id in activeNewsIds
+        }
+        if (pruned.size != cur.size) prefs[key] = pruned
+      }
+      filterSet(Keys.LEARNED_IDS)
+      filterSet(Keys.BOOKMARKED_IDS)
+      filterSet(Keys.FOLLOWED_IDS)
+      filterSet(Keys.TODAY_COMPLETED_IDS)
+      filterSet(Keys.WEAK_IDS)
+    }
+  }
+
   private fun updateStreakLocked(
     prefs: MutablePreferences,
     today: String,

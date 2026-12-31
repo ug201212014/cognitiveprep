@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -145,7 +146,9 @@ private fun CognitivePrepEntry(vm: MainViewModel) {
 private fun CognitivePrepMainScaffold(vm: MainViewModel) {
   val state by vm.uiState.collectAsStateWithLifecycle()
   val isHindi = state.settings.language == AppLanguage.HINDI
+  val isNewsMode = state.settings.activeSubject == com.cognitiveprep.app.model.Subject.NEWS
   var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+  var showSettingsInNews by rememberSaveable { mutableStateOf(false) }
   var askedNotifOnceAfterValue by rememberSaveable { mutableStateOf(false) }
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
@@ -196,7 +199,20 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
   LaunchedEffect(state.deepLinkConceptId) {
     if (state.deepLinkConceptId != null) {
       selectedTab = 0
+      showSettingsInNews = false
     }
+  }
+
+  LaunchedEffect(isNewsMode) {
+    if (isNewsMode) {
+      selectedTab = 0
+    } else {
+      showSettingsInNews = false
+    }
+  }
+
+  BackHandler(enabled = isNewsMode && showSettingsInNews) {
+    showSettingsInNews = false
   }
 
   fun onConceptLearnedWithDeferredNotifPrompt(conceptId: String) {
@@ -246,37 +262,39 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
     snackbarHost = {
       SnackbarHost(
         hostState = snackbarHostState,
-        modifier = Modifier.padding(bottom = 72.dp),
+        modifier = Modifier.padding(bottom = if (isNewsMode) 16.dp else 72.dp),
       )
     },
     bottomBar = {
-      NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 0.dp) {
-        navTabs.forEachIndexed { index, tab ->
-          NavigationBarItem(
-            selected = selectedTab == index,
-            onClick = { selectedTab = index },
-            colors = NavigationBarItemDefaults.colors(
-              selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-              selectedTextColor = MaterialTheme.colorScheme.onSurface,
-              unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-              unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-              indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-            ),
-            icon = {
-              Icon(
-                painter = painterResource(id = if (selectedTab == index) tab.iconFilled else tab.iconOutlined),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-              )
-            },
-            label = {
-              Text(
-                text = if (isHindi) tab.labelHi else tab.labelEn,
-                fontSize = 11.sp,
-                fontWeight = if (selectedTab == index) FontWeight.Bold else FontWeight.Medium,
-              )
-            },
-          )
+      if (!isNewsMode) {
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 0.dp) {
+          navTabs.forEachIndexed { index, tab ->
+            NavigationBarItem(
+              selected = selectedTab == index,
+              onClick = { selectedTab = index },
+              colors = NavigationBarItemDefaults.colors(
+                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+              ),
+              icon = {
+                Icon(
+                  painter = painterResource(id = if (selectedTab == index) tab.iconFilled else tab.iconOutlined),
+                  contentDescription = null,
+                  modifier = Modifier.size(22.dp),
+                )
+              },
+              label = {
+                Text(
+                  text = if (isHindi) tab.labelHi else tab.labelEn,
+                  fontSize = 11.sp,
+                  fontWeight = if (selectedTab == index) FontWeight.Bold else FontWeight.Medium,
+                )
+              },
+            )
+          }
         }
       }
     },
@@ -287,7 +305,8 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
         .padding(innerPadding),
     ) {
       SubtleDotGridOverlay()
-      Crossfade(targetState = selectedTab, animationSpec = tween(200), label = "tab_crossfade") { tabIdx ->
+      val effectiveTab = if (isNewsMode) (if (showSettingsInNews) 3 else 0) else selectedTab
+      Crossfade(targetState = effectiveTab, animationSpec = tween(200), label = "tab_crossfade") { tabIdx ->
         saveableHolder.SaveableStateProvider(key = tabIdx) {
           when (tabIdx) {
             0 -> HomeScreen(
@@ -303,9 +322,12 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               onPickBackQuizOption = vm::pickBackQuizOption,
               onSpeak = vm::speakConcept,
               onPlayAll = vm::toggleTodayAudioPlaylist,
+              onSkipPlaylist = vm::skipAudioPlaylist,
+              onCycleAudioSpeed = vm::cycleAudioSpeed,
               onShare = vm::shareCard,
               onSendCard = { c -> triggerNotification(c, asQuestion = false) },
               onOpenRecap = vm::openRecap,
+              onOpenSettings = { showSettingsInNews = true },
               onOpenQuiz = {
                 vm.startFreshQuizIfFinished()
                 selectedTab = 2
@@ -343,6 +365,7 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               onDarkModeToggle = vm::setDarkMode,
               onSoundEffectsToggle = vm::setSoundEffectsEnabled,
               onLanguageChange = vm::setLanguage,
+              onSubjectChange = vm::setSubject,
               onExamChange = vm::setExamTrack,
               onDailyGoalChange = vm::setDailyGoal,
               onIntervalChange = vm::setNotificationInterval,
@@ -355,6 +378,7 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
                   vm.setNotificationsEnabled(enabled)
                 }
               },
+              onBack = if (isNewsMode) ({ showSettingsInNews = false }) else null,
             )
           }
         }

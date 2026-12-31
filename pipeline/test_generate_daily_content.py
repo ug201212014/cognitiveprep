@@ -190,6 +190,23 @@ class TestGroqDualAiPipeline(unittest.TestCase):
         self.assertEqual(linked, "news-001")
         self.assertEqual(len(parent["followUps"]), 1)
 
+    def test_prune_expired_news_removes_old_news_but_keeps_ca_and_fresh_news(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 31, 18, 0, tzinfo=dt.timezone.utc)
+        old_ms = int((now - dt.timedelta(hours=52)).timestamp() * 1000)
+        fresh_ms = int((now - dt.timedelta(hours=6)).timestamp() * 1000)
+        feed = [
+            {"id": "news-old", "subject": "news", "dateLabel": "2026-12-28", "publishedAtEpochMs": old_ms},
+            {"id": "news-fresh", "subject": "news", "dateLabel": "2026-12-31", "publishedAtEpochMs": fresh_ms},
+            {"id": "ca-upsc-001", "subject": "ca", "examTrack": "upsc", "dateLabel": "2026-12-25"},
+        ]
+        pruned, count = gdc.prune_expired_news(feed, now_utc=now, max_age_hours=48)
+        ids = {c["id"] for c in pruned}
+        self.assertEqual(count, 1)
+        self.assertNotIn("news-old", ids)
+        self.assertIn("news-fresh", ids)
+        self.assertIn("ca-upsc-001", ids)
+
 
 if __name__ == "__main__":
     unittest.main()

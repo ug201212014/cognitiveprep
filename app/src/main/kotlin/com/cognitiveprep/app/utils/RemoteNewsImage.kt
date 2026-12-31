@@ -20,44 +20,86 @@ import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+sealed interface NewsImageState {
+  data object Loading : NewsImageState
+  data class Ready(val bitmap: ImageBitmap) : NewsImageState
+  data object Fallback : NewsImageState
+}
+
 /**
- * Lightweight, bounded HTTPS image fetcher with memory + disk caching for authentic News photos.
- * Caps payload size (3 MB), enforces https://, and downsamples safely to avoid OOM.
+ * Bounded HTTPS image fetcher with 48h auto-expiring disk + LRU cache for authentic News photos.
  */
 object RemoteNewsImageCache {
+  private const val IMAGE_TTL_MS = 48L * 60 * 60 * 1000L
+  private const val MAX_CACHE_BYTES = 50L * 1024 * 1024
   private val memCache = object : LruCache<String, ImageBitmap>(24) {}
 
-  suspend fun load(context: Context, urlString: String): ImageBitmap? {
+  fun pruneExpiredImages(context: Context, nowMs: Long = System.currentTimeMillis()) {
+    val cacheDir = File(context.cacheDir, "news_images")
+    if (!cacheDir.exists()) return
+    val files = cacheDir.listFiles()?.toList().orEmpty()
+    var totalBytes = 0L
+    val valid = mutableListOf<File>()
+    for (file in files) {
+      if (nowMs - file.lastModified() > IMAGE_TTL_MS) {
+        runCatching { file.delete() }
+      } else {
+        totalBytes += file.length()
+        valid += file
+      }
+    }
+    if (totalBytes > MAX_CACHE_BYTES) {
+      for (oldest in valid.sortedBy { it.lastModified() }) {
+        if (totalBytes <= MAX_CACHE_BYTES) break
+        val len = oldest.length()
+        if (runCatching { oldest.delete() }.getOrDefault(false)) {
+          totalBytes -= len
+        }
+      }
+    }
+  }
+
+  fun clearMemoryCache() {
+    memCache.evictAll()
+  }
+
+  suspend fun load(context: Context, urlString: String): NewsImageState {
     val cleanUrl = urlString.trim()
-    if (!cleanUrl.startsWith("https://")) return null
-    memCache.get(cleanUrl)?.let { return it }
+    if (!cleanUrl.startsWith("https://")) return NewsImageState.Fallback
+    memCache.get(cleanUrl)?.let { return NewsImageState.Ready(it) }
 
     return withContext(Dispatchers.IO) {
+      val now = System.currentTimeMillis()
       val cacheDir = File(context.cacheDir, "news_images").apply { mkdirs() }
+      pruneExpiredImages(context, now)
       val key = sha256Hex(cleanUrl)
       val diskFile = File(cacheDir, "$key.img")
 
-      val bytes = if (diskFile.exists() && diskFile.length() in 128L..(3L * 1024 * 1024)) {
+      val bytes = if (diskFile.exists() &&
+        now - diskFile.lastModified() <= IMAGE_TTL_MS &&
+        diskFile.length() in 128L..(3L * 1024 * 1024)
+      ) {
         runCatching { diskFile.readBytes() }.getOrNull()
       } else {
         fetchBoundedHttps(cleanUrl)?.also { fetched ->
           runCatching { diskFile.writeBytes(fetched) }
         }
-      } ?: return@withContext null
+      } ?: return@withContext NewsImageState.Fallback
 
       val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
       BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-      if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext null
+      if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext NewsImageState.Fallback
 
       var sample = 1
       while (bounds.outWidth / sample > 1080 || bounds.outHeight / sample > 900) {
         sample *= 2
       }
       val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
-      val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts) ?: return@withContext null
+      val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+        ?: return@withContext NewsImageState.Fallback
       val img = bmp.asImageBitmap()
       memCache.put(cleanUrl, img)
-      img
+      NewsImageState.Ready(img)
     }
   }
 
@@ -102,13 +144,20 @@ object RemoteNewsImageCache {
 }
 
 @Composable
-fun rememberRemoteNewsImage(imageUrl: String): ImageBitmap? {
+fun rememberRemoteNewsImageState(imageUrl: String): NewsImageState {
   val context = LocalContext.current
-  var bitmap by remember(imageUrl) { mutableStateOf<ImageBitmap?>(null) }
-  LaunchedEffect(imageUrl) {
-    bitmap = if (imageUrl.startsWith("https://")) {
-      RemoteNewsImageCache.load(context, imageUrl)
-    } else null
+  var state by remember(imageUrl) {
+    mutableStateOf<NewsImageState>(
+      if (imageUrl.startsWith("https://")) NewsImageState.Loading else NewsImageState.Fallback,
+    )
   }
-  return bitmap
+  LaunchedEffect(imageUrl) {
+    state = if (imageUrl.startsWith("https://")) {
+      NewsImageState.Loading
+      RemoteNewsImageCache.load(context, imageUrl)
+    } else {
+      NewsImageState.Fallback
+    }
+  }
+  return state
 }

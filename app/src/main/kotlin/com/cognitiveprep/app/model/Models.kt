@@ -154,10 +154,13 @@ data class Concept(
   val imageUrl: String = "",
   val imageCredit: String = "",
   val isLiveRss: Boolean = false,
+  val publishedAtEpochMs: Long = 0L,
 ) {
   val subjectEnum: Subject get() = Subject.fromKey(subject)
   val examEnum: ExamTrack? get() = ExamTrack.entries.firstOrNull { it.key.equals(examTrack, ignoreCase = true) }
   val isNewsOrCa: Boolean get() = subjectEnum == Subject.NEWS || subjectEnum == Subject.CURRENT_AFFAIRS
+  val hasNativeHindi: Boolean
+    get() = termHi.isNotBlank() && termHi != termEn && Regex("[\\u0900-\\u097F]").containsMatchIn(termHi)
   val difficultyEnum: Difficulty get() = Difficulty.fromKey(difficulty)
   val isApproved: Boolean get() = verification.status.equals("APPROVED", ignoreCase = true)
 }

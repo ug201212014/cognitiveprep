@@ -50,7 +50,7 @@ class NotificationActionReceiver : BroadcastReceiver() {
                   context = context.applicationContext,
                   concept = next,
                   language = settings.language,
-                  asQuestion = (cursor and Int.MAX_VALUE) % 3 == 2,
+                  asQuestion = if (settings.activeSubject == com.cognitiveprep.app.model.Subject.NEWS) false else (cursor and Int.MAX_VALUE) % 3 == 2,
                   notificationId = notifId,
                   preserveNotificationId = notifId >= 100,
                 )
