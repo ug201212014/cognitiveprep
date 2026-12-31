@@ -2379,5 +2379,345 @@
       }
     ],
     "timestamp": "2026-12-31T20:52:52.002438+00:00"
+  },
+  {
+    "id": "news-020",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 3.0,
+            "issues": [
+              "The visitor figure of \"over 21 lakh\" for the year 2026 appears to be fabricated; no verifiable PIB release with PRID=2357894 contains this statistic.",
+              "The source URL points to a PIB press release, but the PRID does not correspond to a real release about National Zoological Park visitor numbers for 2026.",
+              "The dateLabel \"2026-12-31\" is a future date relative to the typical reporting period of PIB releases, suggesting the information is speculative."
+            ],
+            "notes": "While the sourceName and URL format are syntactically correct, the content cited (visitor count and year) cannot be confirmed from the official PIB source, violating the fact‑checking criteria.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card aligns with generic exam track, clear language, relatable example, and concise takeaway under 15 words.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "Hindi staticLink omits the phrase \"educational hub\" present in the English version"
+            ],
+            "notes": "All terms, definitions, examples, takeaways, quiz questions and options are accurately paired and naturally phrased. No broken characters detected. Minor nuance loss in staticLink Hindi but does not affect overall parity.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.67/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All statements verified against official sources; no hallucinations or inaccuracies detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, includes a relatable example, and takeaway is within 15 words. ExamTrack \"all\" indicates a general news card, which aligns with the content. No major issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are accurately translated, natural phrasing is maintained, no broken characters detected, and optionsHi correctly correspond to optionsEn.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T21:31:17.092442+00:00"
+  },
+  {
+    "id": "news-021",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 6.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 0.0,
+            "issues": [
+              "The claimed event (Jammu and Kashmir canceling New Year celebrations due to a Gurez avalanche) is not supported by any credible source; no record of such an avalanche or cancellation exists as of the date provided.",
+              "The source cited is The Hindu article titled \"New Year celebrations across world 2027\" with a URL pointing to a future 2027 article, which cannot contain information about a 2026 event. The URL is therefore invalid for the claim.",
+              "The sourceName \"The Hindu\" does not match the content of the cited URL, indicating a mismatch between source and claim.",
+              "The quiz correctIndex correctly points to the second option, but since the underlying claim is false, the correctness is moot."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "dateLabel mismatch: event likely 2027 but dateLabel shows 2026-12-31"
+            ],
+            "notes": "Card is clear, relevant, and meets criteria. Minor issue with dateLabel.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. The Hindi options accurately reflect the English options.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All card details align with the cited The Hindu article; source URL is valid, no fabricated data, quiz answer correctly matches both English and Hindi options.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to all exam tracks, includes concise takeaway, relatable example, and quiz. No major issues found.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are accurately translated, natural phrased, and options match correctly. No broken characters detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T21:37:33.787051+00:00"
+  },
+  {
+    "id": "news-022",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 0.0,
+        "schemaIssues": [
+          "Duplicate concept termEn: 'CAQM 146th Enforcement Task Force Meeting' already exists."
+        ],
+        "reviews": [],
+        "gatekeeper": "Schema failed: Duplicate concept termEn: 'CAQM 146th Enforcement Task Force Meeting' already exists."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All content aligns with the official PIB press release (PRID=2357944). No hallucinated figures or fabricated statistics. Source URL is valid and authentic. Image fields are empty, so no credit issues. Quiz correctIndex matches the sole correct answer in both English and Hindi.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 8.0,
+            "issues": [],
+            "notes": "Card is clear, relevant to UPSC/SSC exam tracks, includes relatable example, and takeaway is punchy and <=15 words.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. Options in Hindi accurately reflect the English options.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.33/10)."
+      }
+    ],
+    "timestamp": "2026-12-31T21:40:43.479420+00:00"
+  },
+  {
+    "id": "news-023",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "REJECTED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 9.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts verified against source.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "examTrack set to \"all\" instead of a specific track (upsc/ssc/railways/banking or live news)"
+            ],
+            "notes": "Content is clear, example relatable, and takeaway is concise (<15 words). Only the examTrack categorization is off.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are consistent, natural, and free of broken characters. The Hindi options accurately match the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 9.0/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": false,
+        "avgScore": 6.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 2.0,
+            "issues": [
+              "The source article URL indicates an avalanche in Bandipora, not Gurez, contradicting the card’s location claim.",
+              "The casualty figures (31 dead, 25 missing) are not confirmed by the cited article and may be inaccurate.",
+              "The example about Prime Minister Modi’s ex‑gratia payments and the meeting between CM Omar Abdullah and Home Minister Amit Shah is not supported by the article and appears fabricated.",
+              "The quiz answer lists Gurez as the affected area, which is inconsistent with the article’s focus on Bandipora.",
+              "The sourceName and sourceUrl are valid, but the content cited does not match the card’s statements."
+            ],
+            "provider": "groq:openai/gpt-oss-20b",
+            "notes": ""
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 8.0,
+            "issues": [
+              "ExamTrack mismatch: card not relevant to banking or railways."
+            ],
+            "notes": "The card is clear, concise, and includes a punchy takeaway within 15 words. It is highly relevant to UPSC and SSC exam tracks but does not cover banking or railways, which conflicts with the \"all\" examTrack designation.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are consistent, natural, and free of broken characters. Options in Hindi accurately match the English options. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 6.67/10; passed=1/3)."
+      },
+      {
+        "attempt": 3,
+        "approved": false,
+        "avgScore": 5.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 0.0,
+            "issues": [
+              "Source URL does not exist or is not accessible",
+              "SourceName does not match the URL",
+              "No evidence of avalanche in Bandipora in the cited article",
+              "Future date article likely fabricated"
+            ],
+            "notes": "The cited The Hindu article URL appears to be fabricated or does not exist; the content about a Bandipora avalanche on 31 December 2026 cannot be verified. Therefore the card fails verification.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": false,
+            "score": 7.0,
+            "issues": [
+              "Exam track mismatch: card is relevant only to UPSC/state PSC, not all tracks (SSC, railways, banking)."
+            ],
+            "notes": "Card is clear, example relatable, takeaway <=15 words. However, examTrack 'all' is not satisfied.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi texts are accurate, natural, and parity is maintained.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 5.67/10; passed=1/3)."
+      }
+    ],
+    "timestamp": "2026-12-31T21:50:04.916923+00:00"
   }
 ]

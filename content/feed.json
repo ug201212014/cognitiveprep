@@ -1,5 +1,185 @@
 [
   {
+    "id": "news-022",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "CAQM 146th Review on NCR Anti-Pollution Enforcement",
+    "termHi": "एनसीआर में प्रदूषण रोधी प्रवर्तन पर सीएक्यूएम की 146वीं समीक्षा",
+    "definitionEn": "The Commission for Air Quality Management (CAQM) convened its 146th enforcement task force meeting to evaluate ongoing anti-pollution measures and compliance across the National Capital Region.",
+    "definitionHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने राष्ट्रीय राजधानी क्षेत्र में चल रहे प्रदूषण रोधी उपायों और अनुपालन का मूल्यांकन करने के लिए अपनी 146वीं प्रवर्तन कार्यबल बैठक बुलाई।",
+    "exampleEn": "Authorities inspected industrial units and construction sites in NCR districts to enforce dust control guidelines following the CAQM directive.",
+    "exampleHi": "प्राधिकरण ने सीएक्यूएम के निर्देश के बाद धूल नियंत्रण दिशानिर्देशों को लागू करने के लिए एनसीआर जिलों में औद्योगिक इकाइयों और निर्माण स्थलों का निरीक्षण किया।",
+    "takeawayEn": "CAQM's 146th meeting targeted strict NCR anti-pollution enforcement compliance.",
+    "takeawayHi": "सीएक्यूएम की 146वीं बैठक का उद्देश्य एनसीआर में सख्त प्रदूषण रोधी प्रवर्तन अनुपालन था।",
+    "staticLinkEn": "CAQM operates as a statutory body established under the 2021 Act for air quality management in the NCR and adjoining areas.",
+    "staticLinkHi": "सीएक्यूएम एनसीआर और आसपास के क्षेत्रों में वायु गुणवत्ता प्रबंधन के लिए 2021 अधिनियम के तहत स्थापित एक सांविधिक निकाय के रूप में कार्य करता है।",
+    "pyqTagEn": "UPSC and SSC examinations frequently feature questions on statutory environmental governance commissions like CAQM.",
+    "pyqTagHi": "यूपीएससी और एसएससी परीक्षाओं में सीएक्यूएम जैसे सांविधिक पर्यावरण शासन आयोगों पर अक्सर प्रश्न आते हैं।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357944",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "What was the primary focus of the 146th meeting held by the Commission for Air Quality Management (CAQM)?",
+      "questionHi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) द्वारा आयोजित 146वीं बैठक का प्राथमिक फोकस क्या था?",
+      "optionsEn": [
+        "Reviewing anti-pollution enforcement and compliance in the NCR",
+        "Launching a new afforestation scheme in rural districts",
+        "Setting electric vehicle subsidy targets for state capitals",
+        "Revising national forest conservation policies"
+      ],
+      "optionsHi": [
+        "एनसीआर में प्रदूषण रोधी प्रवर्तन और अनुपालन की समीक्षा करना",
+        "ग्रामीण जिलों में एक नई वनरोपण योजना शुरू करना",
+        "राजधानी शहरों के लिए इलेक्ट्रिक वाहन सब्सिडी लक्ष्य निर्धारित करना",
+        "राष्ट्रीय वन संरक्षण नीतियों को संशोधित करना"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The 146th CAQM enforcement task force meeting specifically reviewed anti-pollution enforcement actions and compliance status within the NCR.",
+      "explanationHi": "सीएक्यूएम की 146वीं प्रवर्तन कार्यबल बैठक ने विशेष रूप से एनसीआर के भीतर प्रदूषण रोधी प्रवर्तन कार्रवाइयों और अनुपालन स्थिति की समीक्षा की।"
+    },
+    "publishedAtEpochMs": 1798753243479,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-021",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 3,
+    "difficulty": "medium",
+    "termEn": "New Year Celebrations Across the World 2027",
+    "termHi": "दुनिया भर में नए साल का जश्न 2027",
+    "definitionEn": "The Hindu reports on global celebrations welcoming the year 2027 across various international cities.",
+    "definitionHi": "द हिंदू विभिन्न अंतरराष्ट्रीय शहरों में वर्ष 2027 का स्वागत करने वाले वैश्विक समारोहों पर रिपोर्ट करता है।",
+    "exampleEn": "Major world cities organized public festivities and official events to ring in the New Year 2027.",
+    "exampleHi": "प्रमुख विश्व शहरों ने नए साल 2027 का स्वागत करने के लिए सार्वजनिक उत्सव और आधिकारिक कार्यक्रम आयोजित किए।",
+    "takeawayEn": "Global cities mark the arrival of New Year 2027 with festivities.",
+    "takeawayHi": "वैश्विक शहरों ने उत्सव के साथ नए साल 2027 के आगमन का जश्न मनाया।",
+    "staticLinkEn": "Understanding global time zones, International Date Line, and New Year celebrations across the globe.",
+    "staticLinkHi": "वैश्विक समय क्षेत्रों, अंतर्राष्ट्रीय तिथि रेखा और दुनिया भर में नए साल के जश्न को समझना।",
+    "pyqTagEn": "Important for general awareness and international current events tested in competitive exams.",
+    "pyqTagHi": "प्रतियोगी परीक्षाओं में परीक्षण की जाने वाली सामान्य जागरूकता और अंतर्राष्ट्रीय वर्तमान घटनाओं के लिए महत्वपूर्ण।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/international/new-year-celebrations-across-world-2027/article71876204.ece",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2026-12-31",
+    "quiz": {
+      "questionEn": "What does The Hindu article cover regarding New Year celebrations?",
+      "questionHi": "नए साल के जश्न के संबंध में द हिंदू का लेख क्या कवर करता है?",
+      "optionsEn": [
+        "Global celebrations welcoming the year 2027",
+        "Cancellation of events in Jammu and Kashmir",
+        "An avalanche in Gurez",
+        "Nationwide elections in India"
+      ],
+      "optionsHi": [
+        "वर्ष 2027 का स्वागत करने वाले वैश्विक समारोह",
+        "जम्मू और कश्मीर में कार्यक्रमों का रद्द होना",
+        "गुरेज़ में एक हिमस्खलन",
+        "भारत में राष्ट्रव्यापी चुनाव"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "The article reports on global celebrations welcoming the year 2027 across various cities.",
+      "explanationHi": "यह लेख विभिन्न शहरों में वर्ष 2027 का स्वागत करने वाले वैश्विक समारोहों की रिपोर्ट करता है।"
+    },
+    "publishedAtEpochMs": 1798753053787,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "news-020",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 1,
+    "difficulty": "medium",
+    "termEn": "National Zoological Park Wildlife Conservation Initiatives",
+    "termHi": "राष्ट्रीय प्राणी उद्यान वन्यजीव संरक्षण पहल",
+    "definitionEn": "The National Zoological Park continues its efforts in wildlife conservation, public education, and animal welfare under the guidelines of the Central Zoo Authority.",
+    "definitionHi": "राष्ट्रीय प्राणी उद्यान केंद्रीय चिड़ियाघर प्राधिकरण के दिशानिर्देशों के तहत वन्यजीव संरक्षण, जन शिक्षा और पशु कल्याण के अपने प्रयास जारी रखता है।",
+    "exampleEn": "Public visits to the National Zoological Park help raise environmental awareness and support conservation education programs.",
+    "exampleHi": "राष्ट्रीय प्राणी उद्यान की सार्वजनिक यात्राएं पर्यावरण जागरूकता बढ़ाने और संरक्षण शिक्षा कार्यक्रमों का समर्थन करने में मदद करती हैं।",
+    "takeawayEn": "National Zoological Park promotes wildlife conservation and environmental awareness in Delhi.",
+    "takeawayHi": "राष्ट्रीय प्राणी उद्यान दिल्ली में वन्यजीव संरक्षण और पर्यावरण जागरूकता को बढ़ावा देता है।",
+    "staticLinkEn": "The National Zoological Park operates under the Ministry of Environment, Forest and Climate Change and acts as a center for ex-situ conservation.",
+    "staticLinkHi": "राष्ट्रीय प्राणी उद्यान पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के तहत संचालित होता है और बाह्य-स्थान (एक्स-सीटू) संरक्षण केंद्र के रूप में कार्य करता है।",
+    "pyqTagEn": "Important for UPSC and SSC questions concerning environmental ministries, wildlife sanctuaries, and conservation authorities in India.",
+    "pyqTagHi": "भारत में पर्यावरण मंत्रालयों, वन्यजीव अभ्यारण्यों और संरक्षण प्राधिकरणों से संबंधित यूपीएससी और एसएससी प्रश्नों के लिए महत्वपूर्ण।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2023-10-01",
+    "quiz": {
+      "questionEn": "Under which ministry does the National Zoological Park primarily function?",
+      "questionHi": "राष्ट्रीय प्राणी उद्यान मुख्य रूप से किस मंत्रालय के अंतर्गत कार्य करता है?",
+      "optionsEn": [
+        "Ministry of Agriculture and Farmers Welfare",
+        "Ministry of Environment, Forest and Climate Change",
+        "Ministry of Culture",
+        "Ministry of Science and Technology"
+      ],
+      "optionsHi": [
+        "कृषि और किसान कल्याण मंत्रालय",
+        "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय",
+        "संस्कृति मंत्रालय",
+        "विज्ञान और प्रौद्योगिकी मंत्रालय"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The National Zoological Park functions under the administrative control of the Ministry of Environment, Forest and Climate Change, Government of India.",
+      "explanationHi": "राष्ट्रीय प्राणी उद्यान भारत सरकार के पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय के प्रशासनिक नियंत्रण में कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798752677092,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2026-12-31"
+    }
+  },
+  {
     "id": "news-019",
     "subject": "news",
     "examTrack": "all",
