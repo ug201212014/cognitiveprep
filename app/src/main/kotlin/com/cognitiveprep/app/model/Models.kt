@@ -3,6 +3,54 @@ package com.cognitiveprep.app.model
 import kotlinx.serialization.Serializable
 
 @Serializable
+enum class ExamTrack(
+  val key: String,
+  val labelEn: String,
+  val labelHi: String,
+  val shortTag: String,
+  val pyqFocusEn: String,
+  val pyqFocusHi: String,
+) {
+  UPSC(
+    key = "upsc",
+    labelEn = "UPSC",
+    labelHi = "यूपीएससी (UPSC)",
+    shortTag = "UPSC",
+    pyqFocusEn = "Bills, Constitutional Links, Policy & IR PYQs",
+    pyqFocusHi = "नीति, विधेयक, संविधान और अंतरराष्ट्रीय संबंध PYQs",
+  ),
+  SSC(
+    key = "ssc",
+    labelEn = "SSC",
+    labelHi = "एसएससी (SSC)",
+    shortTag = "SSC",
+    pyqFocusEn = "Appointments, Awards, Sports, Schemes & GK PYQs",
+    pyqFocusHi = "नियुक्तियाँ, पुरस्कार, खेल, योजनाएँ और स्टैटिक GK PYQs",
+  ),
+  RAILWAYS(
+    key = "railways",
+    labelEn = "Railways",
+    labelHi = "रेलवे (Railways)",
+    shortTag = "RAILWAYS",
+    pyqFocusEn = "Science & Tech, ISRO, Defence, Infra & Fact PYQs",
+    pyqFocusHi = "विज्ञान-तकनीक, अंतरिक्ष, रक्षा, इंफ्रा और तथ्य PYQs",
+  ),
+  BANKING(
+    key = "banking",
+    labelEn = "Banking",
+    labelHi = "बैंकिंग (Banking)",
+    shortTag = "BANKING",
+    pyqFocusEn = "RBI Policy, UPI, Finance, Economy & Reports PYQs",
+    pyqFocusHi = "आरबीआई नीति, यूपीआई, वित्त, अर्थव्यवस्था और रिपोर्ट PYQs",
+  );
+
+  companion object {
+    fun fromKey(key: String): ExamTrack =
+      entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: UPSC
+  }
+}
+
+@Serializable
 enum class Subject(
   val key: String,
   val labelEn: String,
@@ -11,16 +59,22 @@ enum class Subject(
   val shortTagHi: String,
   val emoji: String,
 ) {
+  NEWS("news", "Live News", "ताज़ा ख़बरें", "NEWS", "ताज़ा ख़बरें", "📰"),
+  CURRENT_AFFAIRS("ca", "CA (Exam)", "करंट अफेयर्स", "CA", "समसामयिकी", "🎯"),
   POLITICAL_SCIENCE("political_science", "Political Science", "राजनीति विज्ञान", "POLITY", "राजनीति", "⚖️"),
   GEOGRAPHY("geography", "Geography", "भूगोल", "GEO", "भूगोल", "🌍"),
-  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "समाज", "🤝"),
-  CURRENT_AFFAIRS("current_affairs", "Current Affairs", "समसामयिकी", "CA", "समसामयिकी", "📰");
+  SOCIOLOGY("sociology", "Sociology", "समाजशास्त्र", "SOC", "समाज", "🤝");
 
   fun tag(isHindi: Boolean): String = if (isHindi) shortTagHi else shortTag
 
   companion object {
-    fun fromKey(key: String): Subject =
-      entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: POLITICAL_SCIENCE
+    val activeTracks: List<Subject> = listOf(NEWS, CURRENT_AFFAIRS)
+
+    fun fromKey(key: String): Subject = when (key.lowercase()) {
+      "news" -> NEWS
+      "ca", "current_affairs" -> CURRENT_AFFAIRS
+      else -> entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: CURRENT_AFFAIRS
+    }
   }
 }
 
@@ -92,8 +146,18 @@ data class Concept(
   val staticLinkHi: String = "",
   val dateLabel: String = "",
   val followUps: List<FollowUpUpdate> = emptyList(),
+  val examTrack: String = "",
+  val pyqTagEn: String = "",
+  val pyqTagHi: String = "",
+  val sourceName: String = "",
+  val sourceUrl: String = "",
+  val imageUrl: String = "",
+  val imageCredit: String = "",
+  val isLiveRss: Boolean = false,
 ) {
   val subjectEnum: Subject get() = Subject.fromKey(subject)
+  val examEnum: ExamTrack? get() = ExamTrack.entries.firstOrNull { it.key.equals(examTrack, ignoreCase = true) }
+  val isNewsOrCa: Boolean get() = subjectEnum == Subject.NEWS || subjectEnum == Subject.CURRENT_AFFAIRS
   val difficultyEnum: Difficulty get() = Difficulty.fromKey(difficulty)
   val isApproved: Boolean get() = verification.status.equals("APPROVED", ignoreCase = true)
 }
@@ -103,9 +167,10 @@ data class UserSettings(
   val darkMode: Boolean = false,
   val soundEffectsEnabled: Boolean = true,
   val language: AppLanguage = AppLanguage.BOTH,
-  val activeSubject: Subject = Subject.POLITICAL_SCIENCE,
-  val difficulty: Difficulty = Difficulty.EASY,
-  val dailyGoal: Int = 5,
+  val activeSubject: Subject = Subject.CURRENT_AFFAIRS,
+  val activeExam: ExamTrack = ExamTrack.UPSC,
+  val difficulty: Difficulty = Difficulty.MEDIUM,
+  val dailyGoal: Int = 20,
   val notificationIntervalHours: Int = 2,
   val notificationsEnabled: Boolean = true,
   val quietEndHour: Int = 8,

@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Difficulty
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.model.UserSettings
 import com.cognitiveprep.app.model.UserSettings.Companion.DEFAULT_REMOTE_FEED_URL
@@ -35,6 +36,7 @@ class SettingsStore(private val context: Context) {
     val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
     val LANGUAGE = stringPreferencesKey("language")
     val ACTIVE_SUBJECT = stringPreferencesKey("active_subject")
+    val ACTIVE_EXAM = stringPreferencesKey("active_exam")
     val DIFFICULTY = stringPreferencesKey("difficulty")
     val DAILY_GOAL = intPreferencesKey("daily_goal")
     val NOTIF_INTERVAL_HRS = intPreferencesKey("notif_interval_hrs")
@@ -72,9 +74,13 @@ class SettingsStore(private val context: Context) {
       soundEffectsEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
       language = runCatching { AppLanguage.valueOf(prefs[Keys.LANGUAGE] ?: "BOTH") }
         .getOrDefault(AppLanguage.BOTH),
-      activeSubject = Subject.fromKey(prefs[Keys.ACTIVE_SUBJECT] ?: Subject.POLITICAL_SCIENCE.key),
-      difficulty = Difficulty.fromKey(prefs[Keys.DIFFICULTY] ?: Difficulty.EASY.key),
-      dailyGoal = (prefs[Keys.DAILY_GOAL] ?: 5).coerceIn(3, 20),
+      activeSubject = run {
+        val raw = Subject.fromKey(prefs[Keys.ACTIVE_SUBJECT] ?: Subject.CURRENT_AFFAIRS.key)
+        if (raw == Subject.NEWS || raw == Subject.CURRENT_AFFAIRS) raw else Subject.CURRENT_AFFAIRS
+      },
+      activeExam = ExamTrack.fromKey(prefs[Keys.ACTIVE_EXAM] ?: ExamTrack.UPSC.key),
+      difficulty = Difficulty.fromKey(prefs[Keys.DIFFICULTY] ?: Difficulty.MEDIUM.key),
+      dailyGoal = (prefs[Keys.DAILY_GOAL] ?: 20).coerceIn(3, 20),
       notificationIntervalHours = (prefs[Keys.NOTIF_INTERVAL_HRS] ?: 2).coerceIn(2, 6),
       notificationsEnabled = prefs[Keys.NOTIF_ENABLED] ?: true,
       quietEndHour = (prefs[Keys.QUIET_END_HR] ?: 8).coerceIn(5, 11),
@@ -113,7 +119,12 @@ class SettingsStore(private val context: Context) {
   }
 
   suspend fun setSubject(subject: Subject) {
-    context.dataStore.edit { it[Keys.ACTIVE_SUBJECT] = subject.key }
+    val clean = if (subject == Subject.NEWS || subject == Subject.CURRENT_AFFAIRS) subject else Subject.CURRENT_AFFAIRS
+    context.dataStore.edit { it[Keys.ACTIVE_SUBJECT] = clean.key }
+  }
+
+  suspend fun setExamTrack(exam: ExamTrack) {
+    context.dataStore.edit { it[Keys.ACTIVE_EXAM] = exam.key }
   }
 
   suspend fun setDifficulty(difficulty: Difficulty) {

@@ -99,7 +99,7 @@ private data class NavTab(val labelEn: String, val labelHi: String, val iconOutl
 
 private val navTabs = listOf(
   NavTab("Today", "आज", R.drawable.ic_nav_today, R.drawable.ic_nav_today_filled),
-  NavTab("Subjects", "विषय", R.drawable.ic_nav_subjects, R.drawable.ic_nav_subjects_filled),
+  NavTab("Library", "संग्रह", R.drawable.ic_nav_subjects, R.drawable.ic_nav_subjects_filled),
   NavTab("Quiz", "क्विज़", R.drawable.ic_nav_quiz, R.drawable.ic_nav_quiz_filled),
   NavTab("Settings", "सेटिंग्स", R.drawable.ic_nav_settings, R.drawable.ic_nav_settings_filled),
 )
@@ -129,6 +129,7 @@ private fun CognitivePrepEntry(vm: MainViewModel) {
         !state.settings.onboardingDone -> OnboardingScreen(
           state = state,
           onLanguageChange = vm::setLanguage,
+          onExamChange = vm::setExamTrack,
           onSubjectChange = vm::setSubject,
           onDifficultyChange = vm::setDifficulty,
           onDailyGoalChange = vm::setDailyGoal,
@@ -223,7 +224,9 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
   if (state.isRecapOpen) {
     val todayConcepts = state.dailyBatch.filter { it.id in state.settings.todayCompletedIds }
     val weakInSubj = state.allConcepts.filter {
-      it.subjectEnum == state.settings.activeSubject && it.id in state.settings.weakIds
+      it.subjectEnum == state.settings.activeSubject &&
+        (it.subjectEnum == com.cognitiveprep.app.model.Subject.NEWS || it.examEnum == state.settings.activeExam) &&
+        it.id in state.settings.weakIds
     }
     val recapPool = (weakInSubj + todayConcepts + state.dailyBatch)
       .distinctBy { it.id }
@@ -291,6 +294,8 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               state = state,
               onLanguageChange = vm::setLanguage,
               onSubjectChange = vm::setSubject,
+              onExamChange = vm::setExamTrack,
+              onRefreshLiveNews = vm::refreshLiveNews,
               onToggleLearned = ::onConceptLearnedWithDeferredNotifPrompt,
               onToggleBookmark = vm::toggleBookmark,
               onToggleFollowUp = vm::toggleFollowUp,
@@ -322,7 +327,7 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
             )
             2 -> QuizScreen(
               state = state,
-              onSelectSubject = vm::setSubject,
+              onSelectExam = vm::setExamTrack,
               onConfidenceChange = vm::setQuizConfidence,
               onPickAnswer = vm::pickQuizAnswer,
               onNextStep = vm::nextQuizStep,
@@ -338,7 +343,7 @@ private fun CognitivePrepMainScaffold(vm: MainViewModel) {
               onDarkModeToggle = vm::setDarkMode,
               onSoundEffectsToggle = vm::setSoundEffectsEnabled,
               onLanguageChange = vm::setLanguage,
-              onDifficultyChange = vm::setDifficulty,
+              onExamChange = vm::setExamTrack,
               onDailyGoalChange = vm::setDailyGoal,
               onIntervalChange = vm::setNotificationInterval,
               onNotificationsToggle = { enabled ->

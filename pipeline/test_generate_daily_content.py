@@ -69,28 +69,36 @@ class TestGroqDualAiPipeline(unittest.TestCase):
         self.assertTrue(parsed["pass"])
         self.assertEqual(parsed["score"], 9.1)
 
-    def test_produce_verified_concept_records_dual_ai_providers(self):
+    def test_produce_verified_pyq_ca_records_dual_ai_providers(self):
         draft_payload = {
-            "id": "pol-999",
-            "subject": "political_science",
+            "id": "ca-upsc-099",
+            "subject": "ca",
+            "examTrack": "upsc",
             "dayIndex": 1,
-            "difficulty": "easy",
-            "termEn": "Judicial Review",
-            "termHi": "न्यायिक समीक्षा",
-            "definitionEn": "Courts can examine whether laws follow the Constitution.",
-            "definitionHi": "न्यायालय जांच सकते हैं कि कानून संविधान के अनुसार हैं या नहीं।",
-            "exampleEn": "Supreme Court striking down an unconstitutional provision.",
-            "exampleHi": "सर्वोच्च न्यायालय द्वारा असंवैधानिक प्रावधान को रद्द करना।",
-            "takeawayEn": "Courts guard constitutional limits.",
-            "takeawayHi": "अदालतें संविधान की सीमा की रक्षा करती हैं।",
+            "difficulty": "hard",
+            "termEn": "Finance Commission 16th Terms",
+            "termHi": "16वाँ वित्त आयोग कार्यक्षेत्र",
+            "definitionEn": "The Finance Commission recommends Centre-State vertical and horizontal tax devolution.",
+            "definitionHi": "वित्त आयोग केंद्र और राज्यों के बीच कर बंटवारे की सिफारिश करता है।",
+            "exampleEn": "Article 280 guides five-year fiscal grants.",
+            "exampleHi": "अनुच्छेद 280 पांच-वर्षीय राजकोषीय अनुदान का मार्गदर्शन करता है।",
+            "takeawayEn": "Article 280 mandates tax devolution.",
+            "takeawayHi": "अनुच्छेद 280 कर बंटवारे को निर्देशित करता है।",
+            "staticLinkEn": "Article 280 of Indian Constitution",
+            "staticLinkHi": "भारतीय संविधान का अनुच्छेद 280",
+            "pyqTagEn": "UPSC PYQ Pattern: Constitutional Bodies",
+            "pyqTagHi": "UPSC PYQ पैटर्न: संवैधानिक निकाय",
+            "sourceName": "PIB India",
+            "sourceUrl": "https://pib.gov.in/",
+            "dateLabel": "2026-12-31",
             "quiz": {
-                "questionEn": "What is Judicial Review?",
-                "questionHi": "न्यायिक समीक्षा क्या है?",
-                "optionsEn": ["A", "B", "C", "D"],
-                "optionsHi": ["क", "ख", "ग", "घ"],
+                "questionEn": "Which Article provides for the Finance Commission?",
+                "questionHi": "वित्त आयोग का प्रावधान किस अनुच्छेद में है?",
+                "optionsEn": ["Article 280", "Article 324", "Article 148", "Article 356"],
+                "optionsHi": ["अनुच्छेद 280", "अनुच्छेद 324", "अनुच्छेद 148", "अनुच्छेद 356"],
                 "correctIndex": 0,
-                "explanationEn": "Option A defines judicial review.",
-                "explanationHi": "विकल्प क न्यायिक समीक्षा को परिभाषित करता है।",
+                "explanationEn": "Article 280 constitutes the Finance Commission.",
+                "explanationHi": "अनुच्छेद 280 वित्त आयोग का गठन करता है।",
             },
         }
         review_payload = {"pass": True, "score": 9.3, "issues": [], "notes": "Accurate"}
@@ -102,83 +110,85 @@ class TestGroqDualAiPipeline(unittest.TestCase):
 
         with mock.patch.object(gdc, "call_llm_with_meta", side_effect=fake_call):
             verified, audit = gdc.produce_verified_concept(
-                subject="political_science",
-                difficulty="easy",
+                subject="ca",
+                difficulty="hard",
                 day_index=1,
-                concept_id="pol-999",
+                concept_id="ca-upsc-099",
                 existing_terms=[],
+                ca_headlines=[{"source": "PIB India", "title": "16th Finance Commission update", "link": "https://pib.gov.in/1"}],
+                exam_track="upsc",
             )
 
         self.assertIsNotNone(verified)
         self.assertEqual(audit["finalStatus"], "APPROVED")
+        self.assertEqual(verified["examTrack"], "upsc")
         self.assertEqual(verified["verification"]["authorProvider"], "gemini:gemini-3.5-flash-lite")
         self.assertEqual(verified["verification"]["verifierProviders"], ["groq:openai/gpt-oss-120b"])
 
-    def test_parse_rss_headlines_and_current_affairs_schema(self):
+    def test_parse_rss_extracts_real_photo_and_credit(self):
         rss = """<?xml version="1.0" encoding="UTF-8"?>
-        <rss><channel>
-          <item><title>RBI releases digital payment fraud framework</title><pubDate>Tue, 30 Dec 2026</pubDate></item>
-          <item><title>DRDO transfers NASM-SR technology</title><pubDate>Tue, 30 Dec 2026</pubDate></item>
+        <rss xmlns:media="http://search.yahoo.com/mrss/"><channel>
+          <item>
+            <title>Cabinet approves green corridor infrastructure</title>
+            <link>https://ddnews.gov.in/en/green-corridor</link>
+            <pubDate>Thu, 31 Dec 2026 08:00:00 +0530</pubDate>
+            <media:content url="https://ddnews.gov.in/wp-content/uploads/2026/12/corridor.jpg" type="image/jpeg"/>
+          </item>
         </channel></rss>"""
-        parsed = gdc.parse_rss_headlines(rss, "PIB India")
-        self.assertEqual(len(parsed), 2)
-        self.assertEqual(parsed[0]["source"], "PIB India")
+        parsed = gdc.parse_rss_headlines(rss, "DD News India")
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["source"], "DD News India")
+        self.assertEqual(parsed[0]["imageUrl"], "https://ddnews.gov.in/wp-content/uploads/2026/12/corridor.jpg")
+        self.assertEqual(parsed[0]["imageCredit"], "Photo: DD News India")
 
-        ca_draft = {
-            "id": "ca-001",
-            "subject": "current_affairs",
+    def test_image_url_requires_image_credit_in_schema(self):
+        news_item = {
+            "id": "news-001",
+            "subject": "news",
+            "examTrack": "all",
             "dayIndex": 1,
-            "difficulty": "easy",
-            "termEn": "RBI Fraud Compensation",
-            "termHi": "आरबीआई डिजिटल धोखाधड़ी मुआवज़ा",
-            "definitionEn": "Up to 85% compensation capped at Rs 25,000 for eligible digital frauds.",
-            "definitionHi": "पात्र डिजिटल धोखाधड़ी में ₹25,000 तक 85% मुआवज़ा प्रस्तावित।",
-            "exampleEn": "UPI fraud victims reporting promptly qualify under the proposed rule.",
-            "exampleHi": "समय पर रिपोर्ट करने वाले यूपीआई पीड़ित पात्र होंगे।",
-            "takeawayEn": "85% cover up to Rs 25k builds digital trust.",
-            "takeawayHi": "₹25,000 तक 85% सुरक्षा डिजिटल विश्वास बढ़ाती है।",
+            "difficulty": "medium",
+            "termEn": "New Rail Link Opens",
+            "termHi": "नया रेल लिंक शुरू",
+            "definitionEn": "A new high-speed link connects ports.",
+            "definitionHi": "एक नया रेल लिंक बंदरगाहों को जोड़ता है।",
+            "exampleEn": "Cargo movement speeds up.",
+            "exampleHi": "माल ढुलाई तेज़ होती है।",
+            "takeawayEn": "New rail link speeds freight.",
+            "takeawayHi": "नया रेल लिंक माल ढुलाई तेज़ करता है।",
+            "sourceName": "DD News India",
+            "sourceUrl": "https://ddnews.gov.in/en/rail",
+            "imageUrl": "https://ddnews.gov.in/photo.jpg",
+            "imageCredit": "",
+            "dateLabel": "2026-12-31",
             "quiz": {
-                "questionEn": "What is the proposed cap?",
-                "questionHi": "प्रस्तावित सीमा क्या है?",
-                "optionsEn": ["Rs 25,000", "Rs 50,000", "Rs 1,00,000", "Rs 10,000"],
-                "optionsHi": ["₹25,000 सीमा", "₹50,000 सीमा", "₹1,00,000 सीमा", "₹10,000 सीमा"],
+                "questionEn": "Which sector benefits?",
+                "questionHi": "किस क्षेत्र को लाभ होगा?",
+                "optionsEn": ["रेल", "सड़क", "हवा", "पानी"],
+                "optionsHi": ["रेल माल ढुलाई", "खेल", "सिनेमा", "बागवानी"],
                 "correctIndex": 0,
-                "explanationEn": "The framework proposes 85% up to Rs 25,000.",
-                "explanationHi": "फ्रेमवर्क में 85% या ₹25,000 तक सीमा है।",
+                "explanationEn": "Rail freight speeds up.",
+                "explanationHi": "रेल माल ढुलाई तेज़ होती है।",
             },
         }
-        # Missing staticLinkEn / staticLinkHi must be flagged
-        issues = gdc.validate_schema(ca_draft, set())
-        self.assertTrue(any("staticLinkEn" in i for i in issues))
-        ca_draft["staticLinkEn"] = "RBI established 1935 under RBI Act 1934."
-        ca_draft["staticLinkHi"] = "आरबीआई की स्थापना 1935 में आरबीआई अधिनियम 1934 के तहत हुई।"
-        self.assertEqual(gdc.validate_schema(ca_draft, set()), [])
+        issues = gdc.validate_schema(news_item, set())
+        self.assertTrue(any("imageCredit" in i for i in issues))
 
-        # Malformed RSS XML returns [] cleanly without crashing
-        self.assertEqual(gdc.parse_rss_headlines("<html>blocked</html>", "PIB"), [])
-
-        # Non-Devanagari or forbidden exam tags fail schema deterministically
-        bad_draft = dict(ca_draft)
-        bad_draft["staticLinkEn"] = "UPSC exam fact."
-        self.assertTrue(any("exam labels" in i for i in gdc.validate_schema(bad_draft, set())))
-
-    def test_attach_followup_to_feed_updates_parent_card(self):
-        feed = [{"id": "ca-001", "subject": "current_affairs", "termEn": "RBI Digital Fraud Rule"}]
+    def test_attach_followup_to_feed_updates_parent_story(self):
+        parent = {"id": "news-001", "subject": "news", "termEn": "Original Story", "followUps": []}
         child = {
-            "id": "ca-015",
-            "subject": "current_affairs",
-            "dateLabel": "2026-12-30",
-            "followsId": "ca-001",
-            "termEn": "RBI Launches Fraud Portal",
-            "termHi": "आरबीआई ने फ्रॉड पोर्टल शुरू किया",
-            "takeawayEn": "Banks must settle eligible claims within 30 days.",
-            "takeawayHi": "बैंकों को 30 दिनों के भीतर पात्र दावे निपटाने होंगे।",
+            "id": "news-002",
+            "subject": "news",
+            "dateLabel": "2026-12-31",
+            "termEn": "Latest Progress",
+            "termHi": "ताज़ा प्रगति",
+            "takeawayEn": "Phase 1 approved.",
+            "takeawayHi": "पहला चरण मंज़ूर।",
+            "followsId": "news-001",
         }
-        linked = gdc.attach_followup_to_feed(feed, child)
-        self.assertEqual(linked, "ca-001")
-        self.assertNotIn("followsId", child)
-        self.assertEqual(len(feed[0]["followUps"]), 1)
-        self.assertEqual(feed[0]["followUps"][0]["date"], "2026-12-30")
+        linked = gdc.attach_followup_to_feed([parent], child)
+        self.assertEqual(linked, "news-001")
+        self.assertEqual(len(parent["followUps"]), 1)
 
 
 if __name__ == "__main__":

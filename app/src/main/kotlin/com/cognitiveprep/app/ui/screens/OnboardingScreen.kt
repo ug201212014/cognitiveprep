@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.R
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Difficulty
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
 import com.cognitiveprep.app.ui.components.CognitivePrepWordmark
@@ -64,6 +65,7 @@ import kotlin.math.roundToInt
 fun OnboardingScreen(
   state: MainUiState,
   onLanguageChange: (AppLanguage) -> Unit,
+  onExamChange: (ExamTrack) -> Unit,
   onSubjectChange: (Subject) -> Unit,
   onDifficultyChange: (Difficulty) -> Unit,
   onDailyGoalChange: (Int) -> Unit,
@@ -221,10 +223,10 @@ fun OnboardingScreen(
               letterSpacing = 1.5.sp,
             )
             Text(
-              text = if (isHindi) "राजनीति, भूगोल, समाजशास्त्र और करंट अफेयर्स को शून्य से सीखें — रोज़ बस 5 मिनट में।"
-              else "Master Polity, Geography, Sociology & Current Affairs — in calm 5-minute daily cards.",
+              text = if (isHindi) "ताज़ा ख़बरें और परीक्षा-केंद्रित करंट अफेयर्स — सटीक तथ्यों व PYQ पैटर्न के साथ।"
+              else "Live verified News & PYQ-backed Current Affairs — for UPSC, SSC, Railways & Banking.",
               color = Color.White.copy(alpha = 0.88f),
-              fontSize = 16.sp,
+              fontSize = 15.5.sp,
               lineHeight = 23.sp,
               textAlign = TextAlign.Center,
             )
@@ -238,14 +240,14 @@ fun OnboardingScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
                 Text(
-                  text = if (isHindi) "✓ NCERT और तथ्य जांचे" else "✓ Accuracy-Checked",
+                  text = if (isHindi) "✓ प्रामाणिक स्रोत" else "✓ Authentic Sources",
                   color = Color(0xFF4ADE80),
                   fontSize = 12.sp,
                   fontWeight = FontWeight.Bold,
                 )
                 Text("•", color = Color.White.copy(alpha = 0.35f))
                 Text(
-                  text = if (isHindi) "लॉगिन ज़रूरी नहीं" else "No Login Needed",
+                  text = if (isHindi) "PYQ आधारित CA" else "PYQ-Analyzed CA",
                   color = CognitiveTeal,
                   fontSize = 12.sp,
                   fontWeight = FontWeight.Bold,
@@ -255,6 +257,76 @@ fun OnboardingScreen(
           }
 
           1 -> {
+            // Second screen immediately asks which exam's specific content the user wants
+            Text(
+              text = if (isHindi) "आप किस परीक्षा की तैयारी कर रहे हैं?" else "Pick your target exam",
+              color = Color.White,
+              fontSize = 23.sp,
+              fontWeight = FontWeight.ExtraBold,
+              textAlign = TextAlign.Center,
+            )
+            Text(
+              text = if (isHindi) "CA कार्ड्स और क्विज़ पिछले वर्षों के PYQ पैटर्न पर तैयार होंगे।"
+              else "Current Affairs & quizzes adapt to past years' PYQ patterns.",
+              color = Color.White.copy(alpha = 0.74f),
+              fontSize = 13.5.sp,
+              textAlign = TextAlign.Center,
+            )
+            ExamTrack.entries.forEach { exam ->
+              val active = s.activeExam == exam
+              Surface(
+                modifier = Modifier
+                  .fillMaxWidth()
+                  .clip(RoundedCornerShape(16.dp))
+                  .clickable(role = Role.RadioButton) {
+                    onExamChange(exam)
+                    onSubjectChange(Subject.CURRENT_AFFAIRS)
+                  },
+                color = if (active) Color(0xFF132E52) else NavySurfaceDark,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(if (active) 2.dp else 1.dp, if (active) GrowthGold else NavyBorderDark),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                  horizontalArrangement = Arrangement.spacedBy(12.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Box(
+                    modifier = Modifier
+                      .size(38.dp)
+                      .clip(RoundedCornerShape(10.dp))
+                      .background(if (active) GrowthGold else Color.White.copy(alpha = 0.1f)),
+                    contentAlignment = Alignment.Center,
+                  ) {
+                    Text(
+                      text = when (exam) {
+                        ExamTrack.UPSC -> "🏛️"
+                        ExamTrack.SSC -> "📋"
+                        ExamTrack.RAILWAYS -> "🚆"
+                        ExamTrack.BANKING -> "🏦"
+                      },
+                      fontSize = 18.sp,
+                    )
+                  }
+                  Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                      text = if (isHindi) exam.labelHi else exam.labelEn,
+                      color = if (active) GrowthGold else Color.White,
+                      fontSize = 16.sp,
+                      fontWeight = FontWeight.ExtraBold,
+                    )
+                    Text(
+                      text = if (isHindi) exam.pyqFocusHi else exam.pyqFocusEn,
+                      color = Color.White.copy(alpha = 0.72f),
+                      fontSize = 11.5.sp,
+                    )
+                  }
+                }
+              }
+            }
+          }
+
+          2 -> {
             Text(
               text = if (isHindi) "अपनी भाषा चुनें" else "Choose your language",
               color = Color.White,
@@ -295,101 +367,6 @@ fun OnboardingScreen(
                 Column(modifier = Modifier.padding(16.dp)) {
                   Text(title, color = if (active) CognitiveTeal else Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                   Text(sub, color = Color.White.copy(alpha = 0.72f), fontSize = 12.5.sp)
-                }
-              }
-            }
-          }
-
-          2 -> {
-            Text(
-              text = if (isHindi) "विषय और स्तर चुनें" else "Pick subject & level",
-              color = Color.White,
-              fontSize = 24.sp,
-              fontWeight = FontWeight.ExtraBold,
-              textAlign = TextAlign.Center,
-            )
-            Text(
-              text = if (isHindi) "बिलकुल शुरुआती स्तर से आसान शुरुआत करें।" else "Start gentle — even with zero background.",
-              color = Color.White.copy(alpha = 0.72f),
-              fontSize = 14.sp,
-            )
-            Subject.entries.forEach { subj ->
-              val active = s.activeSubject == subj
-              val iconRes = when (subj) {
-                Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
-                Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
-                Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
-                Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
-              }
-              Surface(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .clip(RoundedCornerShape(16.dp))
-                  .clickable(role = Role.RadioButton) { onSubjectChange(subj) },
-                color = if (active) Color(0xFF132E52) else NavySurfaceDark,
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(if (active) 2.dp else 1.dp, if (active) GrowthGold else NavyBorderDark),
-              ) {
-                Row(
-                  modifier = Modifier.padding(15.dp),
-                  horizontalArrangement = Arrangement.spacedBy(12.dp),
-                  verticalAlignment = Alignment.CenterVertically,
-                ) {
-                  Icon(
-                    painter = painterResource(id = iconRes),
-                    contentDescription = null,
-                    tint = if (active) GrowthGold else CognitiveTeal,
-                    modifier = Modifier.size(24.dp),
-                  )
-                  Column {
-                    Text(
-                      text = if (isHindi) subj.labelHi else subj.labelEn,
-                      color = Color.White,
-                      fontSize = 15.sp,
-                      fontWeight = FontWeight.Bold,
-                    )
-                    if (s.language == AppLanguage.BOTH) {
-                      Text(subj.labelHi, color = Color.White.copy(alpha = 0.68f), fontSize = 12.sp)
-                    }
-                  }
-                }
-              }
-            }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-              Difficulty.entries.forEach { diff ->
-                val active = s.difficulty == diff
-                Surface(
-                  modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 52.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .clickable(role = Role.RadioButton) { onDifficultyChange(diff) },
-                  color = if (active) GrowthGold else NavySurfaceDark,
-                  shape = RoundedCornerShape(14.dp),
-                  border = BorderStroke(1.dp, if (active) GrowthGold else NavyBorderDark),
-                ) {
-                  Column(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                  ) {
-                    val vibeHi = when (diff) {
-                      Difficulty.EASY -> "सरल शुरुआत"
-                      Difficulty.MEDIUM -> "गहरी समझ"
-                      Difficulty.HARD -> "उच्च स्तर"
-                    }
-                    Text(
-                      text = if (isHindi) diff.labelHi else diff.labelEn,
-                      color = if (active) MidnightNavyDeep else Color.White,
-                      fontSize = 12.5.sp,
-                      fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                      text = if (isHindi) vibeHi else diff.vibe,
-                      color = if (active) MidnightNavy else Color.White.copy(alpha = 0.65f),
-                      fontSize = 10.5.sp,
-                    )
-                  }
                 }
               }
             }

@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.model.AppLanguage
-import com.cognitiveprep.app.model.Difficulty
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.ui.MainUiState
 import com.cognitiveprep.app.ui.components.LanguageSelectorPill
 import com.cognitiveprep.app.ui.theme.CognitiveTeal
@@ -59,7 +59,7 @@ fun SettingsScreen(
   onDarkModeToggle: (Boolean) -> Unit,
   onSoundEffectsToggle: (Boolean) -> Unit,
   onLanguageChange: (AppLanguage) -> Unit,
-  onDifficultyChange: (Difficulty) -> Unit,
+  onExamChange: (ExamTrack) -> Unit,
   onDailyGoalChange: (Int) -> Unit,
   onIntervalChange: (Int) -> Unit,
   onNotificationsToggle: (Boolean) -> Unit,
@@ -172,53 +172,47 @@ fun SettingsScreen(
           )
         }
         Text(
-          if (isHindi) "कठिनाई स्तर" else "Difficulty Level",
+          if (isHindi) "लक्ष्य परीक्षा स्तर (PYQ आधारित)" else "Target Exam Track (PYQ-Based)",
           fontSize = 13.5.sp,
           fontWeight = FontWeight.SemiBold,
           color = MaterialTheme.colorScheme.onSurface,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          Difficulty.entries.forEach { diff ->
-            val selected = s.difficulty == diff
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          ExamTrack.entries.forEach { exam ->
+            val selected = s.activeExam == exam
             Surface(
               modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 52.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.RadioButton) { onDifficultyChange(diff) },
+                .clickable(role = Role.RadioButton) { onExamChange(exam) },
               color = if (selected) (if (isDark) CognitiveTeal else MidnightNavy) else MaterialTheme.colorScheme.surfaceVariant,
               shape = RoundedCornerShape(12.dp),
             ) {
-              Column(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+              Box(
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 10.dp),
+                contentAlignment = Alignment.Center,
               ) {
                 Text(
-                  text = if (isHindi) diff.labelHi else diff.labelEn,
+                  text = exam.shortTag,
                   color = when {
                     selected && isDark -> MidnightNavy
                     selected -> CognitiveTeal
                     else -> MaterialTheme.colorScheme.onSurface
                   },
-                  fontSize = 12.sp,
+                  fontSize = 11.5.sp,
                   fontWeight = FontWeight.Bold,
+                  maxLines = 1,
                 )
-                if (s.language == AppLanguage.BOTH) {
-                  Text(
-                    diff.labelHi,
-                    color = when {
-                      selected && isDark -> MidnightNavy.copy(alpha = 0.85f)
-                      selected -> GrowthGold
-                      else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    fontSize = 11.5.sp,
-                  )
-                }
               }
             }
           }
         }
+        Text(
+          text = if (isHindi) s.activeExam.pyqFocusHi else s.activeExam.pyqFocusEn,
+          fontSize = 11.5.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
       }
     }
 
@@ -228,7 +222,7 @@ fun SettingsScreen(
       val quizQuestions = (goalInt * 2).coerceIn(6, 15)
       CleanCard(title = if (isHindi) "दैनिक लक्ष्य" else "Daily Goal") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text(if (isHindi) "प्रति दिन नए कॉन्सेप्ट" else "New concepts per day", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+          Text(if (isHindi) "प्रति दिन नए कार्ड" else "Cards per day (CA / News)", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
           Text(
             text = if (isHindi) "$goalInt / दिन" else "$goalInt / day",
             fontSize = 14.sp,
@@ -344,7 +338,7 @@ fun SettingsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
                 Text(
-                  text = "${sample.subjectEnum.tag(isHindi)} • ${if (isHindi) sample.difficultyEnum.labelHi else sample.difficultyEnum.labelEn.uppercase()}",
+                  text = "${sample.examEnum?.shortTag ?: sample.subjectEnum.tag(isHindi)} • ${sample.dateLabel.ifBlank { if (isHindi) sample.difficultyEnum.labelHi else sample.difficultyEnum.labelEn.uppercase() }}",
                   color = Color.White,
                   fontSize = 10.sp,
                   fontWeight = FontWeight.Bold,

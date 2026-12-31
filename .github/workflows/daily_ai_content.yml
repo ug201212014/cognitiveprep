@@ -1,19 +1,27 @@
-name: Daily Multi-Agent AI Content Pipeline
+name: Daily Authentic News & PYQ-Analyzed CA Pipeline
 
 on:
   schedule:
-    # Runs 6 times a day (every 4 hours):
-    # 00:00, 04:00, 08:00, 12:00 UTC -> 3 per subject (12 per subject/day from these 4 runs)
-    # 16:00, 20:00 UTC               -> 4 per subject (8 per subject/day from these 2 runs)
-    # Total = 20 per subject/day across 4 subjects (Polity, Geography, Sociology, Current Affairs) = 80 verified/day!
-    - cron: "0 0,4,8,12 * * *"
-    - cron: "0 16,20 * * *"
+    # Live Breaking News enrichment every hour (PIB, DD News, RBI, AIR official feeds)
+    - cron: "0 * * * *"
+    # Exam-Specific PYQ Current Affairs (6:00 AM, 11:30 AM, 4:30 PM, 9:30 PM IST)
+    # 5 verified CA x 4 runs = 20 date-wise imp CA per exam/day across UPSC, SSC, Railways, Banking
+    - cron: "30 0 * * *"
+    - cron: "0 6,11,16 * * *"
   workflow_dispatch:
     inputs:
-      count_per_subject:
-        description: "New verified concepts per subject for this run"
+      mode:
+        description: "Track mode (all, ca, news)"
         required: false
-        default: "3"
+        default: "all"
+      count_per_exam:
+        description: "Verified PYQ CA cards per exam (UPSC/SSC/Railways/Banking)"
+        required: false
+        default: "5"
+      count_news:
+        description: "Verified Live News cards with photo & credit"
+        required: false
+        default: "4"
 
 permissions:
   contents: write
@@ -35,21 +43,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run 5-Agent Content Generation & Verification Council
+      - name: Run Authentic Multi-Agent Content Generation & Verification Council
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          if [ -n "${{ github.event.inputs.count_per_subject }}" ]; then
-            COUNT="${{ github.event.inputs.count_per_subject }}"
-          elif [ "${{ github.event.schedule }}" = "0 16,20 * * *" ]; then
-            COUNT="4"
+          if [ -n "${{ github.event.inputs.mode }}" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+            PER_EXAM="${{ github.event.inputs.count_per_exam }}"
+            PER_NEWS="${{ github.event.inputs.count_news }}"
+          elif [ "${{ github.event.schedule }}" = "0 * * * *" ]; then
+            MODE="news"
+            PER_EXAM="0"
+            PER_NEWS="4"
           else
-            COUNT="3"
+            MODE="ca"
+            PER_EXAM="5"
+            PER_NEWS="0"
           fi
-          echo "Generating $COUNT multi-agent verified concepts per subject (target: 20 each/day across 6 runs)..."
-          python3 pipeline/generate_daily_content.py --count-per-subject "$COUNT"
+          echo "Running mode=$MODE (per_exam=$PER_EXAM, per_news=$PER_NEWS)..."
+          python3 pipeline/generate_daily_content.py --mode "$MODE" --count-per-exam "$PER_EXAM" --count-news "$PER_NEWS"
 
       - name: Commit verified feed & audit log
         run: |
@@ -57,9 +71,9 @@ jobs:
           git config user.email "bot@cognitiveprep.local"
           git add content/feed.json content/audit_log.json
           if git diff --cached --quiet; then
-            echo "No new verified concepts to commit."
+            echo "No new verified items to commit."
           else
-            git commit -m "chore(content): auto-verified batch (+pol/geo/soc/ca)"
+            git commit -m "chore(content): auto-verified authentic news & PYQ CA batch"
             git pull --rebase origin main
             git push
           fi

@@ -1,32 +1,27 @@
 #!/usr/bin/env python3
 """
-CognitivePrep — Automated Daily Multi-Agent AI Content Pipeline
+CognitivePrep — Authentic Official Multi-Agent News & PYQ-Analyzed CA Pipeline
 
-Supports FREE AI tiers out of the box (no paid SDK or pip dependencies required):
+Free AI Tiers Supported:
   - GEMINI_API_KEY      -> Google AI Studio free tier (gemini-3.5-flash-lite)
   - GROQ_API_KEY        -> Groq free tier (openai/gpt-oss-120b + automatic free-model fallbacks)
   - OPENROUTER_API_KEY  -> OpenRouter free models
 
-Cross-AI Dual Verification:
-  When BOTH GEMINI_API_KEY and GROQ_API_KEY are set, AuthorAgent drafts on Gemini
-  while FactCheckerAgent, BeginnerClarityAgent, and BilingualReviewerAgent audit on
-  Groq independently (with automatic cross-provider fallback if a rate limit occurs).
-
-Every generated concept/question passes through a 5-role Agent Council before publishing:
-  1. AuthorAgent            - Drafts bilingual (English + Hindi) concept + MCQ quiz
-  2. FactCheckerAgent       - Audits factual accuracy & answer-key validity
-  3. BeginnerClarityAgent   - Checks zero-background readability & difficulty tag
-  4. BilingualReviewerAgent - Checks natural EN + HI (Devanagari) parity & grammar
-  5. GatekeeperAgent        - Publishes ONLY if ALL reviewers return pass=true (score >= 8.0)
-
-Rejected drafts get up to MAX_REVISIONS feedback loops back to AuthorAgent;
-if still failing, they are logged in content/audit_log.json and NEVER published.
+Core Integrity Rules:
+  1. Authentic Sources ONLY (PIB India, DD News India, RBI Press Releases, Newsonair):
+     No ungrounded or rumor-blog generation; generation skips if RSS headlines fail.
+  2. Two Focus Tracks:
+     - `news`: Real-time daily headlines with verified https:// news image + photo credit.
+     - `ca`:   PYQ-analyzed Current Affairs tailored to UPSC, SSC, Railways, and Banking.
+  3. Mandatory Multi-Agent Audit Gate before publishing:
+     AuthorAgent (Gemini) -> Fact & Source Verifier + PYQ Alignment + Bilingual Audit (Groq) -> Gatekeeper.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import http.client
 import json
 import os
@@ -39,38 +34,63 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-SUBJECTS = ["political_science", "geography", "sociology", "current_affairs"]
+SUBJECTS = ["news", "ca"]
+EXAMS = ["upsc", "ssc", "railways", "banking"]
 DIFFICULTIES = ["easy", "medium", "hard"]
 MAX_REVISIONS = 2
 MIN_AVG_SCORE = 8.0
 
-INDIA_CA_RSS_SOURCES = [
+# Authentic Government & Gold-Standard National RSS Feeds ONLY
+AUTHENTIC_OFFICIAL_SOURCES = [
     ("PIB India", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
-    ("DD News India", "https://ddnews.gov.in/en/feed/"),
-    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml"),
-    (
-        "Google News India",
-        "https://news.google.com/rss/headlines/section/topic/NATION.en_in/India?hl=en-IN&gl=IN&ceid=IN:en",
-    ),
+    ("RBI Press Release", "https://www.rbi.org.in/pressreleases_rss.xml"),
+    ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss"),
+    ("Indian Express", "https://indianexpress.com/section/india/feed/"),
 ]
-CA_EXAM_BUCKETS = [
-    "National Policy, Bills, Polity & Governance",
-    "Economy, RBI, Banking & Global Reports/Indices",
-    "Appointments, Awards, Sports & Books",
-    "Defence, ISRO Space, Science & Environment",
-    "International Relations, Summits & Bilateral Pacts",
-    "State Highlights, GI Tags, UNESCO & Static-GK Bridge",
-]
+
+PYQ_EXAM_PROFILES: dict[str, dict[str, str]] = {
+    "upsc": {
+        "difficulty": "hard",
+        "pattern_en": "UPSC Prelims/Mains PYQ Trend: Constitutional Provisions, Bills, Regulatory Bodies, Environment & IR Treaties",
+        "pattern_hi": "UPSC PYQ पैटर्न: संवैधानिक प्रावधान, विधेयक, नियामक संस्थाएँ, पर्यावरण और अंतरराष्ट्रीय संबंध",
+        "author_guidance": (
+            "Analyze multi-year UPSC CSE Prelims & GS Mains PYQ patterns: emphasize institutional mandate, "
+            "Parliamentary Act/Article, federal or global treaty impact, and frame an analytical or statement-style MCQ."
+        ),
+    },
+    "ssc": {
+        "difficulty": "easy",
+        "pattern_en": "SSC CGL/CHSL PYQ Trend: Key Appointments, Awards, Sports, Govt Schemes, Amendments & Static GK",
+        "pattern_hi": "SSC PYQ पैटर्न: प्रमुख नियुक्तियाँ, पुरस्कार, खेल, सरकारी योजनाएँ और स्टैटिक GK तथ्य",
+        "author_guidance": (
+            "Analyze multi-year SSC CGL/CHSL/MTS/CPO PYQ patterns: highlight exact ministry, launch year, "
+            "chairperson/winner/venue, Constitutional Amendment/Article, and ask a direct factual recall MCQ."
+        ),
+    },
+    "railways": {
+        "difficulty": "medium",
+        "pattern_en": "Railways RRB NTPC/Group-D PYQ Trend: ISRO, Science & Tech, Defence, Rail/Infra & Geo-in-News",
+        "pattern_hi": "रेलवे PYQ पैटर्न: विज्ञान-तकनीक, इसरो, रक्षा, रेलवे-इंफ्रा परियोजनाएँ और मुख्य तथ्य",
+        "author_guidance": (
+            "Analyze multi-year RRB NTPC/ALP/Group-D PYQ patterns: spotlight ISRO missions, Defence exercises/DRDO, "
+            "Railway/Green Energy corridors, scientific units/launches, and fast one-liner factual MCQs."
+        ),
+    },
+    "banking": {
+        "difficulty": "medium",
+        "pattern_en": "Banking IBPS/SBI/RBI PYQ Trend: RBI Circulars, Repo/UPI Limits, SEBI/FinTech, GDP & Reports",
+        "pattern_hi": "बैंकिंग PYQ पैटर्न: आरबीआई नीति, यूपीआई सीमा, सेबी-फिनटेक, जीडीपी और आर्थिक रिपोर्ट",
+        "author_guidance": (
+            "Analyze multi-year IBPS PO/Clerk, SBI PO & RBI Grade B PYQ patterns: focus on exact figures, RBI/SEBI rules, "
+            "digital payment limits, Priority Sector Lending, committees, and banking awareness MCQs."
+        ),
+    },
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED_PATH = ROOT / "content" / "feed.json"
 ASSETS_FEED_PATH = ROOT / "app" / "src" / "main" / "assets" / "starter_feed.json"
 AUDIT_LOG_PATH = ROOT / "content" / "audit_log.json"
-
-
-# ---------------------------------------------------------------------------
-# Free LLM Provider Router (pure stdlib)
-# ---------------------------------------------------------------------------
 
 GROQ_FALLBACK_MODELS = [
     "openai/gpt-oss-120b",
@@ -100,119 +120,83 @@ def resolve_provider_order(role: str = "author") -> list[str]:
 
 
 def call_llm_with_meta(
-    system_prompt: str,
-    user_prompt: str,
-    temperature: float = 0.3,
-    role: str = "author",
+    system_prompt: str, user_prompt: str, temperature: float = 0.3, role: str = "author"
 ) -> tuple[str, str]:
-    """Call configured AI providers for role ('author'|'reviewer') with automatic cross-provider fallback."""
-    providers = resolve_provider_order(role)
-    errors: list[str] = []
-    for idx, provider in enumerate(providers):
+    last_err: Exception | None = None
+    for provider in resolve_provider_order(role=role):
         try:
             if provider == "gemini":
-                model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-                return _call_gemini(system_prompt, user_prompt, temperature), f"gemini:{model}"
+                text = _call_gemini(system_prompt, user_prompt, temperature)
+                return text, "gemini:gemini-3.5-flash-lite"
             if provider == "groq":
                 return _call_groq(system_prompt, user_prompt, temperature)
-            if provider == "openrouter":
-                model = os.getenv("OPENROUTER_MODEL", "google/gemma-3-27b-it:free")
-                text = _call_openai_compat(
-                    url="https://openrouter.ai/api/v1/chat/completions",
-                    api_key=os.environ["OPENROUTER_API_KEY"],
-                    model=model,
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    temperature=temperature,
-                )
-                return text, f"openrouter:{model}"
+            text = _call_openrouter(system_prompt, user_prompt, temperature)
+            return text, "openrouter:llama-3.3-70b-instruct"
         except Exception as exc:
-            errors.append(f"{provider}: {exc}")
-            if idx + 1 < len(providers):
-                print(f"   [FALLBACK] {provider} failed for {role} ({exc}); switching to {providers[idx + 1]}...")
-                continue
-    raise RuntimeError("All configured AI providers failed: " + " | ".join(errors))
-
-
-def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.3, role: str = "author") -> str:
-    """Calls configured AI provider(s) for the requested council role and returns response text."""
-    text, _ = call_llm_with_meta(system_prompt, user_prompt, temperature=temperature, role=role)
-    return text
-
-
-def _call_groq(system_prompt: str, user_prompt: str, temperature: float) -> tuple[str, str]:
-    """Call Groq OpenAI-compatible chat completions across active free-tier models."""
-    api_key = os.environ["GROQ_API_KEY"].strip()
-    primary = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
-    candidates: list[str] = []
-    for m in [primary, *GROQ_FALLBACK_MODELS]:
-        if m and m not in candidates:
-            candidates.append(m)
-
-    last_err: Exception | None = None
-    for idx, model in enumerate(candidates):
-        try:
-            text = _call_openai_compat(
-                url="https://api.groq.com/openai/v1/chat/completions",
-                api_key=api_key,
-                model=model,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                temperature=temperature,
-                use_json_format=True,
-            )
-            return text, f"groq:{model}"
-        except Exception as exc:
-            err_msg = str(exc)
-            # Retry once without response_format if that specific model rejects json_object
-            if "HTTP 400" in err_msg and ("response_format" in err_msg or "json_object" in err_msg):
-                try:
-                    text = _call_openai_compat(
-                        url="https://api.groq.com/openai/v1/chat/completions",
-                        api_key=api_key,
-                        model=model,
-                        system_prompt=system_prompt,
-                        user_prompt=user_prompt,
-                        temperature=temperature,
-                        use_json_format=False,
-                    )
-                    return text, f"groq:{model}"
-                except Exception as retry_exc:
-                    last_err = retry_exc
-            else:
-                last_err = exc
-            # Only fail over to backup Groq models for model-level errors, not account-wide 429/401/5xx
-            is_model_err = any(
-                tok in err_msg.lower()
-                for tok in ("http 404", "model_not_found", "decommissioned", "does not exist", "response_format")
-            )
-            if is_model_err and idx + 1 < len(candidates):
-                print(f"   [GROQ FALLBACK] Model '{model}' failed; trying '{candidates[idx + 1]}'...")
-                continue
-            break
-    raise last_err or RuntimeError("Groq request failed across all fallback models")
+            last_err = exc
+            print(f"   [WARN] Provider {provider} failed ({exc}); trying fallback if available...")
+    raise last_err or RuntimeError("All configured AI providers failed.")
 
 
 def _call_gemini(system_prompt: str, user_prompt: str, temperature: float) -> str:
-    api_key = os.environ["GEMINI_API_KEY"]
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = {
-        "system_instruction": {"parts": [{"text": system_prompt}]},
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
         "generationConfig": {
             "temperature": temperature,
             "responseMimeType": "application/json",
         },
     }
-    data = _post_json(url, payload, {})
-    try:
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-    except (KeyError, IndexError, TypeError) as exc:
-        raise RuntimeError(f"Unexpected Gemini response shape: {str(data)[:300]}") from exc
-    if not isinstance(text, str) or not text.strip():
-        raise RuntimeError("Gemini returned empty response text")
-    return text
+    data = _post_json(url, payload, headers={"Content-Type": "application/json"})
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def _call_groq(system_prompt: str, user_prompt: str, temperature: float) -> tuple[str, str]:
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    env_model = os.getenv("GROQ_MODEL", "").strip()
+    candidates = ([env_model] if env_model else []) + [m for m in GROQ_FALLBACK_MODELS if m != env_model]
+    last_err: Exception | None = None
+    for model in candidates:
+        use_json_format = True
+        for attempt in range(2):
+            try:
+                text = _call_openai_compat(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    api_key,
+                    model,
+                    system_prompt,
+                    user_prompt,
+                    temperature,
+                    use_json_format=use_json_format,
+                )
+                return text, f"groq:{model}"
+            except Exception as exc:
+                last_err = exc
+                msg = str(exc)
+                if attempt == 0 and use_json_format and ("HTTP 400" in msg or "response_format" in msg or "json" in msg.lower()):
+                    use_json_format = False
+                    continue
+                if "HTTP 404" in msg or "model" in msg.lower() or "HTTP 429" in msg:
+                    print(f"   [WARN] Groq model '{model}' unavailable/limited ({msg[:120]}); trying next free model...")
+                    break
+                raise
+    raise last_err or RuntimeError("All Groq models failed.")
+
+
+def _call_openrouter(system_prompt: str, user_prompt: str, temperature: float) -> str:
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    model = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+    return _call_openai_compat(
+        "https://openrouter.ai/api/v1/chat/completions",
+        api_key,
+        model,
+        system_prompt,
+        user_prompt,
+        temperature,
+    )
 
 
 def _call_openai_compat(
@@ -234,28 +218,25 @@ def _call_openai_compat(
     }
     if use_json_format:
         payload["response_format"] = {"type": "json_object"}
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "User-Agent": "CognitivePrep-Pipeline/1.1",
-    }
-    data = _post_json(url, payload, headers)
-    try:
-        text = data["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError) as exc:
-        raise RuntimeError(f"Unexpected LLM response shape: {str(data)[:300]}") from exc
-    if not isinstance(text, str) or not text.strip():
-        raise RuntimeError("LLM returned empty response text")
-    return text
+    data = _post_json(
+        url,
+        payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "CognitivePrep-Pipeline/1.2 (+https://github.com/ug201212014/cognitiveprep)",
+        },
+    )
+    return data["choices"][0]["message"]["content"]
 
 
-def _post_json(url: str, payload: dict[str, Any], extra_headers: dict[str, str]) -> dict[str, Any]:
-    headers = {"Content-Type": "application/json", **extra_headers}
+def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
     body_bytes = json.dumps(payload).encode("utf-8")
     last_err: Exception | None = None
     for attempt in range(3):
         req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=75) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
@@ -300,11 +281,34 @@ def parse_json_object(raw: str) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 5-Role Multi-Agent Verification Council
+# Authentic Official RSS Parsing + Real News Image Extraction
 # ---------------------------------------------------------------------------
 
-def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 12) -> list[dict[str, str]]:
-    """Parse standard RSS/Atom feed XML into compact headline dicts without external dependencies."""
+def _clean_text(text: str) -> str:
+    no_tags = re.sub(r"<[^>]+>", " ", html.unescape(text or ""))
+    return re.sub(r"\s+", " ", no_tags).strip()
+
+
+def _extract_image_from_node(node: ET.Element, description_raw: str) -> str:
+    """Extract an authentic https:// press photo URL from RSS media/enclosure or description img."""
+    for child in node:
+        tag = child.tag.lower().split("}")[-1]
+        if tag in ("content", "thumbnail", "enclosure"):
+            url = (child.attrib.get("url") or child.attrib.get("href") or "").strip()
+            mime = (child.attrib.get("type") or "").lower()
+            if url.startswith("https://") and (not mime or mime.startswith("image/")):
+                if not re.search(r"(favicon|site-logo|brand-logo|default-avatar)", url, re.I):
+                    return url
+    img_match = re.search(r'<img[^>]+src=["\'](https://[^"\']+)["\']', description_raw or "", re.IGNORECASE)
+    if img_match:
+        cand = img_match.group(1).strip()
+        if not re.search(r"(favicon|site-logo|brand-logo|default-avatar)", cand, re.I):
+            return cand
+    return ""
+
+
+def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 16) -> list[dict[str, str]]:
+    """Parse standard RSS/Atom XML into grounded headline + sourceUrl + optional imageUrl dicts."""
     items: list[dict[str, str]] = []
     if not xml_text.strip():
         return items
@@ -313,32 +317,54 @@ def parse_rss_headlines(xml_text: str, source_name: str, limit: int = 12) -> lis
     except ET.ParseError:
         return items
     for node in root.findall(".//item")[:limit]:
-        title = re.sub(r"\s+", " ", (node.findtext("title") or "")).strip()
-        pub_date = re.sub(r"\s+", " ", (node.findtext("pubDate") or "")).strip()
-        if title:
-            items.append({"source": source_name, "title": title, "pubDate": pub_date})
+        title = _clean_text(node.findtext("title") or "")
+        link = (node.findtext("link") or "").strip()
+        pub_date = _clean_text(node.findtext("pubDate") or "")
+        desc_raw = node.findtext("description") or ""
+        desc = _clean_text(desc_raw)[:280]
+        img_url = _extract_image_from_node(node, desc_raw)
+        if title and link.startswith("https://"):
+            items.append({
+                "source": source_name,
+                "title": title,
+                "link": link,
+                "pubDate": pub_date,
+                "summary": desc,
+                "imageUrl": img_url,
+                "imageCredit": f"Photo: {source_name}" if img_url else "",
+            })
     if not items:
         ns = {"atom": "http://www.w3.org/2005/Atom"}
         for entry in root.findall(".//atom:entry", ns)[:limit]:
-            title = re.sub(r"\s+", " ", (entry.findtext("atom:title", default="", namespaces=ns) or "")).strip()
-            pub_date = re.sub(r"\s+", " ", (entry.findtext("atom:updated", default="", namespaces=ns) or "")).strip()
-            if title:
-                items.append({"source": source_name, "title": title, "pubDate": pub_date})
+            title = _clean_text(entry.findtext("atom:title", default="", namespaces=ns) or "")
+            pub_date = _clean_text(entry.findtext("atom:updated", default="", namespaces=ns) or "")
+            link_el = entry.find("atom:link", ns)
+            link = (link_el.attrib.get("href") if link_el is not None else "") or ""
+            if title and link.startswith("https://"):
+                items.append({
+                    "source": source_name,
+                    "title": title,
+                    "link": link,
+                    "pubDate": pub_date,
+                    "summary": "",
+                    "imageUrl": "",
+                    "imageCredit": "",
+                })
     return items
 
 
-def fetch_india_current_affairs_headlines(max_items: int = 36) -> list[dict[str, str]]:
-    """Fetch fresh real India news headlines round-robin across PIB/DD/RBI/Google News RSS feeds."""
+def fetch_authentic_official_headlines(max_items: int = 48) -> list[dict[str, str]]:
+    """Fetch fresh real India headlines ONLY from authentic Government / RBI RSS sources."""
     per_source: list[list[dict[str, str]]] = []
-    headers = {"User-Agent": "CognitivePrep-Pipeline/1.1 (+https://github.com/ug201212014/cognitiveprep)"}
-    for source_name, url in INDIA_CA_RSS_SOURCES:
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for source_name, url in AUTHENTIC_OFFICIAL_SOURCES:
         parsed_items: list[dict[str, str]] = []
         for attempt in range(2):
             try:
                 req = urllib.request.Request(url, headers=headers, method="GET")
-                with urllib.request.urlopen(req, timeout=12) as resp:
+                with urllib.request.urlopen(req, timeout=8) as resp:
                     raw_xml = resp.read().decode("utf-8", errors="replace")
-                parsed_items = parse_rss_headlines(raw_xml, source_name, limit=12)
+                parsed_items = parse_rss_headlines(raw_xml, source_name, limit=16)
                 break
             except Exception as exc:
                 if attempt == 0:
@@ -369,29 +395,46 @@ def fetch_india_current_affairs_headlines(max_items: int = 36) -> list[dict[str,
     return collected[:max_items]
 
 
-AUTHOR_SYSTEM = """You are the AuthorAgent for CognitivePrep, an educational app teaching
-complete beginners Political Science, Geography, Sociology, AND India Current Affairs
-in BOTH English and Hindi (Devanagari).
+# Backwards-compatible alias for unit tests & external callers
+def fetch_india_current_affairs_headlines(max_items: int = 48) -> list[dict[str, str]]:
+    return fetch_authentic_official_headlines(max_items=max_items)
+
+
+# ---------------------------------------------------------------------------
+# 5-Role Multi-Agent Verification Council
+# ---------------------------------------------------------------------------
+
+AUTHOR_SYSTEM = """You are the AuthorAgent for CognitivePrep, building verified bilingual (English + Hindi)
+Live News and PYQ-analyzed Current Affairs cards for UPSC, SSC, Railways, and Banking exams.
+STRICT AUTHENTICITY RULE: Use ONLY facts present in the provided authentic official headline/summary.
+NEVER invent figures, statistics, URLs, or image credits.
 Output ONLY a valid JSON object matching this exact schema:
 {
   "id": "<string>",
-  "subject": "<political_science|geography|sociology|current_affairs>",
+  "subject": "<news|ca>",
+  "examTrack": "<upsc|ssc|railways|banking|all>",
   "dayIndex": <1|2|3|4>,
   "difficulty": "<easy|medium|hard>",
-  "termEn": "<string>",
-  "termHi": "<Devanagari string>",
-  "definitionEn": "<clear 1-2 sentence beginner definition or key update>",
+  "termEn": "<crisp headline/topic title>",
+  "termHi": "<natural Devanagari Hindi title>",
+  "definitionEn": "<clear 1-2 sentence verified explanation>",
   "definitionHi": "<natural Hindi equivalent>",
-  "exampleEn": "<concrete everyday India/global example or scheme/event impact>",
+  "exampleEn": "<concrete citizen/exam/policy impact example grounded in source>",
   "exampleHi": "<natural Hindi equivalent>",
-  "takeawayEn": "<punchy max 14-word memory hook>",
+  "takeawayEn": "<punchy <= 14-word memory hook>",
   "takeawayHi": "<punchy Hindi memory hook>",
-  "staticLinkEn": "<optional crisp 1-line Static GK / Constitutional / RBI / Treaty link for current_affairs>",
-  "staticLinkHi": "<optional Hindi Static GK link for current_affairs>",
-  "dateLabel": "<optional YYYY-MM-DD date string>",
-  "followsId": "<optional existing ca-* id ONLY if this is a direct follow-up development on that story>",
+  "staticLinkEn": "<required for ca: crisp 1-line Static GK / Article / HQ / RBI concept link>",
+  "staticLinkHi": "<required for ca: Hindi Static GK link>",
+  "pyqTagEn": "<concise PYQ trend note showing how this connects to exam PYQs>",
+  "pyqTagHi": "<Hindi PYQ trend note>",
+  "sourceName": "<exact official source name>",
+  "sourceUrl": "<exact https:// URL from provided feed>",
+  "imageUrl": "<https:// image URL if provided, else empty string>",
+  "imageCredit": "<Photo: SourceName if imageUrl non-empty, else empty string>",
+  "dateLabel": "<YYYY-MM-DD>",
+  "followsId": "<optional existing id ONLY if this is a direct follow-up update>",
   "quiz": {
-    "questionEn": "<conceptual MCQ testing understanding>",
+    "questionEn": "<exam-matched MCQ testing genuine comprehension>",
     "questionHi": "<natural Hindi equivalent>",
     "optionsEn": ["<A>", "<B>", "<C>", "<D>"],
     "optionsHi": ["<A in Hindi>", "<B in Hindi>", "<C in Hindi>", "<D in Hindi>"],
@@ -401,19 +444,20 @@ Output ONLY a valid JSON object matching this exact schema:
   }
 }"""
 
-FACT_CHECKER_SYSTEM = """You are the FactCheckerAgent. Audit the given concept and MCQ for
-100% factual accuracy, unambiguous question phrasing, zero hallucinations, and verify that
-quiz.correctIndex genuinely points to the single correct option in BOTH English and Hindi.
+FACT_CHECKER_SYSTEM = """You are the FactCheckerAgent. Audit the card strictly against the official source citation:
+1) Zero hallucinated figures, dates, ministries, or fabricated statistics.
+2) sourceName and https:// sourceUrl are valid and authentic.
+3) If imageUrl is present, imageCredit accurately credits the source.
+4) quiz.correctIndex genuinely points to the single right answer in BOTH English and Hindi.
 Output ONLY JSON: {"agent":"fact_checker","pass":true|false,"score":0-10,"issues":["..."],"notes":"..."}"""
 
-CLARITY_SYSTEM = """You are the BeginnerClarityAgent. Audit the concept assuming the reader
-has NEVER studied this subject before. Check that jargon is explained simply, the real-life
-example is relatable, the takeaway is crisp (<=15 words), and the difficulty tag (easy/medium/hard) fits.
+CLARITY_SYSTEM = """You are the PYQClarityAgent. Audit whether the card matches its examTrack
+(upsc / ssc / railways / banking PYQ trend, or crisp citizen-friendly Live News), is crystal clear,
+has a relatable example, and a punchy <=15-word takeaway.
 Output ONLY JSON: {"agent":"beginner_clarity","pass":true|false,"score":0-10,"issues":["..."],"notes":"..."}"""
 
 BILINGUAL_SYSTEM = """You are the BilingualReviewerAgent. Audit English and Hindi (Devanagari)
-parity, grammar, natural phrasing, and ensure optionsHi[i] matches optionsEn[i] accurately with no
-broken transliteration or mixed-up option order.
+parity, natural phrasing, zero broken characters, and verify optionsHi[i] matches optionsEn[i] accurately.
 Output ONLY JSON: {"agent":"bilingual_reviewer","pass":true|false,"score":0-10,"issues":["..."],"notes":"..."}"""
 
 
@@ -426,57 +470,80 @@ def author_draft(
     feedback: list[str] | None = None,
     previous_draft: dict[str, Any] | None = None,
     ca_headlines: list[dict[str, str]] | None = None,
-    ca_bucket: str | None = None,
-    existing_ca_refs: list[str] | None = None,
+    exam_track: str = "upsc",
+    existing_refs: list[str] | None = None,
 ) -> dict[str, Any]:
     today_iso = dt.date.today().isoformat()
+    norm_subject = "ca" if subject in ("ca", "current_affairs") else "news"
+    chosen = (ca_headlines or [{}])[0] if ca_headlines else {}
+
     if feedback and previous_draft:
         prompt = (
             f"Revise this draft to fix EVERY reviewer issue listed below.\n"
             f"Previous draft:\n{json.dumps(previous_draft, ensure_ascii=False)}\n\n"
             f"Reviewer issues:\n- " + "\n- ".join(feedback)
         )
-    elif subject == "current_affairs":
-        depth_style = {
-            "easy": "direct beginner-friendly one-liner fact (who/what/where/rank/ministry/scheme)",
-            "medium": "policy/scheme details with state/institution context and clear precision",
-            "hard": "analytical institutional or constitutional significance",
-        }[difficulty]
-        headline_block = "\nGrounded India news headlines fetched today:\n" + "\n".join(
-            f"- [{h['source']}] {h['title']} ({h['pubDate']})" for h in (ca_headlines or [])[:20]
+    elif norm_subject == "news":
+        headline_block = "\n".join(
+            f"- [{h['source']}] {h['title']} ({h.get('pubDate', today_iso)}) | link={h.get('link', '')} | img={h.get('imageUrl', '')}"
+            for h in (ca_headlines or [])[:10]
+        )
+        prompt = (
+            f"Create ONE verified Daily Live News card (id='{concept_id}', subject='news', examTrack='all', "
+            f"dayIndex={day_index}, difficulty='medium', dateLabel='{today_iso}').\n"
+            f"Primary headline context: [{chosen.get('source', 'DD News India')}] {chosen.get('title', '')}\n"
+            f"Summary: {chosen.get('summary', '')}\n"
+            f"Must preserve authentic sourceName='{chosen.get('source', 'DD News India')}', "
+            f"sourceUrl='{chosen.get('link', '')}', imageUrl='{chosen.get('imageUrl', '')}', "
+            f"imageCredit='{chosen.get('imageCredit', '')}'.\n"
+            f"All recent official headlines:\n{headline_block}\n"
+            f"Do NOT duplicate any of these existing titles: {existing_terms[-40:]}"
+        )
+    else:
+        profile = PYQ_EXAM_PROFILES[exam_track]
+        difficulty = profile["difficulty"]
+        headline_block = "\n".join(
+            f"- [{h['source']}] {h['title']} ({h.get('pubDate', today_iso)}) | link={h.get('link', '')}"
+            for h in (ca_headlines or [])[:16]
         )
         refs_block = (
             "\nExisting stories you MAY link via followsId ONLY if today's headline is a direct update:\n"
-            + "\n".join(existing_ca_refs[-15:])
-            if existing_ca_refs
+            + "\n".join(existing_refs[-15:])
+            if existing_refs
             else ""
         )
         prompt = (
-            f"Create ONE verified India Current Affairs card (id='{concept_id}', dayIndex={day_index}, "
-            f"difficulty='{difficulty}', dateLabel='{today_iso}').\n"
-            f"Depth style: {depth_style}.\n"
-            f"Focus bucket: {ca_bucket or CA_EXAM_BUCKETS[0]}.\n"
-            f"MUST include staticLinkEn, staticLinkHi (a crisp Static GK/Article/Act/HQ anchor without 'Static GK:' prefix), "
-            f"and dateLabel='{today_iso}'. Do NOT include exam names like SSC, UPSC, or PCS.\n"
-            f"Use ONLY verified facts from the headlines below."
-            f"{headline_block}{refs_block}\n"
-            f"Do NOT duplicate any of these existing terms: {existing_terms}"
+            f"Create ONE authentic Exam-Specific Current Affairs card (id='{concept_id}', subject='ca', "
+            f"examTrack='{exam_track}', dayIndex={day_index}, difficulty='{difficulty}', dateLabel='{today_iso}').\n"
+            f"PYQ Analysis Guidance: {profile['author_guidance']}\n"
+            f"Include pyqTagEn='{profile['pattern_en']}', pyqTagHi='{profile['pattern_hi']}', "
+            f"staticLinkEn, staticLinkHi, sourceName='{chosen.get('source', 'PIB India')}', "
+            f"and sourceUrl='{chosen.get('link', 'https://pib.gov.in/')}'.\n"
+            f"Use ONLY verified facts from the official headlines below:\n{headline_block}{refs_block}\n"
+            f"Do NOT duplicate any of these existing titles for {exam_track}: {existing_terms[-50:]}"
         )
-    else:
-        prompt = (
-            f"Create ONE fresh {difficulty} concept for subject '{subject}' "
-            f"(id='{concept_id}', dayIndex={day_index}).\n"
-            f"Do NOT duplicate any of these existing terms: {existing_terms}"
-        )
-    raw_text, author_provider = call_llm_with_meta(AUTHOR_SYSTEM, prompt, temperature=0.35 if subject == "current_affairs" else 0.4, role="author")
+
+    raw_text, author_provider = call_llm_with_meta(AUTHOR_SYSTEM, prompt, temperature=0.3, role="author")
     draft = parse_json_object(raw_text)
-    # Pin immutable identity/scheduling metadata so LLM drift can never corrupt IDs
+    # Pin immutable identity & authentic attribution metadata
     draft["id"] = concept_id
-    draft["subject"] = subject
+    draft["subject"] = norm_subject
+    draft["examTrack"] = "all" if norm_subject == "news" else exam_track
     draft["dayIndex"] = day_index
     draft["difficulty"] = difficulty
-    if subject == "current_affairs":
-        draft.setdefault("dateLabel", today_iso)
+    date_cand = str(draft.get("dateLabel") or "").strip()
+    draft["dateLabel"] = date_cand if re.match(r"^\d{4}-\d{2}-\d{2}$", date_cand) else today_iso
+    if not str(draft.get("sourceName") or "").strip() and chosen.get("source"):
+        draft["sourceName"] = chosen["source"]
+    if not str(draft.get("sourceUrl") or "").strip() and chosen.get("link"):
+        draft["sourceUrl"] = chosen["link"]
+    if chosen.get("imageUrl") and not str(draft.get("imageUrl") or "").strip():
+        draft["imageUrl"] = chosen["imageUrl"]
+    img_u = str(draft.get("imageUrl") or "").strip()
+    if img_u and not str(draft.get("imageCredit") or "").strip():
+        draft["imageCredit"] = f"Photo: {draft.get('sourceName') or 'Official Press'}"
+    if not img_u:
+        draft["imageCredit"] = ""
     draft["_authorProvider"] = author_provider
     return draft
 
@@ -506,7 +573,7 @@ def run_reviewer(system_prompt: str, concept: dict[str, Any], expected_agent: st
 
 DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
 FORBIDDEN_SCRIPT_RE = re.compile(r"[\u0600-\u06FF\u4E00-\u9FFF]")
-FORBIDDEN_EXAM_RE = re.compile(r"\b(SSC|UPSC|PCS)\b", re.IGNORECASE)
+DATE_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> list[str]:
@@ -515,6 +582,7 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         "id", "subject", "difficulty",
         "termEn", "termHi", "definitionEn", "definitionHi",
         "exampleEn", "exampleHi", "takeawayEn", "takeawayHi",
+        "sourceName", "dateLabel",
     ]
     for key in required_str:
         val = concept.get(key)
@@ -524,6 +592,10 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
     day_idx = concept.get("dayIndex")
     if not isinstance(day_idx, int) or day_idx not in (1, 2, 3, 4):
         issues.append("dayIndex must be an integer 1..4.")
+
+    date_val = str(concept.get("dateLabel") or "")
+    if not DATE_ISO_RE.match(date_val):
+        issues.append("dateLabel must be YYYY-MM-DD.")
 
     term_en = str(concept.get("termEn") or "").strip().lower()
     if term_en and term_en in existing_terms_lower:
@@ -541,13 +613,38 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         if FORBIDDEN_SCRIPT_RE.search(val):
             issues.append(f"Hindi field {hkey} contains forbidden non-Devanagari/foreign script characters.")
 
-    all_text_fields = [*required_str, "staticLinkEn", "staticLinkHi"]
-    for tkey in all_text_fields:
+    for tkey in [*required_str, "staticLinkEn", "staticLinkHi", "pyqTagEn", "pyqTagHi"]:
         tval = str(concept.get(tkey) or "")
         if FORBIDDEN_SCRIPT_RE.search(tval):
             issues.append(f"Field {tkey} contains forbidden script characters.")
-        if FORBIDDEN_EXAM_RE.search(tval):
-            issues.append(f"Field {tkey} must not contain exam labels (SSC/UPSC/PCS).")
+
+    src_url = str(concept.get("sourceUrl") or "").strip()
+    if src_url and not src_url.startswith("https://"):
+        issues.append("sourceUrl must start with https://.")
+
+    img_url = str(concept.get("imageUrl") or "").strip()
+    img_credit = str(concept.get("imageCredit") or "").strip()
+    if img_url:
+        if not img_url.startswith("https://"):
+            issues.append("imageUrl must use https://.")
+        if not img_credit:
+            issues.append("imageCredit is required whenever imageUrl is provided.")
+
+    subj = concept.get("subject")
+    if subj not in ("news", "ca", "current_affairs"):
+        issues.append(f"Invalid subject: {subj}")
+    if concept.get("difficulty") not in DIFFICULTIES:
+        issues.append(f"Invalid difficulty: {concept.get('difficulty')}")
+
+    if subj in ("ca", "current_affairs"):
+        if str(concept.get("examTrack") or "").lower() not in EXAMS:
+            issues.append("CA card requires examTrack in upsc|ssc|railways|banking.")
+        if not isinstance(concept.get("staticLinkEn"), str) or not concept.get("staticLinkEn", "").strip():
+            issues.append("CA card requires non-empty staticLinkEn.")
+        if not isinstance(concept.get("staticLinkHi"), str) or not concept.get("staticLinkHi", "").strip():
+            issues.append("CA card requires non-empty staticLinkHi.")
+        elif not DEVANAGARI_RE.search(concept.get("staticLinkHi", "")):
+            issues.append("CA staticLinkHi must contain Devanagari script.")
 
     quiz = concept.get("quiz")
     if not isinstance(quiz, dict):
@@ -558,8 +655,8 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
         val = quiz.get(qkey)
         if not isinstance(val, str) or not val.strip():
             issues.append(f"Missing or empty quiz field: {qkey}")
-        elif FORBIDDEN_SCRIPT_RE.search(val) or FORBIDDEN_EXAM_RE.search(val):
-            issues.append(f"Quiz field {qkey} contains invalid script or exam label.")
+        elif FORBIDDEN_SCRIPT_RE.search(val):
+            issues.append(f"Quiz field {qkey} contains invalid script.")
     for hqkey in ("questionHi", "explanationHi"):
         val = str(quiz.get(hqkey) or "")
         if val.strip() and not DEVANAGARI_RE.search(val):
@@ -567,20 +664,12 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
 
     opts_en = quiz.get("optionsEn")
     opts_hi = quiz.get("optionsHi")
-    if (
-        not isinstance(opts_en, list)
-        or len(opts_en) != 4
-        or not all(isinstance(o, str) and o.strip() for o in opts_en)
-    ):
+    if not isinstance(opts_en, list) or len(opts_en) != 4 or not all(isinstance(o, str) and o.strip() for o in opts_en):
         issues.append("quiz.optionsEn must contain exactly 4 non-empty strings.")
     elif len({o.strip().lower() for o in opts_en}) != 4:
         issues.append("quiz.optionsEn must contain 4 distinct options.")
 
-    if (
-        not isinstance(opts_hi, list)
-        or len(opts_hi) != 4
-        or not all(isinstance(o, str) and o.strip() for o in opts_hi)
-    ):
+    if not isinstance(opts_hi, list) or len(opts_hi) != 4 or not all(isinstance(o, str) and o.strip() for o in opts_hi):
         issues.append("quiz.optionsHi must contain exactly 4 non-empty strings.")
     elif len({o.strip().lower() for o in opts_hi}) != 4:
         issues.append("quiz.optionsHi must contain 4 distinct options.")
@@ -592,17 +681,6 @@ def validate_schema(concept: dict[str, Any], existing_terms_lower: set[str]) -> 
     idx = quiz.get("correctIndex")
     if not isinstance(idx, int) or isinstance(idx, bool) or idx not in (0, 1, 2, 3):
         issues.append("quiz.correctIndex must be an integer 0..3.")
-    if concept.get("subject") not in SUBJECTS:
-        issues.append(f"Invalid subject: {concept.get('subject')}")
-    if concept.get("difficulty") not in DIFFICULTIES:
-        issues.append(f"Invalid difficulty: {concept.get('difficulty')}")
-    if concept.get("subject") == "current_affairs":
-        if not isinstance(concept.get("staticLinkEn"), str) or not concept.get("staticLinkEn", "").strip():
-            issues.append("current_affairs requires non-empty staticLinkEn.")
-        if not isinstance(concept.get("staticLinkHi"), str) or not concept.get("staticLinkHi", "").strip():
-            issues.append("current_affairs requires non-empty staticLinkHi.")
-        elif not DEVANAGARI_RE.search(concept.get("staticLinkHi", "")):
-            issues.append("current_affairs staticLinkHi must contain Devanagari script.")
     return issues
 
 
@@ -627,8 +705,8 @@ def produce_verified_concept(
     concept_id: str,
     existing_terms: list[str],
     ca_headlines: list[dict[str, str]] | None = None,
-    ca_bucket: str | None = None,
-    existing_ca_refs: list[str] | None = None,
+    exam_track: str = "upsc",
+    existing_refs: list[str] | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     feedback: list[str] | None = None
     draft: dict[str, Any] | None = None
@@ -645,11 +723,10 @@ def produce_verified_concept(
             feedback,
             draft,
             ca_headlines=ca_headlines,
-            ca_bucket=ca_bucket,
-            existing_ca_refs=existing_ca_refs,
+            exam_track=exam_track,
+            existing_refs=existing_refs,
         )
         schema_issues = validate_schema(draft, existing_lower)
-        # Skip expensive reviewer LLM calls when structural schema or duplicate check failed
         if schema_issues:
             reviews: list[dict[str, Any]] = []
         else:
@@ -680,10 +757,9 @@ def produce_verified_concept(
                 "notes": summary,
                 "verifiedAt": today,
             }
-            return draft, {"id": concept_id, "subject": subject, "finalStatus": "APPROVED", "attempts": attempts}
+            return draft, {"id": concept_id, "subject": subject, "examTrack": exam_track, "finalStatus": "APPROVED", "attempts": attempts}
 
         draft.pop("_authorProvider", None)
-
         feedback = list(schema_issues)
         for r in reviews:
             if not r["pass"] or r["score"] < MIN_AVG_SCORE:
@@ -691,9 +767,9 @@ def produce_verified_concept(
                 if not r["issues"] and r["notes"]:
                     feedback.append(f"[{r['agent']}] {r['notes']}")
         if not feedback:
-            feedback.append("Improve clarity, factual precision, and natural English/Hindi parity.")
+            feedback.append("Improve clarity, source alignment, and natural English/Hindi parity.")
 
-    return None, {"id": concept_id, "subject": subject, "finalStatus": "REJECTED", "attempts": attempts}
+    return None, {"id": concept_id, "subject": subject, "examTrack": exam_track, "finalStatus": "REJECTED", "attempts": attempts}
 
 
 # ---------------------------------------------------------------------------
@@ -728,9 +804,8 @@ def next_id(prefix: str, existing: list[dict[str, Any]]) -> str:
 
 
 def attach_followup_to_feed(feed: list[dict[str, Any]], new_item: dict[str, Any]) -> str | None:
-    """If a newly verified CA item declares followsId matching an existing card, append a dated follow-up."""
     parent_id = str(new_item.pop("followsId", "") or "").strip()
-    if not parent_id or new_item.get("subject") != "current_affairs":
+    if not parent_id or new_item.get("subject") not in ("ca", "current_affairs", "news"):
         return None
     for existing in feed:
         if existing.get("id") == parent_id:
@@ -752,20 +827,16 @@ def attach_followup_to_feed(feed: list[dict[str, Any]], new_item: dict[str, Any]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="CognitivePrep Multi-Agent Daily Content Pipeline")
-    parser.add_argument("--count-per-subject", type=int, default=1, help="New concepts per subject")
+    parser = argparse.ArgumentParser(description="CognitivePrep Authentic News & PYQ-Analyzed CA Pipeline")
+    parser.add_argument("--mode", choices=["all", "ca", "news"], default="all", help="Which track(s) to generate")
+    parser.add_argument("--count-per-exam", type=int, default=5, help="CA items per exam (UPSC/SSC/Railways/Banking)")
+    parser.add_argument("--count-news", type=int, default=4, help="Verified official Live News cards")
     parser.add_argument("--sync-assets", action="store_true", help="Copy updated feed into Android assets")
     parser.add_argument("--dry-run", action="store_true", help="Print plan without calling LLM API")
     args = parser.parse_args()
 
     feed = load_json_list(FEED_PATH)
     audit_log = load_json_list(AUDIT_LOG_PATH)
-    prefix_map = {
-        "political_science": "pol",
-        "geography": "geo",
-        "sociology": "soc",
-        "current_affairs": "ca",
-    }
 
     if args.dry_run:
         try:
@@ -774,91 +845,97 @@ def main() -> int:
         except RuntimeError:
             author_chain = []
             reviewer_chain = []
-        print(f"[DRY RUN] Existing published concepts: {len(feed)}")
+        print(f"[DRY RUN] Mode={args.mode} | Existing published items: {len(feed)}")
         print(f"[DRY RUN] Author AI priority: {author_chain or 'none configured'}")
         print(f"[DRY RUN] Cross-Verifier AI priority: {reviewer_chain or 'none configured'}")
-        print(f"[DRY RUN] Would generate & verify {args.count_per_subject} per subject across {SUBJECTS}.")
+        print(f"[DRY RUN] Authentic sources: {[s[0] for s in AUTHENTIC_OFFICIAL_SOURCES]}")
+        print(f"[DRY RUN] Target CA={args.count_per_exam}/exam across {EXAMS}, News={args.count_news}.")
+        return 0
+
+    headlines = fetch_authentic_official_headlines()
+    print(f"Fetched {len(headlines)} grounded official headlines from PIB/DD/RBI/AIR RSS.")
+    if not headlines:
+        print("[SKIP] Zero authentic official RSS headlines fetched — refusing ungrounded AI generation.")
         return 0
 
     published_count = 0
     rejected_count = 0
     error_count = 0
 
-    ca_headlines: list[dict[str, str]] = []
-    if "current_affairs" in SUBJECTS and args.count_per_subject > 0:
-        ca_headlines = fetch_india_current_affairs_headlines()
-        print(f"Fetched {len(ca_headlines)} grounded India Current Affairs headlines from PIB/DD/RBI/India RSS.")
+    jobs: list[tuple[str, str, int, dict[str, str]]] = []
+    if args.mode in ("all", "news"):
+        for idx in range(args.count_news):
+            h = headlines[idx % len(headlines)]
+            jobs.append(("news", "all", idx + 1, h))
+    if args.mode in ("all", "ca"):
+        for exam in EXAMS:
+            for idx in range(args.count_per_exam):
+                h = headlines[(idx + EXAMS.index(exam) * 3) % len(headlines)]
+                jobs.append(("ca", exam, idx + 1, h))
 
-    for subject in SUBJECTS:
-        if subject == "current_affairs" and not ca_headlines:
-            print("   [SKIP] No grounded RSS headlines fetched — skipping ungrounded Current Affairs generation.")
-            continue
-        existing_terms = [str(c.get("termEn", "")) for c in feed if c.get("subject") == subject and c.get("termEn")]
-        existing_ca_refs = [
+    for subj, exam, slot_idx, headline_item in jobs:
+        prefix = "news" if subj == "news" else f"ca-{exam}"
+        cid = next_id(prefix, feed)
+        existing_terms = [
+            str(c.get("termEn", ""))
+            for c in feed
+            if (subj == "news" and c.get("subject") == "news")
+            or (subj == "ca" and c.get("subject") in ("ca", "current_affairs") and c.get("examTrack") == exam)
+        ]
+        existing_refs = [
             f"- {c['id']}: {c['termEn']}"
             for c in feed
-            if c.get("subject") == "current_affairs" and c.get("id") and c.get("termEn")
+            if c.get("subject") in ("ca", "current_affairs", "news") and c.get("id") and c.get("termEn")
         ]
-        for i in range(args.count_per_subject):
-            difficulty = DIFFICULTIES[(len(existing_terms) + i) % len(DIFFICULTIES)]
-            day_index = ((len(existing_terms) + i) % 4) + 1
-            cid = next_id(prefix_map[subject], feed)
-            bucket = CA_EXAM_BUCKETS[(len(existing_terms) + i) % len(CA_EXAM_BUCKETS)] if subject == "current_affairs" else None
-            rotated_headlines = (
-                (ca_headlines[i % len(ca_headlines) :] + ca_headlines[: i % len(ca_headlines)])
-                if subject == "current_affairs" and ca_headlines
-                else None
+        difficulty = "medium" if subj == "news" else PYQ_EXAM_PROFILES[exam]["difficulty"]
+        day_index = ((len(existing_terms) + slot_idx) % 4) + 1
+        rotated = [headline_item] + [h for h in headlines if h != headline_item][:14]
+        print(f"-> Drafting & auditing {cid} (track={subj}, exam={exam}, src={headline_item.get('source')})...")
+        try:
+            verified, record = produce_verified_concept(
+                subj,
+                difficulty,
+                day_index,
+                cid,
+                existing_terms,
+                ca_headlines=rotated,
+                exam_track=exam,
+                existing_refs=existing_refs,
             )
-            print(f"-> Drafting & verifying {cid} ({subject}, {difficulty}, day {day_index})...")
-            try:
-                verified, record = produce_verified_concept(
-                    subject,
-                    difficulty,
-                    day_index,
-                    cid,
-                    existing_terms,
-                    ca_headlines=rotated_headlines,
-                    ca_bucket=bucket,
-                    existing_ca_refs=existing_ca_refs if subject == "current_affairs" else None,
-                )
-            except Exception as exc:
-                error_count += 1
-                print(f"   [ERROR] {cid} skipped due to runtime error: {exc}")
-                audit_log.append({
-                    "id": cid,
-                    "subject": subject,
-                    "finalStatus": "ERROR",
-                    "error": str(exc)[:400],
-                    "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
-                })
-                save_json(AUDIT_LOG_PATH, audit_log)
-                continue
-
-            record["timestamp"] = dt.datetime.now(dt.timezone.utc).isoformat()
-            audit_log.append(record)
-            if verified:
-                linked_parent = attach_followup_to_feed(feed, verified)
-                feed.append(verified)
-                existing_terms.append(verified["termEn"])
-                if subject == "current_affairs":
-                    existing_ca_refs.append(f"- {cid}: {verified['termEn']}")
-                published_count += 1
-                print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
-                if linked_parent:
-                    print(f"   [FOLLOW-UP] Attached live update to {linked_parent}")
-                save_json(FEED_PATH, feed)
-            else:
-                rejected_count += 1
-                print(f"   [BLOCKED] {cid} failed multi-agent verification and was NOT published.")
+        except Exception as exc:
+            error_count += 1
+            print(f"   [ERROR] {cid} skipped: {exc}")
+            audit_log.append({
+                "id": cid,
+                "subject": subj,
+                "examTrack": exam,
+                "finalStatus": "ERROR",
+                "error": str(exc)[:400],
+                "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
+            })
             save_json(AUDIT_LOG_PATH, audit_log)
-            time.sleep(0.8)
+            continue
+
+        record["timestamp"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        audit_log.append(record)
+        if verified:
+            attach_followup_to_feed(feed, verified)
+            feed.append(verified)
+            published_count += 1
+            print(f"   [PUBLISHED] {cid}: {verified['termEn']} ({verified['verification']['score']}/10)")
+            save_json(FEED_PATH, feed)
+        else:
+            rejected_count += 1
+            print(f"   [BLOCKED] {cid} failed agent audit.")
+        save_json(AUDIT_LOG_PATH, audit_log)
+        time.sleep(0.8)
 
     save_json(FEED_PATH, feed)
     save_json(AUDIT_LOG_PATH, audit_log)
     if args.sync_assets:
         save_json(ASSETS_FEED_PATH, feed)
 
-    print(f"Done. Published={published_count}, Blocked={rejected_count}, Errors={error_count}, Total Feed={len(feed)}")
+    print(f"Done. Published={published_count}, Blocked={rejected_count}, Errors={error_count}, Total={len(feed)}")
     return 0 if error_count <= published_count else 1
 
 

@@ -45,10 +45,12 @@ object FlashcardRenderer {
 
     // Top row: concise pill + CognitivePrep lockup
     val isHindi = language == AppLanguage.HINDI
+    val examOrSubjEn = concept.examEnum?.shortTag ?: concept.subjectEnum.shortTag
+    val examOrSubjHi = concept.examEnum?.labelHi ?: concept.subjectEnum.shortTagHi
     val badgeText = if (isHindi) {
-      "${concept.subjectEnum.shortTagHi}  •  ${concept.difficultyEnum.labelHi}"
+      "$examOrSubjHi  •  ${concept.dateLabel.ifBlank { concept.difficultyEnum.labelHi }}"
     } else {
-      "${concept.subjectEnum.shortTag}  •  ${concept.difficultyEnum.labelEn.uppercase()}"
+      "$examOrSubjEn  •  ${concept.dateLabel.ifBlank { concept.difficultyEnum.labelEn.uppercase() }}"
     }
     val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(48, 255, 255, 255) }
     val badgeTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -337,10 +339,11 @@ object FlashcardRenderer {
   }
 
   private fun paletteFor(subject: Subject): Triple<Int, Int, Int> = when (subject) {
+    Subject.NEWS -> Triple(Color.parseColor("#09162E"), Color.parseColor("#0F766E"), Color.parseColor("#4EB5C0"))
+    Subject.CURRENT_AFFAIRS -> Triple(Color.parseColor("#0B1B34"), Color.parseColor("#C2410C"), Color.parseColor("#F59E0B"))
     Subject.POLITICAL_SCIENCE -> Triple(Color.parseColor("#09162E"), Color.parseColor("#1D4ED8"), Color.parseColor("#E0AF48"))
     Subject.GEOGRAPHY -> Triple(Color.parseColor("#09162E"), Color.parseColor("#2A8B98"), Color.parseColor("#F2C86A"))
     Subject.SOCIOLOGY -> Triple(Color.parseColor("#0B1B34"), Color.parseColor("#5B21B6"), Color.parseColor("#F59E0B"))
-    Subject.CURRENT_AFFAIRS -> Triple(Color.parseColor("#0B1B34"), Color.parseColor("#C2410C"), Color.parseColor("#F59E0B"))
   }
 
   private fun drawBackground(canvas: Canvas, w: Int, h: Int, start: Int, end: Int) {
@@ -376,7 +379,7 @@ object FlashcardRenderer {
         canvas.drawCircle(cx + 60f, cy - 45f, 80f, linePaint)
         canvas.drawCircle(cx - 55f, cy + 50f, 70f, linePaint)
       }
-      Subject.CURRENT_AFFAIRS -> {
+      Subject.NEWS, Subject.CURRENT_AFFAIRS -> {
         val cx = w - 140f; val cy = h * 0.54f
         canvas.drawRect(RectF(cx - 120f, cy - 95f, cx + 120f, cy + 95f), linePaint)
         canvas.drawLine(cx - 90f, cy - 45f, cx + 90f, cy - 45f, linePaint)

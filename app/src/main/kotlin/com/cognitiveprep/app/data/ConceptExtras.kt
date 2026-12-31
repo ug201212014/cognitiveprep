@@ -132,23 +132,29 @@ object ConceptExtras {
 
   fun forConcept(concept: Concept): ConceptBridge {
     bridges[concept.id]?.let { return it }
+    val sourceText = concept.sourceName.ifBlank { "PIB • DD News • RBI Official" }
+    val examTag = concept.examEnum?.shortTag ?: "CA"
     val fallbackNcert = when (concept.subjectEnum.key) {
-      "political_science" -> "NCERT Class 9–12 • Political Science Foundation"
-      "geography" -> "NCERT Class 6–12 • Geography Foundation"
-      "current_affairs" -> buildString {
+      "news" -> buildString {
         if (concept.dateLabel.isNotBlank()) append("📅 ${concept.dateLabel} • ")
-        append("PIB • RBI • India Current Affairs")
+        append("Verified Source: $sourceText")
       }
-      else -> "NCERT Class 11–12 • Sociology Foundation"
+      "ca", "current_affairs" -> buildString {
+        if (concept.dateLabel.isNotBlank()) append("📅 ${concept.dateLabel} • ")
+        append("$examTag PYQ Focus • Source: $sourceText")
+      }
+      else -> "NCERT Foundation • Static Link"
     }
     val fallbackNcertHi = when (concept.subjectEnum.key) {
-      "political_science" -> "NCERT कक्षा 9–12 • राजनीति विज्ञान आधार"
-      "geography" -> "NCERT कक्षा 6–12 • भूगोल आधार"
-      "current_affairs" -> buildString {
+      "news" -> buildString {
         if (concept.dateLabel.isNotBlank()) append("📅 ${concept.dateLabel} • ")
-        append("PIB • RBI • भारत समसामयिकी")
+        append("सत्यापित स्रोत: $sourceText")
       }
-      else -> "NCERT कक्षा 11–12 • समाजशास्त्र आधार"
+      "ca", "current_affairs" -> buildString {
+        if (concept.dateLabel.isNotBlank()) append("📅 ${concept.dateLabel} • ")
+        append("$examTag PYQ पैटर्न • स्रोत: $sourceText")
+      }
+      else -> "NCERT आधार • स्टैटिक लिंक"
     }
     return ConceptBridge(
       ncertRef = fallbackNcert,

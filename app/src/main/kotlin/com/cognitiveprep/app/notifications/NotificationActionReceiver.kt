@@ -35,7 +35,12 @@ class NotificationActionReceiver : BroadcastReceiver() {
             ACTION_NEXT_CARD -> {
               val all = repo.loadAllApprovedConcepts()
               val batch = repo.buildDailyBatch(
-                all, settings.activeSubject, settings.difficulty, settings.dailyGoal, settings.cycleDay
+                allConcepts = all,
+                subject = settings.activeSubject,
+                exam = settings.activeExam,
+                difficulty = settings.difficulty,
+                dailyGoal = settings.dailyGoal,
+                cycleDay = settings.cycleDay,
               )
               if (batch.isNotEmpty()) {
                 val cursor = store.bumpNotificationCursor()

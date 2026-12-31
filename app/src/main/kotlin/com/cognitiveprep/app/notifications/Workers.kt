@@ -56,6 +56,7 @@ class FlashcardWorker(
       val batch = repo.buildDailyBatch(
         allConcepts = all,
         subject = settings.activeSubject,
+        exam = settings.activeExam,
         difficulty = settings.difficulty,
         dailyGoal = settings.dailyGoal,
         cycleDay = settings.cycleDay,
@@ -101,6 +102,7 @@ class DailySyncWorker(
       if (settings.remoteFeedUrl.isBlank()) return Result.success()
 
       val result = repo.syncFromRemote(settings.remoteFeedUrl)
+      repo.syncLiveOfficialNews()
       result.fold(
         onSuccess = { added ->
           DailySparkWidget.requestRefresh(applicationContext)
@@ -154,7 +156,7 @@ object Scheduler {
     val syncConstraints = Constraints.Builder()
       .setRequiredNetworkType(NetworkType.CONNECTED)
       .build()
-    val syncRequest = PeriodicWorkRequestBuilder<DailySyncWorker>(4, TimeUnit.HOURS)
+    val syncRequest = PeriodicWorkRequestBuilder<DailySyncWorker>(1, TimeUnit.HOURS)
       .setConstraints(syncConstraints)
       .build()
     wm.enqueueUniquePeriodicWork(

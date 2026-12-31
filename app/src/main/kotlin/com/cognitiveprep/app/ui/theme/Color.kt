@@ -1,6 +1,7 @@
 package com.cognitiveprep.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 
 // Authentic CognitivePrep FB Page Brand Tokens
@@ -55,27 +56,42 @@ val CurrentAffairsAccentDark = Color(0xFFFB923C)
 val CurrentAffairsBgLight = Color(0xFFFFF7ED)
 val CurrentAffairsBgDark = Color(0xFF331B0E)
 
+val NewsAccent = Color(0xFF0F766E)
+val NewsAccentDark = Color(0xFF2DD4BF)
+val NewsBgLight = Color(0xFFCCFBF1)
+val NewsBgDark = Color(0xFF0E2F33)
+
 fun tealTextColor(isDark: Boolean): Color = if (isDark) CognitiveTeal else CognitiveTealAccessibleLight
 fun goldTextColor(isDark: Boolean): Color = if (isDark) GrowthGold else GrowthGoldAccessibleLight
 fun errorTextColor(isDark: Boolean): Color = if (isDark) ErrorCrimsonDarkText else ErrorCrimson
 
 fun Subject.accentColor(isDark: Boolean = false): Color = when (this) {
+  Subject.NEWS -> if (isDark) NewsAccentDark else NewsAccent
+  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsAccentDark else CurrentAffairsAccent
   Subject.POLITICAL_SCIENCE -> if (isDark) PolityAccentDark else PolityAccent
   Subject.GEOGRAPHY -> if (isDark) GeoAccentDark else GeoAccent
   Subject.SOCIOLOGY -> if (isDark) SocAccentDark else SocAccent
-  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsAccentDark else CurrentAffairsAccent
 }
 
 fun Subject.tintColor(isDark: Boolean = false): Color = when (this) {
+  Subject.NEWS -> if (isDark) NewsBgDark else NewsBgLight
+  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsBgDark else CurrentAffairsBgLight
   Subject.POLITICAL_SCIENCE -> if (isDark) PolityBgDark else PolityBgLight
   Subject.GEOGRAPHY -> if (isDark) GeoBgDark else GeoBgLight
   Subject.SOCIOLOGY -> if (isDark) SocBgDark else SocBgLight
-  Subject.CURRENT_AFFAIRS -> if (isDark) CurrentAffairsBgDark else CurrentAffairsBgLight
 }
 
 fun Subject.gradientPair(): Pair<Color, Color> = when (this) {
+  Subject.NEWS -> Pair(Color(0xFF0B1B34), Color(0xFF0F766E))
+  Subject.CURRENT_AFFAIRS -> Pair(Color(0xFF0B1B34), Color(0xFF9A3412))
   Subject.POLITICAL_SCIENCE -> Pair(Color(0xFF0B1B34), Color(0xFF143A8F))
   Subject.GEOGRAPHY -> Pair(Color(0xFF09162E), Color(0xFF155E67))
   Subject.SOCIOLOGY -> Pair(Color(0xFF0B1B34), Color(0xFF4C1D95))
-  Subject.CURRENT_AFFAIRS -> Pair(Color(0xFF0B1B34), Color(0xFF9A3412))
+}
+
+fun ExamTrack.accentColor(isDark: Boolean = false): Color = when (this) {
+  ExamTrack.UPSC -> if (isDark) PolityAccentDark else PolityAccent
+  ExamTrack.SSC -> if (isDark) GrowthGold else GrowthGoldAccessibleLight
+  ExamTrack.RAILWAYS -> if (isDark) GeoAccentDark else GeoAccent
+  ExamTrack.BANKING -> if (isDark) CurrentAffairsAccentDark else CurrentAffairsAccent
 }

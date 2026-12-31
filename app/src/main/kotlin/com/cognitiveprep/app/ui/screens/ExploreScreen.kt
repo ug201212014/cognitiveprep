@@ -72,8 +72,10 @@ import com.cognitiveprep.app.R
 import com.cognitiveprep.app.data.ConceptExtras
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Concept
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
+import com.cognitiveprep.app.utils.rememberRemoteNewsImage
 import com.cognitiveprep.app.ui.components.AnimatedAudioWaveform
 import com.cognitiveprep.app.ui.components.MascotCompanionAvatar
 import com.cognitiveprep.app.ui.components.PillBadge
@@ -117,14 +119,17 @@ fun ExploreScreen(
   val s = state.settings
   val isHindi = s.language == AppLanguage.HINDI
   var filter by rememberSaveable { mutableStateOf(LibraryFilter.ALL) }
-  var subjFilterName by rememberSaveable { mutableStateOf<String?>(null) }
-  val subjFilter = subjFilterName?.let { name -> Subject.entries.firstOrNull { it.name == name } }
+  var trackFilterName by rememberSaveable { mutableStateOf<String?>(null) }
+  var examFilterName by rememberSaveable { mutableStateOf<String?>(null) }
+  val trackFilter = trackFilterName?.let { name -> Subject.activeTracks.firstOrNull { it.name == name } }
+  val examFilter = examFilterName?.let { name -> ExamTrack.entries.firstOrNull { it.name == name } }
   var searchQuery by rememberSaveable { mutableStateOf("") }
 
-  val filtered = remember(state.allConcepts, filter, subjFilter, searchQuery, s.bookmarkedIds, s.followedIds, s.weakIds) {
+  val filtered = remember(state.allConcepts, filter, trackFilter, examFilter, searchQuery, s.bookmarkedIds, s.followedIds, s.weakIds) {
     val q = searchQuery.trim().lowercase()
     state.allConcepts.filter { c ->
-      val subjOk = subjFilter == null || c.subjectEnum == subjFilter
+      val trackOk = trackFilter == null || c.subjectEnum == trackFilter
+      val examOk = examFilter == null || (c.subjectEnum == Subject.CURRENT_AFFAIRS && c.examEnum == examFilter)
       val deckOk = when (filter) {
         LibraryFilter.ALL -> true
         LibraryFilter.FOLLOWING -> c.id in s.followedIds
@@ -138,15 +143,19 @@ fun ExploreScreen(
         c.definitionHi.lowercase().contains(q) ||
         c.staticLinkEn.lowercase().contains(q) ||
         c.staticLinkHi.lowercase().contains(q) ||
+        c.sourceName.lowercase().contains(q) ||
         c.followUps.any { it.titleEn.lowercase().contains(q) || it.titleHi.lowercase().contains(q) }
-      subjOk && deckOk && searchOk
-    }
+      trackOk && examOk && deckOk && searchOk
+    }.sortedWith(
+      compareByDescending<Concept> { it.dateLabel.ifBlank { it.verification.verifiedAt } }
+        .thenByDescending { it.id },
+    )
   }
 
-  val ratioPol = masteryRatio(state.allConcepts, s.learnedIds, Subject.POLITICAL_SCIENCE)
-  val ratioGeo = masteryRatio(state.allConcepts, s.learnedIds, Subject.GEOGRAPHY)
-  val ratioSoc = masteryRatio(state.allConcepts, s.learnedIds, Subject.SOCIOLOGY)
-  val ratioCa = masteryRatio(state.allConcepts, s.learnedIds, Subject.CURRENT_AFFAIRS)
+  val ratioUpsc = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.UPSC)
+  val ratioSsc = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.SSC)
+  val ratioRail = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.RAILWAYS)
+  val ratioBank = examMasteryRatio(state.allConcepts, s.learnedIds, ExamTrack.BANKING)
 
   LazyColumn(
     modifier = Modifier.fillMaxSize(),
@@ -161,7 +170,7 @@ fun ExploreScreen(
       ) {
         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
           Text(
-            text = if (isHindi) "विषय केंद्र" else "Subjects Hub",
+            text = if (isHindi) "ख़बरें और CA संग्रह" else "News & CA Hub",
             fontFamily = EditorialSerif,
             fontSize = 23.sp,
             fontWeight = FontWeight.Bold,
@@ -169,7 +178,7 @@ fun ExploreScreen(
           )
           Text(
             text = if (isHindi) "${state.allConcepts.size} में से ${s.learnedIds.size} सीखे"
-            else "${s.learnedIds.size} of ${state.allConcepts.size} concepts learned",
+            else "${s.learnedIds.size} of ${state.allConcepts.size} verified items read",
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -178,14 +187,16 @@ fun ExploreScreen(
           onClick = {
             val exportList = filtered.ifEmpty { state.allConcepts }
             val label = when {
-              subjFilter != null && isHindi -> "${subjFilter.labelHi} रिवीज़न शीट"
-              subjFilter != null -> "${subjFilter.labelEn} Revision Sheet"
-              filter == LibraryFilter.SAVED && isHindi -> "सहेजे गए कॉन्सेप्ट शीट"
-              filter == LibraryFilter.SAVED -> "Saved Revision Sheet"
-              filter == LibraryFilter.WEAK && isHindi -> "रिवीज़न कॉन्सेप्ट शीट"
-              filter == LibraryFilter.WEAK -> "Revision Concepts Sheet"
-              isHindi -> "संपूर्ण रिवीज़न चीट-शीट"
-              else -> "Complete Revision Cheat-Sheet"
+              examFilter != null && isHindi -> "${examFilter.labelHi} CA शीट"
+              examFilter != null -> "${examFilter.labelEn} CA Sheet"
+              trackFilter != null && isHindi -> "${trackFilter.labelHi} शीट"
+              trackFilter != null -> "${trackFilter.labelEn} Sheet"
+              filter == LibraryFilter.SAVED && isHindi -> "सहेजे गए कार्ड शीट"
+              filter == LibraryFilter.SAVED -> "Saved Cards Sheet"
+              filter == LibraryFilter.WEAK && isHindi -> "रिवीज़न कार्ड शीट"
+              filter == LibraryFilter.WEAK -> "Revision Cards Sheet"
+              isHindi -> "संपूर्ण CA व ख़बरें चीट-शीट"
+              else -> "Complete CA & News Cheat-Sheet"
             }
             onExportPdf(exportList, label)
           },
@@ -254,7 +265,7 @@ fun ExploreScreen(
       )
     }
 
-    // Compact 3-Pillar Mastery Card + Weekly Consistency Strip
+    // 4-Exam PYQ Readiness Card + Weekly Consistency Strip
     item {
       ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
@@ -268,33 +279,33 @@ fun ExploreScreen(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             MasteryRadarChart(
-              ratioPol = ratioPol,
-              ratioGeo = ratioGeo,
-              ratioSoc = ratioSoc,
-              ratioCa = ratioCa,
+              ratioPol = ratioUpsc,
+              ratioGeo = ratioRail,
+              ratioSoc = ratioSsc,
+              ratioCa = ratioBank,
               isHindi = isHindi,
               modifier = Modifier
                 .size(116.dp)
                 .semantics {
                   contentDescription = if (isHindi) {
-                    "विषय दक्षता: राजनीति विज्ञान ${(ratioPol * 100).toInt()} प्रतिशत, भूगोल ${(ratioGeo * 100).toInt()} प्रतिशत, समाजशास्त्र ${(ratioSoc * 100).toInt()} प्रतिशत, समसामयिकी ${(ratioCa * 100).toInt()} प्रतिशत"
+                    "परीक्षा तैयारी: यूपीएससी ${(ratioUpsc * 100).toInt()} प्रतिशत, रेलवे ${(ratioRail * 100).toInt()} प्रतिशत, एसएससी ${(ratioSsc * 100).toInt()} प्रतिशत, बैंकिंग ${(ratioBank * 100).toInt()} प्रतिशत"
                   } else {
-                    "Mastery radar: Political Science ${(ratioPol * 100).toInt()} percent, Geography ${(ratioGeo * 100).toInt()} percent, Sociology ${(ratioSoc * 100).toInt()} percent, Current Affairs ${(ratioCa * 100).toInt()} percent"
+                    "Exam readiness: UPSC ${(ratioUpsc * 100).toInt()} percent, Railways ${(ratioRail * 100).toInt()} percent, SSC ${(ratioSsc * 100).toInt()} percent, Banking ${(ratioBank * 100).toInt()} percent"
                   }
                 },
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
               Text(
-                text = if (isHindi) "4-विषय दक्षता" else "4-Pillar Mastery",
+                text = if (isHindi) "4-परीक्षा CA तैयारी" else "4-Exam CA Readiness",
                 fontFamily = EditorialSerif,
                 fontSize = 15.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
               )
-              RadarLegendLine(if (isHindi) "राजनीति विज्ञान" else "Political Science", ratioPol, Subject.POLITICAL_SCIENCE.accentColor(isDark))
-              RadarLegendLine(if (isHindi) "भूगोल" else "Geography", ratioGeo, Subject.GEOGRAPHY.accentColor(isDark))
-              RadarLegendLine(if (isHindi) "समाजशास्त्र" else "Sociology", ratioSoc, Subject.SOCIOLOGY.accentColor(isDark))
-              RadarLegendLine(if (isHindi) "समसामयिकी" else "Current Affairs", ratioCa, Subject.CURRENT_AFFAIRS.accentColor(isDark))
+              RadarLegendLine(if (isHindi) "यूपीएससी (UPSC)" else "UPSC", ratioUpsc, ExamTrack.UPSC.accentColor(isDark))
+              RadarLegendLine(if (isHindi) "एसएससी (SSC)" else "SSC", ratioSsc, ExamTrack.SSC.accentColor(isDark))
+              RadarLegendLine(if (isHindi) "रेलवे (Railways)" else "Railways", ratioRail, ExamTrack.RAILWAYS.accentColor(isDark))
+              RadarLegendLine(if (isHindi) "बैंकिंग (Banking)" else "Banking", ratioBank, ExamTrack.BANKING.accentColor(isDark))
             }
           }
           WeeklyActivityStrip(activeDateKeys = s.activeDateKeys, isHindi = isHindi, isDark = isDark)
@@ -302,32 +313,59 @@ fun ExploreScreen(
       }
     }
 
-    // Compact 2x2 Illustrated Subject Filter Grid
+    // Track Toggle (All | Live News | Exam CA) + 2x2 Exam Filter Grid
     item {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        Subject.entries.chunked(2).forEach { rowSubjects ->
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          val newsCount = state.allConcepts.count { it.subjectEnum == Subject.NEWS }
+          val caCount = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS }
+          listOf(
+            Triple(null, if (isHindi) "सभी (${state.allConcepts.size})" else "All (${state.allConcepts.size})", CognitiveTeal),
+            Triple(Subject.NEWS, if (isHindi) "🔴 ख़बरें ($newsCount)" else "🔴 Live News ($newsCount)", Subject.NEWS.accentColor(isDark)),
+            Triple(Subject.CURRENT_AFFAIRS, if (isHindi) "🎯 CA ($caCount)" else "🎯 Exam CA ($caCount)", Subject.CURRENT_AFFAIRS.accentColor(isDark)),
+          ).forEach { (trk, lbl, col) ->
+            val selected = trackFilter == trk
+            FilterChip(
+              selected = selected,
+              onClick = {
+                trackFilterName = trk?.name
+                if (trk == Subject.NEWS) examFilterName = null
+              },
+              label = { Text(lbl, fontSize = 11.5.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) },
+              colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+              ),
+              border = FilterChipDefaults.filterChipBorder(
+                enabled = true,
+                selected = selected,
+                borderColor = col.copy(alpha = 0.4f),
+                selectedBorderColor = Color.Transparent,
+              ),
+            )
+          }
+        }
+        ExamTrack.entries.chunked(2).forEach { rowExams ->
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            rowSubjects.forEach { subj ->
-              val totalInSubj = state.allConcepts.count { it.subjectEnum == subj }
-              val mastered = state.allConcepts.count { it.subjectEnum == subj && it.id in s.learnedIds }
-              val rawPct = if (totalInSubj == 0) 0f else mastered.toFloat() / totalInSubj.toFloat()
-              val animatedPct by animateFloatAsState(rawPct, tween(600), label = "prog_${subj.key}")
-              val accent = subj.accentColor(isDark)
-              val selected = subjFilter == subj
-              val bannerRes = when (subj) {
-                Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
-                Subject.GEOGRAPHY -> R.drawable.banner_geography
-                Subject.SOCIOLOGY -> R.drawable.banner_sociology
-                Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
-              }
+            rowExams.forEach { exam ->
+              val totalInExam = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam }
+              val mastered = state.allConcepts.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam && it.id in s.learnedIds }
+              val rawPct = if (totalInExam == 0) 0f else mastered.toFloat() / totalInExam.toFloat()
+              val animatedPct by animateFloatAsState(rawPct, tween(600), label = "prog_${exam.key}")
+              val accent = exam.accentColor(isDark)
+              val selected = examFilter == exam
               Surface(
                 modifier = Modifier
                   .weight(1f)
                   .clip(RoundedCornerShape(16.dp))
-                  .clickable(role = Role.Button) { subjFilterName = if (selected) null else subj.name },
+                  .clickable(role = Role.Button) {
+                    examFilterName = if (selected) null else exam.name
+                    if (!selected) trackFilterName = Subject.CURRENT_AFFAIRS.name
+                  },
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                 shape = RoundedCornerShape(16.dp),
                 border = BorderStroke(
@@ -337,22 +375,27 @@ fun ExploreScreen(
               ) {
                 Column {
                   Box(modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                    Image(painter = painterResource(id = bannerRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.56f)))
+                    Image(
+                      painter = painterResource(id = R.drawable.banner_current_affairs),
+                      contentDescription = null,
+                      contentScale = ContentScale.Crop,
+                      modifier = Modifier.fillMaxSize(),
+                    )
+                    Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.58f)))
                     Column(
                       modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
                       verticalArrangement = Arrangement.SpaceBetween,
                     ) {
                       Text(
-                        text = if (isHindi) subj.labelHi else subj.labelEn,
-                        fontSize = 11.5.sp,
+                        text = if (isHindi) exam.labelHi else exam.labelEn,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = if (selected) GrowthGold else Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                       )
                       Text(
-                        text = "$mastered / $totalInSubj",
+                        text = "$mastered / $totalInExam",
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White.copy(alpha = 0.9f),
@@ -379,12 +422,12 @@ fun ExploreScreen(
       val savedCount = remember(s.bookmarkedIds, validIds) { s.bookmarkedIds.count { it in validIds } }
       val weakCount = remember(s.weakIds, validIds) { s.weakIds.count { it in validIds } }
       LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (subjFilter != null) {
+        if (examFilter != null) {
           item {
             FilterChip(
               selected = true,
-              onClick = { subjFilterName = null },
-              label = { Text("${if (isHindi) subjFilter.labelHi else subjFilter.shortTag} ✕", fontSize = 12.sp, fontWeight = FontWeight.Bold) },
+              onClick = { examFilterName = null },
+              label = { Text("${if (isHindi) examFilter.labelHi else examFilter.shortTag} ✕", fontSize = 12.sp, fontWeight = FontWeight.Bold) },
               colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                 selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -479,8 +522,14 @@ fun ExploreScreen(
         Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+              val pillText = if (concept.subjectEnum == Subject.NEWS) {
+                "${concept.subjectEnum.tag(isHindi)} • ${concept.sourceName.ifBlank { concept.dateLabel }}"
+              } else {
+                val eTag = concept.examEnum?.shortTag ?: concept.subjectEnum.tag(isHindi)
+                "$eTag • ${concept.dateLabel.ifBlank { if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn }}"
+              }
               PillBadge(
-                "${concept.subjectEnum.tag(isHindi)} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn}",
+                pillText,
                 concept.subjectEnum.tintColor(isDark),
                 accent,
               )
@@ -534,7 +583,7 @@ fun ExploreScreen(
               color = MaterialTheme.colorScheme.onSurface,
             )
           }
-          if (s.language != AppLanguage.ENGLISH) {
+          if (s.language != AppLanguage.ENGLISH && (s.language == AppLanguage.HINDI || concept.termHi != concept.termEn)) {
             Text(
               text = concept.termHi,
               fontFamily = if (isHindi) EditorialSerif else MaterialTheme.typography.titleMedium.fontFamily,
@@ -548,12 +597,38 @@ fun ExploreScreen(
           if (s.language != AppLanguage.HINDI) {
             Text(concept.definitionEn, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
           }
-          if (s.language != AppLanguage.ENGLISH) {
+          if (s.language != AppLanguage.ENGLISH && (s.language == AppLanguage.HINDI || concept.definitionHi != concept.definitionEn)) {
             Text(concept.definitionHi, fontSize = 13.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
           }
 
           AnimatedVisibility(visible = isExpanded) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+              val newsThumb = if (concept.imageUrl.isNotBlank()) rememberRemoteNewsImage(concept.imageUrl) else null
+              if (newsThumb != null) {
+                Box(modifier = Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(12.dp))) {
+                  Image(
+                    bitmap = newsThumb,
+                    contentDescription = concept.imageCredit.ifBlank { concept.termEn },
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                  )
+                  if (concept.imageCredit.isNotBlank()) {
+                    Surface(
+                      modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
+                      shape = RoundedCornerShape(50),
+                      color = Color.Black.copy(alpha = 0.68f),
+                    ) {
+                      Text(
+                        text = "📷 ${if (isHindi) concept.imageCredit.replace("Photo:", "श्रेय:") else concept.imageCredit}",
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                      )
+                    }
+                  }
+                }
+              }
               Box(
                 modifier = Modifier
                   .fillMaxWidth()
@@ -782,7 +857,7 @@ fun ExploreScreen(
                   color = tealTextColor(isDark),
                 )
               }
-              if (concept.subjectEnum == Subject.CURRENT_AFFAIRS) {
+              if (concept.isNewsOrCa) {
                 val followed = concept.id in s.followedIds
                 Box(
                   modifier = Modifier
@@ -831,10 +906,10 @@ fun ExploreScreen(
   }
 }
 
-private fun masteryRatio(all: List<Concept>, learned: Set<String>, subject: Subject): Float {
-  val total = all.count { it.subjectEnum == subject }
+private fun examMasteryRatio(all: List<Concept>, learned: Set<String>, exam: ExamTrack): Float {
+  val total = all.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam }
   if (total == 0) return 0f
-  return all.count { it.subjectEnum == subject && it.id in learned }.toFloat() / total.toFloat()
+  return all.count { it.subjectEnum == Subject.CURRENT_AFFAIRS && it.examEnum == exam && it.id in learned }.toFloat() / total.toFloat()
 }
 
 @Composable
@@ -917,10 +992,10 @@ private fun MasteryRadarChart(
     val rightLbl = vertex(angles[1], 1.38f)
     val botLbl = vertex(angles[2], 1.40f)
     val leftLbl = vertex(angles[3], 1.38f)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "राज." else "POL", topLbl.x, topLbl.y, textPaint)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "भू." else "GEO", rightLbl.x, rightLbl.y + 3f, textPaint)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "सम." else "SOC", botLbl.x, botLbl.y, textPaint)
-    drawContext.canvas.nativeCanvas.drawText(if (isHindi) "समसा." else "CA", leftLbl.x, leftLbl.y + 3f, textPaint)
+    drawContext.canvas.nativeCanvas.drawText("UPSC", topLbl.x, topLbl.y, textPaint)
+    drawContext.canvas.nativeCanvas.drawText("RAIL", rightLbl.x, rightLbl.y + 3f, textPaint)
+    drawContext.canvas.nativeCanvas.drawText("SSC", botLbl.x, botLbl.y, textPaint)
+    drawContext.canvas.nativeCanvas.drawText("BANK", leftLbl.x, leftLbl.y + 3f, textPaint)
   }
 }
 

@@ -40,6 +40,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -81,8 +84,10 @@ import com.cognitiveprep.app.data.ConceptExtras
 import com.cognitiveprep.app.data.GlossaryEntry
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Concept
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
+import com.cognitiveprep.app.utils.rememberRemoteNewsImage
 import com.cognitiveprep.app.ui.components.AnimatedAudioWaveform
 import com.cognitiveprep.app.ui.components.AnimatedProgressRing
 import com.cognitiveprep.app.ui.components.CognitivePrepBrandRow
@@ -112,6 +117,8 @@ fun HomeScreen(
   state: MainUiState,
   onLanguageChange: (AppLanguage) -> Unit,
   onSubjectChange: (Subject) -> Unit,
+  onExamChange: (ExamTrack) -> Unit,
+  onRefreshLiveNews: () -> Unit,
   onToggleLearned: (String) -> Unit,
   onToggleBookmark: (String) -> Unit,
   onToggleFollowUp: (String) -> Unit,
@@ -137,9 +144,9 @@ fun HomeScreen(
   var showLangBar by rememberSaveable { mutableStateOf(false) }
   var showAdvanceConfirm by rememberSaveable { mutableStateOf(false) }
 
-  // Reset pager safely when active subject, day, difficulty, or batch changes (unless deep-linking)
-  val batchKey = remember(s.activeSubject, s.cycleDay, s.difficulty, batch.size, batch.firstOrNull()?.id) {
-    "${s.activeSubject.key}-${s.cycleDay}-${s.difficulty.key}-${batch.size}-${batch.firstOrNull()?.id}"
+  // Reset pager safely when active track, exam, day, or batch changes (unless deep-linking)
+  val batchKey = remember(s.activeSubject, s.activeExam, s.cycleDay, batch.size, batch.firstOrNull()?.id) {
+    "${s.activeSubject.key}-${s.activeExam.key}-${s.cycleDay}-${batch.size}-${batch.firstOrNull()?.id}"
   }
   LaunchedEffect(batchKey) {
     if (state.deepLinkConceptId == null && batch.isNotEmpty()) {
@@ -409,57 +416,125 @@ fun HomeScreen(
           }
         }
 
-        // Subject filter chips row (auto-scrolls to active subject chip)
-        val subjectRowState = rememberLazyListState()
-        LaunchedEffect(s.activeSubject) {
-          val idx = Subject.entries.indexOf(s.activeSubject)
-          if (idx >= 0) subjectRowState.animateScrollToItem(idx)
-        }
-        LazyRow(state = subjectRowState, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          items(Subject.entries) { subj ->
-            val active = subj == s.activeSubject
-            val accent = subj.accentColor(isDark)
-            val iconRes = when (subj) {
-              Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
-              Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
-              Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
-              Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
-            }
+        // Clean 2-Option Selector: Live News vs Exam CA + 1-tap Exam Switcher / Live Refresh
+        var showExamMenu by rememberSaveable { mutableStateOf(false) }
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Subject.activeTracks.forEach { track ->
+            val active = track == s.activeSubject
+            val accent = track.accentColor(isDark)
             FilterChip(
               selected = active,
               onClick = {
-                onSubjectChange(subj)
+                onSubjectChange(track)
                 scope.launch { pagerState.scrollToPage(0) }
               },
               label = {
                 Text(
-                  text = if (isHindi) subj.labelHi else subj.labelEn,
+                  text = when {
+                    track == Subject.NEWS && isHindi -> "🔴 ताज़ा ख़बरें"
+                    track == Subject.NEWS -> "🔴 Live News"
+                    isHindi -> "🎯 ${s.activeExam.shortTag} CA"
+                    else -> "🎯 CA • ${s.activeExam.shortTag}"
+                  },
                   fontSize = 12.sp,
-                  fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                )
-              },
-              leadingIcon = {
-                Icon(
-                  painter = painterResource(id = iconRes),
-                  contentDescription = null,
-                  modifier = Modifier.size(16.dp),
+                  fontWeight = if (active) FontWeight.ExtraBold else FontWeight.SemiBold,
+                  maxLines = 1,
                 )
               },
               colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                 labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                iconColor = accent,
               ),
               border = FilterChipDefaults.filterChipBorder(
                 enabled = true,
                 selected = active,
-                borderColor = MaterialTheme.colorScheme.outlineVariant,
+                borderColor = accent.copy(alpha = 0.45f),
                 selectedBorderColor = Color.Transparent,
               ),
             )
+          }
+
+          Spacer(modifier = Modifier.weight(1f))
+
+          if (s.activeSubject == Subject.NEWS) {
+            Surface(
+              modifier = Modifier
+                .heightIn(min = 40.dp)
+                .clip(RoundedCornerShape(50))
+                .clickable(role = Role.Button, enabled = !state.isSyncingLiveNews) {
+                  onRefreshLiveNews()
+                },
+              color = if (isDark) Color(0xFF0E2F33) else Color(0xFFE0F4F6),
+              shape = RoundedCornerShape(50),
+              border = BorderStroke(1.dp, CognitiveTeal.copy(alpha = 0.6f)),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                if (state.isSyncingLiveNews) {
+                  CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp, color = CognitiveTeal)
+                }
+                Text(
+                  text = if (state.isSyncingLiveNews) {
+                    if (isHindi) "अपडेट..." else "Syncing..."
+                  } else {
+                    if (isHindi) "↻ लाइव ख़बरें" else "↻ Live"
+                  },
+                  fontSize = 11.5.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = tealTextColor(isDark),
+                )
+              }
+            }
+          } else {
+            Box {
+              Surface(
+                modifier = Modifier
+                  .heightIn(min = 40.dp)
+                  .clip(RoundedCornerShape(50))
+                  .clickable(role = Role.Button) { showExamMenu = true },
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = RoundedCornerShape(50),
+                border = BorderStroke(1.dp, GrowthGold.copy(alpha = 0.55f)),
+              ) {
+                Text(
+                  text = "${s.activeExam.shortTag} ▾",
+                  fontSize = 11.5.sp,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = MaterialTheme.colorScheme.onSecondaryContainer,
+                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+              }
+              DropdownMenu(
+                expanded = showExamMenu,
+                onDismissRequest = { showExamMenu = false },
+              ) {
+                ExamTrack.entries.forEach { exam ->
+                  DropdownMenuItem(
+                    text = {
+                      Text(
+                        text = if (isHindi) "${exam.labelHi} — ${exam.pyqFocusHi}" else "${exam.labelEn} — ${exam.pyqFocusEn}",
+                        fontSize = 12.5.sp,
+                        fontWeight = if (exam == s.activeExam) FontWeight.Bold else FontWeight.Normal,
+                      )
+                    },
+                    onClick = {
+                      showExamMenu = false
+                      onExamChange(exam)
+                      scope.launch { pagerState.scrollToPage(0) }
+                    },
+                  )
+                }
+              }
+            }
           }
         }
 
@@ -687,35 +762,53 @@ private fun FlipStoryFlashcard(
     val showBack = rotation > 90f
     val faceScrollState = remember(concept.id, showBack) { ScrollState(0) }
     Column(modifier = Modifier.fillMaxSize().graphicsLayer { rotationY = if (showBack) 180f else 0f }) {
+      val newsPhoto = rememberRemoteNewsImage(concept.imageUrl)
+      val isNewsCard = concept.subjectEnum == Subject.NEWS
       val bannerRes = when (concept.subjectEnum) {
+        Subject.NEWS, Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
         Subject.POLITICAL_SCIENCE -> R.drawable.banner_polity
         Subject.GEOGRAPHY -> R.drawable.banner_geography
         Subject.SOCIOLOGY -> R.drawable.banner_sociology
-        Subject.CURRENT_AFFAIRS -> R.drawable.banner_current_affairs
       }
 
-      // Compact banner on front (80dp), ultra-slim header strip on back (48dp) so MCQ options breathe cleanly
-      Box(modifier = Modifier.fillMaxWidth().height(if (showBack) 48.dp else 80.dp)) {
+      // Taller hero photo for News cards with authentic photo credit; crisp slim header on back
+      val frontBannerHeight = if (isNewsCard && concept.imageUrl.isNotBlank()) 142.dp else 84.dp
+      Box(modifier = Modifier.fillMaxWidth().height(if (showBack) 48.dp else frontBannerHeight)) {
         if (!showBack) {
-          Image(
-            painter = painterResource(id = bannerRes),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-              .fillMaxSize()
-              .graphicsLayer {
-                scaleX = 1.12f
-                scaleY = 1.12f
-                translationX = pageOffsetProvider() * 44f
-              },
-          )
+          if (newsPhoto != null) {
+            Image(
+              bitmap = newsPhoto,
+              contentDescription = concept.imageCredit.ifBlank { concept.termEn },
+              contentScale = ContentScale.Crop,
+              modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                  scaleX = 1.06f
+                  scaleY = 1.06f
+                  translationX = pageOffsetProvider() * 32f
+                },
+            )
+          } else {
+            Image(
+              painter = painterResource(id = bannerRes),
+              contentDescription = null,
+              contentScale = ContentScale.Crop,
+              modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                  scaleX = 1.12f
+                  scaleY = 1.12f
+                  translationX = pageOffsetProvider() * 44f
+                },
+            )
+          }
           Box(
             modifier = Modifier
               .fillMaxSize()
               .background(
                 Brush.verticalGradient(
                   0.0f to Color.Black.copy(alpha = 0.25f),
-                  0.70f to Color.Black.copy(alpha = 0.50f),
+                  0.68f to Color.Black.copy(alpha = 0.45f),
                   1.0f to cardSurface,
                 ),
               ),
@@ -740,26 +833,28 @@ private fun FlipStoryFlashcard(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
+            val badgeLabel = if (isNewsCard) {
+              val srcShort = concept.sourceName.ifBlank { if (isHindi) "ताज़ा ख़बर" else "LIVE NEWS" }
+              if (concept.isLiveRss) "🔴 LIVE • $srcShort" else "📰 $srcShort"
+            } else {
+              val examTag = concept.examEnum?.shortTag ?: "CA"
+              val datePart = concept.dateLabel.ifBlank { if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn.uppercase() }
+              "🎯 $examTag • $datePart"
+            }
             PillBadge(
-              text = "${concept.subjectEnum.tag(isHindi)} • ${if (isHindi) concept.difficultyEnum.labelHi else concept.difficultyEnum.labelEn.uppercase()}",
-              bgColor = Color.Black.copy(alpha = 0.62f),
+              text = badgeLabel,
+              bgColor = Color.Black.copy(alpha = 0.66f),
               textColor = Color.White,
             )
             if (concept.followUps.isNotEmpty() && !showBack) {
               PillBadge(
-                text = if (isHindi) "🔄 अपडेट (${concept.followUps.size})" else "🔄 Update (${concept.followUps.size})",
+                text = if (isHindi) "🔄 ${concept.followUps.size}" else "🔄 ${concept.followUps.size}",
                 bgColor = CognitiveTeal,
-                textColor = MidnightNavy,
-              )
-            } else if (isFreshConcept(concept.verification.verifiedAt) && !showBack) {
-              PillBadge(
-                text = if (isHindi) "✨ नया" else "✨ New",
-                bgColor = GrowthGold,
                 textColor = MidnightNavy,
               )
             }
           }
-          Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically) {
+          Row(horizontalArrangement = Arrangement.spacedBy((-4).dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
               modifier = Modifier
                 .size(48.dp)
@@ -848,6 +943,23 @@ private fun FlipStoryFlashcard(
             }
           }
         }
+        if (!showBack && concept.imageCredit.isNotBlank()) {
+          Surface(
+            modifier = Modifier
+              .align(Alignment.BottomEnd)
+              .padding(horizontal = 10.dp, vertical = 6.dp),
+            shape = RoundedCornerShape(50),
+            color = Color.Black.copy(alpha = 0.68f),
+          ) {
+            Text(
+              text = "📷 ${if (isHindi) concept.imageCredit.replace("Photo:", "श्रेय:") else concept.imageCredit}",
+              fontSize = 9.5.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = Color.White,
+              modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+          }
+        }
       }
 
       Column(
@@ -866,7 +978,7 @@ private fun FlipStoryFlashcard(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
           )
-          if (language == AppLanguage.BOTH) {
+          if (language == AppLanguage.BOTH && concept.termHi.isNotBlank() && concept.termHi != concept.termEn) {
             Text(
               text = concept.termHi,
               fontSize = 14.5.sp,
@@ -892,11 +1004,26 @@ private fun FlipStoryFlashcard(
             fontWeight = FontWeight.Bold,
             color = tealTextColor(isDark),
           )
+          val pyqLine = if (isHindi) concept.pyqTagHi else concept.pyqTagEn
+          if (pyqLine.isNotBlank()) {
+            Surface(
+              shape = RoundedCornerShape(10.dp),
+              color = if (isDark) Color(0xFF152942) else Color(0xFFEFF6FF),
+            ) {
+              Text(
+                text = "📊 $pyqLine",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = accent,
+                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+              )
+            }
+          }
 
           if (language != AppLanguage.HINDI) {
             Text(concept.definitionEn, fontSize = 14.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurface)
           }
-          if (language != AppLanguage.ENGLISH) {
+          if (language != AppLanguage.ENGLISH && (language == AppLanguage.HINDI || concept.definitionHi != concept.definitionEn)) {
             Text(concept.definitionHi, fontSize = 13.5.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
           }
 
@@ -1248,23 +1375,23 @@ private fun FlipStoryFlashcard(
         }
       }
       HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
-      val isCurrentAffairs = concept.subjectEnum == Subject.CURRENT_AFFAIRS
+      val isFollowable = concept.isNewsOrCa
       if (!showBack) {
         Row(
           modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 8.dp),
-          horizontalArrangement = Arrangement.spacedBy(if (isCurrentAffairs) 5.dp else 6.dp),
+          horizontalArrangement = Arrangement.spacedBy(if (isFollowable) 5.dp else 6.dp),
         ) {
           SecondaryCardPill(
             label = if (isPlayingThisCard) (if (isHindi) "रोकें" else "Stop") else (if (isHindi) "सुनें" else "Listen"),
             active = isPlayingThisCard,
             showWaveform = isPlayingThisCard,
             onClick = onSpeak,
-            compact = isCurrentAffairs,
+            compact = isFollowable,
             modifier = Modifier.weight(1f),
           )
-          if (isCurrentAffairs) {
+          if (isFollowable) {
             SecondaryCardPill(
               label = when {
                 isFollowed && isHindi -> "फ़ॉलो ✓"
@@ -1284,7 +1411,7 @@ private fun FlipStoryFlashcard(
             active = false,
             showWaveform = false,
             onClick = onFlip,
-            compact = isCurrentAffairs,
+            compact = isFollowable,
             modifier = Modifier.weight(1f),
           )
           CardPrimaryActionPill(

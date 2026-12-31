@@ -8,6 +8,7 @@ import com.cognitiveprep.app.data.SettingsStore
 import com.cognitiveprep.app.model.AppLanguage
 import com.cognitiveprep.app.model.Concept
 import com.cognitiveprep.app.model.Difficulty
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.model.UserSettings
 import com.cognitiveprep.app.notifications.NotificationHelper
@@ -36,11 +37,13 @@ enum class QuizConfidence(val labelEn: String, val labelHi: String) {
 
 data class MainUiState(
   val isLoading: Boolean = true,
+  val isSyncingLiveNews: Boolean = false,
   val settings: UserSettings = UserSettings(),
   val allConcepts: List<Concept> = emptyList(),
   val dailyBatch: List<Concept> = emptyList(),
   val quizBatch: List<Concept> = emptyList(),
-  val quizSubject: Subject = Subject.POLITICAL_SCIENCE,
+  val quizSubject: Subject = Subject.CURRENT_AFFAIRS,
+  val quizExam: ExamTrack = ExamTrack.UPSC,
   val quizIndex: Int = 0,
   val quizAnswers: Map<String, Int> = emptyMap(),
   val quizConfidence: Map<String, QuizConfidence> = emptyMap(),
@@ -109,6 +112,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
       }
 
+      launch {
+        repo.syncLiveOfficialNews()
+      }
+
       combine(
         ContentRepository.conceptsFlow,
         store.settingsFlow,
@@ -129,11 +136,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
           pinnedSessionId.value = null
         }
 
-        // If deep-link targets another subject, align store subject reactively even on cold start
-        val targetSubject = if (deepFound != null && deepFound.subjectEnum != settings.activeSubject) {
+        // If deep-link targets News/CA, align track + exam reactively
+        val targetSubject = if (deepFound != null && deepFound.isNewsOrCa && deepFound.subjectEnum != settings.activeSubject) {
           launch { store.setSubject(deepFound.subjectEnum) }
           deepFound.subjectEnum
         } else settings.activeSubject
+
+        val deepExam = deepFound?.examEnum
+        val targetExam = if (deepExam != null && deepExam != settings.activeExam) {
+          launch { store.setExamTrack(deepExam) }
+          deepExam
+        } else settings.activeExam
 
         val effectivePin = deepFound?.id ?: sessionPin?.takeIf { pin ->
           concepts.any { it.id == pin && it.subjectEnum == targetSubject }
@@ -142,6 +155,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val daily = repo.buildDailyBatch(
           allConcepts = concepts,
           subject = targetSubject,
+          exam = targetExam,
           difficulty = settings.difficulty,
           dailyGoal = settings.dailyGoal,
           cycleDay = settings.cycleDay,
@@ -149,32 +163,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
         val quiz = repo.buildQuizBatch(
           allConcepts = concepts,
-          subject = targetSubject,
+          exam = targetExam,
           difficulty = settings.difficulty,
           learnedIds = settings.learnedIds,
           weakIds = settings.weakIds,
           dailyGoal = settings.dailyGoal,
         )
         _uiState.update { state ->
-          val sameSubjectInProgress =
-            state.quizSubject == targetSubject && (state.quizAnswers.isNotEmpty() || state.quizFinished)
-          val nextQuizBatch = if (sameSubjectInProgress) state.quizBatch else quiz
+          val sameExamInProgress =
+            state.quizExam == targetExam && (state.quizAnswers.isNotEmpty() || state.quizFinished)
+          val nextQuizBatch = if (sameExamInProgress) state.quizBatch else quiz
           val safeQuizIndex = if (nextQuizBatch.isEmpty()) 0 else {
-            if (sameSubjectInProgress) state.quizIndex.coerceIn(0, nextQuizBatch.lastIndex) else 0
+            if (sameExamInProgress) state.quizIndex.coerceIn(0, nextQuizBatch.lastIndex) else 0
           }
           state.copy(
             settings = settings,
             allConcepts = concepts,
             dailyBatch = daily,
             quizBatch = nextQuizBatch,
-            quizSubject = targetSubject,
+            quizSubject = Subject.CURRENT_AFFAIRS,
+            quizExam = targetExam,
             quizIndex = safeQuizIndex,
-            quizAnswers = if (sameSubjectInProgress) state.quizAnswers else emptyMap(),
-            quizConfidence = if (sameSubjectInProgress) state.quizConfidence else emptyMap(),
-            selectedConfidence = if (sameSubjectInProgress) state.selectedConfidence else null,
-            quizFinished = if (sameSubjectInProgress) state.quizFinished else false,
-            quizScore = if (sameSubjectInProgress) state.quizScore else 0,
-            highConfidenceMisses = if (sameSubjectInProgress) state.highConfidenceMisses else 0,
+            quizAnswers = if (sameExamInProgress) state.quizAnswers else emptyMap(),
+            quizConfidence = if (sameExamInProgress) state.quizConfidence else emptyMap(),
+            selectedConfidence = if (sameExamInProgress) state.selectedConfidence else null,
+            quizFinished = if (sameExamInProgress) state.quizFinished else false,
+            quizScore = if (sameExamInProgress) state.quizScore else 0,
+            highConfidenceMisses = if (sameExamInProgress) state.highConfidenceMisses else 0,
             deepLinkConceptId = deepFound?.id,
             flippedConceptIds = if (deepFound != null && deepFlip) state.flippedConceptIds + deepFound.id else state.flippedConceptIds,
           )
@@ -290,9 +305,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     pinnedSessionId.value = null
     _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap()) }
     store.setSubject(subject)
-    // Always synchronize Quiz strictly to the student's selected subject
-    resetQuizInternal(subject = subject)
+    if (subject == Subject.NEWS && _uiState.value.allConcepts.none { it.isLiveRss }) {
+      repo.syncLiveOfficialNews()
+    }
     DailySparkWidget.requestRefresh(getApplication())
+  }
+
+  fun setExamTrack(exam: ExamTrack) = viewModelScope.launch {
+    pinnedSessionId.value = null
+    _uiState.update { it.copy(flippedConceptIds = emptySet(), backQuizChoices = emptyMap()) }
+    store.setExamTrack(exam)
+    resetQuizInternal(exam = exam)
+    DailySparkWidget.requestRefresh(getApplication())
+  }
+
+  fun refreshLiveNews() = viewModelScope.launch {
+    if (_uiState.value.isSyncingLiveNews) return@launch
+    _uiState.update { it.copy(isSyncingLiveNews = true) }
+    val isHindi = _uiState.value.settings.language == AppLanguage.HINDI
+    val liveResult = repo.syncLiveOfficialNews()
+    val url = _uiState.value.settings.remoteFeedUrl
+    if (url.startsWith("https://")) {
+      repo.syncFromRemote(url)
+    }
+    _uiState.update { it.copy(isSyncingLiveNews = false) }
+    liveResult.fold(
+      onSuccess = { count ->
+        showMessage(
+          when {
+            count > 0 && isHindi -> "🔴 $count ताज़ा आधिकारिक ख़बरें अपडेट हुईं (PIB/DD/RBI)"
+            count > 0 -> "🔴 Updated $count live official stories (PIB / DD News / RBI)"
+            isHindi -> "ताज़ा ख़बरें पहले से अपडेटेड हैं"
+            else -> "Live news is already up to date"
+          },
+        )
+      },
+      onFailure = {
+        showMessage(if (isHindi) "नेटवर्क उपलब्ध नहीं — ऑफलाइन कार्ड दिखाए जा रहे हैं" else "Offline — showing cached verified cards")
+      },
+    )
   }
 
   fun setDifficulty(difficulty: Difficulty) = viewModelScope.launch {
@@ -574,13 +625,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   private fun resetQuizInternal(
-    subject: Subject = _uiState.value.settings.activeSubject,
+    exam: ExamTrack = _uiState.value.settings.activeExam,
     difficulty: Difficulty = _uiState.value.settings.difficulty,
   ) {
     val state = _uiState.value
     val fresh = repo.buildQuizBatch(
       allConcepts = state.allConcepts,
-      subject = subject,
+      exam = exam,
       difficulty = difficulty,
       learnedIds = state.settings.learnedIds,
       weakIds = state.settings.weakIds,
@@ -589,7 +640,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     _uiState.update {
       it.copy(
         quizBatch = fresh,
-        quizSubject = subject,
+        quizSubject = Subject.CURRENT_AFFAIRS,
+        quizExam = exam,
         quizIndex = 0,
         quizAnswers = emptyMap(),
         quizConfidence = emptyMap(),

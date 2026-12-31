@@ -32,11 +32,12 @@ class DailySparkWidget : AppWidgetProvider() {
         val repo = ContentRepository(context.applicationContext)
         val settings = store.getCurrent()
         val batch = repo.buildDailyBatch(
-          repo.loadAllApprovedConcepts(),
-          settings.activeSubject,
-          settings.difficulty,
-          settings.dailyGoal,
-          settings.cycleDay,
+          allConcepts = repo.loadAllApprovedConcepts(),
+          subject = settings.activeSubject,
+          exam = settings.activeExam,
+          difficulty = settings.difficulty,
+          dailyGoal = settings.dailyGoal,
+          cycleDay = settings.cycleDay,
         )
         val concept = batch.firstOrNull()
         val launchIntent = Intent(context, MainActivity::class.java).apply {

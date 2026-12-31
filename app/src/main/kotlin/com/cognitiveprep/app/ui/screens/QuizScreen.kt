@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cognitiveprep.app.R
 import com.cognitiveprep.app.model.AppLanguage
+import com.cognitiveprep.app.model.ExamTrack
 import com.cognitiveprep.app.model.Subject
 import com.cognitiveprep.app.ui.MainUiState
 import com.cognitiveprep.app.ui.QuizConfidence
@@ -84,7 +85,7 @@ fun QuizScreen(
   onPickAnswer: (String, Int) -> Unit,
   onNextStep: () -> Unit,
   onShareScore: () -> Unit,
-  onSelectSubject: (Subject) -> Unit,
+  onSelectExam: (ExamTrack) -> Unit,
   onConsumeConfetti: () -> Unit,
   onRestartCycle: () -> Unit,
 ) {
@@ -93,8 +94,8 @@ fun QuizScreen(
   val s = state.settings
   val lang = s.language
   val isHindi = lang == AppLanguage.HINDI
-  val quizSubject = state.quizSubject
-  val accent = quizSubject.accentColor(isDark)
+  val quizExam = state.quizExam
+  val accent = quizExam.accentColor(isDark)
   val total = state.quizBatch.size
   val current = state.quizBatch.getOrNull(state.quizIndex)
   val progress = if (total == 0) 0f else ((state.quizIndex + 1).toFloat() / total.toFloat())
@@ -126,8 +127,8 @@ fun QuizScreen(
             color = MaterialTheme.colorScheme.onSurface,
           )
           Text(
-            text = if (isHindi) "${quizSubject.labelHi} • ${s.difficulty.labelHi}"
-            else "${quizSubject.labelEn} • ${s.difficulty.labelEn}",
+            text = if (isHindi) "${quizExam.labelHi} • PYQ पैटर्न"
+            else "${quizExam.labelEn} • PYQ Pattern",
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -148,40 +149,27 @@ fun QuizScreen(
         trackColor = MaterialTheme.colorScheme.outlineVariant,
       )
 
-      val quizSubjectRowState = rememberLazyListState()
-      LaunchedEffect(s.activeSubject) {
-        val idx = Subject.entries.indexOf(s.activeSubject)
-        if (idx >= 0) quizSubjectRowState.animateScrollToItem(idx)
+      val quizExamRowState = rememberLazyListState()
+      LaunchedEffect(s.activeExam) {
+        val idx = ExamTrack.entries.indexOf(s.activeExam)
+        if (idx >= 0) quizExamRowState.animateScrollToItem(idx)
       }
       LazyRow(
-        state = quizSubjectRowState,
+        state = quizExamRowState,
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        items(Subject.entries) { subj ->
-          val selected = subj == s.activeSubject
-          val chipAccent = subj.accentColor(isDark)
-          val iconRes = when (subj) {
-            Subject.POLITICAL_SCIENCE -> R.drawable.ic_subj_polity
-            Subject.GEOGRAPHY -> R.drawable.ic_subj_geo
-            Subject.SOCIOLOGY -> R.drawable.ic_subj_soc
-            Subject.CURRENT_AFFAIRS -> R.drawable.ic_subj_ca
-          }
+        items(ExamTrack.entries) { exam ->
+          val selected = exam == s.activeExam
+          val chipAccent = exam.accentColor(isDark)
           FilterChip(
             selected = selected,
-            onClick = { onSelectSubject(subj) },
+            onClick = { onSelectExam(exam) },
             label = {
               Text(
-                text = if (isHindi) subj.labelHi else subj.labelEn,
+                text = if (isHindi) exam.labelHi else exam.labelEn,
                 fontSize = 12.sp,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-              )
-            },
-            leadingIcon = {
-              Icon(
-                painter = painterResource(id = iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
               )
             },
             colors = FilterChipDefaults.filterChipColors(
