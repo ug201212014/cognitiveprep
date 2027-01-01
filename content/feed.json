@@ -1,5 +1,249 @@
 [
   {
+    "id": "news-032",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Delimitation Panel Seeks Associate Members",
+    "termHi": "परिसीमन पैनल ने सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा",
+    "definitionEn": "The Delimitation Commission chief wrote to Lok Sabha speakers and State Assemblies to nominate associate members, comprising five MPs and five MLAs per State.",
+    "definitionHi": "परिसीमन आयोग के प्रमुख ने लोकसभा अध्यक्षों और राज्यों की विधानसभाओं को प्रत्येक राज्य से पांच सांसदों और पांच विधायकों वाले सहयोगी सदस्यों को नामित करने के लिए पत्र लिखा है।",
+    "exampleEn": "For states with fewer than five Lok Sabha seats, all respective Lok Sabha MPs will become associate members along with five MLAs.",
+    "exampleHi": "पांच से कम लोकसभा सीटों वाले राज्यों और केंद्रशासित प्रदेशों के लिए, सभी लोकसभा सांसद पांच विधायकों के साथ सहयोगी सदस्य बनेंगे।",
+    "takeawayEn": "Delimitation panel asks states to nominate 5 MPs and 5 MLAs as associate members.",
+    "takeawayHi": "परिसीमन पैनल ने राज्यों से 5 सांसदों और 5 विधायकों को सहयोगी सदस्य बनाने को कहा।",
+    "staticLinkEn": "Delimitation Commission is set up under the Delimitation Commission Act to redraw parliamentary and assembly constituencies.",
+    "staticLinkHi": "परिसीमन आयोग का गठन संसदीय और विधानसभा निर्वाचन क्षेत्रों के पुनर्निर्धारण के लिए परिसीमन आयोग अधिनियम के तहत किया जाता है।",
+    "pyqTagEn": "UPSC & SSC frequently test constitutional provisions and procedures related to the Delimitation Commission in Indian Polity.",
+    "pyqTagHi": "यूपीएससी और एसएससी भारतीय राजव्यवस्था में परिसीमन आयोग से संबंधित संवैधानिक प्रावधानों और प्रक्रियाओं का परीक्षण करते हैं।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/delimitation-panel-chief-writes-to-lok-sabha-speakers-statesuts-assemblies-to-nominate-associate-members/article71880229.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/3ed6lc/article71880290.ece/alternates/LANDSCAPE_1200/20261231077L.jpg",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2027-01-01",
+    "quiz": {
+      "questionEn": "How many MPs and MLAs are typically nominated as associate members from each State for the Delimitation panel?",
+      "questionHi": "परिसीमन पैनल के लिए प्रत्येक राज्य से आमतौर पर कितने सांसदों और विधायकों को सहयोगी सदस्यों के रूप में नामित किया जाता है?",
+      "optionsEn": [
+        "2 MPs and 2 MLAs",
+        "5 MPs and 5 MLAs",
+        "10 MPs and 10 MLAs",
+        "3 MPs and 3 MLAs"
+      ],
+      "optionsHi": [
+        "2 सांसद और 2 विधायक",
+        "5 सांसद और 5 विधायक",
+        "10 सांसद और 10 विधायक",
+        "3 सांसद और 3 विधायक"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The nominated associated members will be five MPs and five MLAs from each State.",
+      "explanationHi": "नामित किए जाने वाले सहयोगी सदस्य प्रत्येक राज्य से पांच सांसद और पांच विधायक होंगे।"
+    },
+    "publishedAtEpochMs": 1798813046306,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2027-01-01"
+    }
+  },
+  {
+    "id": "news-031",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Delimitation Panel Chief Writes for Associate Members",
+    "termHi": "परिसीमन पैनल प्रमुख ने सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा",
+    "definitionEn": "Justice Satish Chandra Sharma (retired), Chairman of the Delimitation Panel, has written to Lok Sabha Speakers and Assemblies of states and union territories to nominate associate members.",
+    "definitionHi": "परिसीमन पैनल के अध्यक्ष न्यायमूर्ति सतीश चंद्र शर्मा (सेवानिवृत्त) ने लोकसभा अध्यक्षों तथा राज्यों और केंद्रशासित प्रदेशों की विधानसभाओं के अध्यक्षों को सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा है।",
+    "exampleEn": "State legislative assemblies and Lok Sabha speakers facilitate the nomination process of associate members for the delimitation exercise as per official directives.",
+    "exampleHi": "आधिकारिक निर्देशों के अनुसार राज्य विधानसभाएं और लोकसभा अध्यक्ष परिसीमन अभ्यास के लिए सहयोगी सदस्यों की नामांकन प्रक्रिया को सुगम बनाते हैं।",
+    "takeawayEn": "Delimitation panel invites associate member nominations from Lok Sabha and state assemblies.",
+    "takeawayHi": "परिसीमन पैनल ने लोकसभा और राज्य विधानसभाओं से सहयोगी सदस्यों के नामांकन आमंत्रित किए।",
+    "staticLinkEn": "Delimitation Commission of India is a high power body entrusted with the task of redrawing boundaries of Lok Sabha and Assembly constituencies under Article 82.",
+    "staticLinkHi": "भारत का परिसीमन आयोग अनुच्छेद 82 के तहत लोकसभा और विधानसभा निर्वाचन क्षेत्रों की सीमाओं को फिर से तय करने का कार्य करता है।",
+    "pyqTagEn": "UPSC and SSC exams frequently test constitutional provisions regarding the Delimitation Commission and constituency re-adjustment.",
+    "pyqTagHi": "यूपीएससी और एसएससी की परीक्षाओं में परिसीमन आयोग और निर्वाचन क्षेत्रों के पुनर्गठन से संबंधित संवैधानिक प्रावधानों पर प्रश्न पूछे जाते हैं।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358315",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2027-01-01",
+    "quiz": {
+      "questionEn": "Who wrote to Lok Sabha Speakers and state/UT assemblies for nominating associate members to the delimitation panel?",
+      "questionHi": "परिसीमन पैनल के लिए सहयोगी सदस्यों को नामांकित करने हेतु लोकसभा अध्यक्षों और राज्य/केंद्रशासित प्रदेशों की विधानसभाओं को किसने पत्र लिखा?",
+      "optionsEn": [
+        "Justice Satish Chandra Sharma",
+        "Chief Election Commissioner",
+        "Speaker of Lok Sabha",
+        "Union Home Secretary"
+      ],
+      "optionsHi": [
+        "न्यायमूर्ति सतीश चंद्र शर्मा",
+        "मुख्य चुनाव आयुक्त",
+        "लोकसभा अध्यक्ष",
+        "केंद्रीय गृह सचिव"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Justice Satish Chandra Sharma (retired), Chairman of the Delimitation Panel, issued letters for nominating associate members.",
+      "explanationHi": "परिसीमन पैनल के अध्यक्ष न्यायमूर्ति सतीश चंद्र शर्मा (सेवानिवृत्त) ने सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा।"
+    },
+    "publishedAtEpochMs": 1798812556299,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite",
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2027-01-01"
+    }
+  },
+  {
+    "id": "news-030",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Left Parties Protest Alleged U.S. Attack on Cuba",
+    "termHi": "वाम दलों ने क्यूबा पर कथित अमेरिकी हमले के खिलाफ प्रदर्शन किया",
+    "definitionEn": "Left parties staged protests in response to an alleged United States attack on Cuba, registering strong political opposition.",
+    "definitionHi": "क्यूबा पर कथित अमेरिकी हमले के जवाब में वाम दलों ने विरोध प्रदर्शन आयोजित किए और कड़ा राजनीतिक विरोध दर्ज कराया।",
+    "exampleEn": "Political organizations and workers gathered to demonstrate against foreign intervention and express solidarity with Cuba.",
+    "exampleHi": "राजनीतिक संगठनों और कार्यकर्ताओं ने विदेशी हस्तक्षेप के खिलाफ प्रदर्शन करने और क्यूबा के साथ एकजुटता व्यक्त करने के लिए एकत्र होकर विरोध जताया।",
+    "takeawayEn": "Left parties protested against the alleged U.S. attack on Cuba.",
+    "takeawayHi": "वाम दलों ने क्यूबा पर कथित अमेरिकी हमले के खिलाफ प्रदर्शन किया।",
+    "staticLinkEn": "Cuba-U.S. relations and international diplomacy serve as key topics in global affairs for competitive exams.",
+    "staticLinkHi": "क्यूबा-अमेरिका संबंध और अंतर्राष्ट्रीय कूटनीति प्रतियोगी परीक्षाओं के लिए वैश्विक मामलों के प्रमुख विषय हैं।",
+    "pyqTagEn": "Frequently relevant for UPSC/State PSC questions regarding international relations and geopolitical protests.",
+    "pyqTagHi": "अंतर्राष्ट्रीय संबंधों और भू-राजनीतिक विरोध प्रदर्शनों से संबंधित यूपीएससी/राज्य पीसीएस प्रश्नों के लिए अक्सर प्रासंगिक।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/karnataka/left-parties-protest-alleged-us-attack-on-cuba/article71880279.ece",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2027-01-01",
+    "quiz": {
+      "questionEn": "Which political groups recently staged protests regarding an alleged attack on Cuba?",
+      "questionHi": "किन राजनीतिक समूहों ने हाल ही में क्यूबा पर कथित हमले को लेकर विरोध प्रदर्शन किया?",
+      "optionsEn": [
+        "Left parties",
+        "Right-wing coalitions",
+        "Independent civic bodies",
+        "Business associations"
+      ],
+      "optionsHi": [
+        "वाम दल",
+        "दक्षिणपंथी गठबंधन",
+        "स्वतंत्र नागरिक निकाय",
+        "व्यापार संघ"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Left parties organized protests against the alleged U.S. attack on Cuba as reported by The Hindu.",
+      "explanationHi": "द हिंदू द्वारा दी गई रिपोर्ट के अनुसार, वाम दलों ने क्यूबा पर कथित अमेरिकी हमले के खिलाफ विरोध प्रदर्शन आयोजित किए।"
+    },
+    "publishedAtEpochMs": 1798812278557,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2027-01-01"
+    }
+  },
+  {
+    "id": "news-029",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Project Cheetah in India",
+    "termHi": "भारत में प्रोजेक्ट चीता",
+    "definitionEn": "Project Cheetah is India's ambitious wildlife reintroduction program aimed at establishing a viable cheetah population in the wild.",
+    "definitionHi": "प्रोजेक्ट चीता वन्यजीवों को पुनर्जीवित करने का भारत का एक महत्वाकांक्षी कार्यक्रम है जिसका उद्देश्य जंगल में चीतों की एक व्यवहार्य आबादी स्थापित करना है।",
+    "exampleEn": "Kuno National Park in Madhya Pradesh serves as the primary release site for African cheetahs brought to India under Project Cheetah.",
+    "exampleHi": "मध्य प्रदेश का कुनो राष्ट्रीय उद्यान प्रोजेक्ट चीता के तहत भारत लाए गए अफ्रीकी चीतों के लिए प्राथमिक रिलीज स्थल के रूप में कार्य करता है।",
+    "takeawayEn": "Kuno National Park hosts India's Project Cheetah reintroduction site.",
+    "takeawayHi": "कुनो राष्ट्रीय उद्यान भारत के प्रोजेक्ट चीता पुनरुत्पादन स्थल की मेजबानी करता है।",
+    "staticLinkEn": "Kuno National Park is located in Madhya Pradesh and is the designated site for the cheetah reintroduction project.",
+    "staticLinkHi": "कुनो राष्ट्रीय उद्यान मध्य प्रदेश में स्थित है और चीता पुनर्परिचय परियोजना के लिए नामित स्थल है।",
+    "pyqTagEn": "Frequently tested in UPSC and SSC exams regarding national parks, endangered species, and wildlife reintroduction initiatives.",
+    "pyqTagHi": "राष्ट्रीय उद्यानों, लुप्तप्राय प्रजातियों और वन्यजीव पुनर्परिचय पहलों के संबंध में यूपीएससी और एसएससी परीक्षाओं में अक्सर परीक्षण किया जाता है।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2024-05-01",
+    "quiz": {
+      "questionEn": "Which national park in Madhya Pradesh is the primary site for India's Project Cheetah?",
+      "questionHi": "मध्य प्रदेश में कौन सा राष्ट्रीय उद्यान भारत के प्रोजेक्ट चीता का प्राथमिक स्थल है?",
+      "optionsEn": [
+        "Jim Corbett National Park",
+        "Kuno National Park",
+        "Gir National Park",
+        "Bandhavgarh National Park"
+      ],
+      "optionsHi": [
+        "जिम कॉर्बेट राष्ट्रीय उद्यान",
+        "कुनो राष्ट्रीय उद्यान",
+        "गीर राष्ट्रीय उद्यान",
+        "बांधवगढ़ राष्ट्रीय उद्यान"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Kuno National Park in Madhya Pradesh has been designated as the primary site for the reintroduction of cheetahs under Project Cheetah in India.",
+      "explanationHi": "मध्य प्रदेश के कुनो राष्ट्रीय उद्यान को भारत में प्रोजेक्ट चीता के तहत चीतों के पुनर्परिचय के लिए प्राथमिक स्थल के रूप में नामित किया गया है।"
+    },
+    "publishedAtEpochMs": 1798811728663,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "score": 9.33,
+      "notes": "Approved by all 3 agents (avg 9.33/10).",
+      "verifiedAt": "2027-01-01"
+    }
+  },
+  {
     "id": "news-028",
     "subject": "news",
     "examTrack": "all",
