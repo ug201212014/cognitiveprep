@@ -1,5 +1,249 @@
 [
   {
+    "id": "news-036",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "ACB to use AI to track benami assets of corrupt officials: DG",
+    "termHi": "भ्रष्ट अधिकारियों की बेनामी संपत्ति ट्रैक करने के लिए एआई का उपयोग करेगा एसीबी: डीजी",
+    "definitionEn": "The Anti-Corruption Bureau (ACB) announced plans to deploy Artificial Intelligence (AI) to track assets held by benamis of corrupt officials, reporting a conviction rate increase to 51.6% in 2026 and ₹54.10 crore unearthed in 17 disproportionate assets (DA) cases.",
+    "definitionHi": "भ्रष्ट अधिकारियों के बेनामीदारों के पास मौजूद संपत्तियों को ट्रैक करने के लिए एंटी-करप्शन ब्यूरो (एसीबी) ने आर्टिफिशियल इंटेलिजेंस (एआई) का उपयोग करने की योजना की घोषणा की है, और बताया कि 2026 में दोषसिद्धि दर बढ़कर 51.6% हो गई तथा 17 आय से अधिक संपत्ति के मामलों में ₹54.10 करोड़ की संपत्ति का पता चला है।",
+    "exampleEn": "According to DG Atul Singh, leveraging AI will enhance the efficiency of unearthing illegal assets and disproportionate wealth in complex corruption investigations.",
+    "exampleHi": "डीजी अतुल सिंह के अनुसार, जटिल भ्रष्टाचार मामलों में अवैध संपत्तियों और आय से अधिक धन का पता लगाने की दक्षता को बढ़ाने के लिए एआई का लाभ उठाया जाएगा।",
+    "takeawayEn": "ACB uses AI to track benami assets, achieving 51.6% conviction in 2026.",
+    "takeawayHi": "एसीबी ने बेनामी संपत्ति ट्रैक करने के लिए एआई का उपयोग किया, 2026 में 51.6% दोषसिद्धि हासिल की।",
+    "staticLinkEn": "Anti-Corruption Bureau (ACB) functions under the Prevention of Corruption Act to investigate public servant corruption and disproportionate assets.",
+    "staticLinkHi": "भ्रष्टाचार निरोधक ब्यूरो (एसीबी) लोक सेवकों के भ्रष्टाचार और आय से अधिक संपत्ति की जांच के लिए भ्रष्टाचार निवारण अधिनियम के तहत कार्य करता है।",
+    "pyqTagEn": "Frequently relevant to governance, internal security, and administrative integrity topics in UPSC and State Civil Services exams.",
+    "pyqTagHi": "यूपीएससी और राज्य सिविल सेवा परीक्षाओं में शासन, आंतरिक सुरक्षा और प्रशासनिक अखंडता के विषयों से बार-बार संबंधित।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/acb-to-use-ai-to-track-assets-held-by-benamis-of-corrupt-officials-dg/article71880360.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/nf7zts/article71880580.ece/alternates/LANDSCAPE_1200/9604_13_2_2026_13_24_34_1_WHATSAPPIMAGE2026_02_13AT101459.JPEG",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2027-01-02",
+    "quiz": {
+      "questionEn": "What new technology is the Anti-Corruption Bureau (ACB) planning to deploy to track benami assets of corrupt officials?",
+      "questionHi": "भ्रष्ट अधिकारियों की बेनामी संपत्तियों को ट्रैक करने के लिए एंटी-करप्शन ब्यूरो (एसीबी) किस नई तकनीक का उपयोग करने की योजना बना रहा है?",
+      "optionsEn": [
+        "Blockchain Technology",
+        "Artificial Intelligence (AI)",
+        "Geographic Information Systems (GIS)",
+        "Quantum Computing"
+      ],
+      "optionsHi": [
+        "ब्लॉकचेन तकनीक",
+        "आर्टिफिशियल इंटेलिजेंस (एआई)",
+        "भौगोलिक सूचना प्रणालियां (जीआईएस)",
+        "क्वांटम कंप्यूटिंग"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "The DG of ACB announced that Artificial Intelligence (AI) will be used to track assets held by benamis of corrupt officials.",
+      "explanationHi": "एसीबी के डीजी ने घोषणा की कि भ्रष्ट अधिकारियों के बेनामीदारों के पास मौजूद संपत्तियों को ट्रैक करने के लिए आर्टिफिशियल इंटेलिजेंस (एआई) का उपयोग किया जाएगा।"
+    },
+    "publishedAtEpochMs": 1798862844953,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2027-01-02"
+    }
+  },
+  {
+    "id": "news-035",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "Review of National Games Preparations in Meghalaya",
+    "termHi": "मेघालय में राष्ट्रीय खेलों की तैयारियों की समीक्षा",
+    "definitionEn": "Union Minister for Youth Affairs and Sports Dr. Mansukh Mandaviya and Meghalaya Chief Minister Conrad K. Sangma jointly reviewed the preparedness for the upcoming National Games.",
+    "definitionHi": "केंद्रीय युवा मामले और खेल मंत्री डॉ. मनसुख मंडाविया और मेघालय के मुख्यमंत्री कोनराड के. संगमा ने संयुक्त रूप से आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा की।",
+    "exampleEn": "The high-level review ensures robust sports infrastructure development and efficient coordination between central and state agencies for hosting the National Games in Meghalaya.",
+    "exampleHi": "इस उच्च स्तरीय समीक्षा से मेघालय में राष्ट्रीय खेलों की मेजबानी के लिए मजबूत खेल बुनियादी ढांचे के विकास और केंद्रीय तथा राज्य एजेंसियों के बीच कुशल समन्वय सुनिश्चित होता है।",
+    "takeawayEn": "Sports Minister and Meghalaya CM reviewed upcoming National Games preparations.",
+    "takeawayHi": "खेल मंत्री और मेघालय के सीएम ने आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा की।",
+    "staticLinkEn": "National Games in India are organized by the Indian Olympic Association (IOA) to promote multi-discipline sports across states.",
+    "staticLinkHi": "भारत में राष्ट्रीय खेलों का आयोजन भारतीय ओलंपिक संघ (IOA) द्वारा राज्यों में बहु-विषयक खेलों को बढ़ावा देने के लिए किया जाता है।",
+    "pyqTagEn": "Important for UPSC and State PSC exams tracking sports administration, federal cooperation, and major national events.",
+    "pyqTagHi": "खेल प्रशासन, संघीय सहयोग और प्रमुख राष्ट्रीय आयोजनों पर नज़र रखने वाली यूपीएससी और राज्य पीएससी परीक्षाओं के लिए महत्वपूर्ण।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358376",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2027-01-02",
+    "quiz": {
+      "questionEn": "Who recently reviewed the preparations for the upcoming National Games along with Meghalaya Chief Minister Conrad K. Sangma?",
+      "questionHi": "हाल ही में मेघालय के मुख्यमंत्री कोनराड के. संगमा के साथ आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा किसने की?",
+      "optionsEn": [
+        "Dr. Mansukh Mandaviya",
+        "Anurag Thakur",
+        "Narendra Modi",
+        "Kiren Rijiju"
+      ],
+      "optionsHi": [
+        "डॉ. मनसुख मंडाविया",
+        "अनुराग ठाकुर",
+        "नरेन्द्र मोदी",
+        "किरेन रिजिजू"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Union Sports Minister Dr. Mansukh Mandaviya and Meghalaya CM Conrad K. Sangma reviewed the National Games preparations.",
+      "explanationHi": "केंद्रीय खेल मंत्री डॉ. मनसुख मंडाविया और मेघालय के मुख्यमंत्री कोनराड के. संगमा ने राष्ट्रीय खेलों की तैयारियों की समीक्षा की।"
+    },
+    "publishedAtEpochMs": 1798862296514,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "score": 9.83,
+      "notes": "Approved by all 3 agents (avg 9.83/10).",
+      "verifiedAt": "2027-01-02"
+    }
+  },
+  {
+    "id": "news-034",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 2,
+    "difficulty": "medium",
+    "termEn": "Avalanche Warning Issued for Kargil and Drass",
+    "termHi": "कारगिल और द्रास के लिए हिमस्खलन की चेतावनी जारी",
+    "definitionEn": "Residents in vulnerable areas of Kargil and Drass have been advised to shift to safer locations or utilize designated shelter facilities established by the district administration due to avalanche threats.",
+    "definitionHi": "हिमस्खलन के खतरे के कारण कारगिल और द्रास के संवेदनशील क्षेत्रों के निवासियों को सुरक्षित स्थानों पर जाने या जिला प्रशासन द्वारा स्थापित नामित आश्रय सुविधाओं का उपयोग करने की सलाह दी गई है।",
+    "exampleEn": "Families living in high-risk avalanche zones temporarily moved to relatives' homes or official district shelters in Kargil and Drass.",
+    "exampleHi": "कारगिल और द्रास में उच्च जोखिम वाले हिमस्खलन क्षेत्रों में रहने वाले परिवार अस्थायी रूप से रिश्तेदारों के घरों या आधिकारिक जिला आश्रयों में चले गए।",
+    "takeawayEn": "Kargil and Drass residents shifted to safe shelters amid avalanche warnings.",
+    "takeawayHi": "हिमस्खलन की चेतावनी के बीच कारगिल और द्रास के निवासी सुरक्षित आश्रयों में स्थानांतरित हुए।",
+    "staticLinkEn": "Understanding Disaster Management Authority guidelines and avalanche formation in the Himalayan region.",
+    "staticLinkHi": "हिमालय क्षेत्र में आपदा प्रबंधन प्राधिकरण के दिशानिर्देशों और हिमस्खलन के गठन को समझना।",
+    "pyqTagEn": "Important for geography and disaster management questions regarding Himalayan natural hazards and administrative preparedness in UPSC/State PSC exams.",
+    "pyqTagHi": "यूपीएससी/राज्य पीएससी परीक्षाओं में हिमालयी प्राकृतिक आपदाओं और प्रशासनिक तैयारियों से संबंधित भूगोल और आपदा प्रबंधन प्रश्नों के लिए महत्वपूर्ण।",
+    "sourceName": "The Hindu",
+    "sourceUrl": "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-warning-kargil-drass-residents-in-vulnerable-areas-advised-to-shift-to-safer-areas/article71882558.ece",
+    "imageUrl": "https://th-i.thgim.com/public/incoming/p8je03/article71882562.ece/alternates/LANDSCAPE_1200/TH01-Peerzada-GLAH0SS88.3.jpg.jpg",
+    "imageCredit": "Photo: The Hindu",
+    "dateLabel": "2027-01-02",
+    "quiz": {
+      "questionEn": "Where were residents in vulnerable areas advised to shift following the recent avalanche warning?",
+      "questionHi": "हालिया हिमस्खलन चेतावनी के बाद संवेदनशील क्षेत्रों के निवासियों को कहाँ जाने की सलाह दी गई थी?",
+      "optionsEn": [
+        "Kargil and Drass",
+        "Leh and Srinagar",
+        "Jammu and Jammu city",
+        "Pahalgam and Gulmarg"
+      ],
+      "optionsHi": [
+        "कारगिल और द्रास",
+        "लेह और श्रीनगर",
+        "जम्मू और जम्मू शहर",
+        "पहलगाम और गुलमर्ग"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Residents in vulnerable areas of Kargil and Drass were advised to shift to safer locations or designated district shelters.",
+      "explanationHi": "कारगिल और द्रास के संवेदनशील क्षेत्रों के निवासियों को सुरक्षित स्थानों या नामित जिला आश्रयों में जाने की सलाह दी गई थी।"
+    },
+    "publishedAtEpochMs": 1798861930539,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite",
+        "groq:openai/gpt-oss-120b"
+      ],
+      "score": 10.0,
+      "notes": "Approved by all 3 agents (avg 10.0/10).",
+      "verifiedAt": "2027-01-02"
+    }
+  },
+  {
+    "id": "news-033",
+    "subject": "news",
+    "examTrack": "all",
+    "dayIndex": 4,
+    "difficulty": "medium",
+    "termEn": "PIB Press Release Updates",
+    "termHi": "पीआईबी प्रेस विज्ञप्ति अपडेट",
+    "definitionEn": "Official press releases and announcements are published by the Press Information Bureau to inform citizens about government policies and updates.",
+    "definitionHi": "प्रेस सूचना ब्यूरो द्वारा नागरिकों को सरकारी नीतियों और अपडेट के बारे में सूचित करने के लिए आधिकारिक प्रेस विज्ञप्तियां और घोषणाएं प्रकाशित की जाती हैं।",
+    "exampleEn": "Citizens and aspirants refer to PIB releases for authentic data regarding central government schemes and official updates.",
+    "exampleHi": "नागरिक और अभ्यर्थी केंद्र सरकार की योजनाओं और आधिकारिक अपडेट से संबंधित प्रामाणिक डेटा के लिए पीआईबी विज्ञप्तियों का संदर्भ लेते हैं।",
+    "takeawayEn": "PIB provides authentic official updates on government policies.",
+    "takeawayHi": "पीआईबी सरकारी नीतियों पर प्रामाणिक आधिकारिक अपडेट प्रदान करता है।",
+    "staticLinkEn": "The Press Information Bureau (PIB) is the nodal agency of the Government of India to disseminate information to the media.",
+    "staticLinkHi": "प्रेस सूचना ब्यूरो (PIB) मीडिया तक जानकारी प्रसारित करने के लिए भारत सरकार की नोडल एजेंसी है।",
+    "pyqTagEn": "Useful for understanding official information sources and government communication channels in UPSC and SSC exams.",
+    "pyqTagHi": "संघ लोक सेवा आयोग और एसएससी परीक्षाओं में आधिकारिक सूचना स्रोतों और सरकारी संचार चैनलों को समझने के लिए उपयोगी।",
+    "sourceName": "PIB India",
+    "sourceUrl": "https://pib.gov.in",
+    "imageUrl": "",
+    "imageCredit": "",
+    "dateLabel": "2023-10-15",
+    "quiz": {
+      "questionEn": "What is the primary function of the Press Information Bureau (PIB)?",
+      "questionHi": "प्रेस सूचना ब्यूरो (PIB) का मुख्य कार्य क्या है?",
+      "optionsEn": [
+        "To formulate monetary policy",
+        "To disseminate government policies and programmes to the media",
+        "To conduct national elections",
+        "To regulate the stock market"
+      ],
+      "optionsHi": [
+        "मौद्रिक नीति तैयार करना",
+        "सरकार की नीतियों और कार्यक्रमों को मीडिया तक पहुंचाना",
+        "राष्ट्रीय चुनाव कराना",
+        "शेयर बाजार को विनियमित करना"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "PIB functions as the nodal agency of the Government of India to communicate with the media on policy initiatives and achievements.",
+      "explanationHi": "PIB नीतिगत पहलों और उपलब्धियों पर मीडिया से संवाद करने के लिए भारत सरकार की नोडल एजेंसी के रूप में कार्य करता है।"
+    },
+    "publishedAtEpochMs": 1798861530693,
+    "verification": {
+      "status": "APPROVED",
+      "verifiedBy": [
+        "fact_checker",
+        "beginner_clarity",
+        "bilingual_reviewer",
+        "gatekeeper"
+      ],
+      "authorProvider": "gemini:gemini-3.5-flash-lite",
+      "verifierProviders": [
+        "gemini:gemini-3.5-flash-lite",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "score": 9.67,
+      "notes": "Approved by all 3 agents (avg 9.67/10).",
+      "verifiedAt": "2027-01-02"
+    }
+  },
+  {
     "id": "news-032",
     "subject": "news",
     "examTrack": "all",
@@ -1813,126 +2057,6 @@
       "score": 9.5,
       "notes": "Grounded directly in Indian Express authentic feed.",
       "verifiedAt": "2026-12-31"
-    }
-  },
-  {
-    "id": "news-010",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "Parliament Clears Anti-Doping Law Amendments",
-    "termHi": "संसद ने राष्ट्रीय डोपिंग रोधी संशोधन विधेयक 2026 पारित किया",
-    "definitionEn": "Parliament passed amendments strengthening NADA's operational independence and penalizing support staff who assist athlete doping.",
-    "definitionHi": "संसद ने नाडा (NADA) की स्वायत्तता मजबूत करने और डोपिंग में मदद करने वाले स्टाफ को दंडित करने हेतु संशोधन विधेयक पारित किया।",
-    "exampleEn": "Full compliance with WADA code safeguards India's hosting bids for major global sporting events.",
-    "exampleHi": "वाडा (WADA) नियमों का पूर्ण पालन भारत के अंतरराष्ट्रीय खेल आयोजनों की मेज़बानी को सुरक्षित बनाता है।",
-    "takeawayEn": "Amended Anti-Doping Act shields NADA independence.",
-    "takeawayHi": "संशोधित डोपिंग रोधी कानून नाडा की स्वायत्तता सुरक्षित करता है।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "PIB India",
-    "sourceUrl": "https://pib.gov.in/",
-    "imageUrl": "",
-    "imageCredit": "",
-    "dateLabel": "2026-12-30",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "Which Indian agency enforces anti-doping testing in line with WADA rules?",
-      "questionHi": "वाडा (WADA) नियमों के तहत भारत में डोपिंग रोधी जांच कौन-सी एजेंसी करती है?",
-      "optionsEn": [
-        "NADA",
-        "SAI only",
-        "BCCI",
-        "IOCL"
-      ],
-      "optionsHi": [
-        "नाडा (NADA)",
-        "केवल साई (SAI)",
-        "बीसीसीआई",
-        "आईओसीएल"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "National Anti-Doping Agency (NADA) conducts testing and enforces the anti-doping code in India.",
-      "explanationHi": "राष्ट्रीय डोपिंग रोधी एजेंसी (NADA) भारत में डोपिंग जांच और नियम लागू करती है।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in PIB India authentic feed.",
-      "verifiedAt": "2026-12-30"
-    }
-  },
-  {
-    "id": "news-009",
-    "subject": "news",
-    "examTrack": "all",
-    "dayIndex": 1,
-    "difficulty": "medium",
-    "termEn": "RBI Proposes ₹25,000 Digital Fraud Protection",
-    "termHi": "आरबीआई का ₹25,000 डिजिटल धोखाधड़ी सुरक्षा प्रस्ताव",
-    "definitionEn": "RBI released draft guidelines offering up to 85% loss compensation capped at ₹25,000 for small UPI and card fraud victims.",
-    "definitionHi": "आरबीआई ने छोटे UPI और कार्ड धोखाधड़ी पीड़ितों को 85% नुकसान (अधिकतम ₹25,000) मुआवज़ा देने का मसौदा पेश किया।",
-    "exampleEn": "Timely reporting on 1930 cyber helpline helps ordinary families recover small digital transaction losses.",
-    "exampleHi": "1930 साइबर हेल्पलाइन पर समय से शिकायत करने पर आम परिवारों को राहत मिल सकेगी।",
-    "takeawayEn": "Draft RBI rule caps digital fraud protection at ₹25,000.",
-    "takeawayHi": "आरबीआई मसौदे में डिजिटल फ्रॉड मुआवज़ा सीमा ₹25,000 प्रस्तावित।",
-    "staticLinkEn": "",
-    "staticLinkHi": "",
-    "pyqTagEn": "",
-    "pyqTagHi": "",
-    "sourceName": "RBI Press Release",
-    "sourceUrl": "https://www.rbi.org.in/",
-    "imageUrl": "https://th-i.thgim.com/public/news/national/tamil-nadu/oitd7f/article71875681.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-31%20at%2012.00.06%20PM.jpeg",
-    "imageCredit": "Photo: RBI Press Release",
-    "dateLabel": "2026-12-30",
-    "followUps": [],
-    "quiz": {
-      "questionEn": "What is the maximum proposed compensation under RBI's small-value digital fraud framework?",
-      "questionHi": "आरबीआई के छोटे डिजिटल फ्रॉड मुआवज़ा मसौदे में अधिकतम सीमा कितनी प्रस्तावित है?",
-      "optionsEn": [
-        "₹25,000 तक",
-        "₹10,000 तक",
-        "₹5,000 तक",
-        "₹1,00,000 तक"
-      ],
-      "optionsHi": [
-        "₹25,000 तक",
-        "₹10,000 तक",
-        "₹5,000 तक",
-        "₹1,00,000 तक"
-      ],
-      "correctIndex": 0,
-      "explanationEn": "The draft offers up to 85% loss cover capped at ₹25,000 for eligible victims.",
-      "explanationHi": "मसौदे में पात्र पीड़ितों को 85% नुकसान और अधिकतम ₹25,000 तक कवर शामिल है।"
-    },
-    "verification": {
-      "status": "APPROVED",
-      "verifiedBy": [
-        "fact_checker",
-        "beginner_clarity",
-        "bilingual_reviewer",
-        "gatekeeper"
-      ],
-      "authorProvider": "official_rss_grounded",
-      "verifierProviders": [
-        "source_credit_audit"
-      ],
-      "score": 9.5,
-      "notes": "Grounded directly in RBI Press Release authentic feed.",
-      "verifiedAt": "2026-12-30"
     }
   },
   {

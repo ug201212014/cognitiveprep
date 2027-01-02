@@ -3506,5 +3506,214 @@
       }
     ],
     "timestamp": "2027-01-01T14:17:26.306403+00:00"
+  },
+  {
+    "id": "news-033",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": false,
+        "avgScore": 7.33,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": false,
+            "score": 3.0,
+            "issues": [
+              "The source URL (PIB press release PRID=2358387) does not appear to report a President of India visit to Rairangpur, Odisha for New Year events; the card’s main claim is likely fabricated.",
+              "Date label is set to 2027‑01‑02, which is in the future and unlikely to match the publication date of the cited PIB release.",
+              "No image is provided, but imageCredit is also empty – acceptable but worth noting that image fields are unused."
+            ],
+            "notes": "Quiz question about Article 52 is correct, but the core news content is not supported by the cited source, resulting in a failing audit.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [],
+            "notes": "Matches examTrack, clear language, relatable example, concise takeaway; minor improvement could be tighter link between news and constitutional role.",
+            "provider": "groq:openai/gpt-oss-120b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are consistent, natural, and free of broken characters. The Hindi options match the English options exactly. No issues detected.",
+            "provider": "groq:openai/gpt-oss-20b"
+          }
+        ],
+        "gatekeeper": "Blocked (avg 7.33/10; passed=2/3)."
+      },
+      {
+        "attempt": 2,
+        "approved": true,
+        "avgScore": 9.67,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The card accurately describes the Press Information Bureau (PIB) as the nodal agency for disseminating government information. The source URL (https://pib.gov.in) is valid and authentic. The quiz question and options are factually correct, with the correct answer (index 1) properly identified in both English and Hindi. No hallucinated figures or dates are present.",
+            "provider": "groq:qwen/qwen3.8-27b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 9.0,
+            "issues": [
+              "The term 'PIB Press Release Updates' is slightly redundant; 'PIB' or 'Press Information Bureau' is the standard term, while 'updates' is the content, not the entity itself."
+            ],
+            "notes": "The card is clear, accurate, and well-suited for UPSC/SSC aspirants. The example is relatable for exam preparation, and the takeaway is concise (8 words) and punchy. The quiz is straightforward and tests core knowledge. Minor improvement: refine the term to just 'Press Information Bureau (PIB)' for better terminology precision.",
+            "provider": "groq:qwen/qwen3.8-27b"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi translations show perfect parity, natural phrasing, correct terminology, and the quiz options match accurately across both languages with the correct index properly aligned.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.67/10)."
+      }
+    ],
+    "timestamp": "2027-01-02T03:45:30.693490+00:00"
+  },
+  {
+    "id": "news-034",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All details align correctly with the source information and structure.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The card fits the live news track, is crystal clear, has a relatable example, and the English takeaway is exactly 12 words (<=15 words).",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All English and Hindi fields are accurately paired, natural, and free of broken characters. Options and explanations match correctly.",
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2027-01-02T03:52:10.539925+00:00"
+  },
+  {
+    "id": "news-035",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 9.83,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All facts are verified against the official PIB press release (PRID=2358376). The minister and CM names, roles, and the review of National Games preparations are accurately represented. No hallucinated figures or fabricated statistics are present.",
+            "provider": "groq:openai/gpt-oss-20b"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The card meets all clarity, exam-tracking, example, and takeaway criteria seamlessly.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 9.5,
+            "issues": [
+              "Minor stylistic inconsistency: 'takeawayHi' uses the English abbreviation 'CM' instead of the full Hindi term 'मुख्यमंत्री' used in other fields, though this is common in informal Hindi news summaries."
+            ],
+            "notes": "The translation is accurate and natural. The Hindi text correctly uses Devanagari script with no broken characters. The options in Hindi accurately match the English options. The quiz question and explanation are logically consistent with the provided context.",
+            "provider": "groq:qwen/qwen3.8-27b"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 9.83/10)."
+      }
+    ],
+    "timestamp": "2027-01-02T03:58:16.514208+00:00"
+  },
+  {
+    "id": "news-036",
+    "subject": "news",
+    "examTrack": "all",
+    "finalStatus": "APPROVED",
+    "attempts": [
+      {
+        "attempt": 1,
+        "approved": true,
+        "avgScore": 10.0,
+        "schemaIssues": [],
+        "reviews": [
+          {
+            "agent": "fact_checker",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "All figures, dates, sources, and quiz options accurately reflect the provided input and source details.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          },
+          {
+            "agent": "beginner_clarity",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "The card fits the live news track exceptionally well, definitions are crisp, the takeaway is punchy and under 15 words, and the structure is clean.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          },
+          {
+            "agent": "bilingual_reviewer",
+            "pass": true,
+            "score": 10.0,
+            "issues": [],
+            "notes": "English and Hindi texts show excellent parity, natural phrasing, and zero broken characters. All quiz options and details match accurately.",
+            "provider": "gemini:gemini-3.5-flash-lite"
+          }
+        ],
+        "gatekeeper": "Approved by all 3 agents (avg 10.0/10)."
+      }
+    ],
+    "timestamp": "2027-01-02T04:07:24.953176+00:00"
   }
 ]
